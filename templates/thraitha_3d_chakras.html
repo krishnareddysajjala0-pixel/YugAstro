@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>త్రైత సిద్ధాంతం — సంపూర్ణ ప్రాక్టికల్ 3D చక్రాలు • కర్మ ప్రయోగశాల • టైమ్‌టేబుల్ &amp; 12 నెలల స్కానర్</title>
+<title>త్రైత సిద్ధాంతం — 3D చక్రాలు • దేవుని ముద్ర &amp; చిహ్నం • కర్మ ప్రయోగశాల • టైమ్‌టేబుల్</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -109,9 +109,9 @@
 
   /* ==================== PROMINENT FLOATING 🔴 LIVE BUTTON ON 3D CANVAS ==================== */
   @keyframes livePulse {
-    0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85); transform: scale(1); }
-    65%  { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); transform: scale(1.12); }
-    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); transform: scale(1); }
+    0%   { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.88); transform: scale(1); }
+    65%  { box-shadow: 0 0 0 8px rgba(0, 0, 0, 0); transform: scale(1.14); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); transform: scale(1); }
   }
   @keyframes syncFlash {
     0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.95), 0 6px 24px rgba(0,0,0,0.65); }
@@ -124,16 +124,16 @@
     letter-spacing: 0.4px; transition: all .18s ease;
   }
   .top-live-btn.is-live {
-    background: linear-gradient(135deg, rgba(185, 28, 28, 0.95), rgba(127, 29, 29, 0.95));
-    border: 1.5px solid #f87171; color: #fef2f2;
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+    background: linear-gradient(135deg, #fde047, #d97706);
+    border: 1.5px solid #fef08a; color: #09090b;
+    box-shadow: 0 0 12px rgba(245, 197, 66, 0.45);
   }
   .top-live-btn.is-manual {
     background: rgba(30, 41, 59, 0.94);
     border: 1.5px solid #f5c542; color: #fde68a;
   }
   .top-live-btn.sync-flash { animation: syncFlash .75s ease-out; }
-  .top-live-btn .live-dot-pulse, .top-live-btn .live-dot-idle { width: 8px; height: 8px; }
+  .top-live-btn .live-dot-pulse, .top-live-btn .live-dot-idle { width: 9px; height: 9px; }
 
   /* Running Live Clock (Dark Green HH:MM:SS) at top-center of 3D Stage */
   #live3dTimeDisplay {
@@ -155,12 +155,13 @@
   #live3dTimeDisplay.sync-flash { animation: syncFlash .75s ease-out; }
   .live-dot-pulse {
     width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
-    background: #ef4444; display: inline-block;
+    background: #000000; border: 1px solid rgba(255, 255, 255, 0.35);
+    display: inline-block;
     animation: livePulse 1.4s infinite;
   }
   .live-dot-idle {
     width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
-    background: #e2e8f0; border: 2px solid #f5c542; display: inline-block;
+    background: #000000; border: 1.5px solid #f5c542; display: inline-block;
   }
   .live-badge-chip {
     background: rgba(254, 240, 138, 0.18); border: 1px solid rgba(254, 240, 138, 0.5);
@@ -628,6 +629,118 @@
   @media (max-width: 900px) {
     .lab-stage-grid { grid-template-columns: 1fr; }
   }
+
+  /* ==================== DEVUNI MUDRA & CHIHNAMU STUDIO STYLES ==================== */
+  .mudra-mode-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .natakam-arena {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch;
+    background: radial-gradient(circle at center, rgba(30,41,82,0.85), rgba(7,12,26,0.95));
+    border: 1.5px solid rgba(245,197,66,0.42); border-radius: 14px; padding: 12px; margin: 10px 0;
+  }
+  .natakam-side {
+    background: rgba(12, 20, 44, 0.88); border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .natakam-player {
+    border-radius: 10px; padding: 9px 10px; border: 1.5px solid; transition: all .35s ease;
+  }
+  .natakam-player.hidden-eye {
+    opacity: 0.24; filter: blur(1.6px); border-style: dashed !important;
+  }
+  .natakam-player.revealed-eye {
+    opacity: 1; filter: none; box-shadow: 0 0 18px rgba(245,197,66,0.32);
+  }
+  .natakam-vs {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 6px; color: var(--gold); font-weight: 800; font-size: 13px; text-align: center;
+  }
+  .scripture-pill {
+    border: 1px solid rgba(245,197,66,0.3); background: rgba(15,23,48,0.85); color: #e2e8f0;
+    padding: 6px 10px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 700;
+    cursor: pointer; transition: .18s;
+  }
+  .scripture-pill.active {
+    background: linear-gradient(135deg, #f5c542, #d97706); color: #0f172a; border-color: #fde047;
+  }
+  .scripture-col {
+    background: rgba(12, 20, 44, 0.9); border-radius: 12px; padding: 11px;
+    border-top: 3px solid var(--gold); display: flex; flex-direction: column; gap: 5px;
+  }
+  .aakash-row-btn {
+    width: 100%; text-align: left; border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(12, 20, 42, 0.85); color: #f1f5f9; border-radius: 9px;
+    padding: 6px 9px; cursor: pointer; font-family: inherit; font-size: 11px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; transition: .15s;
+  }
+  .aakash-row-btn:hover, .aakash-row-btn.active {
+    border-color: #fde047; background: rgba(120, 53, 15, 0.36); color: #fef08a;
+  }
+  .guardrail-chip {
+    background: rgba(15, 23, 48, 0.9); border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 10px; padding: 8px 10px; font-size: 11px; line-height: 1.48;
+  }
+  @media (max-width: 900px) {
+    .natakam-arena { grid-template-columns: 1fr; }
+    .natakam-vs { padding: 4px 0; }
+  }
+
+  /* ==================== MUDRA MASTER KNOWLEDGE MODULES CSS ==================== */
+  .timeline-4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 10px 0; }
+  .tl-card {
+    background: rgba(12, 20, 44, 0.9); border: 1.5px solid rgba(245,197,66,0.34);
+    border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 5px;
+    position: relative; transition: transform .18s ease, border-color .18s ease;
+  }
+  .tl-card:hover { transform: translateY(-2px); border-color: #fde047; }
+  .tl-badge {
+    display: inline-block; align-self: flex-start; padding: 2px 8px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 800; background: rgba(245,197,66,0.2); color: #fde047;
+    border: 1px solid rgba(245,197,66,0.5);
+  }
+  .ratio-bar-wrap {
+    width: 100%; height: 26px; border-radius: 999px; overflow: hidden; display: flex;
+    border: 1.5px solid rgba(255,255,255,0.25); margin: 8px 0 10px; font-size: 10.5px; font-weight: 800;
+  }
+  .ratio-10 {
+    width: 18%; min-width: 108px; background: linear-gradient(90deg, #15803d, #22c55e);
+    color: #052e16; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  }
+  .ratio-90 {
+    flex: 1; background: linear-gradient(90deg, #0284c7, #38bdf8);
+    color: #082f49; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  }
+  .flip-card {
+    background: rgba(12, 20, 44, 0.92); border: 1.5px solid rgba(248,113,113,0.45);
+    border-radius: 12px; padding: 11px; cursor: pointer; transition: all .22s ease;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .flip-card.revealed {
+    border-color: #4ade80; background: rgba(12, 46, 36, 0.72);
+    box-shadow: 0 0 16px rgba(74,222,128,0.22);
+  }
+  .flip-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+  }
+  .flip-tag.wrong { background: rgba(185,28,28,0.45); color: #fecaca; border: 1px solid #f87171; }
+  .flip-tag.truth { background: rgba(20,83,45,0.55); color: #bbf7d0; border: 1px solid #4ade80; }
+
+  .quiz-card {
+    background: rgba(12, 20, 44, 0.92); border: 1.5px solid rgba(245,197,66,0.34);
+    border-radius: 12px; padding: 12px;
+  }
+  .quiz-opt-btn {
+    width: 100%; text-align: left; padding: 8px 11px; border-radius: 9px;
+    border: 1.5px solid rgba(255,255,255,0.16); background: rgba(15,23,48,0.88);
+    color: #f1f5f9; font-family: inherit; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; transition: .15s; margin-bottom: 6px; display: block;
+  }
+  .quiz-opt-btn:hover:not(:disabled) { border-color: #fde047; background: rgba(120,53,15,0.35); }
+  .quiz-opt-btn.opt-correct { background: rgba(20,83,45,0.68); border-color: #4ade80; color: #dcfce7; }
+  .quiz-opt-btn.opt-wrong   { background: rgba(127,29,29,0.68); border-color: #f87171; color: #fee2e2; }
+  @media (max-width: 900px) {
+    .timeline-4-grid { grid-template-columns: 1fr; }
+    .ratio-bar-wrap { font-size: 9.5px; }
+  }
 </style>
 </head>
 <body>
@@ -644,13 +757,14 @@
     <div class="brand-om">ॐ</div>
     <div>
       <div class="brand-title">త్రైత సిద్ధాంతం • 12 గ్రహాల సంపూర్ణ జ్యోతిష్యం</div>
-      <div class="brand-sub">జాఫతకము • 3D చక్రాలు • టైమ్‌టేబుల్ &amp; స్కానర్ • కర్మ ప్రయోగశాల • మార్గదర్శి • నివేదిక</div>
+      <div class="brand-sub">జాఫతకము • 3D చక్రాలు • దేవుని ముద్ర &amp; చిహ్నం • టైమ్‌టేబుల్ • కర్మ ప్రయోగశాల • నివేదిక</div>
     </div>
   </div>
 
   <div class="tab-bar">
     <button class="tab-btn active" data-tab="dob" onclick="switchTab('dob', this)">📋 జాఫతకము (DOB)</button>
     <button class="tab-btn" data-tab="3d" onclick="switchTab('3d', this)">🌐 3D చక్రాలు</button>
+    <button class="tab-btn" data-tab="mudra" onclick="switchTab('mudra', this)">🔱 దేవుని ముద్ర &amp; చిహ్నం</button>
     <button class="tab-btn" data-tab="planner" onclick="switchTab('planner', this)">🕒 టైమ్‌టేబుల్ &amp; స్కానర్</button>
     <button class="tab-btn" data-tab="lab" onclick="switchTab('lab', this)">🧠 కర్మ ప్రయోగశాల</button>
     <button class="tab-btn" data-tab="guide" onclick="switchTab('guide', this)">🧭 అనుకూల మార్గదర్శి</button>
@@ -671,7 +785,7 @@
     </div>
     <button class="btn-icon" onclick="saveSnapshot()">📸 PNG</button>
     <button class="btn-icon" onclick="printCurrentView()">🖨 PDF</button>
-    <button class="btn-icon top-live-btn is-live" id="topLiveBtn" onclick="jumpTo3DLive()" title="ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం &amp; 3D చక్రాలకు వెళ్ళండి"><span class="live-dot-pulse" id="topLiveDot"></span><span>LIVE</span></button>
+    <button class="btn-icon top-live-btn is-live" id="topLiveBtn" onclick="jumpTo3DLive()" title="కాలాన్ని నేనే (పరమాత్మ) — ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం &amp; 3D చక్రాలకు వెళ్ళండి"><span class="live-dot-pulse" id="topLiveDot"></span><span>LIVE</span></button>
     <button class="btn-icon" id="topStopVoiceBtn" style="display:none; border-color:#f87171; color:#fca5a5;" onclick="stopTeluguSpeech()">⏹ ఆపు</button>
   </div>
 </header>
@@ -757,6 +871,7 @@
             <button class="jf-mini-btn green" onclick="switchTabByName('guide')">🧭 అనుకూల మార్గదర్శి</button>
             <button class="jf-mini-btn purple" onclick="switchTabByName('report')">📑 ఫలితాలు &amp; రోగాలు</button>
             <button class="jf-mini-btn amber" onclick="switchTabByName('planner')">🕒 24గం. టైమ్‌టేబుల్</button>
+            <button class="jf-mini-btn purple" onclick="switchTabByName('mudra')">🔱 దేవుని ముద్ర &amp; చిహ్నం</button>
             <button class="jf-mini-btn purple" onclick="switchTabByName('lab')">🧠 కర్మ ప్రయోగశాల</button>
             <button class="jf-mini-btn blue" onclick="switchTabByName('match')">🤝 పొంతన</button>
             <button class="jf-mini-btn dark no-print" onclick="printCurrentView()">🖨 A4 PDF</button>
@@ -801,9 +916,11 @@
       🌙 గాఢ నిద్ర (త్రి + రా = రాత్రి) — సూర్యుని ఆజ్ఞతో 12 గ్రహాల కిరణాలూ కాంతిహీనం! కర్మ అనుభవం విరామం.
     </div>
     <div id="labelRunningArrow" class="float-label lagna-arrow" style="display:none;"></div>
+    <div id="lblBrahma" class="float-label chakra-tag" style="display:none; background:rgba(154,52,18,0.92); border-color:#fb923c;">1. బ్రహ్మచక్రము (2 భాగాలు)<br><span style="font-size:9px;color:#fed7aa;">దేవుని పగలు • దేవుని రాత్రి</span></div>
     <div id="lblKala" class="float-label chakra-tag" style="display:none; background:rgba(15,45,95,0.88); border-color:#38bdf8;">2. కాలచక్రము (లైవ్)<br><span style="font-size:9px;color:#bae6fd;">లోపల: జన్మ 30 • బయట: గోచారం</span></div>
     <div id="lblKarma" class="float-label chakra-tag" style="display:none; background:rgba(127,29,29,0.88); border-color:#f5c542;">3. కర్మచక్రము (కర్మపత్రము)<br><span style="font-size:9px;color:#fde68a;">1–12 రాశులు • పుణ్య–పాపం</span></div>
     <div id="lblGuna" class="float-label chakra-tag" style="display:none; background:rgba(13,64,58,0.88); border-color:#34d399;">4. గుణచక్రము (మాయాచక్రం)<br><span style="font-size:9px;color:#a7f3d0;">తామస • రాజస • సాత్త్విక • ఆత్మ</span></div>
+    <div id="lblShaft7" class="float-label chakra-tag" style="display:none; background:rgba(30,27,75,0.92); border-color:#fde047;">బ్రహ్మనాడి • 7 ఆకాశాలు<br><span style="font-size:9px;color:#fef08a;">7 నాడీకేంద్రాలు (శరీరము = భూమి)</span></div>
 
     <div id="offlineFallback" class="offline-fallback">
       <h2 style="color:var(--gold); margin-bottom:8px;">3D ఇంజిన్ లోడ్ కావడానికి ఇంటర్నెట్ అవసరం</h2>
@@ -822,12 +939,12 @@
       <div class="card">
         <div class="card-title">
           <span>① గోచార తేదీ &amp; 2గం. లగ్న సూర్యుడు</span>
-          <span style="font-size:9.5px; color:#86efac;" id="transitDateBadge">🔴 లైవ్</span>
+          <span style="font-size:9.5px; color:#86efac;" id="transitDateBadge">⚫ లైవ్</span>
         </div>
         <div style="display:flex; gap:4px; margin-bottom:5px;">
           <input type="date" id="transitDateInput" onchange="onTransitDateChange()"
             style="flex:1; padding:4px 6px; border-radius:7px; background:#0f172a; color:#fde047; border:1px solid var(--border); font-family:inherit; font-size:10.5px; font-weight:700;">
-          <button class="ctrl-btn accent-red active" id="btnLive" onclick="onFloatingLiveClick()" style="padding:4px 8px;">🔴 లైవ్</button>
+          <button class="ctrl-btn accent-gold active" id="btnLive" onclick="onFloatingLiveClick()" style="padding:4px 8px;">⚫ లైవ్</button>
         </div>
         <div class="btn-grid" style="margin-bottom:5px;">
           <button class="ctrl-btn accent-cyan" onclick="jumpToKumbha10()">⚡ కుంభం (10వ)</button>
@@ -848,6 +965,18 @@
         </div>
       </div>
 
+      <div class="card" style="border-color:rgba(245,197,66,0.5);">
+        <div class="card-title"><span>🔱 దృశ్య కోణం (గ్రంథ ద్వంద్వ వీక్షణ)</span></div>
+        <div class="btn-grid" style="margin-bottom:5px;">
+          <button class="ctrl-btn active accent-gold" id="btnViewChihnam" onclick="set3DSymbolView('chihnam')">☸ దేవుని చిహ్నం</button>
+          <button class="ctrl-btn accent-cyan" id="btnViewMudra" onclick="set3DSymbolView('mudra')">🔱 దేవుని ముద్ర</button>
+        </div>
+        <div class="btn-grid" style="margin-bottom:0;">
+          <button class="ctrl-btn active" id="tog7Aakash" onclick="toggle7Aakash()">🌌 7 ఆకాశాలు</button>
+          <button class="ctrl-btn accent-green" onclick="switchTabByName('mudra')">📖 ముద్ర జ్ఞానం</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title"><span>② 3 పొరలు &amp; ట్రాన్స్పరెంట్ గ్లాస్</span></div>
         <div class="btn-grid-3" style="margin-bottom:5px;">
@@ -859,14 +988,15 @@
           <button class="ctrl-btn active" id="rayFocusBtn" onclick="setRayViewMode('focus')">🎯 లగ్న ఫోకస్</button>
           <button class="ctrl-btn" id="rayAll30Btn" onclick="setRayViewMode('all30')">🌐 అన్ని 30 కిరణాలు</button>
         </div>
-        <div class="btn-grid-3" style="margin-bottom:5px;">
-          <button class="ctrl-btn active" id="modePrarabdha" onclick="setSimMode('prarabdha')">ప్రారబ్ధం</button>
-          <button class="ctrl-btn" id="modeAgami" onclick="setSimMode('agami')">ఆగామి</button>
-          <button class="ctrl-btn" id="modeYoga" onclick="setSimMode('yoga')">బ్రహ్మయోగం</button>
+        <div class="btn-grid" style="margin-bottom:5px;">
+          <button class="ctrl-btn active" id="modePrarabdha" onclick="setSimMode('prarabdha')">⬇ ప్రారబ్ధం (దిగే)</button>
+          <button class="ctrl-btn" id="modeAgami" onclick="setSimMode('agami')">⬆ ఆగామి (ఎక్కే)</button>
+          <button class="ctrl-btn" id="modeYoga" onclick="setSimMode('yoga')">ॐ బ్రహ్మయోగం</button>
+          <button class="ctrl-btn accent-green" id="modeMoksha" onclick="setSimMode('moksha')">✨ మోక్ష మార్గం</button>
         </div>
         <div class="btn-grid" style="margin-bottom:4px;">
           <button class="ctrl-btn active" id="togLabels3d" onclick="toggleLabels3D()">🏷 లేబుల్స్</button>
-          <button class="ctrl-btn active" id="togBrahma" onclick="toggleBrahmaDisk()">ॐ బ్రహ్మచక్రం</button>
+          <button class="ctrl-btn active" id="togBrahma" onclick="toggleBrahmaDisk()">ॐ పై చక్రం</button>
         </div>
         <div class="slider-row">
           <div class="slider-label">
@@ -938,12 +1068,348 @@
       <button class="mob-btn" onclick="toggleSidePanel('left')">⚙ కంట్రోల్స్</button>
       <button class="mob-btn" onclick="switchTabByName('dob')">📋 DOB</button>
       <button class="mob-btn" id="mobSleepBtn" onclick="toggleAwakeSleep()">☀ మెలుకువ</button>
+      <button class="mob-btn" id="mobMudraBtn" onclick="toggle3DSymbolViewQuick()">🔱 ముద్ర</button>
       <button class="mob-btn" id="mobRayModeBtn" onclick="toggleRayViewQuick()">🎯 ఫోకస్</button>
       <button class="mob-btn" onclick="toggleSidePanel('right')">⚖️ తీర్పు</button>
     </div>
   </div>
 </section>
 
+
+
+<!-- ==================== NEW TAB: 🔱 దేవుని ముద్ర & దేవుని చిహ్నము (గ్రంథ ఆధారిత దర్శిని) ==================== -->
+<section id="view-mudra" class="view-section">
+  <div class="view-scroll">
+    <div class="container">
+
+      <!-- SECTION 1: DUAL INTERACTIVE DIAGRAM (CHIHNAMU vs MUDRA) + 7 AAKASHAMS -->
+      <div class="panel-2d" style="border-color:#f5c542;">
+        <div class="section-h">
+          <span>🔱 దేవుని చిహ్నము &amp; దేవుని ముద్ర — 4 చక్రాలు + 7 ఆకాశముల ప్రత్యక్ష దర్శిని</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="jf-mini-btn amber" id="btnMudraSvgChihnam" onclick="setMudraSvgMode('chihnam')">☸ దేవుని చిహ్నము (కార్యకర్త)</button>
+            <button class="jf-mini-btn blue" id="btnMudraSvgMudra" onclick="setMudraSvgMode('mudra')">🔱 దేవుని ముద్ర (ఆధిపత్యం)</button>
+            <button class="jf-mini-btn red" onclick="openMudraIn3D()">🌐 3D లో చూడు</button>
+            <button class="jf-mini-btn green" onclick="speakMudraOverview()">🔊 వివరణ వినండి</button>
+          </div>
+        </div>
+        <div class="section-p" id="mudraModeSubtitle">
+          <b>బొమ్మ ఒక్కటే — జ్ఞాన దృష్టి రెండు రకాలు!</b> ఆత్మ మనిషి యెడల <b>కార్యకర్తగా</b> (దేవుని చిహ్నము) మరియు <b>అధిపతిగా / దేవునిగా</b> (దేవుని ముద్ర) రెండు విధముల ప్రవర్తించును. ఏ చక్రాన్నైనా లేదా 7 ఆకాశాలలో ఏ నాడీకేంద్రాన్నైనా క్లిక్ చేసి గ్రంథ వివరణ చూడండి.
+        </div>
+
+        <div class="grid-2d">
+          <!-- Interactive SVG -->
+          <div style="background:rgba(9,14,32,0.88); border:1px solid rgba(245,197,66,0.3); border-radius:14px; padding:10px;">
+            <div class="svg-wrap" id="mudraInteractiveSvgWrap"></div>
+            <div style="text-align:center; font-size:10.5px; color:#bae6fd; margin-top:4px;">
+              👆 పై 4 చక్రాలలో గానీ, క్రింది 7 ఆకాశాల నాడీకేంద్రాలలో గానీ దేనినైనా క్లిక్ చేయండి!
+            </div>
+          </div>
+
+          <!-- Selected Chakra / Aakasham Detail + 7 Aakasham Spine Picker -->
+          <div>
+            <div id="mudraSelectedDetailBox" class="step-box mixed" style="margin-bottom:9px;"></div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title"><span>🌌 7 ఆకాశములు (బ్రహ్మనాడి / వెన్నుపాము) • 7 వారాలు</span></div>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-bottom:6px; line-height:1.45;">
+                ఖుర్ఆన్ 29:44, 67:3 &amp; గీత 15:1 (“ఊర్ధ్వమూల”) ప్రకారం <b>7 నాడీకేంద్రాలు = 7 ఆకాశములు</b>; ఆ నాడీకేంద్రాల నుండి శక్తి ప్రవహించే <b>శరీరమంతయూ భూమి</b> (నిదర్శన పరమార్థం).
+              </div>
+              <div id="aakashListWrap" style="display:flex; flex-direction:column; gap:4px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table: Chihnamu vs Mudra -->
+        <div style="overflow-x:auto; margin-top:10px;">
+          <table class="karma-grid-table" style="margin-top:0;">
+            <thead>
+              <tr>
+                <th>స్థానం</th>
+                <th>భాగాలు</th>
+                <th>☸ దేవుని చిహ్నము (కార్యకర్త విధానం)</th>
+                <th>🔱 దేవుని ముద్ర (ఆధిపత్య / సృష్ట్యాది విధానం)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="selectMudraPart('c1')" style="cursor:pointer;">
+                <td style="font-weight:800; color:var(--gold);">1వ పై చక్రం</td>
+                <td>2 భాగాలు</td>
+                <td><b>బ్రహ్మచక్రం</b> — దేవుని పగలు (1000 యుగాలు) + రాత్రి (1000 యుగాలు)</td>
+                <td><b style="color:#fb923c;">ప్రకృతి / మాయ</b> — చర ప్రకృతి + అచర ప్రకృతి (నారింజ)</td>
+              </tr>
+              <tr onclick="selectMudraPart('c2')" style="cursor:pointer;">
+                <td style="font-weight:800; color:var(--gold);">2వ చక్రం</td>
+                <td>12 భాగాలు (360°)</td>
+                <td><b>కాలచక్రం</b> — 12 రాశులు (ప్రతి లగ్నం 2 గంటలు)</td>
+                <td><b style="color:#4ade80;">పరమాత్మ / సాక్షి / పరిశుద్ధాత్మ</b> — సృష్టి పూర్వ దేవుడు (ఆకుపచ్చ)</td>
+              </tr>
+              <tr onclick="selectMudraPart('c3')" style="cursor:pointer;">
+                <td style="font-weight:800; color:var(--gold);">3వ చక్రం</td>
+                <td>12 భాగాలు (360°)</td>
+                <td><b>కర్మచక్రం</b> — 1,5,9 పుణ్యం • 3,7,11 పాపం • సరి మిశ్రమం</td>
+                <td><b style="color:#38bdf8;">ఆత్మ / తోలేవాడు / తండ్రి</b> — పరమాత్మతో సమాన అధికారం (నీలం)</td>
+              </tr>
+              <tr onclick="selectMudraPart('c4')" style="cursor:pointer;">
+                <td style="font-weight:800; color:var(--gold);">4వ చక్రం</td>
+                <td>3 వలయాలు + కేంద్రం</td>
+                <td><b>గుణచక్రం</b> — తామస (×) • రాజస (◎) • సాత్త్విక (〜) • ఆత్మ</td>
+                <td><b style="color:#f472b6;">జీవాత్మ / తోలబడేవాడు / కుమారుడు</b> — సుఖదుఃఖ అనుభోక్త</td>
+              </tr>
+              <tr onclick="selectMudraPart('shaft')" style="cursor:pointer;">
+                <td style="font-weight:800; color:var(--gold);">మధ్య స్తంభం</td>
+                <td>7 నాడీకేంద్రాలు</td>
+                <td><b>బ్రహ్మనాడి (వెన్నుపాము)</b> — 7 ఆకాశములు (ఆదివారం విశ్రాంతి + 6 పని దినాలు)</td>
+                <td><b>శరీరము (భూమి)</b> — 3 ఆత్మలు నివసించు ప్రకృతి పాత్ర</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 2: JAGAT NATAKAM (4 PLAYERS ARENA) + 4-PART CREATION POT ANALOGY -->
+      <div class="panel-2d" style="border-color:#38bdf8;">
+        <div class="section-h">
+          <span>🎭 “జగత్ నాటకం” — 4 ఆటగాళ్ళ మైదానం (పుటలు 32–37, 74–79)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="ctrl-btn active accent-red" id="btnEyeAjnani" onclick="setNatakamVision('ajnani')">👁 అజ్ఞాని చూపు (భ్రమ)</button>
+            <button class="ctrl-btn accent-green" id="btnEyeJnani" onclick="setNatakamVision('jnani')">✨ జ్ఞానచక్షువు (గీత 15:10-11)</button>
+            <button class="jf-mini-btn blue" onclick="speakNatakamExplain()">🔊 వినండి</button>
+          </div>
+        </div>
+        <div class="section-p" id="natakamStatusDesc">
+          “విశ్వము” అను మైదానంలో “జగత్తు” అను ఆటలో <b>ఒకవైపు ఇద్దరు (ప్రకృతి + పరమాత్మ)</b>, <b>మరొకవైపు ఇద్దరు (జీవాత్మ + ఆత్మ)</b> ఉంటారు. ముందున్నవారు మాత్రమే కనిపిస్తారు; వెనుక ఉన్నవారిని <b>జ్ఞానచక్షువు</b> తోనే చూడగలము!
+        </div>
+
+        <div class="natakam-arena">
+          <!-- Side A: Prakriti + Paramatma -->
+          <div class="natakam-side" style="border-color:rgba(249,115,22,0.45);">
+            <div style="font-weight:800; color:#fdba74; font-size:12px;">పక్షం 1 — ప్రకృతి వైపు (తల్లి &amp; తాత)</div>
+            <div class="natakam-player revealed-eye" style="background:rgba(154,52,18,0.34); border-color:#fb923c;">
+              <div style="font-weight:800; color:#fed7aa; font-size:12px;">🟠 ముందు ఉన్నది: ప్రకృతి / మాయ (కనిపిస్తుంది)</div>
+              <div style="font-size:11px; color:#f1f5f9; margin-top:3px; line-height:1.45;">
+                పంచభూతాలు (ఆకాశం, గాలి, అగ్ని, నీరు, భూమి) &amp; గుణాలు. జీవులకు తల్లి (గీత 14:3-4). జడమైనది — దీనికి స్వయంశక్తి లేదు; గ్రహాలు, భూతాల ద్వారా నడుస్తుంది.
+              </div>
+            </div>
+            <div id="natakamParamatmaCard" class="natakam-player hidden-eye" style="background:rgba(20,83,45,0.42); border-color:#4ade80;">
+              <div style="font-weight:800; color:#86efac; font-size:12px;">🟢 వెనుక ఉన్నవాడు: పరమాత్మ / సాక్షి (సృష్టి పూర్వ దేవుడు • తాత)</div>
+              <div style="font-size:11px; color:#dcfce7; margin-top:3px; line-height:1.45;">
+                నామ, రూప, క్రియారహితుడు (ఖుర్ఆన్ 112:1-4). సృష్టి తర్వాత ఏ కార్యమూ చేయక మౌనముగా <b>సాక్షిగా</b> చూస్తూ ఉంటాడు. ధర్మానికి గ్లాని కలిగినప్పుడు మాత్రమే ఒక అంశతో మారువేషంలో <b>భగవంతునిగా</b> (సముద్రం నుండి నీటి బిందువులా — గీత 4:7-9) వచ్చి ధర్మం తెలుపుతాడు.
+              </div>
+            </div>
+          </div>
+
+          <div class="natakam-vs">
+            <div>⚔</div>
+            <div style="font-size:10.5px; color:#cbd5e1; margin-top:4px;">జగత్<br>నాటకం<br>(2 × 2)</div>
+          </div>
+
+          <!-- Side B: Jeevatma + Atma -->
+          <div class="natakam-side" style="border-color:rgba(56,189,248,0.45);">
+            <div style="font-weight:800; color:#7dd3fc; font-size:12px;">పక్షం 2 — ఆత్మ వైపు (కుమారుడు &amp; తండ్రి)</div>
+            <div class="natakam-player revealed-eye" style="background:rgba(157,23,77,0.34); border-color:#f472b6;">
+              <div style="font-weight:800; color:#fbcfe8; font-size:12px;">🌸 ముందు ఉన్నవాడు: జీవాత్మ / తోలబడేవాడు (కనిపిస్తాడు)</div>
+              <div style="font-size:11px; color:#f1f5f9; margin-top:3px; line-height:1.45;">
+                క్షరుడు (నాశనమయ్యేవాడు). వెనుక ఉన్న ఆత్మ కనిపించకపోవడం వల్ల <i>“అన్నీ నేనే చేస్తున్నాను”</i> అని భ్రమపడుతూ కర్మ ఫలాలైన సుఖదుఃఖాలను అనుభవిస్తాడు.
+              </div>
+            </div>
+            <div id="natakamAtmaCard" class="natakam-player hidden-eye" style="background:rgba(12,74,110,0.45); border-color:#38bdf8;">
+              <div style="font-weight:800; color:#7dd3fc; font-size:12px;">🔵 వెనుక ఉన్నవాడు: ఆత్మ / తోలేవాడు (సృష్టి తర్వాత దేవుడు • తండ్రి)</div>
+              <div style="font-size:11px; color:#e0f2fe; margin-top:3px; line-height:1.45;">
+                అక్షరుడు. పరమాత్మ నుండి సర్వాధికారం పొంది శరీరంలో ఒకవైపు <b>దేవునిగా (ఈశ్వరునిగా)</b>, మరొకవైపు <b>నిరంతర కార్యకర్తగా</b> (కునుకు నిద్ర లేకుండా శ్వాస, గుండె, కర్మ నడుపుతూ — గీత 18:61, ఖుర్ఆన్ 2:255, 6:102) పనిచేస్తున్నాడు!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Part Creation Pot & 3-Taste Water + Moksha Pathway -->
+        <div class="grid-2-eq" style="margin-top:8px;">
+          <div class="step-box cyan" style="margin-bottom:0;">
+            <span class="step-num">🏺 సృష్ట్యాదిలో 4 భాగాలు — పాత్ర &amp; 3 రుచుల నీరు (పుట 32–35, 103)</span>
+            ఒకే స్వచ్ఛమైన వర్షపు నీటిని <b>చప్పగా, తీపిగా, ఉప్పుగా</b> 3 రుచులుగా నిల్వ ఉంచడానికి ముందు <b>ఒక పాత్ర (కుండ)</b> అవసరం. అలాగే సృష్ట్యాదిలో ఏకైక దేవుడు ముందు తన నుండి <b>① ప్రకృతి (పాత్ర / శరీరం)</b> ను తయారు చేసి, అందులో <b>② పరమాత్మ, ③ ఆత్మ, ④ జీవాత్మ</b> అనే 3 ఆత్మలుగా విభజింపబడ్డాడు!
+          </div>
+          <div class="step-box punya" style="margin-bottom:0;">
+            <span class="step-num">✨ మోక్ష మార్గం — ఆత్మ ద్వారానే పరమాత్మ (యోహాను 14:6 • గీత 4:37)</span>
+            జ్ఞానాగ్నిలో సంచిత కర్మంతా కాలిపోయి కర్మరహితుడైన తర్వాత, చివరి మరణంలో క్రింది 4వ చక్రంలోని <b>జీవాత్మ</b> ముందు మధ్య 3వ చక్రమైన <b>ఆత్మలో</b> ఐక్యమై, ఆ ఆత్మ ద్వారానే 2వ చక్రమైన <b>పరమాత్మలో</b> చేరుతాడు (<i>“నా ద్వారానే తప్ప ఎవడును తండ్రి వద్దకు రాలేడు”</i>).
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: TRIMATHA SATYA SAKSHYAM (3 SCRIPTURES HARMONY VIEWER) -->
+      <div class="panel-2d" style="border-color:#4ade80;">
+        <div class="section-h">
+          <span>📜 త్రిమత సత్య సాక్ష్యం — 3 దైవగ్రంథాల సమన్వయ దర్శిని (తౌరాత్ • ఇంజీల్ • ఖుర్ఆన్)</span>
+          <button class="jf-mini-btn blue no-print" onclick="speakSelectedScriptureTopic()">🔊 ఈ ప్రమాణం వినండి</button>
+        </div>
+        <div class="section-p">
+          ఖుర్ఆన్ 5:68 ప్రకారం మూడు దైవగ్రంథముల (<b>భగవద్గీత, బైబిల్, ఖుర్ఆన్</b>) లోని సత్యం ఒక్కటే — ఏ మతానికీ పరిమితం కాని మానవజాతి దైవజ్ఞానం. ఏ అంశాన్నైనా ఎంచుకుని 3 గ్రంథాల ప్రత్యక్ష ప్రమాణాలు చూడండి:
+        </div>
+
+        <div id="scriptureTopicPills" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+        <div id="scriptureComparisonGrid" class="grid-3-eq"></div>
+      </div>
+
+
+      <!-- SECTION 4 (NEW ①): 4 REVELATIONS TIMELINE & 3 METHODS OF GOD (QURAN 42:51) -->
+      <div class="panel-2d" style="border-color:#f59e0b;">
+        <div class="section-h">
+          <span>⏳ 4 దైవబోధల కాలక్రమం &amp; దేవుని 3 జ్ఞాన పద్ధతులు (ఖుర్ఆన్ 42:51 • దేవుని చిహ్నము పుట 29–32, 76–77)</span>
+          <button class="jf-mini-btn blue no-print" onclick="speakRevelationsTimeline()">🔊 కాలక్రమం వినండి</button>
+        </div>
+        <div class="section-p">
+          <i>“దేవుడు ఏ మానవునితోనూ ప్రత్యక్షముగా మాట్లాడడు; మూడు విధముల తన జ్ఞానమును తెలియజేయును” (ఖుర్ఆన్ 42:51)</i> — <b>① ఆకాశవాణి</b>, <b>② దూత / మారువేషం</b>, <b>③ తెరచాటు నుండి జిబ్రయేల్</b>. ఆ విధంగా సృష్ట్యాది నుండి <b>1 గ్రంథం కాని బోధ + 3 దైవగ్రంథాలు</b> వెలువడ్డాయి:
+        </div>
+
+        <div class="timeline-4-grid">
+          <div class="tl-card" style="border-top:3px solid #fde047;">
+            <span class="tl-badge">1 • సృష్ట్యాది (3 యుగాలు)</span>
+            <div style="font-size:13px; font-weight:800; color:#fde047;">🔊 జపర / జబూర్</div>
+            <div style="font-size:10px; color:#fdba74; font-weight:700;">పద్ధతి ①: ఆకాశవాణి • గ్రంథం కాదు!</div>
+            <div style="font-size:11px; color:#e2e8f0; line-height:1.48;">
+              కృత, త్రేతా, ద్వాపర యుగాలలో గ్రంథరూపం కాకుండా మాటలు, పాటలు, పద్యాల రూపంలో ఉన్న దైవబోధ. <b>జ+పర</b> = పుట్టినదంతా దేవునికి పరము (వేరు). ఖుర్ఆన్ <b>21:105</b> లో “జిక్ర్” (హితబోధ) అని చెప్పారు.
+            </div>
+          </div>
+
+          <div class="tl-card" style="border-top:3px solid #fb923c;">
+            <span class="tl-badge">2 • ~5000 ఏళ్ళ క్రితం</span>
+            <div style="font-size:13px; font-weight:800; color:#fdba74;">🕉 భగవద్గీత (తౌరాత్)</div>
+            <div style="font-size:10px; color:#fde68a; font-weight:700;">పద్ధతి ②: భగవంతుని మారువేషం (దూత)</div>
+            <div style="font-size:11px; color:#e2e8f0; line-height:1.48;">
+              ద్వాపర అంతం / కలియుగ ఆరంభంలో భారతదేశంలో మొదట గ్రంథరూపమైన <b>ప్రథమ దైవగ్రంథం</b> (వ్యాసుడు వ్రాశాడు). పశ్చిమ దేశాలలో ఇదే <b>తౌరాత్</b> గా ప్రసిద్ధి చెందింది.
+            </div>
+          </div>
+
+          <div class="tl-card" style="border-top:3px solid #38bdf8;">
+            <span class="tl-badge">3 • ~2000 ఏళ్ళ క్రితం</span>
+            <div style="font-size:13px; font-weight:800; color:#7dd3fc;">📖 బైబిల్ (ఇంజీల్)</div>
+            <div style="font-size:10px; color:#bae6fd; font-weight:700;">పద్ధతి ②: భగవంతుని మారువేషం (దూత)</div>
+            <div style="font-size:11px; color:#e2e8f0; line-height:1.48;">
+              ఇజ్రాయేలు దేశంలో ఏసు స్వయంగా బోధించిన నాలుగు సువార్తల జ్ఞానం — <b>ద్వితీయ దైవగ్రంథం</b>. ఇందులో తండ్రి–కుమారుని అధికారాలు మరియు ప్రకటన 9:4 లో <b>దేవుని ముద్ర</b> ప్రత్యక్షంగా కలవు.
+            </div>
+          </div>
+
+          <div class="tl-card" style="border-top:3px solid #4ade80;">
+            <span class="tl-badge">4 • ~1400 ఏళ్ళ క్రితం</span>
+            <div style="font-size:13px; font-weight:800; color:#86efac;">🌙 దివ్య ఖుర్ఆన్</div>
+            <div style="font-size:10px; color:#bbf7d0; font-weight:700;">పద్ధతి ③: తెరచాటు నుండి జిబ్రయేల్</div>
+            <div style="font-size:11px; color:#e2e8f0; line-height:1.48;">
+              మహాజ్ఞాని జిబ్రయేల్ ద్వారా ముహమ్మద్ ప్రవక్తకు 23 ఏళ్ళు అందించబడిన <b>అంతిమ దైవగ్రంథం</b>. ఇది పూర్వ గ్రంథాలైన తౌరాత్, ఇంజీల్ సత్యాన్ని ధృవీకరిస్తుంది (ఖుర్ఆన్ 5:68, 5:48).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5 (NEW ②): DEVUDU (10%) vs ATMA (90%) vs BHAGAVANTUDU (OCEAN-DROP) + PRATIMA vs VIGRAHAM -->
+      <div class="panel-2d" style="border-color:#06b6d4;">
+        <div class="section-h">
+          <span>🌊 “దేవుడు × ఆత్మ × భగవంతుడు” స్పష్టత దర్శిని (దేవుని ముద్ర పుట 29–64 • దేవుని చిహ్నము పుట 106–107)</span>
+          <button class="jf-mini-btn blue no-print" onclick="speakGodAtmaBhagavan()">🔊 తేడా వినండి</button>
+        </div>
+        <div class="section-p">
+          దైవగ్రంథాలలో దేవుని గురించి ఉన్న మొత్తం జ్ఞానంలో <b>10% మాత్రమే సృష్టి పూర్వ దేవుని (తాత / పరమాత్మ)</b> గురించి ఉండగా, <b>90% సృష్టి తర్వాత దేవుని (తండ్రి / ఆత్మ)</b> గురించి చెప్పబడింది:
+        </div>
+
+        <div class="ratio-bar-wrap" title="దైవగ్రంథాలలో పరమాత్మ (10%) × ఆత్మ (90%) నిష్పత్తి">
+          <div class="ratio-10">🟢 10% పరమాత్మ (తాత)</div>
+          <div class="ratio-90">🔵 90% ఆత్మ — ఆరాధ్య దేవుడు &amp; కార్యకర్త (తండ్రి)</div>
+        </div>
+
+        <div class="grid-3-eq" style="margin-bottom:10px;">
+          <div class="step-box punya" style="margin-bottom:0;">
+            <span class="step-num">🟢 1. పరమాత్మ / తాత (సృష్టి పూర్వ దేవుడు)</span>
+            • సృష్టికి ముందు రూప–నామ–క్రియలు కల సృష్టికర్త; సృష్టి తర్వాత <b>నామ, రూప, క్రియారహితుడు</b>.<br>
+            • శరీరం లోపల &amp; బయట వ్యాపించి ఏ పనీ చేయక <b>సాక్షిగా</b> ఉంటాడు.<br>
+            • <b>ప్రమాణాలు:</b> ఖుర్ఆన్ 112:1-4 (సూరా ఇఖ్లాస్), గీతలో ~100 శ్లోకాలు.
+          </div>
+
+          <div class="step-box cyan" style="margin-bottom:0;">
+            <span class="step-num">🔵 2. ఆత్మ / తండ్రి (సృష్టి తర్వాత దేవుడు)</span>
+            • పరమాత్మ నుండి సర్వాధికారం పొంది <b>శరీరం లోపలే</b> ఉంటాడు.<br>
+            • ఒకవైపు <b>అధిపతిగా (ఆరాధ్య దేవునిగా)</b>, మరొకవైపు కునుకు నిద్ర లేని <b>కార్యకర్తగా</b> శ్వాస, గుండె, కర్మ ఫలాలు అందిస్తాడు.<br>
+            • <b>ప్రమాణాలు:</b> యోహాను 5:20-27, ఖుర్ఆన్ 3:18, 6:102, 2:255, గీత 18:61, 65.
+          </div>
+
+          <div class="step-box mixed" style="margin-bottom:0;">
+            <span class="step-num">💧 3. భగవంతుడు / గురువు (సముద్రం → బిందువు)</span>
+            • ధర్మగ్లాని వేళ పరమాత్మ తన స్థానం వీడకుండానే కోట్లాది అంశలలో <b>ఒక అంశతో</b> (సముద్రం నుండి నీటి బిందువులా!) మారువేషంలో 25 భాగాల శరీరం ధరించి ధర్మం తెలుపుతాడు (గీత 4:7-9, 9:11).<br>
+            • <b>సాధారణ మనిషీ కాదు — నిరాకార దేవుడూ కాదు — మధ్యలో భగవంతుడు!</b> (ఆదరణకర్త).
+          </div>
+        </div>
+
+        <div class="grid-3-eq">
+          <div class="guardrail-chip" style="border-color:rgba(245,197,66,0.45);">
+            <b style="color:#fde047;">🏛 ప్రతిమ (భగవంతుని గుర్తు):</b><br>
+            ఆకారంతో అవతరించిన భగవంతుని (శ్రీకృష్ణుని) ప్రతిరూపం. ఇందులో దేవతలు ఉండరు; గౌరవిస్తాము తప్ప దేవుడని చెప్పము (దేవుని చిహ్నము పుట 106–107).
+          </div>
+          <div class="guardrail-chip" style="border-color:rgba(248,113,113,0.45);">
+            <b style="color:#fca5a5;">🚫 విగ్రహము (అన్య దేవతలు):</b><br>
+            చిల్లర దేవతల బొమ్మలు. విగ్రహారాధనను భగవద్గీత, బైబిల్, ఖుర్ఆన్ — మూడు దైవగ్రంథాలూ ఖండించాయి.
+          </div>
+          <div class="guardrail-chip" style="border-color:rgba(74,222,128,0.45);">
+            <b style="color:#86efac;">⭕ లింగము (నిరాకార దేవుని గుర్తు):</b><br>
+            ఆకారము లేని నిరాకార దేవునికి గుర్తు. లింగము ప్రతిమ కూడా కాదు — దానికి ఆకారమే లేదు (పుట 107).
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6 (NEW ③): LITERAL MISUNDERSTANDING vs SUBTLE TRUTH (FLIP CARDS) -->
+      <div class="panel-2d" style="border-color:#f472b6;">
+        <div class="section-h">
+          <span>🔄 స్థూల అపార్థం × సూక్ష్మ పరమార్థం — ఇంటరాక్టివ్ ఫ్లిప్ కార్డులు</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="jf-mini-btn green" onclick="toggleAllFlipCards(true)">✨ అన్నీ సత్యం చూపు</button>
+            <button class="jf-mini-btn dark" onclick="toggleAllFlipCards(false)">↺ అన్నీ మూయి</button>
+          </div>
+        </div>
+        <div class="section-p">
+          ప్రపంచ మేధావి అయినా శ్రద్ధ లేకపోతే దైవవాక్యాన్ని స్థూలంగా అపార్థం చేసుకుంటాడు. <b>ఏ కార్డుపైనైనా ట్యాప్ / క్లిక్ చేసి</b> సాధారణ అపార్థం వెనుక ఉన్న <b>అసలు సూక్ష్మ పరమార్థాన్ని</b> చూడండి:
+        </div>
+        <div id="flipCardsGrid" class="grid-2-eq"></div>
+      </div>
+
+      <!-- SECTION 7 (NEW ④): GURUVUGARI JNANA PARIKSHA (INTERACTIVE Q&A) -->
+      <div class="panel-2d" style="border-color:#fde047;">
+        <div class="section-h">
+          <span>📝 గురువుగారి “జ్ఞాన పరీక్ష” &amp; సందేహ నివారిణి (8 ప్రామాణిక ప్రశ్నలు)</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;" class="no-print">
+            <span id="mudraQuizScoreBadge" class="pill-status ps-best">స్కోర్: 0 / 8</span>
+            <button class="jf-mini-btn blue" onclick="speakCurrentQuizExplanation()">🔊 జవాబు వినండి</button>
+            <button class="jf-mini-btn amber" onclick="resetMudraQuiz()">↺ మళ్ళీ పరీక్షించు</button>
+          </div>
+        </div>
+        <div class="section-p">
+          గురువుగారు ప్రతి నెలా నిర్వహించే జ్ఞాన పరీక్ష తరహాలో (*దేవుని ముద్ర* పుట 32లోని ప్రసిద్ధ 2001/2002 ప్రశ్నతో సహా) 8 లోతైన ప్రశ్నలు. మీ అవగాహనను స్వయంగా పరీక్షించుకోండి:
+        </div>
+        <div id="mudraQuizNavPills" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px;"></div>
+        <div id="mudraQuizBody"></div>
+      </div>
+
+      <!-- SECTION 4: 4 BOOK-FAITHFUL GUARDRAILS -->
+      <div class="panel-2d" style="border-color:#a855f7;">
+        <div class="section-h"><span>🛡 గ్రంథ భావ పరిరక్షణ — 4 మౌలిక జ్ఞాన సూత్రాలు</span></div>
+        <div class="grid-2-eq">
+          <div class="guardrail-chip">
+            <b style="color:var(--gold);">① మతాతీత జ్ఞాన చిహ్నం (మత లోగో కాదు):</b><br>
+            ఈ 4 చక్రాల చిహ్నం ఏ ఒక్క మతానికీ చెందింది కాదు; సృష్టి (7 ఆకాశాలు), 3 ఆత్మలు, కర్మ, కాలం అనే <b>4 జ్ఞానాల ప్రతిరూపం</b> (దేవుని చిహ్నము పుట 9, 64).
+          </div>
+          <div class="guardrail-chip">
+            <b style="color:#4ade80;">② పరమాత్మ = సాక్షి • ఆత్మ = కార్యకర్త:</b><br>
+            సృష్టి తర్వాత పరమాత్మ నామ–రూప–క్రియారహిత సాక్షిగా ఉండగా, శరీర–కర్మ కార్యాలన్నింటినీ తోలేవానిగా <b>ఆత్మ</b> నడిపిస్తుంది (దేవుని ముద్ర పుట 19, 38).
+          </div>
+          <div class="guardrail-chip">
+            <b style="color:#fb923c;">③ ప్రకృతి వేరు • దేవుడు వేరు:</b><br>
+            పంచభూతాలు, పర్వతాలు, పశువులు, గుణాలు (మాయ) ప్రకృతికి చెందినవి; వాటిని దేవుని చిహ్నాలుగా పోల్చకూడదు (దేవుని ముద్ర పుట 24; దేవుని చిహ్నము పుట 15).
+          </div>
+          <div class="guardrail-chip">
+            <b style="color:#7dd3fc;">④ విశ్వాసం (భక్తి) × శ్రద్ధ + బుద్ధి విచక్షణ (జ్ఞానం):</b><br>
+            విశ్వాసం భక్తిని పెంచుతుంది; కానీ సూక్ష్మ (నిదర్శన / ముతషాబిహాత్) దైవజ్ఞానం కేవలం <b>శ్రద్ధ + బుద్ధి విచక్షణ</b> ఉన్నవారికే అర్థమవుతుంది (గీత 4:39, ఖుర్ఆన్ 3:7).
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 <!-- ==================== NEW TAB A: 🕒 నేటి 24గం. టైమ్‌టేబుల్ • 12 నెలల స్కానర్ • గత సంఘటన రుజువు ==================== -->
 <section id="view-planner" class="view-section">
@@ -1822,6 +2288,8 @@ const state = {
   layers: { natal: true, transit: true, surya2h: true },
   showBrahma: true,
   showLabels3D: true,
+  symbol3DMode: 'chihnam', // 'chihnam' (default astrology/karma) | 'mudra' (Devuni Mudra cover)
+  show7Aakash: true,
   glassOpacity: 0.58,
   guna2dState: 'tamasa'
 };
@@ -1851,6 +2319,27 @@ function getLonNakshatraPada(lon) {
   const nakName = NAKSHATRAS[nakIdx] || '';
   return { nakIdx, nakName, padaNum };
 }
+function applyUrlProfileParams() {
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const qName = urlParams.get('name');
+    const qDate = urlParams.get('dob') || urlParams.get('date');
+    const qTime = urlParams.get('tob') || urlParams.get('time');
+    const qPlace = urlParams.get('place');
+    const qLat = urlParams.get('lat');
+    const qLon = urlParams.get('lon');
+    let changed = false;
+    if (qName) { state.profile.name = decodeURIComponent(qName); changed = true; }
+    if (qDate) { state.profile.date = qDate; changed = true; }
+    if (qTime) { state.profile.time = qTime; changed = true; }
+    if (qPlace) { state.profile.place = decodeURIComponent(qPlace); changed = true; }
+    if (qLat && !isNaN(parseFloat(qLat))) { state.profile.lat = parseFloat(qLat); changed = true; }
+    if (qLon && !isNaN(parseFloat(qLon))) { state.profile.lon = parseFloat(qLon); changed = true; }
+    if (changed && typeof syncFormFromProfile === 'function') syncFormFromProfile();
+  } catch (e) {
+    console.warn('Could not read URL params:', e);
+  }
+}
 
 function recomputeNatal() {
   const dt = dateObjFromIST(state.profile.date, state.profile.time);
@@ -1869,52 +2358,7 @@ function recomputeTransit() {
 window.recalcAllAfterLibLoad = function() {
   const tag = document.getElementById('ephemEngineTag');
   if (tag) tag.textContent = 'ఖగోళ ఇంజిన్: VSOP87 + లహిరి అయనాంశం (±0°01′ అత్యధిక ఖచ్చితత్వం ✓)';
-  
-// URL query parameters support (auto-populate if navigated from chart or URL)
-try {
-  const urlParams = new URLSearchParams(window.location.search);
-  const qName = urlParams.get('name');
-  const qDate = urlParams.get('dob') || urlParams.get('date');
-  const qTime = urlParams.get('tob') || urlParams.get('time');
-  const qPlace = urlParams.get('place');
-  const qLat = urlParams.get('lat');
-  const qLon = urlParams.get('lon');
-
-  if (qName) {
-    state.profile.name = decodeURIComponent(qName);
-    const el = document.getElementById('inName');
-    if (el) el.value = state.profile.name;
-  }
-  if (qDate) {
-    state.profile.date = qDate;
-    const el = document.getElementById('inDate');
-    if (el) el.value = qDate;
-  }
-  if (qTime) {
-    state.profile.time = qTime;
-    const el = document.getElementById('inTime');
-    if (el) el.value = qTime;
-  }
-  if (qPlace) {
-    state.profile.place = decodeURIComponent(qPlace);
-    const el = document.getElementById('inPlaceName');
-    if (el) el.value = state.profile.place;
-  }
-  if (qLat && !isNaN(parseFloat(qLat))) {
-    state.profile.lat = parseFloat(qLat);
-    const el = document.getElementById('inLat');
-    if (el) el.value = state.profile.lat;
-  }
-  if (qLon && !isNaN(parseFloat(qLon))) {
-    state.profile.lon = parseFloat(qLon);
-    const el = document.getElementById('inLon');
-    if (el) el.value = state.profile.lon;
-  }
-} catch (e) {
-  console.warn("Could not read URL params:", e);
-}
-
-recomputeNatal();
+  recomputeNatal();
   recomputeTransit();
   renderAllUI();
   rebuild3DVisuals();
@@ -1943,6 +2387,10 @@ function evaluate3LayerVerdict(targetLagnaIdx) {
     verdictClass = 'v-sleep';
     verdictTitle = '🌙 గాఢ నిద్ర (త్రి + రా = రాత్రి) — కర్మ అనుభవం విరామం';
     verdictSub = 'సూర్యుడు కిరణాలను ఆపివేయగా 11 గ్రహాలూ కాంతిహీనమయ్యాయి (పుట 126–128).';
+  } else if (state.simMode === 'moksha') {
+    verdictClass = 'v-strong-good';
+    verdictTitle = '✨ మోక్ష ప్రయాణం (యోహాను 14:6 • గీత 4:37)';
+    verdictSub = 'జ్ఞానాగ్నిలో కర్మంతా దహనమై, జీవాత్మ (4వ చక్రం) → ఆత్మలో (3వ) ఐక్యమై, ఆత్మ ద్వారానే పరమాత్మను (2వ) చేరుతున్నాడు!';
   } else if (state.simMode === 'yoga') {
     verdictClass = 'v-strong-good';
     verdictTitle = 'ॐ బ్రహ్మయోగ స్థితి (32వ పటము) — కర్మాతీతం!';
@@ -2738,7 +3186,8 @@ function renderFullReport() {
 // ==================== 8. TAB 2: THREE.JS BRIGHT TRANSPARENT GLASS 3D CHAKRAS ====================
 let scene, camera, renderer;
 let kalaGlass, karmaGlass, gunaGlass, brahmaGlass;
-let kalaGroup, karmaGroup, gunaGroup, planetMarkersGroup, raysGroup, jeevaGroup;
+let chakraRigGroup, kalaGroup, karmaGroup, gunaGroup, planetMarkersGroup, raysGroup, jeevaGroup, aakashGroup;
+const rotCtrl = { isTouching: false, userPaused: false, holdUntil: 0 };
 let arrowMesh, focusHubMesh, oppSuryaMarker;
 let animClock = 0;
 let liveTickerId = null;
@@ -2980,16 +3429,109 @@ function createGunaDualTextures() {
   return { tBg, tTx };
 }
 
-function createBrahmaTexture() {
+function createBrahmaTexture(isMudra = false) {
   const S = 1024, c = document.createElement('canvas'); c.width = S; c.height = S; const ctx = c.getContext('2d');
-  const cx = S/2, cy = S/2, R = S * 0.46;
-  const g = ctx.createRadialGradient(cx, cy, 20, cx, cy, R);
-  g.addColorStop(0, '#fef9c3'); g.addColorStop(0.7, '#f59e0b'); g.addColorStop(1, '#b45309');
-  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = '#fde047'; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.lineWidth = 8; ctx.strokeStyle = '#1e1b4b'; ctx.stroke();
-  ctx.fillStyle = '#1e1b4b'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 44px "Noto Sans Telugu", sans-serif';
-  ctx.fillText('బ్రహ్మచక్రం', cx - R*0.42, cy); ctx.fillText('2 భాగాలు', cx + R*0.42, cy);
-  return new THREE.CanvasTexture(c);
+  const cx = S/2, cy = S/2, R = S * 0.47;
+  if (isMudra) {
+    // Devuni Mudra Cover Disk 1: Orange Prakriti / Maya (2 halves: Chara + Achara)
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fillStyle = '#f97316'; ctx.fill();
+    ctx.lineWidth = 14; ctx.strokeStyle = '#111827'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - Math.cos(Math.PI/3)*R, cy - Math.sin(Math.PI/3)*R);
+    ctx.lineTo(cx + Math.cos(Math.PI/3)*R, cy + Math.sin(Math.PI/3)*R);
+    ctx.lineWidth = 12; ctx.strokeStyle = '#111827'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R*0.20, 0, Math.PI*2); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.lineWidth = 8; ctx.strokeStyle = '#111827'; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 44px "Noto Sans Telugu", sans-serif'; ctx.lineWidth = 8; ctx.strokeStyle = '#ffffff';
+    ctx.strokeText('చర ప్రకృతి', cx - R*0.46, cy + 10); ctx.fillStyle = '#111827'; ctx.fillText('చర ప్రకృతి', cx - R*0.46, cy + 10);
+    ctx.strokeText('అచర ప్రకృతి', cx + R*0.46, cy - 10); ctx.fillText('అచర ప్రకృతి', cx + R*0.46, cy - 10);
+    ctx.font = '800 30px "Noto Sans Telugu", sans-serif';
+    ctx.fillStyle = '#7c2d12'; ctx.fillText('మాయ • ప్రకృతి', cx, cy + R*0.64);
+  } else {
+    // Devuni Chihnamu Disk 1: Brahma Chakram (Day 1000 Yugas / Night 1000 Yugas — Gita 8:17)
+    const g = ctx.createRadialGradient(cx, cy, 20, cx, cy, R);
+    g.addColorStop(0, '#fef9c3'); g.addColorStop(0.7, '#f59e0b'); g.addColorStop(1, '#b45309');
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 10; ctx.strokeStyle = '#fde047'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.lineWidth = 8; ctx.strokeStyle = '#1e1b4b'; ctx.stroke();
+    ctx.fillStyle = '#1e1b4b'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 38px "Noto Sans Telugu", sans-serif';
+    ctx.fillText('దేవుని పగలు', cx - R*0.44, cy - 22);
+    ctx.fillText('దేవుని రాత్రి', cx + R*0.44, cy - 22);
+    ctx.font = '800 25px "Noto Sans Telugu", sans-serif';
+    ctx.fillText('(1000 యుగాలు)', cx - R*0.44, cy + 26);
+    ctx.fillText('(1000 యుగాలు)', cx + R*0.44, cy + 26);
+  }
+  const tex = new THREE.CanvasTexture(c); tex.anisotropy = 8; return tex;
+}
+
+function createMudra12DiskTextures(bgHex, borderHex, titleMain, titleSub, subCol) {
+  const S = 2048, cx = S/2, cy = S/2, R = S * 0.485, innerR = R * 0.24;
+  const cBg = document.createElement('canvas'); cBg.width = S; cBg.height = S; const gBg = cBg.getContext('2d');
+  const cTx = document.createElement('canvas'); cTx.width = S; cTx.height = S; const gTx = cTx.getContext('2d');
+
+  gBg.beginPath(); gBg.arc(cx, cy, R, 0, Math.PI*2); gBg.fillStyle = bgHex; gBg.fill();
+  gTx.beginPath(); gTx.arc(cx, cy, R, 0, Math.PI*2); gTx.lineWidth = 16; gTx.strokeStyle = borderHex; gTx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = -Math.PI/2 + i*(Math.PI/6), am = a + Math.PI/12;
+    gTx.beginPath(); gTx.moveTo(cx + Math.cos(a)*innerR, cy + Math.sin(a)*innerR);
+    gTx.lineTo(cx + Math.cos(a)*R, cy + Math.sin(a)*R);
+    gTx.lineWidth = 7; gTx.strokeStyle = '#0f172a'; gTx.stroke();
+    const nx = cx + Math.cos(am)*(R*0.76), ny = cy + Math.sin(am)*(R*0.76);
+    gTx.font = '800 44px "Noto Sans Telugu", sans-serif'; gTx.textAlign = 'center'; gTx.textBaseline = 'middle';
+    gTx.lineWidth = 8; gTx.strokeStyle = '#020617';
+    gTx.strokeText(`${i+1} • 30°`, nx, ny); gTx.fillStyle = '#ffffff'; gTx.fillText(`${i+1} • 30°`, nx, ny);
+  }
+  gTx.beginPath(); gTx.arc(cx, cy, innerR, 0, Math.PI*2); gTx.fillStyle = '#ffffff'; gTx.fill();
+  gTx.lineWidth = 9; gTx.strokeStyle = '#0f172a'; gTx.stroke();
+  gTx.fillStyle = '#0f172a'; gTx.font = '800 42px "Noto Sans Telugu", sans-serif'; gTx.textAlign = 'center'; gTx.textBaseline = 'middle';
+  gTx.fillText(titleMain, cx, cy - 18);
+  gTx.fillStyle = subCol; gTx.font = '800 28px "Noto Sans Telugu", sans-serif';
+  gTx.fillText(titleSub, cx, cy + 28);
+
+  // Two large readable banners on opposite sides
+  [-Math.PI/2, Math.PI/2].forEach(ang => {
+    const bx = cx + Math.cos(ang)*(R*0.48), by = cy + Math.sin(ang)*(R*0.48);
+    gTx.font = '800 50px "Noto Sans Telugu", sans-serif'; gTx.lineWidth = 10; gTx.strokeStyle = '#020617';
+    gTx.strokeText(`${titleMain} (${titleSub})`, bx, by); gTx.fillStyle = '#fef08a'; gTx.fillText(`${titleMain} (${titleSub})`, bx, by);
+  });
+
+  const tBg = new THREE.CanvasTexture(cBg), tTx = new THREE.CanvasTexture(cTx);
+  tBg.anisotropy = 8; tTx.anisotropy = 8;
+  return { tBg, tTx };
+}
+
+function createMudraDisk4Textures() {
+  // Devuni Mudra Cover Disk 4: Jeevatma / Tholabadevadu (Pink outer, Yellow-Green middle, Cream inner)
+  const S = 2048, cx = S/2, cy = S/2, R = S * 0.485;
+  const cBg = document.createElement('canvas'); cBg.width = S; cBg.height = S; const gBg = cBg.getContext('2d');
+  const cTx = document.createElement('canvas'); cTx.width = S; cTx.height = S; const gTx = cTx.getContext('2d');
+
+  gBg.beginPath(); gBg.arc(cx, cy, R, 0, Math.PI*2); gBg.fillStyle = '#db2777'; gBg.fill();
+  gBg.beginPath(); gBg.arc(cx, cy, R*0.72, 0, Math.PI*2); gBg.fillStyle = '#a3e635'; gBg.fill();
+  gBg.beginPath(); gBg.arc(cx, cy, R*0.45, 0, Math.PI*2); gBg.fillStyle = '#fef3c7'; gBg.fill();
+
+  gTx.beginPath(); gTx.arc(cx, cy, R, 0, Math.PI*2); gTx.lineWidth = 14; gTx.strokeStyle = '#0f172a'; gTx.stroke();
+  gTx.beginPath(); gTx.arc(cx, cy, R*0.72, 0, Math.PI*2); gTx.lineWidth = 9; gTx.strokeStyle = '#0f172a'; gTx.stroke();
+  gTx.beginPath(); gTx.arc(cx, cy, R*0.45, 0, Math.PI*2); gTx.lineWidth = 9; gTx.strokeStyle = '#0f172a'; gTx.stroke();
+  gTx.beginPath(); gTx.arc(cx, cy, R*0.20, 0, Math.PI*2); gTx.fillStyle = '#ffffff'; gTx.fill(); gTx.lineWidth = 8; gTx.strokeStyle = '#0f172a'; gTx.stroke();
+
+  gTx.textAlign = 'center'; gTx.textBaseline = 'middle';
+  [-Math.PI/2, Math.PI/2].forEach(ang => {
+    gTx.font = '800 40px "Noto Sans Telugu", sans-serif'; gTx.lineWidth = 9; gTx.strokeStyle = '#0f172a';
+    gTx.strokeText('తామసము (×) • జీవాత్మ', cx + Math.cos(ang)*(R*0.86), cy + Math.sin(ang)*(R*0.86));
+    gTx.fillStyle = '#ffffff'; gTx.fillText('తామసము (×) • జీవాత్మ', cx + Math.cos(ang)*(R*0.86), cy + Math.sin(ang)*(R*0.86));
+    gTx.strokeText('రాజసము (◎)', cx + Math.cos(ang)*(R*0.585), cy + Math.sin(ang)*(R*0.585));
+    gTx.fillStyle = '#fef08a'; gTx.fillText('రాజసము (◎)', cx + Math.cos(ang)*(R*0.585), cy + Math.sin(ang)*(R*0.585));
+    gTx.strokeText('సాత్త్వికము (〜)', cx + Math.cos(ang)*(R*0.33), cy + Math.sin(ang)*(R*0.33));
+    gTx.fillStyle = '#a7f3d0'; gTx.fillText('సాత్త్వికము (〜)', cx + Math.cos(ang)*(R*0.33), cy + Math.sin(ang)*(R*0.33));
+  });
+  gTx.fillStyle = '#0f172a'; gTx.font = '800 44px "Noto Sans Telugu", sans-serif'; gTx.fillText('జీవాత్మ', cx, cy - 12);
+  gTx.font = '800 22px "Noto Sans Telugu", sans-serif'; gTx.fillText('తోలబడేవాడు', cx, cy + 24);
+
+  const tBg = new THREE.CanvasTexture(cBg), tTx = new THREE.CanvasTexture(cTx);
+  tBg.anisotropy = 8; tTx.anisotropy = 8;
+  return { tBg, tTx };
 }
 
 function createPlanetSphereMaterial(pm) {
@@ -3102,6 +3644,28 @@ window.onThreeReady = function init3D() {
   const tip = new THREE.Mesh(new THREE.ConeGeometry(0.14, 1.35, 24), shaftMat); tip.rotation.x = Math.PI; tip.position.y = -3.32; scene.add(tip);
   const topBall = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), shaftMat); topBall.position.y = 3.55; scene.add(topBall);
 
+  // 7 Aakashams (7 Naadi Kendras along the Brahmanaadi spine — Devuni Chihnamu p.50-54, Devuni Mudra p.87-91)
+  aakashGroup = new THREE.Group();
+  const spineExt = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.10, 0.04, 2.55, 20),
+    new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.4, roughness: 0.3, emissive: 0x0369a1, emissiveIntensity: 0.45 })
+  );
+  spineExt.position.y = -4.25;
+  aakashGroup.add(spineExt);
+  const aakashCols = [0xfef08a, 0x38bdf8, 0x4ade80, 0xa855f7, 0xf97316, 0xec4899, 0xef4444]; // 7th (top) -> 1st (bottom)
+  const aakashYs   = [3.55, -2.95, -3.40, -3.85, -4.30, -4.75, -5.20];
+  aakashYs.forEach((yy, idx) => {
+    const rOuter = idx === 0 ? 0.34 : (0.28 - idx * 0.018);
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(rOuter, 0.036, 12, 32),
+      new THREE.MeshBasicMaterial({ color: aakashCols[idx], transparent: true, opacity: 0.92 })
+    );
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = yy;
+    aakashGroup.add(ring);
+  });
+  scene.add(aakashGroup);
+
   function buildDualGlassDisk(radius, thickness, rimColor) {
     const grp = new THREE.Group();
     const rim = new THREE.Mesh(
@@ -3123,10 +3687,13 @@ window.onThreeReady = function init3D() {
   brahmaGlass.userData.bgMat.map = createBrahmaTexture(); brahmaGlass.userData.bgMat.opacity = 0.85;
   brahmaGlass.userData.txMat.opacity = 0; brahmaGlass.position.y = Y_BRAHMA; scene.add(brahmaGlass);
 
-  kalaGroup = new THREE.Group(); kalaGroup.position.y = Y_KALA; scene.add(kalaGroup);
+  // Rig keeps Kala Chakram + Karma Chakram + 12 Planets + Rays + Arrow + Jeeva 100% locked together; Brahma (ultra-slow) & Guna (faster rings) rotate independently
+  chakraRigGroup = new THREE.Group(); scene.add(chakraRigGroup);
+
+  kalaGroup = new THREE.Group(); kalaGroup.position.y = Y_KALA; chakraRigGroup.add(kalaGroup);
   kalaGlass = buildDualGlassDisk(DISK_R, 0.09, 0xf5c542); kalaGroup.add(kalaGlass);
 
-  karmaGroup = new THREE.Group(); karmaGroup.position.y = Y_KARMA; scene.add(karmaGroup);
+  karmaGroup = new THREE.Group(); karmaGroup.position.y = Y_KARMA; chakraRigGroup.add(karmaGroup);
   karmaGlass = buildDualGlassDisk(DISK_R, 0.09, 0xd97706); karmaGroup.add(karmaGlass);
 
   gunaGroup = new THREE.Group(); gunaGroup.position.y = Y_GUNA; scene.add(gunaGroup);
@@ -3135,15 +3702,15 @@ window.onThreeReady = function init3D() {
   gunaGlass.userData.bgMat.map = gTex.tBg; gunaGlass.userData.txMat.map = gTex.tTx;
   gunaGroup.add(gunaGlass);
 
-  planetMarkersGroup = new THREE.Group(); scene.add(planetMarkersGroup);
-  raysGroup = new THREE.Group(); scene.add(raysGroup);
+  planetMarkersGroup = new THREE.Group(); chakraRigGroup.add(planetMarkersGroup);
+  raysGroup = new THREE.Group(); chakraRigGroup.add(raysGroup);
 
   arrowMesh = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.62, 16), new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.8 }));
-  scene.add(arrowMesh);
+  chakraRigGroup.add(arrowMesh);
   focusHubMesh = new THREE.Mesh(new THREE.SphereGeometry(0.20, 24, 24), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-  scene.add(focusHubMesh);
+  chakraRigGroup.add(focusHubMesh);
   oppSuryaMarker = new THREE.Mesh(new THREE.SphereGeometry(0.14, 18, 18), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
-  scene.add(oppSuryaMarker);
+  chakraRigGroup.add(oppSuryaMarker);
 
   jeevaGroup = new THREE.Group();
   jeevaGroup.add(
@@ -3152,7 +3719,7 @@ window.onThreeReady = function init3D() {
     new THREE.Mesh(new THREE.SphereGeometry(0.31, 20, 20), new THREE.MeshBasicMaterial({ color: 0xf5c542, transparent: true, opacity: 0.28 })),
     new THREE.Mesh(new THREE.SphereGeometry(0.39, 20, 20), new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.22, wireframe: true }))
   );
-  scene.add(jeevaGroup);
+  chakraRigGroup.add(jeevaGroup);
 
   setupOrbitControls(canvas);
   window.addEventListener('resize', onResize3D);
@@ -3162,17 +3729,68 @@ window.onThreeReady = function init3D() {
 
 function setupOrbitControls(canvas) {
   let dragging = false, lastX = 0, lastY = 0, pinchDist = 0;
-  canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  let downTime = 0, movedDist = 0, activeTouches = 0;
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true;
+    rotCtrl.isTouching = true;
+    lastX = e.clientX; lastY = e.clientY;
+    downTime = Date.now(); movedDist = 0;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
   canvas.addEventListener('pointermove', e => {
     if (!dragging) return;
-    camOrbit.targetTheta -= (e.clientX - lastX) * 0.0075;
-    camOrbit.targetPhi = Math.max(0.08, Math.min(Math.PI * 0.49, camOrbit.targetPhi - (e.clientY - lastY) * 0.0065));
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    movedDist += Math.hypot(dx, dy);
+    camOrbit.targetTheta -= dx * 0.0075;
+    camOrbit.targetPhi = Math.max(0.08, Math.min(Math.PI * 0.49, camOrbit.targetPhi - dy * 0.0065));
     lastX = e.clientX; lastY = e.clientY;
   });
-  canvas.addEventListener('pointerup', () => { dragging = false; });
-  canvas.addEventListener('wheel', e => { e.preventDefault(); camOrbit.targetRadius = Math.max(6.2, Math.min(22, camOrbit.targetRadius + e.deltaY * 0.008)); }, { passive: false });
-  canvas.addEventListener('touchstart', e => { if (e.touches.length === 2) { dragging = false; pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); } }, { passive: true });
-  canvas.addEventListener('touchmove', e => { if (e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); camOrbit.targetRadius = Math.max(6.2, Math.min(22, camOrbit.targetRadius - (d - pinchDist) * 0.03)); pinchDist = d; } }, { passive: true });
+  const endDrag = (isCancel) => {
+    if (!dragging) return;
+    dragging = false;
+    rotCtrl.isTouching = (activeTouches > 0);
+    if (!isCancel && movedDist < 8 && (Date.now() - downTime) < 350) {
+      rotCtrl.userPaused = !rotCtrl.userPaused;
+      if (rotCtrl.userPaused) {
+        showToast('⏸ చక్రాలు నిలబడ్డాయి — స్వేచ్ఛగా తిప్పుకొని చూడండి (మళ్ళీ ట్యాప్ చేస్తే తిరుగుతాయి)');
+      } else {
+        rotCtrl.holdUntil = 0;
+        showToast('▶ చక్రాలు మళ్ళీ గ్రంథ వేగంతో నెమ్మదిగా తిరుగుతున్నాయి');
+      }
+    } else if (!rotCtrl.userPaused) {
+      rotCtrl.holdUntil = Date.now() + 2500;
+    }
+  };
+  canvas.addEventListener('pointerup', () => endDrag(false));
+  canvas.addEventListener('pointercancel', () => endDrag(true));
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    camOrbit.targetRadius = Math.max(6.2, Math.min(22, camOrbit.targetRadius + e.deltaY * 0.008));
+    if (!rotCtrl.userPaused) rotCtrl.holdUntil = Date.now() + 2000;
+  }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    activeTouches = e.touches.length;
+    rotCtrl.isTouching = true;
+    if (e.touches.length === 2) {
+      dragging = false;
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      camOrbit.targetRadius = Math.max(6.2, Math.min(22, camOrbit.targetRadius - (d - pinchDist) * 0.03));
+      pinchDist = d;
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchend', e => {
+    activeTouches = e.touches.length;
+    if (activeTouches === 0) {
+      rotCtrl.isTouching = false;
+      if (!rotCtrl.userPaused && movedDist >= 8) rotCtrl.holdUntil = Date.now() + 2500;
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchcancel', () => { activeTouches = 0; rotCtrl.isTouching = false; }, { passive: true });
 }
 
 function onResize3D() {
@@ -3186,24 +3804,45 @@ function onResize3D() {
 
 function rebuild3DVisuals() {
   if (!scene || !state.natalChart || !state.transitChart) return;
-  scene.background = new THREE.Color(state.isAwake ? 0x070c1a : 0x03050c);
+  const isMudra = state.symbol3DMode === 'mudra';
+  scene.background = new THREE.Color(state.isAwake ? (isMudra ? 0x160928 : 0x070c1a) : 0x03050c);
   document.getElementById('sleepBanner').style.display = state.isAwake ? 'none' : 'block';
+  if (aakashGroup) aakashGroup.visible = state.show7Aakash;
 
-  const kt = createKalaDualTextures();
+  // Disk 1: Brahma Chakram (Chihnamu) OR Prakriti / Maya (Mudra)
+  if (brahmaGlass.userData.bgMat.map) brahmaGlass.userData.bgMat.map.dispose();
+  brahmaGlass.userData.bgMat.map = createBrahmaTexture(isMudra);
+  brahmaGlass.userData.bgMat.opacity = isMudra ? Math.min(0.92, state.glassOpacity + 0.22) : 0.88;
+  brahmaGlass.userData.bgMat.needsUpdate = true;
+  brahmaGlass.scale.set(isMudra ? (DISK_R / 1.45) : 1, 1, isMudra ? (DISK_R / 1.45) : 1);
+  brahmaGlass.position.y = isMudra ? 3.55 : Y_BRAHMA;
+  brahmaGlass.visible = state.showBrahma;
+
+  // Disk 2: Kala Chakram (Chihnamu) OR Paramatma / Sakshi (Mudra)
+  const kt = isMudra
+    ? createMudra12DiskTextures('#15803d', '#4ade80', 'పరమాత్మ', 'సాక్షి • 12×30°', '#166534')
+    : createKalaDualTextures();
   if (kalaGlass.userData.bgMat.map) kalaGlass.userData.bgMat.map.dispose();
   if (kalaGlass.userData.txMat.map) kalaGlass.userData.txMat.map.dispose();
   kalaGlass.userData.bgMat.map = kt.tBg; kalaGlass.userData.bgMat.opacity = state.glassOpacity; kalaGlass.userData.bgMat.needsUpdate = true;
   kalaGlass.userData.txMat.map = kt.tTx; kalaGlass.userData.txMat.needsUpdate = true;
 
-  const kmt = createKarmaDualTextures();
+  // Disk 3: Karma Chakram (Chihnamu) OR Atma / Tholevadu (Mudra)
+  const kmt = isMudra
+    ? createMudra12DiskTextures('#0284c7', '#7dd3fc', 'ఆత్మ', 'తోలేవాడు • 12×30°', '#075985')
+    : createKarmaDualTextures();
   if (karmaGlass.userData.bgMat.map) karmaGlass.userData.bgMat.map.dispose();
   if (karmaGlass.userData.txMat.map) karmaGlass.userData.txMat.map.dispose();
   karmaGlass.userData.bgMat.map = kmt.tBg; karmaGlass.userData.bgMat.opacity = Math.min(0.88, state.glassOpacity + 0.14); karmaGlass.userData.bgMat.needsUpdate = true;
   karmaGlass.userData.txMat.map = kmt.tTx; karmaGlass.userData.txMat.needsUpdate = true;
-  karmaGroup.rotation.y = -state.natalChart.lagnaSign * (Math.PI / 6);
+  karmaGroup.rotation.y = isMudra ? 0 : (-state.natalChart.lagnaSign * (Math.PI / 6));
 
-  gunaGlass.userData.bgMat.opacity = Math.min(0.92, state.glassOpacity + 0.18);
-  brahmaGlass.visible = state.showBrahma;
+  // Disk 4: Guna Chakram (Chihnamu) OR Jeevatma / Tholabadevadu (Mudra)
+  const gt = isMudra ? createMudraDisk4Textures() : createGunaDualTextures();
+  if (gunaGlass.userData.bgMat.map) gunaGlass.userData.bgMat.map.dispose();
+  if (gunaGlass.userData.txMat.map) gunaGlass.userData.txMat.map.dispose();
+  gunaGlass.userData.bgMat.map = gt.tBg; gunaGlass.userData.bgMat.opacity = Math.min(0.92, state.glassOpacity + 0.18); gunaGlass.userData.bgMat.needsUpdate = true;
+  gunaGlass.userData.txMat.map = gt.tTx; gunaGlass.userData.txMat.needsUpdate = true;
 
   while (planetMarkersGroup.children.length) planetMarkersGroup.remove(planetMarkersGroup.children[0]);
   while (raysGroup.children.length) raysGroup.remove(raysGroup.children[0]);
@@ -3271,6 +3910,7 @@ function rebuild3DVisuals() {
 
   const arrowXZ = polarToXZ(runAng, DISK_R + 0.42);
   arrowMesh.position.set(arrowXZ.x, Y_KALA + 0.12, arrowXZ.z);
+  if (chakraRigGroup) chakraRigGroup.updateMatrixWorld(true);
   arrowMesh.lookAt(0, Y_KALA + 0.12, 0); arrowMesh.rotateX(Math.PI/2);
 
   const hubXZ = polarToXZ(runCenterAng, DISK_R * 0.66), hubPos = new THREE.Vector3(hubXZ.x, Y_KALA + 0.20, hubXZ.z);
@@ -3281,11 +3921,54 @@ function rebuild3DVisuals() {
 
   const activeKarma = KARMA_HOUSES[getHouseNum(runIdx) - 1];
   let jeevaR = activeKarma.type === 'punya' ? DISK_R*0.36 : (activeKarma.type === 'mixed' ? DISK_R*0.60 : DISK_R*0.85);
-  if (state.simMode === 'yoga') jeevaR = 0;
-  const jXZ = state.simMode === 'yoga' ? { x:0, z:0 } : polarToXZ(runCenterAng, jeevaR);
+  if (state.simMode === 'yoga' || state.simMode === 'moksha') jeevaR = 0;
+  const jXZ = (state.simMode === 'yoga' || state.simMode === 'moksha') ? { x:0, z:0 } : polarToXZ(runCenterAng, jeevaR);
   jeevaGroup.position.set(jXZ.x, Y_GUNA + 0.38, jXZ.z);
 
+  // In pure Devuni Mudra mode, keep the 4 pure disks uncluttered by transit planet spheres
+  if (isMudra) {
+    planetMarkersGroup.visible = false;
+    arrowMesh.visible = false;
+    focusHubMesh.visible = false;
+  } else {
+    planetMarkersGroup.visible = true;
+    arrowMesh.visible = true;
+  }
+
   if (!state.isAwake) return;
+
+  // Moksha Journey Golden Column (John 14:6: Jeevatma (Disk 4) -> Atma (Disk 3) -> Paramatma (Disk 2))
+  if (state.simMode === 'moksha') {
+    const mokshaBeam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.22, 0.30, Y_KALA - Y_GUNA, 24, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.34, side: THREE.DoubleSide })
+    );
+    mokshaBeam.position.set(0, (Y_KALA + Y_GUNA) / 2, 0);
+    raysGroup.add(mokshaBeam);
+    const mokshaCurve = new THREE.LineCurve3(new THREE.Vector3(0, Y_GUNA + 0.2, 0), new THREE.Vector3(0, Y_KALA + 0.2, 0));
+    for (let k = 0; k < 4; k++) {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0xfef08a : 0x4ade80 }));
+      sp.userData = { curve: mokshaCurve, speed: 0.45, offset: k * 0.25, dir: 1 };
+      raysGroup.add(sp);
+    }
+    if (isMudra) return;
+  }
+
+  // In Mudra mode (non-moksha), show Descending Karma (Prarabdha) & Ascending Karma (Agami) watched by Sakshi (Quran 34:2)
+  if (isMudra) {
+    const kPos = polarToXZ(Math.PI * 0.25, DISK_R * 0.56);
+    const downCurve = new THREE.LineCurve3(new THREE.Vector3(kPos.x, Y_KARMA, kPos.z), new THREE.Vector3(kPos.x, Y_GUNA + 0.15, kPos.z));
+    const upCurve   = new THREE.LineCurve3(new THREE.Vector3(-kPos.x, Y_GUNA + 0.15, -kPos.z), new THREE.Vector3(-kPos.x, Y_KARMA, -kPos.z));
+    raysGroup.add(new THREE.Mesh(new THREE.TubeGeometry(downCurve, 12, 0.055, 10, false), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 })));
+    raysGroup.add(new THREE.Mesh(new THREE.TubeGeometry(upCurve, 12, 0.055, 10, false), new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.78 })));
+    for (let k = 0; k < 2; k++) {
+      const dBead = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), new THREE.MeshBasicMaterial({ color: 0x7dd3fc }));
+      dBead.userData = { curve: downCurve, speed: 0.55, offset: k * 0.5, dir: 1 }; raysGroup.add(dBead);
+      const uBead = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), new THREE.MeshBasicMaterial({ color: 0xf9a8d4 }));
+      uBead.userData = { curve: upCurve, speed: 0.55, offset: k * 0.5, dir: 1 }; raysGroup.add(uBead);
+    }
+    return;
+  }
 
   if (state.rayViewMode === 'all30' && state.layers.transit) {
     for (let i = 0; i < 12; i++) {
@@ -3369,6 +4052,7 @@ function animate3D() {
     else {
       const aXZ = polarToXZ(lonToAngle(state.transitChart.lagnaLon), DISK_R + 0.42);
       arrowMesh.position.set(aXZ.x, Y_KALA + 0.12, aXZ.z);
+      if (chakraRigGroup) chakraRigGroup.updateMatrixWorld(true);
       arrowMesh.lookAt(0, Y_KALA + 0.12, 0); arrowMesh.rotateX(Math.PI/2);
     }
   }
@@ -3384,8 +4068,33 @@ function animate3D() {
   );
   camera.lookAt(0, camOrbit.curY, 0);
 
+  // Book-based differential slow rotation with Kala & Karma locked at exact same speed (zero ray drift!)
+  const shouldSpin = !rotCtrl.isTouching && !rotCtrl.userPaused && (Date.now() >= rotCtrl.holdUntil);
+  if (shouldSpin) {
+    const isMudraView = (state.symbol3DMode === 'mudra');
+    const awakeMul = state.isAwake ? 1.0 : 0.18;
+    if (isMudraView) {
+      // దేవుని ముద్ర: ప్రకృతి (నెమ్మది) • పరమాత్మ & ఆత్మ ఏకగమనం (యోహాను 10:30) • జీవాత్మ గుణ వలయాలు (చురుకు)
+      if (brahmaGlass)    brahmaGlass.rotation.y    -= 0.00032 * awakeMul;
+      if (chakraRigGroup) chakraRigGroup.rotation.y -= 0.00075 * awakeMul;
+      if (gunaGroup)      gunaGroup.rotation.y      -= 0.00200 * awakeMul;
+    } else {
+      // దేవుని చిహ్నము: బ్రహ్మచక్రం (2000 యుగాలు-అతి నెమ్మది) < కాల & కర్మ చక్రాలు (సమవేగం — కిరణాల ఖచ్చిత స్థిరత్వం) < గుణచక్రం (మాయ-చురుకు)
+      if (brahmaGlass)    brahmaGlass.rotation.y    -= 0.00018 * awakeMul;
+      if (chakraRigGroup) chakraRigGroup.rotation.y -= 0.00090 * awakeMul;
+      if (gunaGroup)      gunaGroup.rotation.y      -= 0.00200 * awakeMul;
+    }
+  }
+
   if (focusHubMesh && focusHubMesh.visible) { const s = 1 + Math.sin(animClock*5)*0.14; focusHubMesh.scale.set(s,s,s); }
-  if (jeevaGroup) jeevaGroup.rotation.y += state.isAwake ? 0.012 : 0.002;
+  if (jeevaGroup) {
+    jeevaGroup.rotation.y += state.isAwake ? 0.012 : 0.002;
+    if (state.simMode === 'moksha' && state.isAwake) {
+      // Smooth cyclical ascent: Disk 4 (Jeevatma) -> Disk 3 (Atma) -> Disk 2 (Paramatma)
+      const prog = (animClock * 0.22) % 1;
+      jeevaGroup.position.set(0, Y_GUNA + 0.35 + prog * (Y_KALA - Y_GUNA), 0);
+    }
+  }
   if (raysGroup) raysGroup.children.forEach(ch => {
     if (ch.userData && ch.userData.curve && ch.userData.speed) {
       let t = (animClock * ch.userData.speed + ch.userData.offset) % 1;
@@ -3401,10 +4110,16 @@ function animate3D() {
     else el.style.display = 'none';
   };
   const rIdx = state.transitChart.lagnaSign;
-  setPos(document.getElementById('labelRunningArrow'), arrowMesh.position.clone().add(new THREE.Vector3(0,0.52,0)), true, `☀ ${LAGNAS[rIdx].name} ${fmtDMS(state.transitChart.lagnaLon%30)} (${getHouseNum(rIdx)}వ)`);
+  const isMudra = state.symbol3DMode === 'mudra';
+  if (chakraRigGroup) chakraRigGroup.updateMatrixWorld(true);
+  const arrowWorldPos = new THREE.Vector3();
+  arrowMesh.getWorldPosition(arrowWorldPos);
+  setPos(document.getElementById('labelRunningArrow'), arrowWorldPos.add(new THREE.Vector3(0,0.52,0)), !isMudra, `☀ ${LAGNAS[rIdx].name} ${fmtDMS(state.transitChart.lagnaLon%30)} (${getHouseNum(rIdx)}వ)`);
+  setPos(document.getElementById('lblBrahma'), new THREE.Vector3(-DISK_R-0.6, isMudra ? 3.55 : Y_BRAHMA, 0), state.showLabels3D && state.showBrahma);
   setPos(document.getElementById('lblKala'), new THREE.Vector3(-DISK_R-0.6, Y_KALA, 0), state.showLabels3D);
   setPos(document.getElementById('lblKarma'), new THREE.Vector3(-DISK_R-0.6, Y_KARMA, 0), state.showLabels3D);
   setPos(document.getElementById('lblGuna'), new THREE.Vector3(-DISK_R-0.6, Y_GUNA, 0), state.showLabels3D);
+  setPos(document.getElementById('lblShaft7'), new THREE.Vector3(1.65, -4.15, 0), state.showLabels3D && state.show7Aakash);
 
   renderer.render(scene, camera);
 }
@@ -3743,7 +4458,7 @@ function onFloatingLiveClick() {
       el.classList.add('sync-flash');
     }
   });
-  showToast('🔴 ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం & లగ్నానికి సింక్ అయింది!');
+  showToast('⚫ ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం & లగ్నానికి సింక్ అయింది!');
 }
 
 function jumpTo3DLive() {
@@ -3779,7 +4494,7 @@ function update3DUI() {
   document.getElementById('topRunningText').textContent = `${lag.name} • ${fmtDM(deg)}`;
   document.getElementById('topHouseBadge').textContent = `${hNum}వ`;
 
-  document.getElementById('transitDateBadge').textContent = state.isLiveTransit ? '🔴 లైవ్' : state.transitDateStr;
+  document.getElementById('transitDateBadge').textContent = state.isLiveTransit ? '⚫ లైవ్' : state.transitDateStr;
   document.getElementById('timeSliderVal').textContent = fmtTime12(state.transitMinutes);
   let ss = state.transitMinutes - 382; if (ss < 0) ss += 1440;
   document.getElementById('ghadiyaText').textContent = `ఘడియ: ${String(Math.floor(ss/24)).padStart(2,'0')} • విఘడియ: ${String(Math.floor((ss%24)*2.5)).padStart(2,'0')}`;
@@ -3790,8 +4505,13 @@ function update3DUI() {
   document.getElementById('livePadaText').textContent = `పాదం #${serial} / 108`;
 
   const ban = document.getElementById('overallVerdictBanner');
-  ban.className = `verdict-banner ${v.verdictClass}`;
-  ban.innerHTML = `${v.verdictTitle}<div style="font-size:10.5px; font-weight:600; margin-top:3px;">${v.verdictSub}</div>`;
+  if (state.symbol3DMode === 'mudra' && state.simMode !== 'moksha' && state.isAwake) {
+    ban.className = 'verdict-banner v-strong-good';
+    ban.innerHTML = `🔱 దేవుని ముద్ర (సృష్ట్యాది 4 భాగాలు • 7 ఆకాశాలు)<div style="font-size:10.5px; font-weight:600; margin-top:3px;">1. మాయ/ప్రకృతి (చర+అచర) • 2. పరమాత్మ/సాక్షి (12×30°) • 3. ఆత్మ/తోలేవాడు (12×30°) • 4. జీవాత్మ/తోలబడేవాడు (ఖుర్ఆన్ 50:21, 34:2).</div>`;
+  } else {
+    ban.className = `verdict-banner ${v.verdictClass}`;
+    ban.innerHTML = `${v.verdictTitle}<div style="font-size:10.5px; font-weight:600; margin-top:3px;">${v.verdictSub}</div>`;
+  }
 
   document.getElementById('boxKarmaNature').className = `step-box ${v.karma.type}`;
   document.getElementById('txtKarmaNature').innerHTML = `<b>${hNum}వ స్థానం (${v.karma.part})</b> — <span style="color:var(--gold);">${v.karma.typeLabel}</span><br>${v.karma.full}`;
@@ -3839,6 +4559,7 @@ function renderAllUI() {
   renderDailyPlanner();
   render12MonthScanner(false);
   renderKarmaLab();
+  renderMudraTab();
   update3DUI();
   renderColorLegend();
 }
@@ -3906,7 +4627,63 @@ function toggleAwakeSleep() {
 function toggleLayer(k) { state.layers[k] = !state.layers[k]; document.getElementById({natal:'togLayer1',transit:'togLayer2',surya2h:'togLayer3'}[k]).classList.toggle('active', state.layers[k]); update3DUI(); rebuild3DVisuals(); }
 function setRayViewMode(m) { state.rayViewMode = m; document.getElementById('rayFocusBtn').classList.toggle('active', m==='focus'); document.getElementById('rayAll30Btn').classList.toggle('active', m==='all30'); document.getElementById('mobRayModeBtn').textContent = m==='focus'?'🎯 ఫోకస్':'🌐 30 కిరణాలు'; rebuild3DVisuals(); }
 function toggleRayViewQuick() { setRayViewMode(state.rayViewMode==='focus'?'all30':'focus'); }
-function setSimMode(m) { state.simMode = m; ['modePrarabdha','modeAgami','modeYoga'].forEach(id=>document.getElementById(id).classList.remove('active')); document.getElementById(m==='prarabdha'?'modePrarabdha':(m==='agami'?'modeAgami':'modeYoga')).classList.add('active'); update3DUI(); rebuild3DVisuals(); }
+function setSimMode(m) {
+  state.simMode = m;
+  ['modePrarabdha','modeAgami','modeYoga','modeMoksha'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  const map = { prarabdha:'modePrarabdha', agami:'modeAgami', yoga:'modeYoga', moksha:'modeMoksha' };
+  document.getElementById(map[m])?.classList.add('active');
+  update3DUI();
+  rebuild3DVisuals();
+}
+
+function update3DSymbolLabelsText() {
+  const isMudra = state.symbol3DMode === 'mudra';
+  const b = document.getElementById('lblBrahma');
+  const k = document.getElementById('lblKala');
+  const km = document.getElementById('lblKarma');
+  const g = document.getElementById('lblGuna');
+  const sh = document.getElementById('lblShaft7');
+  if (b) b.innerHTML = isMudra
+    ? '1. మాయ • ప్రకృతి (2 భాగాలు)<br><span style="font-size:9px;color:#fed7aa;">చర ప్రకృతి • అచర ప్రకృతి</span>'
+    : '1. బ్రహ్మచక్రము (2 భాగాలు)<br><span style="font-size:9px;color:#fed7aa;">దేవుని పగలు • దేవుని రాత్రి</span>';
+  if (k) k.innerHTML = isMudra
+    ? '2. సాక్షి • పరమాత్మ (12×30°)<br><span style="font-size:9px;color:#bbf7d0;">పరిశుద్ధాత్మ • సృష్టి పూర్వ దేవుడు</span>'
+    : '2. కాలచక్రము (లైవ్)<br><span style="font-size:9px;color:#bae6fd;">లోపల: జన్మ 30 • బయట: గోచారం</span>';
+  if (km) km.innerHTML = isMudra
+    ? '3. తోలేవాడు • ఆత్మ (12×30°)<br><span style="font-size:9px;color:#bae6fd;">తండ్రి • నిరంతర కార్యకర్త</span>'
+    : '3. కర్మచక్రము (కర్మపత్రము)<br><span style="font-size:9px;color:#fde68a;">1–12 రాశులు • పుణ్య–పాపం</span>';
+  if (g) g.innerHTML = isMudra
+    ? '4. తోలబడేవాడు • జీవాత్మ<br><span style="font-size:9px;color:#fbcfe8;">కుమారుడు • 3 గుణ వలయాలు</span>'
+    : '4. గుణచక్రము (మాయాచక్రం)<br><span style="font-size:9px;color:#a7f3d0;">తామస • రాజస • సాత్త్విక • ఆత్మ</span>';
+  if (sh) sh.innerHTML = isMudra
+    ? 'శరీరము (ప్రకృతి పాత్ర)<br><span style="font-size:9px;color:#fef08a;">7 నాడీకేంద్రాలు • 7 ఆకాశాలు</span>'
+    : 'బ్రహ్మనాడి • 7 ఆకాశాలు<br><span style="font-size:9px;color:#fef08a;">7 నాడీకేంద్రాలు (శరీరము = భూమి)</span>';
+}
+
+function set3DSymbolView(mode) {
+  state.symbol3DMode = mode;
+  document.getElementById('btnViewChihnam')?.classList.toggle('active', mode === 'chihnam');
+  document.getElementById('btnViewMudra')?.classList.toggle('active', mode === 'mudra');
+  const mobBtn = document.getElementById('mobMudraBtn');
+  if (mobBtn) mobBtn.textContent = mode === 'mudra' ? '☸ చిహ్నం' : '🔱 ముద్ర';
+  if (mode === 'mudra') state.showBrahma = true;
+  document.getElementById('togBrahma')?.classList.toggle('active', state.showBrahma);
+  update3DSymbolLabelsText();
+  update3DUI();
+  rebuild3DVisuals();
+  showToast(mode === 'mudra' ? '🔱 దేవుని ముద్ర (ప్రకృతి • పరమాత్మ • ఆత్మ • జీవాత్మ) 3D వీక్షణ!' : '☸ దేవుని చిహ్నము (కాల • కర్మ • గుణ • 30 హస్తాలు) 3D వీక్షణ!');
+}
+
+function toggle3DSymbolViewQuick() {
+  set3DSymbolView(state.symbol3DMode === 'mudra' ? 'chihnam' : 'mudra');
+}
+
+function toggle7Aakash() {
+  state.show7Aakash = !state.show7Aakash;
+  document.getElementById('tog7Aakash')?.classList.toggle('active', state.show7Aakash);
+  if (aakashGroup) aakashGroup.visible = state.show7Aakash;
+  showToast(state.show7Aakash ? '🌌 7 ఆకాశాలు (బ్రహ్మనాడి 7 నాడీకేంద్రాలు) ఆన్!' : '🌌 7 ఆకాశాలు ఆఫ్ చేయబడ్డాయి');
+}
 function toggleLabels3D() { state.showLabels3D = !state.showLabels3D; document.getElementById('togLabels3d').classList.toggle('active', state.showLabels3D); }
 function toggleBrahmaDisk() { state.showBrahma = !state.showBrahma; document.getElementById('togBrahma').classList.toggle('active', state.showBrahma); rebuild3DVisuals(); }
 function setGlassOpacity(v) { state.glassOpacity = v / 100; document.getElementById('glassVal').textContent = v + '%'; rebuild3DVisuals(); }
@@ -3942,6 +4719,7 @@ function switchTab(tab, btn) {
   if (tab === 'match') { refreshMatchSavedDropdown(); computeAndRenderMatching(false); }
   if (tab === 'planner') { renderDailyPlanner(); render12MonthScanner(false); }
   if (tab === 'lab') { renderKarmaLab(); }
+  if (tab === 'mudra') { renderMudraTab(); }
 }
 
 function switchTabByName(tab) {
@@ -4697,6 +5475,579 @@ function speakKarmaLabCurrent() {
   speakTelugu(txt);
 }
 
+
+// ==================== DEVUNI MUDRA & DEVUNI CHIHNAMU TAB LOGIC (BOOK AUTHENTIC) ====================
+const mudraState = {
+  svgMode: 'mudra',        // 'mudra' | 'chihnam'
+  selectedPart: 'c2',      // 'c1','c2','c3','c4','shaft','a7'..'a1'
+  natakamVision: 'ajnani', // 'ajnani' | 'jnani'
+  scriptureIdx: 0
+};
+
+const MUDRA_PARTS_INFO = {
+  c1: {
+    chihnamTitle: '1వ పై చక్రం — బ్రహ్మచక్రము (2 భాగాలు)',
+    chihnamBody: 'ఏడు ఆకాశముల పైనగల దేవుని నివాసము. ఇందులో <b>2 భాగాలు</b> కలవు: <b>దేవుని పగలు (1000 యుగాలు)</b> &amp; <b>దేవుని రాత్రి (1000 యుగాలు)</b> = మొత్తం 2000 యుగాలు దేవునికి ఒక రోజు (భగవద్గీత 8:17; ఖుర్ఆన్ 24:44 — దేవుని చిహ్నము పుట 53–54).',
+    mudraTitle: '1వ పై చక్రం — ప్రకృతి / మాయ (చర + అచర ప్రకృతి)',
+    mudraBody: 'సృష్ట్యాదిలో ఒక్కడే దేవుడు 3 ఆత్మలు నివసించుటకు పాత్రగా ముందుగా తన నుండి <b>ప్రకృతిని</b> బయటికి తీశాడు. ఇది <b>చర ప్రకృతి</b> మరియు <b>అచర ప్రకృతి</b> అను 2 భాగాలుగా ఉండి, ఇంద్రధనుస్సు 7 రంగులు → 7 వారాలకు మూలమైనది (దేవుని ముద్ర పుట 103–106).'
+  },
+  c2: {
+    chihnamTitle: '2వ చక్రం — కాలచక్రము (12 భాగాలు • గడువు నిర్ణయం)',
+    chihnamBody: 'మేషం నుండి మీనం వరకు 12 రాశులు; ప్రతి భాగమునకు <b>2 గంటల</b> కాలం. కర్మచక్రంలోని ప్రతి కార్యమూ కాలచక్రంలోని గడువు ప్రకారం ఒక్క సెకండు కూడా తేడా లేకుండా జరుగుతుంది (దేవుని చిహ్నము పుట 62–63).',
+    mudraTitle: '2వ చక్రం — పరమాత్మ / సాక్షి / పరిశుద్ధాత్మ (12 × 30° = 360°)',
+    mudraBody: '<b>సృష్టి పూర్వ దేవుడు (తాత)</b> — నామ, రూప, క్రియారహితుడు (ఖుర్ఆన్ 112:1-4). ప్రకృతి వెనుక ఉండి దిగే కర్మను, ఎక్కే కర్మను మౌనముగా <b>సాక్షిగా</b> చూస్తూ ఉంటాడు (ఖుర్ఆన్ 50:21, 34:2; దేవుని ముద్ర పుట 106–110).'
+  },
+  c3: {
+    chihnamTitle: '3వ చక్రం — కర్మచక్రము (కర్మపత్రము • 12 స్థానాలు)',
+    chihnamBody: '<b>1, 5, 9 పుణ్యము</b> • <b>3, 7, 11 పాపము</b> • <b>2, 4, 6, 8, 10, 12 పాపపుణ్య మిశ్రమం</b>. జీవుడు చేసుకున్న పాపపుణ్యాలు ఆత్మచేత ఇక్కడ నమోదై, తిరిగి క్రింది గుణచక్రం మీదికి ప్రసరించి అనుభవానికి వస్తాయి (ఖుర్ఆన్ 2:134; దేవుని చిహ్నము పుట 58–59).',
+    mudraTitle: '3వ చక్రం — ఆత్మ / తోలేవాడు / తండ్రి (12 × 30° = 360°)',
+    mudraBody: '<b>సృష్టి తర్వాత దేవుడు (తండ్రి)</b>. పరమాత్మ చక్రంలాగే ఇది కూడా 12 సమాన భాగాలుగా ఉండటం వల్ల <i>“నేనును నా తండ్రియు ఏకమై ఉన్నాము” (యోహాను 10:30)</i>. ఒకవైపు అధిపతిగా, మరొకవైపు కునుకు నిద్ర లేని <b>కార్యకర్తగా</b> శరీరాన్ని, కర్మను నడుపుతున్నాడు (ఖుర్ఆన్ 6:102, 2:255; గీత 18:61).'
+  },
+  c4: {
+    chihnamTitle: '4వ చక్రం — గుణచక్రము (3 ఏకకేంద్ర వలయాలు + ఆత్మ)',
+    chihnamBody: 'బయట <b>తామస (×)</b>, మధ్య <b>రాజస (◎)</b>, లోపల <b>సాత్త్విక (〜)</b> వలయాలు (ఒక్కో దానిలో 6 చెడు + 6 మంచి గుణాలు). మధ్యలో <b>గుణరహిత ఆత్మ కేంద్రం</b>. ఈ 3 వలయాలలో తిరిగే జీవుడు జ్ఞానంతో గుణరహిత స్థితిని పొందాలి (దేవుని చిహ్నము పుట 60–61).',
+    mudraTitle: '4వ చక్రం — జీవాత్మ / తోలబడేవాడు / కుమారుడు',
+    mudraBody: 'క్షరుడు. ఆత్మ చేత నడుపబడుతూ సుఖదుఃఖాలు అనుభవిస్తాడు. జ్ఞానాగ్నిలో కర్మంతా కాలిపోయిన తర్వాత మధ్యలోని <b>ఆత్మ (3వ చక్రం) ద్వారానే పరమాత్మను (2వ చక్రం)</b> చేరాలి (యోహాను 14:6; దేవుని ముద్ర పుట 110).'
+  },
+  shaft: {
+    chihnamTitle: 'మధ్య స్తంభం — బ్రహ్మనాడి (వెన్నుపాము • 7 ఆకాశములు)',
+    chihnamBody: 'మెదడు నుండి వెన్నుపాము చివరి పూస వరకు వ్యాపించిన <b>7 నాడీకేంద్రాలే 7 ఆకాశములు</b>; వీటి నుండి శక్తి ప్రవహించే <b>శరీరమంతయూ భూమి</b> (ఖుర్ఆన్ 29:44, 67:3; గీత 15:1 “ఊర్ధ్వమూల”). ఏడు ఆకాశాల పొడవునా ఆత్మశక్తి, 7వ కేంద్రంలో పరమాత్మ శక్తి ఉంటుంది.',
+    mudraTitle: 'మధ్య స్తంభం — శరీరము (3 ఆత్మలకు ప్రకృతి పాత్ర)',
+    mudraBody: 'మూడు రుచుల నీటికి కుండ పాత్రలా, <b>పరమాత్మ–ఆత్మ–జీవాత్మ</b> నివసించడానికి తయారైన <b>ప్రకృతి శరీరము</b>. ఇందులో 7 నాడీకేంద్రాలు 7 వారాలుగా (ఆదివారం విశ్రాంతి + సోమ నుండి శని 6 పని దినాలు) అమరి ఉన్నాయి (దేవుని ముద్ర పుట 91, 104–108).'
+  }
+};
+
+const SEVEN_AAKASHAMS = [
+  { id:'a7', num:7, name:'7వ ఆకాశము (7వ నాడీకేంద్రం — తల / మెదడు)', day:'ఆదివారము — విశ్రాంతి & జీవుల పుట్టుక ఆరంభం', col:'#fde047', desc:'ఇక్కడే బ్రహ్మ, కాల, కర్మ, గుణ అనే 4 చక్రాల నిర్మాణం (గీత 15:1 “ఊర్ధ్వమూల”) మరియు పరమాత్మ (అల్లాహ్) సింహాసన స్థానం కలదు.' },
+  { id:'a6', num:6, name:'6వ ఆకాశము (6వ నాడీకేంద్రం)', day:'శనివారము — పని దినము', col:'#38bdf8', desc:'వెన్నుపాముపై పైనుండి రెండవ నాడీకేంద్రం — ఆత్మశక్తిచే నిరంతర శరీర క్రియలు నడిచే కేంద్రం.' },
+  { id:'a5', num:5, name:'5వ ఆకాశము (5వ నాడీకేంద్రం)', day:'శుక్రవారము — పని దినము', col:'#4ade80', desc:'ఆరు పని దినాలలో భాగమైన 5వ నాడీకేంద్రం — బ్రహ్మనాడి ద్వారా శరీర అవయవాలకు శక్తి ప్రసారం.' },
+  { id:'a4', num:4, name:'4వ ఆకాశము (4వ నాడీకేంద్రం)', day:'గురువారము — పని దినము', col:'#a855f7', desc:'హృదయ/మధ్య నాడీకేంద్ర స్థానం — బ్రహ్మనాడిలో ఆత్మ వ్యాపించి ఉండు కేంద్రాలలో ఒకటి.' },
+  { id:'a3', num:3, name:'3వ ఆకాశము (3వ నాడీకేంద్రం)', day:'బుధవారము — పని దినము', col:'#fb923c', desc:'వెన్నుపాములోని 3వ నాడీకేంద్రం — శరీర అంతర్గత అనిచ్ఛాధీన కార్యాల నిర్వహణ.' },
+  { id:'a2', num:2, name:'2వ ఆకాశము (2వ నాడీకేంద్రం)', day:'మంగళవారము — పని దినము', col:'#f472b6', desc:'వెన్నుపాము దిగువ భాగపు 2వ నాడీకేంద్రం — శరీరమను భూమికి శక్తినిచ్చే నాడీ విభాగం.' },
+  { id:'a1', num:1, name:'1వ ఆకాశము (1వ నాడీకేంద్రం — చివరి పూస)', day:'సోమవారము — పని దినము', col:'#f87171', desc:'వెన్నుపాము చివరి మూల నాడీకేంద్రం; దీని క్రింద పాదాల వరకు శరీరమంతయూ “భూమి”గా చెప్పబడింది (ఖుర్ఆన్ 29:44).' }
+];
+
+const TRIMATHA_TOPICS = [
+  {
+    title: '① మూడు ఆత్మలు (త్రైత సిద్ధాంతం)',
+    gitaRef: 'భగవద్గీత (తౌరాత్) — 15:16, 17',
+    gitaTxt: '<b>క్షరుడు (జీవాత్మ), అక్షరుడు (ఆత్మ), పురుషోత్తముడు (పరమాత్మ)</b> — ఈ ముగ్గురు పురుషులు ప్రతి మనిషి శరీరంలో కలరు.',
+    bibleRef: 'బైబిల్ (ఇంజీల్) — మత్తయి 28:19–20',
+    bibleTxt: '<b>కుమారుడు (జీవాత్మ), తండ్రి (ఆత్మ), పరిశుద్ధాత్మ (పరమాత్మ)</b> — తెలియని ఆ ముగ్గురు ప్రతి మనిషి శరీరంలో కలరు.',
+    quranRef: 'ఖుర్ఆన్ — సూరా 50:21',
+    quranTxt: '<b>“ప్రతి జీవాత్మ (తోలబడేవాడు) ఒక తోలేవాడితో (ఆత్మ), మరొక సాక్ష్యమిచ్చేవాడితో (పరమాత్మ) సహా వస్తుంది.”</b>'
+  },
+  {
+    title: '② తాత (సాక్షి) × తండ్రి (కార్యకర్త)',
+    gitaRef: 'భగవద్గీత — 9:11, 4:7-9 × 15:14, 18:61, 65',
+    gitaTxt: '<b>పరమాత్మ (సాక్షి):</b> ధర్మగ్లాని వేళ భగవంతునిగా (4:7-9) అవతరించును. <b>ఆత్మ (కార్యకర్త):</b> హృదయమందు ఉండి సర్వజీవులను యంత్రంలా కదలించును (18:61), ఆహారం అరిగించును (15:14).',
+    bibleRef: 'బైబిల్ — యోహాను 5:20–27, 10:30, 14:10',
+    bibleTxt: 'తండ్రి (పరమాత్మ) ఎవరికీ తీర్పు తీర్చక సర్వాధికారం కుమారునికి (ఆత్మకు) అప్పగించాడు; <b>“నేనును నా తండ్రియు ఏకమై ఉన్నాము”</b> (10:30).',
+    quranRef: 'ఖుర్ఆన్ — 112:1-4 × 3:18, 6:102, 2:255, 22:66',
+    quranTxt: '<b>సృష్టి పూర్వ దేవుడు (112:1-4):</b> ఏకైకుడు, అక్కరలేనివాడు, సంతానం లేనివాడు. <b>సృష్టి తర్వాత (6:102, 2:255):</b> ప్రతి దానికి కార్యకర్త, కునుకు నిద్ర లేనివాడు, జీవన్మరణ దాత.'
+  },
+  {
+    title: '③ 7 ఆకాశాలు & భూమి (నిదర్శనం)',
+    gitaRef: 'భగవద్గీత — 15:1 (“ఊర్ధ్వమూల”), 10:6',
+    gitaTxt: '<b>“ఊర్ధ్వమూల”</b> (తలలో 4 చక్రాల మూలం) &amp; <b>“మహర్షయ సప్త”</b> — వెన్నుపాములోని 7 నాడీకేంద్రాల సూక్ష్మ నిర్మాణం.',
+    bibleRef: 'బైబిల్ — 6 పని దినాలు + 7వ దిన విశ్రాంతి',
+    bibleTxt: 'బ్రహ్మనాడిలో 1 నుండి 6 ఆకాశాలు (సోమ–శని 6 పని దినాలు), 7వ ఆకాశం (తల/ఆదివారం) విశ్రాంతి స్థానం.',
+    quranRef: 'ఖుర్ఆన్ — 2:29, 29:44, 67:3',
+    quranTxt: '<b>“ఆయన ఏడు ఆకాశాలను ఒకదానిపై ఒకటి నిర్మించాడు... ఆకాశాలను, భూమిని పరమార్థముతో సృష్టించాడు; తెలిసితే ఇందులో గొప్ప నిదర్శనము దొరుకుతుంది.”</b> (7 నాడీకేంద్రాలు = 7 ఆకాశాలు, శరీరం = భూమి).'
+  },
+  {
+    title: '④ దిగే–ఎక్కే కర్మ & జ్ఞానాగ్ని',
+    gitaRef: 'భగవద్గీత — 4:37 (“జ్ఞానాగ్ని”)',
+    gitaTxt: '<b>“యథైధాంసి సమిద్ధోగ్నిః... జ్ఞానాగ్నిః సర్వకర్మాణి భస్మసాత్కురుతే”</b> — అగ్నిలో కట్టెల్లా, జ్ఞానాగ్నిలో కర్మలన్నీ కాలి భస్మమవుతాయి.',
+    bibleRef: 'బైబిల్ — మత్తయి 26:28, లూకా 12:49',
+    bibleTxt: '<b>“నిబంధన రక్తము”</b> (బంధము లేని జ్ఞానం) ద్వారా పాపక్షమాపణ; <b>“భూమిమీద (జ్ఞాన) అగ్ని వేయ వచ్చితిని”</b> (లూకా 12:49).',
+    quranRef: 'ఖుర్ఆన్ — 34:2, 2:134, 39:53, 54:52-53',
+    quranTxt: '<b>“ఆకాశం (కర్మచక్రం) నుండి దిగేది, అందులోనికి ఎక్కిపోయేది అంతా ఆయనకు తెలుసు”</b> (34:2). ప్రతి చిన్న పెద్ద కర్మా కర్మపత్రంలో నమోదవుతుంది (54:52-53); అల్లాహ్ క్షమాశీలుడు (39:53).'
+  },
+  {
+    title: '⑤ దేవుని చిహ్నం / దేవుని ముద్ర',
+    gitaRef: 'భగవద్గీత — 8:26, 27, 28 (అక్షర పరబ్రహ్మ యోగం)',
+    gitaTxt: 'సూక్ష్మంగా దేవుని గుర్తు జ్ఞానం; దానిని తెలిసిన యోగి వేద, యజ్ఞ, తపః, దాన ఫలములను మించి మోక్షమును పొందును (8:28).',
+    bibleRef: 'బైబిల్ — యోహాను 14:6 • ప్రకటన 9:4–6',
+    bibleTxt: '<b>“నా ద్వారానే తప్ప ఎవడును తండ్రి వద్దకు రాలేడు”</b> (14:6). <b>“నొసళ్ళయందు దేవుని ముద్ర లేని మనుష్యులకే తప్ప...”</b> (ప్రకటన 9:4) — ప్రత్యక్షంగా దేవుని ముద్ర మహిమ.',
+    quranRef: 'ఖుర్ఆన్ — 5:2, 22:31–32',
+    quranTxt: '<b>“అల్లాహ్ చిహ్నాలను అగౌరవపరచకండి”</b> (5:2). <b>“అల్లాహ్ చిహ్నాలను గౌరవించుట హృదయాలలోని దైవభక్తి వల్లనే”</b> (22:32) — ఇది ప్రకృతి వస్తువులు కాక 4 జ్ఞానాల చిహ్నం.'
+  },
+  {
+    title: '⑥ విశ్వాసం (భక్తి) × శ్రద్ధ (జ్ఞానం)',
+    gitaRef: 'భగవద్గీత — 4:39, 15:10–11',
+    gitaTxt: '<b>“శ్రద్ధావాన్ లభతే జ్ఞానం”</b> — శ్రద్ధ ఉన్నవానికే జ్ఞానం లభిస్తుంది. శరీరంలోని దైవయంత్రాంగాన్ని మూఢులు చూడలేరు; <b>జ్ఞానచక్షువు</b> గలవారే చూస్తారు (15:10-11).',
+    bibleRef: 'బైబిల్ — యోహాను 1:5',
+    bibleTxt: '<b>“ఆ వెలుగు చీకటిలో ప్రకాశించుచున్నది గానీ చీకటి దానిని గ్రహించకుండెను”</b> — సత్యజ్ఞానాన్ని బుద్ధి విచక్షణతో గ్రహించాలి.',
+    quranRef: 'ఖుర్ఆన్ — 3:7, 42:51',
+    quranTxt: '<b>“సూక్ష్మవాక్యముల (ముతషాబిహాత్) వాస్తవ అర్థం దేవునికి తప్ప ఎవరికీ తెలియదు; బుద్ధి, శ్రద్ధ గలవారే గ్రహిస్తారు”</b> (3:7). దేవుడు 3 విధముల తన జ్ఞానాన్ని తెలుపును (42:51).'
+  }
+];
+
+function setMudraSvgMode(m) {
+  mudraState.svgMode = m;
+  const bC = document.getElementById('btnMudraSvgChihnam');
+  const bM = document.getElementById('btnMudraSvgMudra');
+  if (bC) { bC.classList.toggle('amber', m === 'chihnam'); bC.classList.toggle('blue', m !== 'chihnam'); }
+  if (bM) { bM.classList.toggle('amber', m === 'mudra'); bM.classList.toggle('blue', m !== 'mudra'); }
+  renderMudraSvgAndDetails();
+}
+
+function selectMudraPart(partKey) {
+  mudraState.selectedPart = partKey;
+  renderMudraSvgAndDetails();
+}
+
+function openMudraIn3D() {
+  set3DSymbolView(mudraState.svgMode);
+  switchTabByName('3d');
+}
+
+function renderMudraSvgAndDetails() {
+  const wrap = document.getElementById('mudraInteractiveSvgWrap');
+  const dBox = document.getElementById('mudraSelectedDetailBox');
+  const aWrap = document.getElementById('aakashListWrap');
+  if (!wrap || !dBox || !aWrap) return;
+
+  const isM = mudraState.svgMode === 'mudra';
+  const sel = mudraState.selectedPart;
+
+  // Build crisp SVG matching Devuni-Mudra.pdf cover & Devuni-Chihnamu.pdf p.54/64!
+  const c1Fill = isM ? '#f97316' : '#f59e0b';
+  const c2Fill = isM ? '#15803d' : '#0f766e';
+  const c3Fill = isM ? '#0284c7' : '#6366f1';
+  const c4Out  = isM ? '#db2777' : '#88345c';
+  const c4Mid  = isM ? '#a3e635' : '#a17732';
+  const c4In   = isM ? '#fef3c7' : '#1b7a78';
+
+  const L1 = isM ? 'మాయ' : 'బ్రహ్మ';         const R1 = isM ? 'ప్రకృతి' : 'చక్రం (2)';
+  const L2 = isM ? 'సాక్షి' : 'కాల';         const R2 = isM ? 'పరమాత్మ' : 'చక్రం (12)';
+  const L3 = isM ? 'తోలేవాడు' : 'కర్మ';     const R3 = isM ? 'ఆత్మ' : 'చక్రం (12)';
+  const L4 = isM ? 'తోలబడేవాడు' : 'గుణ';   const R4 = isM ? 'జీవాత్మ' : 'చక్రం (3)';
+
+  function spokeLines(cy) {
+    let out = '';
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      out += `<line x1="${(250 + Math.cos(a)*28).toFixed(1)}" y1="${(cy + Math.sin(a)*8).toFixed(1)}" x2="${(250 + Math.cos(a)*136).toFixed(1)}" y2="${(cy + Math.sin(a)*30).toFixed(1)}" stroke="#0f172a" stroke-width="1.7" opacity="0.82"/>`;
+    }
+    return out;
+  }
+
+  const aakashDots = SEVEN_AAKASHAMS.slice(1).map((ak, idx) => {
+    const yy = 285 + idx * 33;
+    const isAct = sel === ak.id;
+    return `<g style="cursor:pointer;" onclick="selectMudraPart('${ak.id}')">
+      <line x1="250" y1="${yy}" x2="318" y2="${yy}" stroke="${ak.col}" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <circle cx="250" cy="${yy}" r="${isAct ? 9 : 6.5}" fill="${ak.col}" stroke="#fff" stroke-width="${isAct ? 2.5 : 1.2}"/>
+      <text x="250" y="${yy+3.5}" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="800">${ak.num}</text>
+      <text x="323" y="${yy+3.5}" fill="${isAct ? '#fde047' : '#e2e8f0'}" font-size="10.5" font-weight="${isAct ? '800' : '700'}">${ak.num}వ ఆకాశం (${ak.day.split('—')[0].trim()})</text>
+    </g>`;
+  }).join('');
+
+  wrap.innerHTML = `<svg viewBox="0 0 500 490" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="mudraBgGrad" cx="50%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="${isM ? '#581c87' : '#172554'}"/>
+        <stop offset="100%" stop-color="#070c1a"/>
+      </radialGradient>
+    </defs>
+    <rect x="0" y="0" width="500" height="490" rx="14" fill="url(#mudraBgGrad)"/>
+
+    <!-- Title Banner -->
+    <text x="250" y="24" text-anchor="middle" fill="#fde047" font-size="15" font-weight="800">${isM ? '🔱 దేవుని ముద్ర (ఆధిపత్య / సృష్ట్యాది విధానం)' : '☸ దేవుని చిహ్నము (కార్యకర్త / 7 ఆకాశాల విధానం)'}</text>
+
+    <!-- Central Brahmanaadi Shaft & Tapered Spine -->
+    <g style="cursor:pointer;" onclick="selectMudraPart('shaft')">
+      <rect x="241" y="54" width="18" height="205" fill="#f8fafc" stroke="${sel==='shaft'?'#fde047':'#0f172a'}" stroke-width="${sel==='shaft'?3:1.8}"/>
+      <polygon points="241,259 259,259 250,475" fill="#f8fafc" stroke="${sel==='shaft'?'#fde047':'#0f172a'}" stroke-width="${sel==='shaft'?3:1.8}"/>
+      <text x="172" y="375" text-anchor="end" fill="#fde047" font-size="12" font-weight="800">${isM ? 'శరీరము (భూమి)' : 'బ్రహ్మనాడి'}</text>
+      <text x="172" y="391" text-anchor="end" fill="#cbd5e1" font-size="9.5" font-weight="700">(వెన్నుపాము • 7 ఆకాశాలు)</text>
+      <line x1="178" y1="378" x2="244" y2="378" stroke="#fde047" stroke-width="1.5"/>
+    </g>
+
+    <!-- 4th Disk: Guna / Jeevatma -->
+    <g style="cursor:pointer;" onclick="selectMudraPart('c4')">
+      <ellipse cx="250" cy="238" rx="138" ry="31" fill="${c4Out}" stroke="${sel==='c4'?'#fde047':'#0f172a'}" stroke-width="${sel==='c4'?4:2.2}"/>
+      <ellipse cx="250" cy="238" rx="96" ry="21" fill="${c4Mid}" stroke="#0f172a" stroke-width="1.8"/>
+      <ellipse cx="250" cy="238" rx="55" ry="12" fill="${c4In}" stroke="#0f172a" stroke-width="1.6"/>
+      <ellipse cx="250" cy="238" rx="22" ry="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="98" y="242" text-anchor="end" fill="#fbcfe8" font-size="12.5" font-weight="800">${L4}</text>
+      <text x="402" y="242" text-anchor="start" fill="#fbcfe8" font-size="12.5" font-weight="800">${R4}</text>
+    </g>
+    <rect x="241" y="182" width="18" height="54" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+
+    <!-- 3rd Disk: Karma / Atma -->
+    <g style="cursor:pointer;" onclick="selectMudraPart('c3')">
+      <ellipse cx="250" cy="180" rx="138" ry="31" fill="${c3Fill}" stroke="${sel==='c3'?'#fde047':'#0f172a'}" stroke-width="${sel==='c3'?4:2.2}"/>
+      ${spokeLines(180)}
+      <ellipse cx="250" cy="180" rx="26" ry="7.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="98" y="184" text-anchor="end" fill="#7dd3fc" font-size="12.5" font-weight="800">${L3}</text>
+      <text x="402" y="184" text-anchor="start" fill="#7dd3fc" font-size="12.5" font-weight="800">${R3}</text>
+    </g>
+    <rect x="241" y="124" width="18" height="54" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+
+    <!-- 2nd Disk: Kala / Paramatma -->
+    <g style="cursor:pointer;" onclick="selectMudraPart('c2')">
+      <ellipse cx="250" cy="122" rx="138" ry="31" fill="${c2Fill}" stroke="${sel==='c2'?'#fde047':'#0f172a'}" stroke-width="${sel==='c2'?4:2.2}"/>
+      ${spokeLines(122)}
+      <ellipse cx="250" cy="122" rx="26" ry="7.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="98" y="126" text-anchor="end" fill="#86efac" font-size="12.5" font-weight="800">${L2}</text>
+      <text x="402" y="126" text-anchor="start" fill="#86efac" font-size="12.5" font-weight="800">${R2}</text>
+    </g>
+    <rect x="241" y="66" width="18" height="54" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+
+    <!-- 1st Top Disk: Brahma / Prakriti-Maya (2 halves) -->
+    <g style="cursor:pointer;" onclick="selectMudraPart('c1')">
+      <ellipse cx="250" cy="64" rx="138" ry="30" fill="${c1Fill}" stroke="${sel==='c1'?'#fde047':'#0f172a'}" stroke-width="${sel==='c1'?4:2.2}"/>
+      <line x1="226" y1="35" x2="274" y2="93" stroke="#0f172a" stroke-width="2.6"/>
+      <ellipse cx="250" cy="64" rx="24" ry="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="98" y="68" text-anchor="end" fill="#fdba74" font-size="12.5" font-weight="800">${L1}</text>
+      <text x="402" y="68" text-anchor="start" fill="#fdba74" font-size="12.5" font-weight="800">${R1}</text>
+    </g>
+
+    <!-- 7th Aakasham Bracket Marker -->
+    <g style="cursor:pointer;" onclick="selectMudraPart('a7')">
+      <circle cx="250" cy="40" r="${sel==='a7'?9:6.5}" fill="#fde047" stroke="#fff" stroke-width="1.5"/>
+      <text x="250" y="43.5" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="800">7</text>
+    </g>
+
+    <!-- 6th to 1st Aakasham Spinal Nodes -->
+    ${aakashDots}
+  </svg>`;
+
+  // Selected detail explanation
+  if (MUDRA_PARTS_INFO[sel]) {
+    const p = MUDRA_PARTS_INFO[sel];
+    dBox.className = 'step-box mixed';
+    dBox.innerHTML = `
+      <span class="step-num">${isM ? p.mudraTitle : p.chihnamTitle}</span>
+      <div style="margin-bottom:6px;">${isM ? p.mudraBody : p.chihnamBody}</div>
+      <div style="font-size:10.5px; color:#bae6fd; border-top:1px dashed rgba(255,255,255,0.16); padding-top:5px;">
+        <b>${isM ? '☸ దేవుని చిహ్నము కోణం:' : '🔱 దేవుని ముద్ర కోణం:'}</b> ${isM ? p.chihnamTitle : p.mudraTitle}
+      </div>
+    `;
+  } else {
+    const ak = SEVEN_AAKASHAMS.find(x => x.id === sel) || SEVEN_AAKASHAMS[0];
+    dBox.className = 'step-box cyan';
+    dBox.innerHTML = `
+      <span class="step-num">🌌 ${ak.name}</span>
+      <div style="color:#fde047; font-weight:800; font-size:11px; margin-bottom:4px;">📅 ${ak.day}</div>
+      <div>${ak.desc}</div>
+    `;
+  }
+
+  // Render 7 Aakashams clickable list
+  aWrap.innerHTML = SEVEN_AAKASHAMS.map(ak => `
+    <button class="aakash-row-btn ${sel===ak.id?'active':''}" onclick="selectMudraPart('${ak.id}')">
+      <span><span class="color-dot" style="background:${ak.col}; vertical-align:middle; margin-right:6px;"></span><b>${ak.num}వ ఆకాశం</b> — ${ak.day.split('—')[0].trim()}</span>
+      <span style="font-size:9.5px; opacity:0.85;">${ak.num===7?'★ విశ్రాంతి • 4 చక్రాలు':'పని దినం'}</span>
+    </button>
+  `).join('');
+}
+
+function setNatakamVision(mode) {
+  mudraState.natakamVision = mode;
+  document.getElementById('btnEyeAjnani')?.classList.toggle('active', mode === 'ajnani');
+  document.getElementById('btnEyeJnani')?.classList.toggle('active', mode === 'jnani');
+  const pCard = document.getElementById('natakamParamatmaCard');
+  const aCard = document.getElementById('natakamAtmaCard');
+  const desc = document.getElementById('natakamStatusDesc');
+  const revealed = (mode === 'jnani');
+  if (pCard) { pCard.classList.toggle('hidden-eye', !revealed); pCard.classList.toggle('revealed-eye', revealed); }
+  if (aCard) { aCard.classList.toggle('hidden-eye', !revealed); aCard.classList.toggle('revealed-eye', revealed); }
+  if (desc) {
+    desc.innerHTML = revealed
+      ? '✨ <b>జ్ఞానచక్షువు (గీత 15:10–11):</b> ఇప్పుడు వెనుక ఉన్న ఇద్దరూ స్పష్టంగా కనిపిస్తున్నారు! ప్రకృతి వెనుక <b>సాక్షి పరమాత్మ (తాత)</b>, జీవాత్మ వెనుక నిరంతరం పనిచేసే <b>కార్యకర్త ఆత్మ (తండ్రి)</b> ఉండి జగత్ నాటకాన్ని నడుపుతున్నారు!'
+      : '👁 <b>అజ్ఞాని చూపు (భ్రమ):</b> ముందు ఉన్న <b>ప్రకృతి</b>, <b>జీవాత్మ</b> మాత్రమే కనిపిస్తున్నారు; వెనుక ఉన్న పరమాత్మ, ఆత్మ కనిపించక జీవుడు “అన్నీ నేనే చేస్తున్నాను” అని భ్రమిస్తున్నాడు. (<b>✨ జ్ఞానచక్షువు</b> నొక్కి సత్యాన్ని చూడండి!)';
+  }
+}
+
+function selectScriptureTopic(idx) {
+  mudraState.scriptureIdx = idx;
+  renderTrimathaWitness();
+}
+
+function renderTrimathaWitness() {
+  const pills = document.getElementById('scriptureTopicPills');
+  const grid = document.getElementById('scriptureComparisonGrid');
+  if (!pills || !grid) return;
+
+  pills.innerHTML = TRIMATHA_TOPICS.map((t, i) =>
+    `<button class="scripture-pill ${i===mudraState.scriptureIdx?'active':''}" onclick="selectScriptureTopic(${i})">${t.title}</button>`
+  ).join('');
+
+  const cur = TRIMATHA_TOPICS[mudraState.scriptureIdx] || TRIMATHA_TOPICS[0];
+  grid.innerHTML = `
+    <div class="scripture-col" style="border-top-color:#f59e0b;">
+      <div style="font-weight:800; color:#fde047; font-size:12px;">🕉 ప్రథమ దైవగ్రంథం (భగవద్గీత)</div>
+      <div style="font-size:10px; color:#fdba74; font-weight:700;">${cur.gitaRef}</div>
+      <div style="font-size:11.5px; color:#f1f5f9; line-height:1.55; margin-top:3px;">${cur.gitaTxt}</div>
+    </div>
+    <div class="scripture-col" style="border-top-color:#38bdf8;">
+      <div style="font-weight:800; color:#7dd3fc; font-size:12px;">📖 ద్వితీయ దైవగ్రంథం (బైబిల్ / ఇంజీల్)</div>
+      <div style="font-size:10px; color:#bae6fd; font-weight:700;">${cur.bibleRef}</div>
+      <div style="font-size:11.5px; color:#f1f5f9; line-height:1.55; margin-top:3px;">${cur.bibleTxt}</div>
+    </div>
+    <div class="scripture-col" style="border-top-color:#4ade80;">
+      <div style="font-weight:800; color:#86efac; font-size:12px;">🌙 అంతిమ దైవగ్రంథం (దివ్య ఖుర్ఆన్)</div>
+      <div style="font-size:10px; color:#bbf7d0; font-weight:700;">${cur.quranRef}</div>
+      <div style="font-size:11.5px; color:#f1f5f9; line-height:1.55; margin-top:3px;">${cur.quranTxt}</div>
+    </div>
+  `;
+}
+
+function renderMudraTab() {
+  const m = mudraState.svgMode;
+  const bC = document.getElementById('btnMudraSvgChihnam');
+  const bM = document.getElementById('btnMudraSvgMudra');
+  if (bC) { bC.classList.toggle('amber', m === 'chihnam'); bC.classList.toggle('blue', m !== 'chihnam'); }
+  if (bM) { bM.classList.toggle('amber', m === 'mudra'); bM.classList.toggle('blue', m !== 'mudra'); }
+  renderMudraSvgAndDetails();
+  setNatakamVision(mudraState.natakamVision);
+  renderTrimathaWitness();
+  renderFlipCards();
+  renderMudraQuiz();
+}
+
+// ==================== MASTER KNOWLEDGE MODULES JS (FLIP CARDS + JNANA PARIKSHA QUIZ) ====================
+const SUBTLE_FLIP_CARDS = [
+  {
+    title: '① “వినాశాయ చ దుష్కృతామ్” (గీత 4:8) — కలెక్టర్ × 5వ తరగతి వ్యక్తి',
+    ref: 'దేవుని ముద్ర పుట 13–14',
+    wrong: 'దేవుడు భగవంతునిగా వస్తే చెడ్డవారిని (దుర్మార్గులను) కత్తితో చంపి సంహరిస్తాడు.',
+    truth: 'దేవుడు ఎప్పుడూ ఎవరినీ సంహరించడు! చెడ్డవాని <b>భావాన్ని మార్చి మంచివానిగా</b> తయారు చేస్తాడు. అప్పుడు పాత చెడ్డవాడు లేకుండా పోయి కొత్త మంచివాడు తయారవుతాడు — ఇదే “చెడ్డవారిని లేకుండా చేయడం”!'
+  },
+  {
+    title: '② రాజముద్ర × దేవుని చిహ్నం (ఖుర్ఆన్ 5:2, 22:32)',
+    ref: 'దేవుని చిహ్నము పుట 14–15, 22–24; దేవుని ముద్ర పుట 24, 113–114',
+    wrong: 'సఫా–మర్వా కొండలు, బలిసిన ఖుర్బానీ పశువులు, లేదా మతపు నామాలు–బొట్లు దేవుని చిహ్నాలు.',
+    truth: 'ప్రకృతి వస్తువులు ఎప్పటికీ దేవుని చిహ్నాలు కావు! రాజు అంతఃపురంలో ఉన్నా <b>రాజముద్ర</b>కు రాజుతో సమాన అధికారం ఉన్నట్లు, 4 జ్ఞానాల (సృష్టి, 3 ఆత్మలు, కర్మ, కాలం) ప్రతిరూపమైన <b>దేవుని ముద్ర</b>ను దేవదూతలు, గ్రహాలు, భూతాలు గౌరవిస్తాయి.'
+  },
+  {
+    title: '③ “నిబంధన రక్తము” (మత్తయి 26:28)',
+    ref: 'దేవుని చిహ్నము పుట 75–76',
+    wrong: 'యేసు సిలువపై కార్చిన శరీర రక్తం వలననే మనుషుల పాపాలన్నీ పోతాయి.',
+    truth: 'యేసు ఆ మాట చెప్పినప్పుడు ఇంకా సిలువ వేయబడలేదు; ఆయన వర్తమాన కాలంలో <i>“చిందించుచున్న నిబంధన రక్తము”</i> అన్నాడు. <b>నిబంధన రక్తము = బంధము లేని జ్ఞానం</b> — మూడేళ్ళుగా బోధించిన జ్ఞానం ద్వారానే పాపక్షమాపణ!'
+  },
+  {
+    title: '④ “ఖడ్గము” (మత్తయి 10:34) & “అగ్ని” (లూకా 12:49)',
+    ref: 'దేవుని చిహ్నము పుట 104–105',
+    wrong: 'యేసు భూమిమీద హింసను రేకెత్తించే కత్తిని, మంట పెట్టే బయటి నిప్పును వేయడానికి వచ్చాడు.',
+    truth: 'అది సాధారణ కత్తి కాదు — భవబంధాలను, పాపాలను ఖండించే <b>జ్ఞానఖడ్గం</b>! అది బయటి నిప్పు కాదు — సంచిత కర్మ కట్టెలను కాల్చి భస్మం చేసే <b>జ్ఞానాగ్ని</b> (గీత 4:37)!'
+  },
+  {
+    title: '⑤ “నిదర్శనము” & “పరమార్థము” (ఖుర్ఆన్ 29:44)',
+    ref: 'దేవుని ముద్ర పుట 53–54, 83–86; దేవుని చిహ్నము పుట 38–39, 46–48',
+    wrong: 'బయట తలపైన కనిపించే నీలి ఆకాశం, కాళ్ళ క్రింద ఉన్న మట్టి భూమి గురించే ఆ వాక్యం.',
+    truth: '<b>ని + దర్శనం</b> = బయటకు కనిపించనిది; <b>పర + అర్థం</b> = నీవు అనుకున్న అర్థం కంటే వేరు. వెన్నుపాములోని <b>7 నాడీకేంద్రాలే 7 ఆకాశములు</b>; వాటి నుండి శక్తి ప్రవహించే <b>శరీరమంతయూ భూమి</b>!'
+  },
+  {
+    title: '⑥ “సమాధి & ప్రళయ పునరుత్థానం” (ఖుర్ఆన్ 50:19–20)',
+    ref: 'దేవుని చిహ్నము పుట 109–110',
+    wrong: 'మట్టి గుంతల్లో పూడ్చిన శవాలు ప్రళయ దినాన మట్టిలో నుండి లేచి వస్తాయి.',
+    truth: 'అగ్నిలో కాలి బూడిదై వర్షంలో కరిగిపోయినవారు, అడవిలో జంతువులు తిన్నవారు ఏ గుంత నుండి లేస్తారు? <b>జనన–మరణ సిద్ధాంతం & పునర్జన్మ రహస్యం</b> తెలిసినప్పుడే “సమాధి” మరియు “పునరుత్థానం” యొక్క శాస్త్రబద్ధ సత్యం అర్థమవుతుంది!'
+  }
+];
+
+const JNANA_PARIKSHA_QS = [
+  {
+    q: '1. (2001/2002 ప్రసిద్ధ జ్ఞాన పరీక్ష ప్రశ్న) సృష్ట్యాదిలో ఒకే దేవుడు ఎన్ని భాగములుగా విభజింపబడ్డాడు?',
+    opts: ['2 భాగములు (ప్రకృతి, పురుషుడు)', '3 భాగములు (జీవాత్మ, ఆత్మ, పరమాత్మ)', '4 భాగములు (ప్రకృతి, పరమాత్మ, ఆత్మ, జీవాత్మ)', '7 భాగములు (7 ఆకాశములు)'],
+    ans: 2,
+    ref: 'దేవుని ముద్ర పుట 32–35, 103',
+    exp: '3 రుచుల నీటిని నిల్వ ఉంచడానికి ముందు <b>ఒక పాత్ర (కుండ)</b> అవసరమైనట్లే, సృష్ట్యాదిలో దేవుడు ముందు తన నుండి <b>① ప్రకృతిని</b> తయారు చేసి, తర్వాత <b>② పరమాత్మ, ③ ఆత్మ, ④ జీవాత్మ</b> గా విభజింపబడ్డాడు! అందుకే “3 ఆత్మలు” అన్న జవాబును ఆ పరీక్షలో అసంపూర్ణంగా లెక్కించి, సరియైన జవాబు <b>4 భాగములు</b> అని గురువుగారు తేల్చారు.'
+  },
+  {
+    q: '2. దేవుని సూక్ష్మ జ్ఞానము (నిదర్శన / ముతషాబిహాత్) ఎవరికి అర్థమవుతుంది?',
+    opts: ['పెద్ద డిగ్రీలు, ఐ.ఏ.ఎస్ వంటి చదువు ఉన్నవారికి మాత్రమే', 'కేవలం విశ్వాసం (భక్తి) ఉండి ప్రతిరోజూ చదివేవారికి', 'దేవుని జ్ఞానం తెలియాలనే శ్రద్ధ + బుద్ధి విచక్షణ గలవారికి', 'ఏ మతాన్ని ఎక్కువగా సమర్థించేవారికి'],
+    ans: 2,
+    ref: 'దేవుని ముద్ర పుట 12–15; దేవుని చిహ్నము పుట 113–114',
+    exp: '<b>విశ్వాసం</b> భక్తిని పెంచుతుంది; కానీ దైవజ్ఞానం అర్థం కావడానికి <b>శ్రద్ధ + బుద్ధి విచక్షణ</b> అవసరం (<i>“శ్రద్ధావాన్ లభతే జ్ఞానం”</i> — గీత 4:39; ఖుర్ఆన్ 3:7). అందుకే మేధావి కలెక్టర్ అపార్థం చేసుకున్న శ్లోకాన్ని శ్రద్ధ గల 5వ తరగతి వ్యక్తి సరిగా అర్థం చేసుకున్నాడు.'
+  },
+  {
+    q: '3. మూడు దైవగ్రంథాలలో సృష్టి పూర్వ దేవుని (తాత / పరమాత్మ) గురించి & సృష్టి తర్వాత దేవుని (తండ్రి / ఆత్మ) గురించి ఎంత శాతం జ్ఞానం ఉంది?',
+    opts: ['50% పరమాత్మ • 50% ఆత్మ', '10% పరమాత్మ (తాత) • 90% ఆత్మ (తండ్రి)', '90% పరమాత్మ • 10% ఆత్మ', '100% పరమాత్మ మాత్రమే'],
+    ans: 1,
+    ref: 'దేవుని ముద్ర పుట 29, 35, 42, 50',
+    exp: 'సృష్టి పూర్వ దేవుడు (తాత) సృష్టి తర్వాత ఏ కార్యమూ చేయక మౌన సాక్షిగా ఉండటం వల్ల గ్రంథాలలో ఆయన గురించి కేవలం <b>~10%</b> మాత్రమే (ఉదా: ఖుర్ఆన్ 112వ సూరా) చెప్పారు. మనిషి శరీరంలో అధిపతిగా & కార్యకర్తగా ఉన్న <b>తండ్రియైన ఆత్మ</b> గురించే <b>90%</b> చెప్పారు.'
+  },
+  {
+    q: '4. “జబూర్” (భారతదేశంలో “జపర”) అంటే వాస్తవంగా ఏమిటి?',
+    opts: ['నాలుగవ రాతపూర్వక దైవగ్రంథం', 'కలియుగంలో పుట్టిన కొత్త మత గ్రంథం', 'గ్రంథరూపం కాని దైవ హితబోధ (ఆకాశవాణి)', 'కేవలం పాత కాలపు కథల పుస్తకం'],
+    ans: 2,
+    ref: 'దేవుని చిహ్నము పుట 30–32',
+    exp: 'ఖుర్ఆన్ <b>21:105</b> లో “జిక్ర్” (హితబోధ) అని చెప్పినట్లు, సృష్ట్యాది నుండి 3 యుగాల పాటు గ్రంథరూపం కాకుండా మాటలు–పాటల రూపంలో ఉన్న దైవబోధనే భారతదేశంలో <b>జపర</b> (జ+పర), పశ్చిమ దేశాలలో <b>జబూర్</b> అన్నారు.'
+  },
+  {
+    q: '5. పరమాత్మ ధర్మస్థాపనకు భగవంతునిగా శరీరం ధరించి వస్తే, అప్పుడు ప్రతి మనిషి శరీరంలో సాక్షిగా పరమాత్మ ఉండడా?',
+    opts: ['ఉండడు; అప్పుడు శరీరంలో 2 ఆత్మలే ఉంటాయి', 'సముద్రం నుండి నీటి బిందువులా ఒక అంశతోనే వస్తాడు; పరమాత్మ తన స్థానంలోనే సాక్షిగా ఉంటాడు', 'ఆత్మ తన స్థానాన్ని పరమాత్మకు ఇస్తుంది', 'పరమాత్మ ఎప్పుడూ అవతరించడు'],
+    ans: 1,
+    ref: 'దేవుని ముద్ర పుట 61–63',
+    exp: 'సముద్రం నుండి ఒక నీటి బిందువు బయటకు వచ్చినా సముద్రం తన స్థానంలోనే ఉన్నట్లు, పరమాత్మ కోట్లాది అంశలలో <b>ఒకే ఒక అంశతో</b> భగవంతునిగా మారువేషంలో వచ్చి ధర్మం తెలుపుతాడు — అయినా పరమాత్మ శరీరంలో సాక్షిగా ఎల్లవేళలా ఉంటాడు!'
+  },
+  {
+    q: '6. “దేవుని ముద్ర” చిత్రంలో 2వ చక్రం (పరమాత్మ), 3వ చక్రం (ఆత్మ) రెండూ 12 సమాన భాగాలుగా (360°) ఎందుకు చూపారు?',
+    opts: ['అలంకరణ కోసం మాత్రమే', '12 నెలలు, 12 వారాల కోసం మాత్రమే', 'పరమాత్మ తనతో సమాన సర్వాధికారాన్ని ఆత్మకు ఇచ్చాడు (“నేనును నా తండ్రియు ఏకమై ఉన్నాము” — యోహాను 10:30)', 'జీవాత్మకు 12 గుణాలు ఉన్నాయి కాబట్టి'],
+    ans: 2,
+    ref: 'దేవుని ముద్ర పుట 109–110',
+    exp: '360° వృత్తాన్ని 30° చొప్పున 12 భాగాలు చేసి 2వ (పరమాత్మ), 3వ (ఆత్మ) చక్రాలను సమానంగా చూపడం వల్ల <b>తండ్రి–కుమారులకు ఒకే సమాన అధికారం</b> కలదని ప్రత్యక్షంగా తెలుస్తుంది (యోహాను 5:22-27, 10:30).'
+  },
+  {
+    q: '7. ఖుర్ఆన్ 29:44 లోని “నిదర్శనము” అనే పదానికి గురువుగారు చెప్పిన ఖచ్చితమైన అర్థం ఏమిటి?',
+    opts: ['కంటికి స్పష్టంగా కనిపించే భూమి, ఆకాశం', 'ని (లేదు/కాదు) + దర్శనం (కనిపించేది) = బయటకు కనిపించని సూక్ష్మ శరీర జ్ఞానం', 'రాత్రిపూట కనిపించే నక్షత్రాలు', 'కొండలు, సముద్రాలు'],
+    ans: 1,
+    ref: 'దేవుని ముద్ర పుట 53–54; దేవుని చిహ్నము పుట 38–39',
+    exp: '<b>దర్శనం</b> = కనిపించేది; <b>ని</b> = కాదు/లేదు. కంటికి కనిపించని (నిదర్శన) ఆ జ్ఞానాన్ని పరమార్థంతో చూస్తే <b>7 నాడీకేంద్రాలే 7 ఆకాశములు</b>, శరీరమంతయూ <b>భూమి</b> అని తేటతెల్లమవుతుంది!'
+  },
+  {
+    q: '8. జ్ఞానాగ్నిలో సంచిత కర్మంతా కాలిపోయిన తర్వాత, చివరి మరణంలో జీవాత్మ మోక్షాన్ని ఎలా పొందుతాడు?',
+    opts: ['నేరుగా ప్రకృతిలో కలిసిపోతాడు', 'మధ్యలోని ఆత్మను వదిలి నేరుగా పరమాత్మలోకి వెళ్తాడు', 'క్రింది 4వ చక్రంలోని జీవాత్మ ముందు మధ్య 3వ చక్రమైన ఆత్మలో ఐక్యమై, ఆ ఆత్మ ద్వారానే పరమాత్మలో కలుస్తాడు', 'తిరిగి స్వర్గలోకానికి వెళ్ళి అక్కడే ఉంటాడు'],
+    ans: 2,
+    ref: 'దేవుని ముద్ర పుట 68–69, 110',
+    exp: 'యోహాను <b>14:6</b> (<i>“నా ద్వారానే తప్ప ఎవడును తండ్రి వద్దకు రాలేడు”</i>) మరియు గీత <b>18:65</b> ప్రకారం ఆత్మ జీవాత్మకు–పరమాత్మకు మధ్యవర్తి. కర్మరహితమైన జీవాత్మ ముందు తన ఆత్మలో ఐక్యమై, ఆ ప్రత్యేకమైన ఆత్మ ద్వారా పరమాత్మలో కలుస్తాడు!'
+  }
+];
+
+const mudraExtraState = {
+  flipped: SUBTLE_FLIP_CARDS.map(() => false),
+  quizIdx: 0,
+  quizAnswers: JNANA_PARIKSHA_QS.map(() => null)
+};
+
+function toggleFlipCard(idx) {
+  mudraExtraState.flipped[idx] = !mudraExtraState.flipped[idx];
+  renderFlipCards();
+}
+
+function toggleAllFlipCards(openAll) {
+  mudraExtraState.flipped = SUBTLE_FLIP_CARDS.map(() => !!openAll);
+  renderFlipCards();
+}
+
+function renderFlipCards() {
+  const grid = document.getElementById('flipCardsGrid');
+  if (!grid) return;
+  grid.innerHTML = SUBTLE_FLIP_CARDS.map((fc, i) => {
+    const rev = mudraExtraState.flipped[i];
+    return `<div class="flip-card ${rev?'revealed':''}" onclick="toggleFlipCard(${i})">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+        <div style="font-weight:800; color:${rev?'#86efac':'#fde047'}; font-size:12px;">${fc.title}</div>
+        <span class="flip-tag ${rev?'truth':'wrong'}">${rev?'✔ సూక్ష్మ పరమార్థం':'❌ స్థూల అపార్థం'}</span>
+      </div>
+      <div style="font-size:11.5px; color:#f1f5f9; line-height:1.52;">
+        ${rev ? fc.truth : `<span style="color:#fecaca;">${fc.wrong}</span>`}
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; color:#94a3b8; border-top:1px dashed rgba(255,255,255,0.12); padding-top:4px;">
+        <span>📖 ${fc.ref}</span>
+        <span style="color:${rev?'#4ade80':'#fde047'}; font-weight:700;">${rev?'↺ అపార్థం చూడు':'👆 సత్యం చూడటానికి ట్యాప్ చేయండి'}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectMudraQuizQ(idx) {
+  mudraExtraState.quizIdx = idx;
+  renderMudraQuiz();
+}
+
+function answerMudraQuiz(optIdx) {
+  const qi = mudraExtraState.quizIdx;
+  if (mudraExtraState.quizAnswers[qi] !== null) return;
+  mudraExtraState.quizAnswers[qi] = optIdx;
+  const correct = (optIdx === JNANA_PARIKSHA_QS[qi].ans);
+  showToast(correct ? '✔ అద్భుతం! సరియైన గ్రంథ జవాబు!' : '📖 సరియైన గ్రంథ వివరణ క్రింద చూడండి.');
+  renderMudraQuiz();
+}
+
+function resetMudraQuiz() {
+  mudraExtraState.quizIdx = 0;
+  mudraExtraState.quizAnswers = JNANA_PARIKSHA_QS.map(() => null);
+  renderMudraQuiz();
+  showToast('↺ జ్ఞాన పరీక్ష మళ్ళీ ప్రారంభమైంది!');
+}
+
+function renderMudraQuiz() {
+  const nav = document.getElementById('mudraQuizNavPills');
+  const body = document.getElementById('mudraQuizBody');
+  const scoreEl = document.getElementById('mudraQuizScoreBadge');
+  if (!nav || !body) return;
+
+  const score = mudraExtraState.quizAnswers.reduce((acc, a, i) => acc + (a === JNANA_PARIKSHA_QS[i].ans ? 1 : 0), 0);
+  if (scoreEl) scoreEl.textContent = `స్కోర్: ${score} / ${JNANA_PARIKSHA_QS.length}`;
+
+  nav.innerHTML = JNANA_PARIKSHA_QS.map((_, i) => {
+    const a = mudraExtraState.quizAnswers[i];
+    const st = a === null ? '' : (a === JNANA_PARIKSHA_QS[i].ans ? ' ✓' : ' ✕');
+    return `<button class="scripture-pill ${i===mudraExtraState.quizIdx?'active':''}" onclick="selectMudraQuizQ(${i})">ప్రశ్న ${i+1}${st}</button>`;
+  }).join('');
+
+  const qi = mudraExtraState.quizIdx;
+  const item = JNANA_PARIKSHA_QS[qi];
+  const chosen = mudraExtraState.quizAnswers[qi];
+  const answered = (chosen !== null);
+
+  body.innerHTML = `
+    <div class="quiz-card">
+      <div style="font-size:13px; font-weight:800; color:#fde047; margin-bottom:8px; line-height:1.45;">${item.q}</div>
+      <div>
+        ${item.opts.map((opt, oi) => {
+          let cls = '';
+          if (answered) {
+            if (oi === item.ans) cls = 'opt-correct';
+            else if (oi === chosen) cls = 'opt-wrong';
+          }
+          const prefix = ['A','B','C','D'][oi];
+          return `<button class="quiz-opt-btn ${cls}" ${answered?'disabled':''} onclick="answerMudraQuiz(${oi})">${prefix}. ${opt}</button>`;
+        }).join('')}
+      </div>
+      ${answered ? `
+        <div class="step-box ${chosen===item.ans?'punya':'mixed'}" style="margin-top:8px; margin-bottom:6px;">
+          <span class="step-num">${chosen===item.ans?'✔ సరియైన జవాబు!':'📖 గ్రంథ వివరణ:'} (${item.ref})</span>
+          ${item.exp}
+        </div>
+      ` : '<div style="font-size:10.5px; color:#94a3b8; margin-top:4px;">👆 పై నాలుగింటిలో ఒక జవాబును ఎంచుకోండి — వెంటనే గ్రంథ ఆధారిత వివరణ కనిపిస్తుంది.</div>'}
+      <div style="display:flex; justify-content:space-between; margin-top:8px;">
+        <button class="ctrl-btn" style="padding:5px 12px;" onclick="selectMudraQuizQ(${(qi + JNANA_PARIKSHA_QS.length - 1) % JNANA_PARIKSHA_QS.length})">◀ మునుపటి ప్రశ్న</button>
+        <button class="ctrl-btn accent-gold" style="padding:5px 12px;" onclick="selectMudraQuizQ(${(qi + 1) % JNANA_PARIKSHA_QS.length})">తర్వాతి ప్రశ్న ▶</button>
+      </div>
+    </div>
+  `;
+}
+
+function speakRevelationsTimeline() {
+  speakTelugu('నాలుగు దైవబోధల కాలక్రమం. ఖుర్ఆన్ నలభై రెండు యాభై ఒకటి ప్రకారం దేవుడు ప్రత్యక్షంగా మాట్లాడడు, మూడు విధాలుగా జ్ఞానాన్ని తెలుపుతాడు. మొదటిది సృష్ట్యాదిలో ఆకాశవాణి ద్వారా వచ్చిన జపర లేదా జబూర్ హితబోధ. రెండవది ఐదు వేల ఏళ్ళ క్రితం వచ్చిన భగవద్గీత లేదా తౌరాత్. మూడవది రెండు వేల ఏళ్ళ క్రితం వచ్చిన బైబిల్ లేదా ఇంజీల్. నాల్గవది పద్నాలుగు వందల ఏళ్ళ క్రితం జిబ్రయేల్ ద్వారా వచ్చిన దివ్య ఖుర్ఆన్.');
+}
+
+function speakGodAtmaBhagavan() {
+  speakTelugu('దేవుడు, ఆత్మ, భగవంతుడు మధ్య తేడా. దైవగ్రంథాలలో పది శాతం మాత్రమే సృష్టి పూర్వ దేవుడు, తాత అయిన పరమాత్మ గురించి ఉంది. తొంభై శాతం సృష్టి తర్వాత దేవుడు, తండ్రి, కార్యకర్త అయిన ఆత్మ గురించి ఉంది. ధర్మానికి గ్లాని కలిగినప్పుడు పరమాత్మ సముద్రం నుండి నీటి బిందువులా ఒక అంశతో మారువేషంలో భగవంతునిగా వచ్చి ధర్మాన్ని బోధిస్తాడు.');
+}
+
+function speakCurrentQuizExplanation() {
+  const item = JNANA_PARIKSHA_QS[mudraExtraState.quizIdx] || JNANA_PARIKSHA_QS[0];
+  const clean = s => s.replace(/<[^>]+>/g, '');
+  speakTelugu(`${clean(item.q)}. సరియైన జవాబు: ${item.opts[item.ans]}. వివరణ: ${clean(item.exp)}`);
+}
+
+
+function speakMudraOverview() {
+  const txt = mudraState.svgMode === 'mudra'
+    ? 'దేవుని ముద్ర. సృష్ట్యాదిలో ఒక్కడే దేవుడు నాలుగు భాగాలుగా విభజింపబడ్డాడు. పైన ప్రకృతి మరియు మాయ, దాని క్రింద సాక్షి అయిన పరమాత్మ, దాని క్రింద తోలేవాడు మరియు కార్యకర్త అయిన ఆత్మ, చివరిగా తోలబడేవాడు అయిన జీవాత్మ. మధ్యలో ఉన్న బ్రహ్మనాడి ఏడు నాడీకేంద్రాలుగా, ఏడు ఆకాశాలుగా శరీరమను భూమిని నడుపుతోంది.'
+    : 'దేవుని చిహ్నము. మనిషి తలలోని ఏడవ ఆకాశంలో నాలుగు చక్రాల నిర్మాణం ఉంది. పైన బ్రహ్మచక్రం, దాని క్రింద కాలచక్రం, దాని క్రింద కర్మచక్రం, చివరిగా గుణచక్రం. బ్రహ్మనాడిలోని ఏడు నాడీకేంద్రాలే ఏడు ఆకాశాలు.';
+  speakTelugu(txt);
+}
+
+function speakNatakamExplain() {
+  const txt = 'జగత్ నాటకం. విశ్వం అను మైదానంలో నాలుగు ఆటగాళ్ళు ఉన్నారు. ఒకవైపు ప్రకృతి మరియు దాని వెనుక సాక్షి అయిన పరమాత్మ. మరొకవైపు జీవాత్మ మరియు దాని వెనుక తోలేవాడు అయిన ఆత్మ. అజ్ఞాని చూపులో ప్రకృతి, జీవాత్మ మాత్రమే కనిపిస్తారు. జ్ఞానచక్షువుతో చూస్తే వెనుక ఉన్న పరమాత్మ మరియు ఆత్మ స్పష్టంగా తెలుస్తారు.';
+  speakTelugu(txt);
+}
+
+function speakSelectedScriptureTopic() {
+  const cur = TRIMATHA_TOPICS[mudraState.scriptureIdx] || TRIMATHA_TOPICS[0];
+  const clean = s => s.replace(/<[^>]+>/g, '');
+  speakTelugu(`${cur.title}. భగవద్గీతలో: ${clean(cur.gitaTxt)}. బైబిల్ లో: ${clean(cur.bibleTxt)}. ఖుర్ఆన్ లో: ${clean(cur.quranTxt)}.`);
+}
+
 // ==================== 15. INITIALIZATION ====================
 if (window.innerWidth <= 900) {
   document.getElementById('leftPanel').classList.add('hidden-panel');
@@ -4706,6 +6057,7 @@ initCityDropdown();
 initMatchControls();
 initPlannerControls();
 initKarmaLabControls();
+applyUrlProfileParams();
 renderSavedProfiles();
 setLiveTransitNow(false);
 recomputeNatal();
@@ -4720,6 +6072,7 @@ if (typeof ResizeObserver !== 'undefined') {
   const tbEl = document.querySelector('.topbar');
   if (tbEl) new ResizeObserver(syncTopbarHeight).observe(tbEl);
 }
+update3DSymbolLabelsText();
 startLiveTicker();
 // Load external libs ONLY AFTER all handlers & window.onThreeReady are defined!
 loadOptionalAstronomyEngine();
