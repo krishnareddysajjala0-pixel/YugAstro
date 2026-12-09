@@ -379,14 +379,6 @@
 355. [23-Aug-2026 06:56:16] Name: Reddy, Mobile: +91 9999999999, DOB: 2026-08-23, TOB: 12:25, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 356. [24-Aug-2026 10:20:29] Name: CHARAN TEJ, Mobile: +91 9999999999, DOB: 2010-10-22, TOB: 13:10, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 357. [28-Aug-2026 04:38:02] Name: Krishna, Mobile: +91 9700866666, DOB: 2026-08-28, TOB: 10:07, Place: Tadpatri, Anantapuram, Andhra Pradesh, India
-358. [28-Aug-2026 07:19:00] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: YSR Kadapa, Andhra Pradesh, India
-359. [28-Aug-2026 07:26:38] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Kadapa, Andhra Pradesh
-360. [28-Aug-2026 07:31:56] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Kadapa, Andhra Pradesh
-361. [28-Aug-2026 07:42:20] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Kadapa, Andhra Pradesh
-362. [30-Aug-2026 13:16:55] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Kadapa, Andhra Pradesh
-363. [30-Aug-2026 13:21:12] Name: PULICHERLA UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Kadapa, Andhra Pradesh
-364. [30-Aug-2026 13:28:12] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Kadapa, Andhra Pradesh
-365. [30-Aug-2026 13:53:15] Name: mokshaa, Mobile: +91 8897165741, DOB: 2020-06-25, TOB: 19:20, Place: Anantapur, Anantapuram, Andhra Pradesh, 515001, India
 366. [31-Aug-2026 02:10:30] Name: Krishna Reddy sajjala, Mobile: +91 9999999999, DOB: 2026-08-31, TOB: 07:40, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 367. [31-Aug-2026 02:31:49] Name: Krishna Reddy sajjala, Mobile: +91 9999999999, DOB: 2026-08-31, TOB: 08:01, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 368. [31-Aug-2026 07:43:00] Name: Krishna Reddy sajjala, Mobile: +91 9999999999, DOB: 2026-08-31, TOB: 07:42, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
@@ -422,20 +414,11 @@
 398. [31-Aug-2026 03:02:58] Name: j (Compare 1), Mobile: N/A, DOB: 2026-08-31, TOB: 08:32, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 399. [31-Aug-2026 03:02:59] Name: j (Compare 2), Mobile: N/A, DOB: 2024-08-31, TOB: 08:32, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 400. [31-Aug-2026 03:03:40] Name: Krishna Reddy sajjala, Mobile: +91 9999999999, DOB: 2026-08-31, TOB: 08:33, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
-401. [31-Aug-2026 03:12:27] Name: Upendra , Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Anantapur, Andhra Pradesh
 402. [31-Aug-2026 03:16:42] Name: kkkkkkk, Mobile: +91 9966666666, DOB: 2026-08-31, TOB: 08:46, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
-403. [31-Aug-2026 03:27:20] Name: Upendra , Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Anantapur, Andhra Pradesh
 404. [31-Aug-2026 03:44:00] Name: Krishna Reddy sajjala, Mobile: +91 9999999999, DOB: 2026-08-31, TOB: 09:13, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
-405. [01-Sep-2026 07:01:21] Name: PULICHERLA UPENDRAKUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Kadapa, Andhra Pradesh
-406. [01-Sep-2026 13:23:53] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: కడప, YSR Kadapa, Andhra Pradesh, 516001, India
-407. [01-Sep-2026 13:33:22] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: కడప, YSR Kadapa, Andhra Pradesh, 516001, India
-408. [01-Sep-2026 13:51:41] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 18:05, Place: కడప, YSR Kadapa, Andhra Pradesh, 516001, India
-409. [01-Sep-2026 13:59:04] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: కడప, YSR Kadapa, Andhra Pradesh, 516001, India
 410. [02-Sep-2026 07:47:13] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 2026-09-03, TOB: 09:49, Place: Kandukur, Andhra Pradesh, India
 411. [02-Sep-2026 07:47:51] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 2026-09-03, TOB: 09:49, Place: Kandukur, Andhra Pradesh, India
-412. [02-Sep-2026 02:58:18] Name: upenra, Mobile: +91 8897165741, DOB: 2026-09-02, TOB: 08:28, Place: కోటనందూరు, కాకినాడ, Andhra Pradesh, 533407, India
 413. [02-Sep-2026 02:58:40] Name: Krishna Reddy sajjala, Mobile: +91 9999999999, DOB: 2026-09-02, TOB: 08:27, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
-414. [02-Sep-2026 03:01:24] Name: upenra, Mobile: +91 8897165741, DOB: 2026-09-02, TOB: 08:28, Place: కోటనందూరు, కాకినాడ, Andhra Pradesh, 533407, India
 415. [02-Sep-2026 03:08:52] Name: Krishna Reddy sajjala, Mobile: +91 9999999999, DOB: 2026-09-02, TOB: 08:27, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 416. [02-Sep-2026 08:44:05] Name: Krishna Test, Mobile: N/A, DOB: 1992-05-10, TOB: 08:30, Place: Hyderabad, Telangana, India
 417. [02-Sep-2026 03:17:16] Name: Krishna Reddy sajjala, Mobile: +91 9999999999, DOB: 2026-09-02, TOB: 08:38, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
@@ -446,16 +429,11 @@
 422. [02-Sep-2026 03:38:59] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 1988-10-25, TOB: 01:09, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 423. [02-Sep-2026 03:48:31] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 1988-10-25, TOB: 01:09, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 424. [02-Sep-2026 05:04:29] Name: Jh, Mobile: N/A, DOB: 2026-09-02, TOB: 10:33, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
-425. [02-Sep-2026 06:14:26] Name: PUSHPA, Mobile: +91 8897165741, DOB: 1998-07-01, TOB: 20:04, Place: Tadipatri, తాడిపత్రి, అనంతపురం, Andhra Pradesh, 515400, India
-426. [03-Sep-2026 08:35:14] Name: PULICHERLA JASWITHA, Mobile: +91 8897165741, DOB: 2011-10-06, TOB: 16:45, Place: Anantapur, అనంతపురం, Andhra Pradesh, 515001, India
-427. [03-Sep-2026 08:47:26] Name: RUPA RAJU, Mobile: +91 8897165741, DOB: 1996-06-04, TOB: 14:30, Place: Tadipatri, తాడిపత్రి, అనంతపురం, Andhra Pradesh, 515400, India
-428. [03-Sep-2026 08:53:15] Name: RUPA RAJU, Mobile: +91 8897165741, DOB: 1996-06-04, TOB: 14:30, Place: Tadipatri, తాడిపత్రి, అనంతపురం, Andhra Pradesh, 515400, India
 429. [06-Sep-2026 08:48:53] Name: Krishna Reddy sajjala, Mobile: +91 9700836368, DOB: 2026-09-06, TOB: 08:48, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 430. [06-Sep-2026 08:50:15] Name: jj (Compare 1), Mobile: N/A, DOB: 2026-09-06, TOB: 08:50, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 431. [06-Sep-2026 08:50:15] Name: jjj (Compare 2), Mobile: N/A, DOB: 2026-09-06, TOB: 08:50, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 432. [09-Sep-2026 15:05:28] Name: ik (Compare 1), Mobile: N/A, DOB: 2026-09-09, TOB: 20:35, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
 433. [09-Sep-2026 15:05:30] Name: ik (Compare 2), Mobile: N/A, DOB: 2026-09-09, TOB: 20:35, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
-434. [10-Sep-2026 03:53:10] Name: uk, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Kadapa, YSR Kadapa, Andhra Pradesh, 516001, India
 435. [10-Sep-2026 04:42:25] Name: venu (Compare 1), Mobile: N/A, DOB: 1994-01-24, TOB: 12:00, Place: Tadpatri, Anantapuram, Andhra Pradesh, India
 436. [10-Sep-2026 04:42:26] Name: venu marriage (Compare 2), Mobile: N/A, DOB: 2024-12-14, TOB: 10:07, Place: Tadpatri, Anantapuram, Andhra Pradesh, India
 437. [12-Sep-2026 13:09:00] Name: gopal reddy, Mobile: N/A, DOB: 1972-08-02, TOB: 06:30, Place: Vennuru, Kondapi, Prakasam, Andhra Pradesh, 523279, India
@@ -467,17 +445,13 @@
 443. [15-Sep-2026 04:07:03] Name: Krishna Reddy sajjala, Mobile: +91 9700836368, DOB: 2026-09-15, TOB: 09:36, Place: Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, India
 444. [15-Sep-2026 04:07:24] Name: Krishna Reddy sajjala, Mobile: +91 9700836368, DOB: 2026-09-15, TOB: 09:36, Place: Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, India
 445. [15-Sep-2026 04:07:57] Name: Krishna Reddy sajjala, Mobile: +91 9700836368, DOB: 2026-09-15, TOB: 09:37, Place: Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, India
-446. [16-Sep-2026 14:01:49] Name: collector award, Mobile: +91 8897165741, DOB: 2026-05-18, TOB: 14:20, Place: Anantapur, అనంతపురం, Andhra Pradesh, 515001, India
 447. [20-Sep-2026 13:56:53] Name: rajeswaeri, Mobile: N/A, DOB: 1989-02-05, TOB: 22:30, Place: Tadipatri, Tadpatri, Anantapuram, Andhra Pradesh, 515400, India
-448. [25-Sep-2026 02:49:19] Name: UPENDRAKUMAR (Compare 1), Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, ప్రొద్దుటూరు, YSR Kadapa, Andhra Pradesh, 516360, India
 449. [25-Sep-2026 02:49:20] Name: marriage (Compare 2), Mobile: N/A, DOB: 2010-12-17, TOB: 09:05, Place: Tadipatri, తాడిపత్రి, అనంతపురం, Andhra Pradesh, 515400, India
-450. [25-Sep-2026 03:04:00] Name: UPENDRAKUMAR (Compare 1), Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, ప్రొద్దుటూరు, YSR Kadapa, Andhra Pradesh, 516360, India
 451. [25-Sep-2026 03:04:01] Name: marriage (Compare 2), Mobile: N/A, DOB: 2010-12-17, TOB: 09:05, Place: Tadipatri, తాడిపత్రి, అనంతపురం, Andhra Pradesh, 515400, India
 452. [25-Sep-2026 03:11:34] Name: venu (Compare 1), Mobile: N/A, DOB: 1994-01-24, TOB: 12:00, Place: Tadipatri, తాడిపత్రి, అనంతపురం, Andhra Pradesh, 515400, India
 453. [25-Sep-2026 03:11:34] Name: marriage (Compare 2), Mobile: N/A, DOB: 2024-12-14, TOB: 08:10, Place: Tadipatri, తాడిపత్రి, అనంతపురం, Andhra Pradesh, 515400, India
 454. [25-Sep-2026 03:13:42] Name: venu (Compare 1), Mobile: N/A, DOB: 1994-01-24, TOB: 12:00, Place: Tadipatri, తాడిపత్రి, అనంతపురం, Andhra Pradesh, 515400, India
 455. [25-Sep-2026 03:13:43] Name: marriage (Compare 2), Mobile: N/A, DOB: 2024-12-14, TOB: 08:10, Place: Tadipatri, తాడిపత్రి, అనంతపురం, Andhra Pradesh, 515400, India
-456. [26-Sep-2026 03:03:47] Name: PULICHERLA UPENDRA KUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, ప్రొద్దుటూరు, YSR Kadapa, Andhra Pradesh, 516360, India
 457. [26-Sep-2026 03:45:05] Name: Ok, Mobile: N/A, DOB: 2026-09-26, TOB: 09:14, Place: Tadpatri, Anantapuram, Andhra Pradesh, India
 458. [26-Sep-2026 04:28:30] Name: Hhh, Mobile: N/A, DOB: 1906-09-26, TOB: 09:57, Place: Tadpatri, Anantapuram, Andhra Pradesh, India
 459. [27-Sep-2026 09:37:53] Name: Krishna Reddy sajjala, Mobile: +91 9700836368, DOB: 2026-09-27, TOB: 15:07, Place: Kandukur, Prakasam, Andhra Pradesh, 523105, India
@@ -559,13 +533,9 @@
 535. [30-Sep-2026 04:10:10] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 2026-09-30, TOB: 09:40, Place: Kandukur, Andhra Pradesh, India
 536. [30-Sep-2026 04:18:50] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 1988-10-25, TOB: 01:35, Place: Kandukur, Andhra Pradesh, India
 537. [30-Sep-2026 04:18:52] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 1988-10-25, TOB: 01:35, Place: Kandukur, Andhra Pradesh, India
-538. [30-Sep-2026 05:13:57] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
-539. [30-Sep-2026 05:13:59] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 540. [30-Sep-2026 05:14:02] Name: జాతకుడు, Mobile: N/A, DOB: 2026-09-30, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 541. [30-Sep-2026 05:14:05] Name: జాతకుడు, Mobile: N/A, DOB: 2026-09-30, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 542. [30-Sep-2026 05:14:06] Name: జాతకుడు, Mobile: N/A, DOB: 2026-09-30, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
-543. [30-Sep-2026 05:15:55] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
-544. [30-Sep-2026 05:21:52] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 545. [30-Sep-2026 05:39:28] Name: GANGARAJU, Mobile: N/A, DOB: 1989-06-21, TOB: 05:00, Place: Hoskote, Punjab, India
 546. [30-Sep-2026 05:39:30] Name: GANGARAJU, Mobile: N/A, DOB: 1989-06-21, TOB: 05:00, Place: Hoskote, Punjab, India
 547. [30-Sep-2026 05:41:23] Name: GANGARAJU ACCIDENT, Mobile: N/A, DOB: 2025-07-23, TOB: 12:20, Place: Krishnarājpur, Punjab, India
@@ -576,17 +546,10 @@
 552. [30-Sep-2026 05:58:31] Name: GANGARAJU ACCIDENT, Mobile: N/A, DOB: 2025-07-23, TOB: 12:20, Place: Krishnarājpur, Punjab, India
 553. [30-Sep-2026 05:58:55] Name: GANGARAJU ACCIDENT, Mobile: N/A, DOB: 2025-07-23, TOB: 12:20, Place: Krishnarājpur, Punjab, India
 554. [30-Sep-2026 06:24:31] Name: GANGARAJU ACCIDENT, Mobile: N/A, DOB: 2025-07-23, TOB: 12:20, Place: Krishnarājpur, Punjab, India
-555. [30-Sep-2026 13:39:24] Name: PULICHERLA UPENDRAKUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
-556. [30-Sep-2026 13:49:04] Name: PULICHERLA UPENDRAKUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
 557. [30-Sep-2026 13:52:47] Name: జాతకుడు, Mobile: N/A, DOB: 2026-09-30, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 558. [30-Sep-2026 13:52:50] Name: జాతకుడు, Mobile: N/A, DOB: 2026-09-30, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 559. [30-Sep-2026 14:00:11] Name: జాతకుడు, Mobile: N/A, DOB: 2026-09-30, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 560. [30-Sep-2026 14:00:15] Name: జాతకుడు, Mobile: N/A, DOB: 2026-09-30, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
-561. [30-Sep-2026 14:00:51] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
-562. [30-Sep-2026 14:02:31] Name: PULICHERLA UPENDRAKUMAR, Mobile: +91 8897165741, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
-563. [30-Sep-2026 14:05:15] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
-564. [01-Oct-2026 14:20:00] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
-565. [01-Oct-2026 14:20:09] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 566. [01-Oct-2026 14:20:24] Name: జాతకుడు, Mobile: N/A, DOB: 2026-10-01, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 567. [01-Oct-2026 14:20:26] Name: జాతకుడు, Mobile: N/A, DOB: 2026-10-01, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 568. [01-Oct-2026 14:20:28] Name: జాతకుడు, Mobile: N/A, DOB: 2026-10-01, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
@@ -595,21 +558,13 @@
 571. [01-Oct-2026 15:36:04] Name: Lakshmi, Mobile: N/A, DOB: 1996-09-08, TOB: 13:30, Place: Kandukur, Andhra Pradesh, India
 572. [02-Oct-2026 03:16:12] Name: jaswitha, Mobile: N/A, DOB: 2011-10-06, TOB: 16:45, Place: Anantapur, Andhra Pradesh, India
 573. [02-Oct-2026 03:16:15] Name: jaswitha, Mobile: N/A, DOB: 2011-10-06, TOB: 16:45, Place: Anantapur, Andhra Pradesh, India
-574. [02-Oct-2026 04:46:56] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
-575. [02-Oct-2026 13:12:38] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
-576. [02-Oct-2026 13:21:55] Name: PULICHERLA MOKSHAA, Mobile: N/A, DOB: 2020-06-25, TOB: 19:20, Place: Anantapur, Andhra Pradesh, India
-577. [02-Oct-2026 13:21:58] Name: PULICHERLA MOKSHAA, Mobile: N/A, DOB: 2020-06-25, TOB: 19:20, Place: Anantapur, Andhra Pradesh, India
-578. [02-Oct-2026 13:23:28] Name: PULICHERLA MOKSHAA, Mobile: N/A, DOB: 2020-06-25, TOB: 19:20, Place: Anantapur, Andhra Pradesh, India
 579. [02-Oct-2026 13:30:27] Name: dec 25, Mobile: N/A, DOB: 2026-12-25, TOB: 11:00, Place: Tadipatri, Tadpatri, Anantapuram, Andhra Pradesh, 515400, India
 580. [02-Oct-2026 13:36:57] Name: jan 26, Mobile: N/A, DOB: 2027-01-26, TOB: 11:00, Place: Delhi, Uttarakhand, India
 581. [02-Oct-2026 13:37:51] Name: jan 26, Mobile: N/A, DOB: 2027-01-26, TOB: 11:00, Place: Delhi, Uttarakhand, India
-582. [02-Oct-2026 13:38:02] Name: PULICHERLA MOKSHAA, Mobile: N/A, DOB: 2020-06-25, TOB: 19:20, Place: Anantapur, Andhra Pradesh, India
-583. [03-Oct-2026 04:20:41] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 584. [03-Oct-2026 04:20:47] Name: జాతకుడు, Mobile: N/A, DOB: 2026-10-03, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 585. [03-Oct-2026 04:55:13] Name: జాతకుడు, Mobile: N/A, DOB: 2026-10-03, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 586. [03-Oct-2026 04:57:56] Name: జాతకుడు, Mobile: N/A, DOB: 2026-10-03, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 587. [04-Oct-2026 03:40:57] Name: Lakshmi, Mobile: N/A, DOB: 1996-09-08, TOB: 13:30, Place: Kandukur, Andhra Pradesh, India
-588. [04-Oct-2026 17:12:23] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
 589. [06-Oct-2026 03:22:04] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 1988-10-25, TOB: 01:35, Place: Kandukur, Andhra Pradesh, India
 590. [06-Oct-2026 03:31:24] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 1988-10-25, TOB: 01:35, Place: Kandukur, Andhra Pradesh, India
 591. [06-Oct-2026 03:31:43] Name: Krishna Reddy sajjala, Mobile: N/A, DOB: 1988-10-25, TOB: 01:35, Place: Kandukur, Andhra Pradesh, India
@@ -679,12 +634,8 @@
 655. [09-Oct-2026 16:09:45] Name: జాతకుడు, Mobile: N/A, DOB: 2026-10-09, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 656. [10-Oct-2026 05:23:30] Name: ok, Mobile: N/A, DOB: 2026-10-10, TOB: 10:53, Place: Kandukur, Andhra Pradesh, India
 657. [10-Oct-2026 05:24:03] Name: ok, Mobile: N/A, DOB: 2026-10-10, TOB: 10:53, Place: Kandukur, Andhra Pradesh, India
-658. [11-Oct-2026 00:48:13] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
-659. [11-Oct-2026 00:49:30] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
-660. [11-Oct-2026 00:52:41] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
 661. [11-Oct-2026 03:49:08] Name: Siva, Mobile: N/A, DOB: 2022-04-05, TOB: 11:21, Place: Tadipatri, Tadpatri, Anantapuram, Andhra Pradesh, 515400, India
 662. [11-Oct-2026 03:49:11] Name: Siva, Mobile: N/A, DOB: 2022-04-05, TOB: 11:21, Place: Tadipatri, Tadpatri, Anantapuram, Andhra Pradesh, 515400, India
-663. [12-Oct-2026 04:50:25] Name: Upendra Kumar, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 664. [12-Oct-2026 06:42:21] Name: ok, Mobile: N/A, DOB: 2026-10-12, TOB: 12:11, Place: Kandukur, Andhra Pradesh, India
 665. [12-Oct-2026 06:53:47] Name: fff, Mobile: N/A, DOB: 2026-10-12, TOB: 12:23, Place: Kandukur, Andhra Pradesh, India
 666. [12-Oct-2026 08:05:56] Name: eeee, Mobile: N/A, DOB: 2026-10-12, TOB: 13:35, Place: Hyderabad, TG, IN
@@ -707,7 +658,6 @@
 683. [12-Oct-2026 10:34:00] Name: HHHH, Mobile: N/A, DOB: 2026-10-12, TOB: 16:03, Place: Kandukur, Andhra Pradesh, India
 684. [12-Oct-2026 10:34:27] Name: F (Compare 1), Mobile: N/A, DOB: 2026-10-12, TOB: 16:04, Place: Kandukur, Andhra Pradesh, India
 685. [12-Oct-2026 10:34:28] Name: SW (Compare 2), Mobile: N/A, DOB: 2026-10-12, TOB: 16:04, Place: Kandukur, Andhra Pradesh, India
-686. [13-Oct-2026 03:26:28] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
 687. [13-Oct-2026 14:40:16] Name: iii, Mobile: N/A, DOB: 2026-10-13, TOB: 20:09, Place: Kandukur, Andhra Pradesh, India
 688. [14-Oct-2026 05:14:03] Name: ujjjj, Mobile: N/A, DOB: 2026-10-14, TOB: 10:43, Place: Kandukur, Andhra Pradesh, India
 689. [14-Oct-2026 08:07:41] Name: jjjjj, Mobile: N/A, DOB: 2026-10-14, TOB: 13:37, Place: Kandukur, Andhra Pradesh, India
@@ -728,11 +678,9 @@
 704. [14-Oct-2026 12:21:41] Name: ok, Mobile: N/A, DOB: 2026-10-14, TOB: 17:51, Place: Secunderabad, Telangana, India
 705. [14-Oct-2026 12:44:13] Name: ok, Mobile: N/A, DOB: 2026-10-14, TOB: 18:14, Place: Secunderabad, Telangana, India
 706. [14-Oct-2026 12:54:05] Name: ok, Mobile: N/A, DOB: 2026-10-14, TOB: 18:14, Place: Secunderabad, Telangana, India
-707. [14-Oct-2026 14:30:21] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
 708. [14-Oct-2026 14:33:10] Name: Ok, Mobile: N/A, DOB: 2026-10-14, TOB: 20:03, Place: Kandukur, Andhra Pradesh, India
 709. [14-Oct-2026 14:42:22] Name: Ok (Compare 1), Mobile: N/A, DOB: 2026-10-14, TOB: 20:11, Place: Kandukur, Andhra Pradesh, India
 710. [14-Oct-2026 14:42:23] Name: Ok (Compare 2), Mobile: N/A, DOB: 2026-10-14, TOB: 20:11, Place: Kandukur, Andhra Pradesh, India
-711. [14-Oct-2026 14:44:36] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, YSR Kadapa, Andhra Pradesh, India
 712. [14-Oct-2026 14:54:16] Name: p (Compare 1), Mobile: N/A, DOB: 2026-10-14, TOB: 20:23, Place: Secunderabad, Telangana, India
 713. [14-Oct-2026 14:54:18] Name: kk (Compare 2), Mobile: N/A, DOB: 2026-10-14, TOB: 20:23, Place: Secunderabad, Telangana, India
 714. [14-Oct-2026 14:58:12] Name: ok (Compare 1), Mobile: N/A, DOB: 2026-10-14, TOB: 20:28, Place: Secunderabad, Telangana, India
@@ -747,11 +695,8 @@
 723. [14-Oct-2026 16:11:26] Name: SUPRAJA, Mobile: N/A, DOB: 1995-05-31, TOB: 08:45, Place: Anantapur, Andhra Pradesh, India
 724. [14-Oct-2026 16:14:04] Name: SUPRAJA, Mobile: N/A, DOB: 1995-05-31, TOB: 08:45, Place: Anantapur, Andhra Pradesh, India
 725. [14-Oct-2026 16:15:53] Name: SUPRAJA, Mobile: N/A, DOB: 1995-05-31, TOB: 08:45, Place: Anantapur, Andhra Pradesh, India
-726. [14-Oct-2026 16:20:17] Name: UPENDRAKUMAR (Compare 1), Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 727. [14-Oct-2026 16:20:20] Name: SUNITHA (Compare 2), Mobile: N/A, DOB: 1993-10-26, TOB: 20:30, Place: Anantapur, Andhra Pradesh, India
 728. [14-Oct-2026 16:23:06] Name: SUNITHA, Mobile: N/A, DOB: 1993-10-26, TOB: 20:30, Place: Anantapur, Andhra Pradesh, India
-729. [14-Oct-2026 16:23:10] Name: UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
-730. [14-Oct-2026 16:23:15] Name: UPENDRAKUMAR (Compare 1), Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 731. [14-Oct-2026 16:23:17] Name: SUNITHA (Compare 2), Mobile: N/A, DOB: 1993-10-26, TOB: 20:30, Place: Anantapur, Andhra Pradesh, India
 732. [14-Oct-2026 16:37:34] Name: ffff, Mobile: N/A, DOB: 2026-10-14, TOB: 21:28, Place: Secunderabad, Telangana, India
 733. [14-Oct-2026 22:46:59] Name: yh, Mobile: N/A, DOB: 2026-10-14, TOB: 22:46, Place: Secunderabad, Telangana, India
@@ -812,9 +757,7 @@
 787. [15-Oct-2026 09:30:30] Name: kkkkk, Mobile: N/A, DOB: 2026-10-15, TOB: 14:32, Place: Secunderabad, Telangana, India
 788. [15-Oct-2026 09:32:01] Name: Vvv, Mobile: N/A, DOB: 2026-10-15, TOB: 14:51, Place: Kandukur Mandal, Andhra Pradesh, India
 789. [15-Oct-2026 09:33:12] Name: kkkkk, Mobile: N/A, DOB: 2026-10-15, TOB: 14:32, Place: Secunderabad, Telangana, India
-790. [15-Oct-2026 16:35:01] Name: madhu, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatūr, Andhra Pradesh, India
 791. [15-Oct-2026 16:50:10] Name: madhu, Mobile: N/A, DOB: 2026-10-14, TOB: 21:00, Place: Bengaluru (Bangalore), Karnataka, India
-792. [15-Oct-2026 17:03:22] Name: madhu, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatūr, Andhra Pradesh, India
 793. [16-Oct-2026 00:59:07] Name: GANGARAJU (Compare 1), Mobile: N/A, DOB: 1989-06-21, TOB: 05:00, Place: Hoskote, Punjab, India
 794. [16-Oct-2026 00:59:09] Name: GANGARAJU ACCIDENT (Compare 2), Mobile: N/A, DOB: 2025-07-23, TOB: 12:20, Place: Krishnarājpur, Punjab, India
 795. [16-Oct-2026 01:01:45] Name: GANGARAJU (Compare 1), Mobile: N/A, DOB: 1989-06-21, TOB: 05:00, Place: Hoskote, Punjab, India
@@ -866,8 +809,6 @@
 841. [05-Nov-2026 02:33:38] Name: rajeev, Mobile: N/A, DOB: 1944-08-20, TOB: 22:21, Place: Tirupati, Andhra Pradesh, India
 842. [05-Nov-2026 02:34:33] Name: rajeev, Mobile: N/A, DOB: 1944-08-20, TOB: 22:21, Place: Bengaluru, KA, IN
 843. [05-Nov-2026 02:38:47] Name: rajeev maranamu, Mobile: N/A, DOB: 1991-05-21, TOB: 22:30, Place: Tirupati, Andhra Pradesh, India
-844. [05-Nov-2026 12:29:06] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
-845. [05-Nov-2026 12:29:13] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 846. [07-Nov-2026 05:29:30] Name: జాతకుడు, Mobile: N/A, DOB: 2026-11-07, TOB: 12:00, Place: హైదరాబాద్, తెలంగాణ, భారతదేశం
 847. [07-Nov-2026 05:31:15] Name: madhu, Mobile: N/A, DOB: 1948-01-01, TOB: 17:17, Place: Bengaluru (Bangalore), Karnataka, India
 848. [07-Nov-2026 05:32:20] Name: madhu, Mobile: N/A, DOB: 1948-01-30, TOB: 17:17, Place: Bengaluru (Bangalore), Karnataka, India
@@ -891,7 +832,6 @@
 866. [18-Nov-2026 02:10:44] Name: 1 (Compare 1), Mobile: N/A, DOB: 1995-08-19, TOB: 00:40, Place: Ongole, Andhra Pradesh, India
 867. [18-Nov-2026 02:10:45] Name: 2 (Compare 2), Mobile: N/A, DOB: 1994-12-21, TOB: 20:33, Place: Vallur, Andhra Pradesh, India
 868. [18-Nov-2026 11:52:05] Name: YSR DEATH CHART, Mobile: N/A, DOB: 2009-09-02, TOB: 09:35, Place: Begumpet, Ward 149 Begumpet, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500133, India
-869. [19-Nov-2026 02:10:04] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 870. [19-Nov-2026 02:54:55] Name: ok, Mobile: N/A, DOB: 2025-12-23, TOB: 16:30, Place: Kandukur Mandal, Andhra Pradesh, India
 871. [19-Nov-2026 03:21:31] Name: madhu, Mobile: N/A, DOB: 2025-12-23, TOB: 16:30, Place: Krishnagiri, Andhra Pradesh, India
 872. [19-Nov-2026 13:13:57] Name: Dhananjaya, Mobile: N/A, DOB: 1986-04-02, TOB: 06:10, Place: Bangalore Urban, Punjab, India
@@ -930,15 +870,11 @@
 905. [21-Nov-2026 16:14:11] Name: Srinivasan, Mobile: N/A, DOB: 1977-10-07, TOB: 13:15, Place: Dharmapuri, Tamil Nadu, India
 906. [21-Nov-2026 18:34:24] Name: Srinivasan, Mobile: N/A, DOB: 1977-10-07, TOB: 13:15, Place: Dharmapuri, Tamil Nadu, India
 907. [23-Nov-2026 04:13:51] Name: Sri, Mobile: N/A, DOB: 1977-10-07, TOB: 13:30, Place: Dharmapuri, Tamil Nadu, India
-908. [23-Nov-2026 10:04:25] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
-909. [23-Nov-2026 10:05:33] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 910. [23-Nov-2026 12:02:40] Name: Sri, Mobile: N/A, DOB: 1977-10-07, TOB: 13:30, Place: Dharmapuri, Tamil Nadu, India
 911. [23-Nov-2026 22:47:12] Name: ఆకాశ్, Mobile: N/A, DOB: 2026-11-24, TOB: 03:45, Place: Dharmavaram, Andhra Pradesh, India
 912. [23-Nov-2026 22:47:14] Name: ఆకాశ్, Mobile: N/A, DOB: 2026-11-24, TOB: 03:45, Place: Dharmavaram, Andhra Pradesh, India
-913. [25-Nov-2026 17:20:28] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 914. [27-Nov-2026 05:36:35] Name: siddu (Compare 1), Mobile: N/A, DOB: 1997-08-13, TOB: 15:05, Place: Ongole, Andhra Pradesh, India
 915. [27-Nov-2026 05:36:36] Name: sanghavi (Compare 2), Mobile: N/A, DOB: 2003-04-27, TOB: 21:11, Place: Kandukur Mandal, Andhra Pradesh, India
-916. [27-Nov-2026 16:47:09] Name: UPENDRA KUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 917. [27-Nov-2026 16:54:29] Name: ఆకాశ్, Mobile: N/A, DOB: 2026-11-24, TOB: 03:45, Place: Dharmavaram, Andhra Pradesh, India
 918. [27-Nov-2026 16:54:31] Name: ఆకాశ్, Mobile: N/A, DOB: 2026-11-24, TOB: 03:45, Place: Dharmavaram, Andhra Pradesh, India
 919. [29-Nov-2026 07:06:30] Name: Thh, Mobile: N/A, DOB: 2026-11-29, TOB: 12:34, Place: Kolar Gold Field taluk, Karnataka, India
@@ -959,12 +895,8 @@
 934. [06-Dec-2026 02:28:29] Name: HARISH, Mobile: N/A, DOB: 1998-05-02, TOB: 19:15, Place: Tadipatri, Andhra Pradesh, India
 935. [06-Dec-2026 04:07:01] Name: Thh, Mobile: N/A, DOB: 2026-12-05, TOB: 07:00, Place: Bengaluru (Bangalore), Karnataka, India
 936. [06-Dec-2026 04:11:10] Name: Thh, Mobile: N/A, DOB: 2026-12-05, TOB: 07:00, Place: Bengaluru (Bangalore), Karnataka, India
-937. [06-Dec-2026 04:16:56] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
 938. [07-Dec-2026 03:06:41] Name: Kk, Mobile: N/A, DOB: 2014-12-01, TOB: 09:44, Place: Bengaluru (Bangalore), Karnataka, India
 939. [07-Dec-2026 03:16:34] Name: Ghh, Mobile: N/A, DOB: 2026-12-07, TOB: 08:45, Place: Bengaluru (Bangalore), Karnataka, India
 940. [07-Dec-2026 03:21:08] Name: Ghh, Mobile: N/A, DOB: 2026-12-07, TOB: 08:45, Place: Bengaluru (Bangalore), Karnataka, India
 941. [07-Dec-2026 03:22:00] Name: Ghh, Mobile: N/A, DOB: 2014-12-01, TOB: 09:43, Place: Bengaluru (Bangalore), Karnataka, India
 942. [07-Dec-2026 07:04:19] Name: Santhosh, Mobile: N/A, DOB: 1989-04-27, TOB: 19:15, Place: Srikakulam, Andhra Pradesh, India
-943. [08-Dec-2026 14:18:57] Name: PULICHERLA SUBBALAKSHMI, Mobile: N/A, DOB: 1970-06-07, TOB: 18:00, Place: Proddatur, Andhra Pradesh, India
-944. [09-Dec-2026 08:44:29] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
-945. [09-Dec-2026 08:55:52] Name: PULICHERLA UPENDRAKUMAR, Mobile: N/A, DOB: 1986-06-06, TOB: 06:05, Place: Proddatur, Andhra Pradesh, India
