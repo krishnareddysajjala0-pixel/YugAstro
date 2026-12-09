@@ -1790,5 +1790,15 @@
   "కలియోగము": "Kaliyogamu",
   "కలియుగము": "Kaliyogamu",
   "{{ year_name }} నామ సంవత్సరం ({{ year_index }}), కలియోగ సంవత్సరం-{{ kaliyoga_year }}, త్రైత శకము-{{ thraitha_sakamu }}": "{{ year_name }} name year ({{ year_index }}), Kaliyogamu year-{{ kaliyoga_year }}, Thraitha Sakamu-{{ thraitha_sakamu }}",
-  "{{ panch.year_name }} నామ సంవత్సరం ({{ panch.year_index + 1 }}), కలియోగ సంవత్సరం-{{ panch.kaliyoga_year }}": "{{ panch.year_name }} name year ({{ panch.year_index + 1 }}), Kaliyogamu year-{{ panch.kaliyoga_year }}"
+  "{{ panch.year_name }} నామ సంవత్సరం ({{ panch.year_index + 1 }}), కలియోగ సంవత్సరం-{{ panch.kaliyoga_year }}": "{{ panch.year_name }} name year ({{ panch.year_index + 1 }}), Kaliyogamu year-{{ panch.kaliyoga_year }}",
+  "ఆంగ్ల నూతన సంవత్సరం (New Year's Day)": "New Year's Day",
+  "స్వామి వివేకానంద జయంతి (జాతీయ యువజన దినోత్సవం)": "Swami Vivekananda Jayanti (National Youth Day)",
+  "నేతాజీ సుభాష్ చంద్రబోస్ జయంతి": "Netaji Subhas Chandra Bose Jayanti",
+  "మే డే / కార్మిక దినోత్సవం (May Day)": "May Day / Labour Day",
+  "క్రిస్మస్ (Christmas)": "Christmas",
+  "గుడ్ ఫ్రైడే (Good Friday)": "Good Friday",
+  "ఈస్టర్ (Easter Sunday)": "Easter Sunday",
+  "నరసింహ జయంతి": "Narasimha Jayanti",
+  "అట్ల తద్ది": "Atla Taddi (Karwa Chauth)",
+  "మహాలయ అమావాస్య": "Mahalaya Amavasya (Pitru Amavasya)"
 }

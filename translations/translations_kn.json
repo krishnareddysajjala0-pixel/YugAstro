@@ -1824,5 +1824,15 @@
   "కలియోగము": "ಕಲಿಯೋಗ",
   "కలియుగము": "ಕಲಿಯೋಗ",
   "{{ year_name }} నామ సంవత్సరం ({{ year_index }}), కలియోగ సంవత్సరం-{{ kaliyoga_year }}, త్రైత శకము-{{ thraitha_sakamu }}": "{{ year_name }} ಹೆಸರಿನ ವರ್ಷ ({{ year_index }}), ಕಲಿಯೋಗ ವರ್ಷ-{{ kaliyoga_year }}, Thraitha Sakamu-{{ thraitha_sakamu }}",
-  "{{ panch.year_name }} నామ సంవత్సరం ({{ panch.year_index + 1 }}), కలియోగ సంవత్సరం-{{ panch.kaliyoga_year }}": "{{ panch.year_name }} ಹೆಸರಿನ ವರ್ಷ ({{ panch.year_index + 1 }}), ಕಲಿಯೋಗ ವರ್ಷ-{{ panch.kaliyoga_year }}"
+  "{{ panch.year_name }} నామ సంవత్సరం ({{ panch.year_index + 1 }}), కలియోగ సంవత్సరం-{{ panch.kaliyoga_year }}": "{{ panch.year_name }} ಹೆಸರಿನ ವರ್ಷ ({{ panch.year_index + 1 }}), ಕಲಿಯೋಗ ವರ್ಷ-{{ panch.kaliyoga_year }}",
+  "ఆంగ్ల నూతన సంవత్సరం (New Year's Day)": "ಹೊಸ ವರ್ಷದ ದಿನ (New Year's Day)",
+  "స్వామి వివేకానంద జయంతి (జాతీయ యువజన దినోత్సవం)": "ಸ್ವಾಮಿ ವಿವೇಕಾನಂದ ಜಯಂತಿ (ರಾಷ್ಟ್ರೀಯ ಯುವ ದಿನ)",
+  "నేతాజీ సుభాష్ చంద్రబోస్ జయంతి": "ನೇತಾಜಿ ಸುಭಾಷ್ ಚಂದ್ರ ಬೋಸ್ ಜಯಂತಿ",
+  "మే డే / కార్మిక దినోత్సవం (May Day)": "ಕಾರ್ಮಿಕ ದಿನಾಚರಣೆ (May Day)",
+  "క్రిస్మస్ (Christmas)": "ಕ್ರಿಸ್‌ಮಸ್ (Christmas)",
+  "గుడ్ ఫ్రైడే (Good Friday)": "ಗುಡ್ ಫ್ರೈಡೇ (Good Friday)",
+  "ఈస్టర్ (Easter Sunday)": "ಈಸ್ಟರ್ ಭಾನುವಾರ (Easter Sunday)",
+  "నరసింహ జయంతి": "ನರಸಿಂಹ ಜಯಂತಿ",
+  "అట్ల తద్ది": "ಅಟ್ಲ ತದ್ದಿ / ಕರ್ವಾ ಚೌತ್",
+  "మహాలయ అమావాస్య": "ಮಹಾಲಯ ಅಮಾವಾಸ್ಯೆ"
 }

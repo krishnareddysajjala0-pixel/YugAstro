@@ -5272,6 +5272,9 @@ FESTIVALS_CONFIG = [
     
     # 4. అక్షయ తృతీయ: వైశాఖ శుక్ల తదియ (సూర్యోదయ / పూర్వాహ్ణ వ్యాప్తి)
     {"name": "అక్షయ తృతీయ", "masam": "వైశాఖ", "paksha": 0, "tithi": "తదియ", "vyapti": "udaya"},
+
+    # 4a. నరసింహ జయంతి: వైశాఖ శుక్ల చతుర్దశి (ప్రదోష / సాయంకాల వ్యాప్తి)
+    {"name": "నరసింహ జయంతి", "masam": "వైశాఖ", "paksha": 0, "tithi": "చతుర్దశి", "vyapti": "pradosha"},
     
     # 5. మోహిని ఏకాదశి: వైశాఖ శుక్ల ఏకాదశి (ఉదయ తిథి)
     {"name": "మోహిని ఏకాదశి", "masam": "వైశాఖ", "paksha": 0, "tithi": "ఏకాదశి", "vyapti": "udaya"},
@@ -5320,6 +5323,9 @@ FESTIVALS_CONFIG = [
     
     # 20. అనంత పద్మనాభ వ్రతం (అనంత చతుర్దశి): భాద్రపద శుక్ల చతుర్దశి (మధ్యాహ్న / పూర్వాహ్ణ వ్యాప్తి)
     {"name": "అనంత పద్మనాభ వ్రతం (అనంత చతుర్దశి)", "masam": "భాద్రపద", "paksha": 0, "tithi": "చతుర్దశి", "vyapti": "madhyahna"},
+
+    # 20a. మహాలయ అమావాస్య (పితృ అమావాస్య): భాద్రపద కృష్ణ అమావాస్య (అపరాహ్ణ వ్యాప్తి)
+    {"name": "మహాలయ అమావాస్య", "masam": "భాద్రపద", "paksha": 1, "tithi": "అమావాస్య", "vyapti": "aparahna"},
     
     # 21. దేవీ నవరాత్రుల ప్రారంభం: ఆశ్వయుజ శుక్ల పాడ్యమి (ఉదయ తిథి)
     {"name": "దేవీ నవరాత్రుల ప్రారంభం", "masam": "ఆశ్వయుజ", "paksha": 0, "tithi": "పాడ్యమి", "vyapti": "udaya"},
@@ -5332,6 +5338,9 @@ FESTIVALS_CONFIG = [
     
     # 24. విజయదశమి (దసరా): ఆశ్వయుజ శుక్ల దశమి (అపరాహ్ణ కాల వ్యాప్తి)
     {"name": "విజయదశమి (దసరా)", "masam": "ఆశ్వయుజ", "paksha": 0, "tithi": "దశమి", "vyapti": "aparahna"},
+
+    # 24a. అట్ల తద్ది: ఆశ్వయుజ కృష్ణ తదియ (ప్రదోష / చంద్రోదయ వ్యాప్తి)
+    {"name": "అట్ల తద్ది", "masam": "ఆశ్వయుజ", "paksha": 1, "tithi": "తదియ", "vyapti": "pradosha"},
     
     # 25. నరక చతుర్దశి: ఆశ్వయుజ కృష్ణ చతుర్దశి (అరుణోదయ కాల వ్యాప్తి - తెల్లవారుజామున తైలాభ్యంగ స్నానం)
     {"name": "నరక చతుర్దశి", "masam": "ఆశ్వయుజ", "paksha": 1, "tithi": "చతుర్దశి", "vyapti": "arunodaya"},
@@ -5383,16 +5392,39 @@ FESTIVALS_CONFIG = [
 ]
 
 DATE_FESTS = {
+    (1, 1): "ఆంగ్ల నూతన సంవత్సరం (New Year's Day)",
+    (1, 12): "స్వామి వివేకానంద జయంతి (జాతీయ యువజన దినోత్సవం)",
     (1, 13): "భోగి",
     (1, 14): "మకర సంక్రాంతి",
     (1, 15): "కనుమ",
+    (1, 23): "నేతాజీ సుభాష్ చంద్రబోస్ జయంతి",
     (1, 26): "గణతంత్ర దినోత్సవం (Republic Day)",
     (4, 14): "అంబేద్కర్ జయంతి",
+    (5, 1): "మే డే / కార్మిక దినోత్సవం (May Day)",
     (8, 15): "స్వాతంత్ర దినోత్సవం (Independence Day)",
     (9, 5): "ఉపాధ్యాయుల దినోత్సవం (Teachers' Day)",
     (10, 2): "గాంధీ జయంతి",
-    (11, 14): "బాలల దినోత్సవం (Children's Day)"
+    (11, 14): "బాలల దినోత్సవం (Children's Day)",
+    (12, 25): "క్రిస్మస్ (Christmas)"
 }
+
+def _gregorian_easter(year):
+    """Compute Gregorian Easter Sunday using Anonymous Gregorian computus algorithm."""
+    a = year % 19
+    b = year // 100
+    c = year % 100
+    d = b // 4
+    e = b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i = c // 4
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = ((h + l - 7 * m + 114) % 31) + 1
+    return datetime.date(year, month, day)
 
 def get_tithi_info_at_dt(dt_aware):
     utc_dt = dt_aware.astimezone(pytz.utc)
@@ -5476,34 +5508,41 @@ def compute_range_festivals(start_dt, end_dt, lat=14.9100, lon=78.0100, local_tz
         if pks_sr == 0 and t_sr == "పౌర్ణమి":
             purnima_dates.add((m_sr, d))
 
-    fest_candidates = {f["name"]: [] for f in FESTIVALS_CONFIG}
-    for d in dates:
-        for fest in FESTIVALS_CONFIG:
-            vy = fest.get("vyapti", "udaya")
-            m, pks, t_name, diff = day_tithis[d][vy]
-            if m == fest["masam"] and pks == fest["paksha"] and t_name == fest["tithi"]:
-                t_idx = TITHIS_TELUGU.index(t_name) if pks == 0 else (TITHIS_KRISHNA_TELUGU.index(t_name) + 15)
-                center_deg = (t_idx + 0.5) * 12.0
-                dist = abs(diff - center_deg)
-                fest_candidates[fest["name"]].append((d, dist, vy))
-                
     assigned_festivals = {d: [] for d in dates}
     for fest in FESTIVALS_CONFIG:
-        cands = fest_candidates[fest["name"]]
-        if not cands:
+        vy = fest.get("vyapti", "udaya")
+        t_idx = TITHIS_TELUGU.index(fest["tithi"]) if fest["paksha"] == 0 else (TITHIS_KRISHNA_TELUGU.index(fest["tithi"]) + 15)
+        center_deg = (t_idx + 0.5) * 12.0
+
+        all_hits_by_day = {}
+        vy_hits_by_day = {}
+        for d in dates:
+            for cp_name, cp_val in day_tithis[d].items():
+                m, pks, t_name, diff = cp_val
+                if m == fest["masam"] and pks == fest["paksha"] and t_name == fest["tithi"]:
+                    dist = abs(diff - center_deg)
+                    if d not in all_hits_by_day or dist < all_hits_by_day[d]:
+                        all_hits_by_day[d] = dist
+                    if cp_name == vy and (d not in vy_hits_by_day or dist < vy_hits_by_day[d]):
+                        vy_hits_by_day[d] = dist
+
+        hit_days = sorted(all_hits_by_day.keys())
+        if not hit_days:
             continue
         clusters = []
-        curr_cl = [cands[0]]
-        for cand in cands[1:]:
-            if (cand[0] - curr_cl[-1][0]).days == 1:
-                curr_cl.append(cand)
+        curr_cl = [hit_days[0]]
+        for hd in hit_days[1:]:
+            if (hd - curr_cl[-1]).days == 1:
+                curr_cl.append(hd)
             else:
                 clusters.append(curr_cl)
-                curr_cl = [cand]
+                curr_cl = [hd]
         clusters.append(curr_cl)
-        
+
         for cl in clusters:
-            best_day = min(cl, key=lambda x: x[1])[0]
+            vy_in_cl = [(d, vy_hits_by_day[d]) for d in cl if d in vy_hits_by_day]
+            pool = vy_in_cl if vy_in_cl else [(d, all_hits_by_day[d]) for d in cl]
+            best_day = min(pool, key=lambda x: x[1])[0]
             if start_dt <= best_day <= end_dt:
                 assigned_festivals[best_day].append(fest["name"])
                 
@@ -5513,6 +5552,7 @@ def compute_range_festivals(start_dt, end_dt, lat=14.9100, lon=78.0100, local_tz
             sravana_purnima_dt = p_d
             break
             
+    easter_cache = {}
     for d in dates:
         if start_dt <= d <= end_dt:
             if sravana_purnima_dt and d.weekday() == 4:
@@ -5523,6 +5563,14 @@ def compute_range_festivals(start_dt, end_dt, lat=14.9100, lon=78.0100, local_tz
             if d_key in DATE_FESTS:
                 if DATE_FESTS[d_key] not in assigned_festivals[d]:
                     assigned_festivals[d].append(DATE_FESTS[d_key])
+            if d.year not in easter_cache:
+                easter_sun = _gregorian_easter(d.year)
+                easter_cache[d.year] = (easter_sun - datetime.timedelta(days=2), easter_sun)
+            gf_dt, es_dt = easter_cache[d.year]
+            if d == gf_dt and "గుడ్ ఫ్రైడే (Good Friday)" not in assigned_festivals[d]:
+                assigned_festivals[d].append("గుడ్ ఫ్రైడే (Good Friday)")
+            if d == es_dt and "ఈస్టర్ (Easter Sunday)" not in assigned_festivals[d]:
+                assigned_festivals[d].append("ఈస్టర్ (Easter Sunday)")
                 
     return {d: assigned_festivals[d] for d in dates if start_dt <= d <= end_dt}
 

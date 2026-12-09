@@ -1791,5 +1791,15 @@
   "కలియోగము": "கலியோகம்",
   "కలియుగము": "கலியோகம்",
   "{{ year_name }} నామ సంవత్సరం ({{ year_index }}), కలియోగ సంవత్సరం-{{ kaliyoga_year }}, త్రైత శకము-{{ thraitha_sakamu }}": "{{ year_name }} பெயர் ஆண்டு ({{ year_index }}), கலியோக ஆண்டு-{{ kaliyoga_year }}, Thraitha Sakamu-{{ thraitha_sakamu }}",
-  "{{ panch.year_name }} నామ సంవత్సరం ({{ panch.year_index + 1 }}), కలియోగ సంవత్సరం-{{ panch.kaliyoga_year }}": "{{ panch.year_name }} பெயர் ஆண்டு ({{ panch.year_index + 1 }}), கலியோக ஆண்டு-{{ panch.kaliyoga_year }}"
+  "{{ panch.year_name }} నామ సంవత్సరం ({{ panch.year_index + 1 }}), కలియోగ సంవత్సరం-{{ panch.kaliyoga_year }}": "{{ panch.year_name }} பெயர் ஆண்டு ({{ panch.year_index + 1 }}), கலியோக ஆண்டு-{{ panch.kaliyoga_year }}",
+  "ఆంగ్ల నూతన సంవత్సరం (New Year's Day)": "ஆங்கிலப் புத்தாண்டு (New Year's Day)",
+  "స్వామి వివేకానంద జయంతి (జాతీయ యువజన దినోత్సవం)": "சுவாமி விவேகானந்தர் ஜெயந்தி (தேசிய இளைஞர் தினம்)",
+  "నేతాజీ సుభాష్ చంద్రబోస్ జయంతి": "நேதாஜி சுபாஷ் சந்திர போஸ் ஜெயந்தி",
+  "మే డే / కార్మిక దినోత్సవం (May Day)": "மே தினம் / தொழிலாளர் தினம் (May Day)",
+  "క్రిస్మస్ (Christmas)": "கிறிஸ்துமஸ் (Christmas)",
+  "గుడ్ ఫ్రైడే (Good Friday)": "புனித வெள்ளி (Good Friday)",
+  "ఈస్టర్ (Easter Sunday)": "ஈஸ்டர் ஞாயிறு (Easter Sunday)",
+  "నరసింహ జయంతి": "நரசிம்ம ஜெயந்தி",
+  "అట్ల తద్ది": "அட்ல தத்தி / கர்வா சௌத்",
+  "మహాలయ అమావాస్య": "மகாளய அமாவாசை"
 }
