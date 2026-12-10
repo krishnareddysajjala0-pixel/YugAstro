@@ -2978,6 +2978,7 @@ function applyUrlProfileParams() {
     const qPlace = urlParams.get('place');
     const qLat = urlParams.get('lat');
     const qLon = urlParams.get('lon');
+    const qTab = urlParams.get('tab');
     let changed = false;
     if (qName) { state.profile.name = decodeURIComponent(qName); changed = true; }
     if (qDate) { state.profile.date = qDate; changed = true; }
@@ -2985,6 +2986,7 @@ function applyUrlProfileParams() {
     if (qPlace) { state.profile.place = decodeURIComponent(qPlace); changed = true; }
     if (qLat && !isNaN(parseFloat(qLat))) { state.profile.lat = parseFloat(qLat); changed = true; }
     if (qLon && !isNaN(parseFloat(qLon))) { state.profile.lon = parseFloat(qLon); changed = true; }
+    if (qTab) { window._initialRequestedTab = qTab.trim().toLowerCase(); }
     if (changed && typeof syncFormFromProfile === 'function') syncFormFromProfile();
   } catch (e) {
     console.warn('Could not read URL params:', e);
@@ -9486,6 +9488,14 @@ if (typeof ResizeObserver !== 'undefined') {
 update3DSymbolLabelsText();
 syncSpinButtonsUI();
 startLiveTicker();
+if (window._initialRequestedTab) {
+  const reqTab = window._initialRequestedTab;
+  if (reqTab === 'live') {
+    jumpTo3DLive();
+  } else if (['dob','3d','mudra','planner','lab','guide','report','match','kala','karma','guna'].includes(reqTab)) {
+    switchTabByName(reqTab);
+  }
+}
 // Load external libs ONLY AFTER all handlers & window.onThreeReady are defined!
 loadOptionalAstronomyEngine();
 loadThreeWithFallback();

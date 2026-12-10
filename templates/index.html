@@ -4646,6 +4646,123 @@ body {
   margin-top: 8px !important;
 }
 /* bottom-nav padding handled centrally in theme-fonts.css */
+
+/* ===== TOP CHAKRA QUICK NAVIGATION BAR ON HOME PAGE ===== */
+.home-thraitha-topbar {
+  background: rgba(11, 17, 34, 0.94);
+  border: 1.5px solid rgba(245, 197, 66, 0.48);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin: 12px auto 14px auto;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 20;
+}
+.ht-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ht-tab-btn,
+.ht-live-btn,
+.ht-qc-btn {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  -webkit-text-decoration-line: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-weight: 700;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+  cursor: pointer;
+}
+.ht-tab-btn {
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  color: #e2e8f0 !important;
+  background: rgba(24, 35, 68, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.ht-tab-btn:hover,
+.ht-tab-btn.ht-tab-highlight {
+  background: linear-gradient(135deg, #f5c542, #d97706);
+  color: #0f172a !important;
+  border-color: #fef08a;
+  box-shadow: 0 2px 10px rgba(245, 197, 66, 0.35);
+  transform: translateY(-1px);
+}
+.ht-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ht-live-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  background: linear-gradient(135deg, #fde047, #d97706);
+  border: 1.5px solid #fef08a;
+  color: #09090b !important;
+  box-shadow: 0 0 12px rgba(245, 197, 66, 0.42);
+}
+.ht-live-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(245, 197, 66, 0.65);
+}
+@keyframes htLivePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.88); transform: scale(1); }
+  65%  { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); transform: scale(1.12); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); transform: scale(1); }
+}
+.ht-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-block;
+  flex-shrink: 0;
+  animation: htLivePulse 1.4s infinite;
+}
+.ht-qc-btn {
+  border: 1.5px solid rgba(245, 197, 66, 0.52);
+  background: rgba(18, 29, 60, 0.94);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.ht-qc-btn.ht-qc-kala  { border-color: rgba(56, 189, 248, 0.65); color: #bae6fd !important; }
+.ht-qc-btn.ht-qc-karma { border-color: rgba(245, 197, 66, 0.65); color: #fde68a !important; }
+.ht-qc-btn.ht-qc-guna  { border-color: rgba(52, 211, 153, 0.65); color: #a7f3d0 !important; }
+.ht-qc-btn:hover {
+  background: linear-gradient(135deg, #f5c542, #d97706);
+  color: #0f172a !important;
+  border-color: #fef08a;
+  transform: translateY(-1px);
+}
+@media (max-width: 768px) {
+  .home-thraitha-topbar { padding: 8px 8px; margin: 8px auto 12px auto; border-radius: 13px; }
+  .ht-tab-bar { gap: 4px; padding: 4px; }
+  .ht-tab-btn { padding: 5px 8px; font-size: 10.5px; border-radius: 7px; }
+  .ht-quick-bar { gap: 5px; margin-top: 6px; }
+  .ht-live-btn, .ht-qc-btn { padding: 4.5px 8px; font-size: 10.5px; border-radius: 7px; }
+}
 </style>
 
 
@@ -5005,6 +5122,26 @@ body {
 
 <!-- ===== YUGASTRO UNIQUE CONTENT SECTIONS ===== -->
   <div class="home-sections-container" style="max-width: 1200px; margin: 0 auto; padding: 0 16px; position: relative;">
+    <!-- Top Chakra Navigation Buttons Bar (Synced with Thraitha 3D Chakras Topbar) -->
+    <nav class="home-thraitha-topbar" id="homeThraithaTopbar" aria-label="త్రైత సిద్ధాంతం 3D చక్రాల శీఘ్ర బటన్లు">
+      <div class="ht-tab-bar">
+        <a href="/thraitha_3d_chakras?tab=dob" class="ht-tab-btn ht-tab-highlight">📋 జాఫతకము (DOB)</a>
+        <a href="/thraitha_3d_chakras?tab=3d" class="ht-tab-btn">🌐 3D చక్రాలు</a>
+        <a href="/thraitha_3d_chakras?tab=mudra" class="ht-tab-btn">🔱 దేవుని ముద్ర &amp; చిహ్నం</a>
+        <a href="/thraitha_3d_chakras?tab=planner" class="ht-tab-btn">🕒 టైమ్‌టేబుల్ &amp; స్కానర్</a>
+        <a href="/thraitha_3d_chakras?tab=lab" class="ht-tab-btn">🧠 కర్మ ప్రయోగశాల</a>
+        <a href="/thraitha_3d_chakras?tab=guide" class="ht-tab-btn">🧭 అనుకూల మార్గదర్శి</a>
+        <a href="/thraitha_3d_chakras?tab=report" class="ht-tab-btn">📑 ఫలితాలు &amp; రోగాలు</a>
+        <a href="/thraitha_3d_chakras?tab=match" class="ht-tab-btn">🤝 పొంతన</a>
+      </div>
+      <div class="ht-quick-bar">
+        <a href="/thraitha_3d_chakras?tab=live" class="ht-live-btn" title="కాలాన్ని నేనే (పరమాత్మ) — ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం &amp; 3D చక్రాలు"><span class="ht-live-dot"></span><span>LIVE</span></a>
+        <a href="/thraitha_3d_chakras?tab=kala" class="ht-qc-btn ht-qc-kala">☀ కాలచక్రం</a>
+        <a href="/thraitha_3d_chakras?tab=karma" class="ht-qc-btn ht-qc-karma">☸ కర్మచక్రం</a>
+        <a href="/thraitha_3d_chakras?tab=guna" class="ht-qc-btn ht-qc-guna">◎ గుణచక్రం</a>
+      </div>
+    </nav>
+
     <!-- Section 1: Thraitha Siddhantha Jyothisyam -->
     <div class="home-section-header" style="position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 8px auto 25px auto;">
       <h2 class="home-section-heading" style="text-align: center; display: flex; align-items: center; justify-content: center; gap: 12px;">
