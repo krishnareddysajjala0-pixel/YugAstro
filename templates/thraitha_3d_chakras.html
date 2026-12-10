@@ -998,6 +998,32 @@
   @media (max-width: 520px) {
     .w108-tele-grid { grid-template-columns: 1fr; }
   }
+
+  /* ==================== 3D KARMACHAKRAM (RAISED HEAPS) & 3D GUNACHAKRAM STAGES ==================== */
+  .chakra3d-solo-shell {
+    position: relative; width: 100%; height: 520px; border-radius: 16px; overflow: hidden;
+    border: 2px solid rgba(245,197,66,0.58);
+    background: radial-gradient(circle at center, #111c3a, #050915 76%);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.72); touch-action: none; margin-bottom: 10px;
+  }
+  #canvasKarma3d, #canvasGuna3d { width: 100%; height: 100%; display: block; cursor: grab; }
+  #canvasKarma3d:active, #canvasGuna3d:active { cursor: grabbing; }
+  .guna-scale9-grid {
+    display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin: 8px 0;
+  }
+  .g9-cell {
+    background: rgba(12, 20, 44, 0.9); border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 8px; padding: 6px 3px; text-align: center; cursor: pointer; transition: .15s;
+  }
+  .g9-cell:hover { border-color: #fde047; }
+  .g9-cell.active {
+    background: linear-gradient(135deg, rgba(245,197,66,0.3), rgba(185,28,28,0.45));
+    border-color: #fde047; color: #fef08a; box-shadow: 0 0 10px rgba(245,197,66,0.35);
+  }
+  @media (max-width: 900px) {
+    .chakra3d-solo-shell { height: 410px; }
+    .guna-scale9-grid { grid-template-columns: repeat(3, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -2186,6 +2212,66 @@
 <section id="view-karma" class="view-section">
   <div class="view-scroll">
     <div class="container">
+      <!-- ==================== NEW: 3D KARMACHAKRAM WITH RAISED 3D PUNYA/PAPA HEAPS (రాశి = కుప్ప) ==================== -->
+      <div class="panel-2d" style="border-color:#f5c542;">
+        <div class="section-h">
+          <span>☸ 3D కర్మచక్రము — 12 రాశులలో పుణ్య–పాప కుప్పలు (రాశి = కుప్పగా పోయబడినది)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="jf-mini-btn red" id="btnKarma3dFire" onclick="toggleKarmaJnanaAgni()">🔥 జ్ఞానాగ్ని (3D)</button>
+            <button class="jf-mini-btn blue" onclick="speakKarmaChakramFull()">🔊 కర్మచక్రం వినండి</button>
+            <button class="jf-mini-btn amber" onclick="switchTabByName('3d'); setCameraView('karma');">🌐 4-చక్రాల 3D</button>
+          </div>
+        </div>
+        <div class="section-p" style="margin-bottom:8px;">
+          <b>రాశి అంటే కుప్ప (ధాన్యం కుప్పలా పోయబడినది):</b> కర్మచక్రంలోని 12 రాశులలో మీ పాపపుణ్యాలు <b>మృదువైన 3D పర్వత కుప్పలుగా</b> ఉంటాయి! <b style="color:#a3e635;">1, 5, 9 (పుణ్య కోణం)</b> లో శుద్ధ <b>పుణ్య కుప్పలు</b>, <b style="color:#f87171;">3, 7, 11 (పాప కోణం)</b> లో <b>పాప కుప్పలు</b>, మరియు <b style="color:#fde047;">సరి రాశులలో (2,4,6,8,10,12)</b> <b>పాప–పుణ్య జంట కుప్పలు</b> ఒదిగి ఉంటాయి. మధ్యలో ఎటువంటి కిరణాలు లేకుండా శుద్ధంగా వేలితో 360° తిప్పుకొని చూడండి!
+        </div>
+
+        <div class="chakra3d-solo-shell" id="karma3dStage">
+          <canvas id="canvasKarma3d"></canvas>
+          <div class="w108-hud-top">
+            <div class="w108-hud-chip" id="karma3dHudRasi">☸ రాశి #10 • సూక్ష్మ ఆస్తి (కేంద్రం)</div>
+            <div class="w108-hud-chip" style="border-color:#4ade80; color:#bbf7d0;" id="karma3dHudMode">👤 నా జాతక కుప్పల ఎత్తు</div>
+          </div>
+          <div class="w108-hint-bot">👆 1 వేలితో 3D తిప్పండి • 2 వేళ్ళతో జూమ్ • ఏ పుణ్య/పాప కుప్పపై ట్యాప్ చేసినా ఆ రాశి పూర్తి వివరాలు కనిపిస్తాయి</div>
+        </div>
+
+        <!-- 3D KARMACHAKRAM CONTROLS -->
+        <div class="kala3d-ctrl-bar no-print" style="justify-content:center; margin-bottom:6px;">
+          <button class="ctrl-btn active accent-green" id="btnK3dPersonal" onclick="toggleKarma3dPersonalHeights()">👤 నా జాతక కుప్పల ఎత్తు</button>
+          <button class="ctrl-btn active accent-gold" id="btnK3dBeam" onclick="toggleKarma3dSpotlight()">☀ లైవ్ ఫోకస్ (47వ)</button>
+          <button class="ctrl-btn" id="btnK3dSpin" onclick="toggleKarma3dSpin()">▶ చక్రం తిప్పు</button>
+          <button class="ctrl-btn active" id="btnK3dCamIso" onclick="setKarma3dCam('iso')">🌐 3D ఏటవాలు</button>
+          <button class="ctrl-btn" id="btnK3dCamLow" onclick="setKarma3dCam('low')">⛰ కుప్పల ఎత్తు (పక్కనుండి)</button>
+          <button class="ctrl-btn" id="btnK3dCamTop" onclick="setKarma3dCam('top')">⬇ పైనుండి</button>
+        </div>
+
+        <!-- 12 RASI HEAP QUICK-SELECT STRIP -->
+        <div class="w108-rasi-strip no-print" id="karma3dRasiStrip"></div>
+
+        <!-- SELECTED 3D RASI HEAP LIVE EXPLANATION -->
+        <div id="karma3dSelectedBox" class="step-box mixed" style="margin-top:6px; margin-bottom:0;"></div>
+      </div>
+
+      <!-- BOOK-AUTHENTIC ADDITION: LAGNALU vs RASULU (WHY RASI = HEAP) + 2 KENDRAS -->
+      <div class="panel-2d" style="border-color:#38bdf8;">
+        <div class="section-h"><span>📖 గ్రంథ రహస్యం — “లగ్నాలు (కాలచక్రం) × రాశులు (కర్మచక్రం)” &amp; 2 కేంద్రాలు</span></div>
+        <div class="grid-3-eq">
+          <div class="step-box punya" style="margin-bottom:0;">
+            <span class="step-num">⛰ రాశి అంటే ఏమిటి? (కుప్ప)</span>
+            కళ్ళంలో ధాన్యాన్ని కుప్పగా పోసినట్లే, మనిషి గత జన్మలలో చేసిన పాపపుణ్యాలను <b>12 కుప్పలుగా</b> (రాశులుగా) కర్మచక్రంలో నిల్వ చేస్తారు. అందుకే <b>కాలచక్రంలోని 12 భాగాలను “లగ్నాలు”</b> అని, <b>కర్మచక్రంలోని 12 భాగాలను “రాశులు (కుప్పలు)”</b> అని త్రైత సిద్ధాంతం స్పష్టంగా వేరు చేస్తుంది!
+          </div>
+          <div class="step-box mixed" style="margin-bottom:0;">
+            <span class="step-num">★ కేంద్రాలు 4 కాదు — కేవలం 2 మాత్రమే!</span>
+            సంప్రదాయ జ్యోతిష్యంలో 1, 4, 7, 10 లను కేంద్రాలు అంటారు. కానీ త్రైత సిద్ధాంతం ప్రకారం <b>1 (పుణ్య కోణం), 7 (పాప కోణం)</b> కాబట్టి కేంద్రాలు కావు — <b>అంగీ (1–6) కి మధ్యలో 4వ రాశి</b> మరియు <b>అర్ధాంగీ (7–12) కి మధ్యలో 10వ రాశి</b> మాత్రమే నిజమైన <b>2 కేంద్రాలు</b> (పుట 88–93)!
+          </div>
+          <div class="step-box cyan" style="margin-bottom:0;">
+            <span class="step-num">✦ 9వ &amp; 11వ రాశులు — కర్మాతీత చిహ్నాలు</span>
+            1–6 రాశులు <b>అంగీ (శరీర–ప్రాపంచిక భాగం)</b>, 7–12 రాశులు <b>అర్ధాంగీ (భార్య–పరమాత్మ భాగం)</b>. ఇందులో <b>9వ రాశి (పరమాత్మ ధనం / భాగ్యం)</b> మరియు <b>11వ రాశి (పరమాత్మ జ్ఞానం / గ్రాహితశక్తి)</b> మోక్ష సాధనకు అత్యంత కీలకమైనవి (పుట 104–108).
+          </div>
+        </div>
+      </div>
+
+
       <div class="grid-2d">
         <div class="panel-2d">
           <div class="section-h">☸ త్రైత సిద్ధాంత కర్మచక్రము (కర్మపత్రము)</div>
@@ -2277,6 +2363,85 @@
 <section id="view-guna" class="view-section">
   <div class="view-scroll">
     <div class="container">
+      <!-- ==================== NEW: 3D GUNACHAKRAM (PURE 3 CONCENTRIC RINGS — ZERO 12 LINES!) ==================== -->
+      <div class="panel-2d" style="border-color:#34d399;">
+        <div class="section-h">
+          <span>◎ 3D గుణచక్రము (మాయాచక్రము) — 3 ఏకకేంద్ర వలయాలు &amp; 4వ గుణరహిత ఆత్మ స్థానం</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="jf-mini-btn blue" onclick="speakGunaChakramFull()">🔊 గుణచక్రం వినండి</button>
+            <button class="jf-mini-btn amber" onclick="switchTabByName('3d'); setCameraView('guna');">🌐 4-చక్రాల 3D</button>
+          </div>
+        </div>
+        <div class="section-p" style="margin-bottom:8px;">
+          <b>పుటలు 34–43, 76–83 (పటాలు 29–32):</b> గుణచక్రానికి <b>12 నిలువు గీతలు ఎప్పటికీ ఉండవు!</b> బయట <b>తామస వలయం (× • 108)</b>, మధ్యలో <b>రాజస సుడి వలయం (◎ • 108)</b>, లోపల <b>సాత్త్విక తరంగ వలయం (〜 • 108)</b> = మొత్తం <b>324 కర్మలు</b>. వీటి మధ్యలో <b>4వ గుణరహిత ఆత్మ కేంద్రం</b> ఉంది. 3D లో తిప్పుకొని <b>3-పొరల జీవుడు (బుద్ధి • చిత్తం • అహం)</b> 4 స్థితులలో ఎలా ఉంటాడో ప్రత్యక్షంగా చూడండి!
+        </div>
+
+        <div class="chakra3d-solo-shell" id="guna3dStage" style="border-color:rgba(52,211,153,0.6);">
+          <canvas id="canvasGuna3d"></canvas>
+          <div class="w108-hud-top">
+            <div class="w108-hud-chip" style="border-color:#34d399; color:#a7f3d0;" id="guna3dHudState">◎ తామసుడు (29వ పటం)</div>
+            <div class="w108-hud-chip" style="border-color:#f5c542; color:#fef08a;" id="guna3dHudSize">📏 గుణ పరిమాణం: #3 (1–9 స్కేల్)</div>
+          </div>
+          <div class="w108-hint-bot">👆 1 వేలితో 3D తిప్పండి • 2 వేళ్ళతో జూమ్ • బ్రహ్మయోగి (32) నొక్కితే ఆత్మ రక్షణ కవచం కనిపిస్తుంది!</div>
+        </div>
+
+        <!-- 4 BOOK DIAGRAM STATES + 3D CAMERA & SLEEP CONTROLS -->
+        <div class="btn-grid-4 no-print" style="margin-bottom:6px;">
+          <button class="ctrl-btn active accent-red" id="g3dBtnTamasa" onclick="setGunaJeevaState('tamasa')">❌ తామసుడు (29)</button>
+          <button class="ctrl-btn accent-gold" id="g3dBtnRajasa" onclick="setGunaJeevaState('rajasa')">◎ రాజసుడు (30)</button>
+          <button class="ctrl-btn accent-green" id="g3dBtnSattvika" onclick="setGunaJeevaState('sattvika')">〜 సాత్త్వికుడు (31)</button>
+          <button class="ctrl-btn accent-cyan" id="g3dBtnYoga" onclick="setGunaJeevaState('yoga')">ॐ బ్రహ్మయోగి (32)</button>
+        </div>
+
+        <div class="kala3d-ctrl-bar no-print" style="justify-content:center; margin-bottom:6px;">
+          <button class="ctrl-btn active" id="btnG3dSpin" onclick="toggleGuna3dSpin()">⏸ వలయాలు ఆపు</button>
+          <button class="ctrl-btn accent-cyan" id="btnG3dSleep" onclick="toggleGuna3dSleep()">☀ మెలుకువ (కర్మ నీడ ఆన్)</button>
+          <button class="ctrl-btn active" id="btnG3dCamIso" onclick="setGuna3dCam('iso')">🌐 3D ఏటవాలు</button>
+          <button class="ctrl-btn" id="btnG3dCamTop" onclick="setGuna3dCam('top')">⬇ పైనుండి</button>
+          <button class="ctrl-btn" id="btnG3dCamJeeva" onclick="setGuna3dCam('jeeva')">🔍 జీవుని జూమ్</button>
+        </div>
+
+        <!-- 1 TO 9 GUNA SIZE INTENSITY SLIDER (BOOK p.39) -->
+        <div class="slider-row no-print" style="margin-bottom:6px;">
+          <div class="slider-label">
+            <span>📏 ప్రతి గుణంలోని 9 పరిమాణాలు (1 = అతి పెద్దది/బలమైనది → 9 = అతి చిన్నది/క్షణికం • పుట 39)</span>
+            <span id="guna3dSizeTxt" style="color:#fde047; font-weight:800;">పరిమాణం #3</span>
+          </div>
+          <input type="range" id="guna3dSizeSlider" min="1" max="9" value="3" oninput="onGuna3dSizeSlider(this.value)">
+        </div>
+
+        <div id="guna3dLiveBox" class="step-box papa" style="margin-bottom:0;"></div>
+      </div>
+
+      <!-- BOOK-AUTHENTIC ADDITION: 9-SIZE SCALE & 29-32 DIAGRAMS COMPARISON -->
+      <div class="panel-2d" style="border-color:#a855f7;">
+        <div class="section-h"><span>📐 ప్రతి గుణంలోని 1–9 పరిమాణాల స్థాయిలు &amp; 324 కర్మల లెక్క (పుట 38–42)</span></div>
+        <div class="section-p" style="margin-bottom:6px;">ఒక్కో గుణం (ఉదా: క్రోధం లేదా దయ) లో <b>1 నుండి 9</b> వరకు 9 పరిమాణాలు ఉంటాయి. <b>1వ సంఖ్య</b> అతి పెద్దది (దీర్ఘకాలం బలంగా ఉండి పెద్ద కార్యాన్ని చేయిస్తుంది), <b>9వ సంఖ్య</b> అతి చిన్నది (క్షణంలో వచ్చి పోతుంది). ఏ సంఖ్యనైనా ట్యాప్ చేసి 3D లో తేడా చూడండి:</div>
+        <div class="guna-scale9-grid no-print" id="gunaScale9Grid"></div>
+        <div style="overflow-x:auto; margin-top:8px;">
+          <table class="karma-grid-table" style="margin-top:0;">
+            <thead>
+              <tr><th>పటం</th><th>జీవుని స్థితి</th><th>వలయం &amp; గుర్తు</th><th>మాయ బలం</th><th>ఆధ్యాత్మిక ఫలితం</th></tr>
+            </thead>
+            <tbody>
+              <tr onclick="setGunaJeevaState('tamasa')" style="cursor:pointer;">
+                <td style="font-weight:800; color:#fca5a5;">29వ పటం</td><td><b>తామసుడు</b></td><td>బయటి తామస వలయం (<b>×</b>) • 108</td><td>అత్యధిక అజ్ఞాన బంధం</td><td>సోమరితనం, అతి కోపం, ఆగామి పాప జమ</td>
+              </tr>
+              <tr onclick="setGunaJeevaState('rajasa')" style="cursor:pointer;">
+                <td style="font-weight:800; color:#fde047;">30వ పటం</td><td><b>రాజసుడు</b></td><td>మధ్య రాజస వలయం (<b>◎ సుడి</b>) • 108</td><td>చంచల సుడిగుండం</td><td>కోరికలు, పరుగులు, సుఖదుఃఖాల ఊయల</td>
+              </tr>
+              <tr onclick="setGunaJeevaState('sattvika')" style="cursor:pointer;">
+                <td style="font-weight:800; color:#86efac;">31వ పటం</td><td><b>సాత్త్వికుడు</b></td><td>లోపలి సాత్త్విక వలయం (<b>〜</b>) • 108</td><td>తక్కువ (పుణ్య బంధం)</td><td>శాంతం, దయ, వినయం, జ్ఞాన అన్వేషణ</td>
+              </tr>
+              <tr onclick="setGunaJeevaState('yoga')" style="cursor:pointer;">
+                <td style="font-weight:800; color:#7dd3fc;">32వ పటం</td><td><b>బ్రహ్మయోగి</b></td><td>4వ <b>గుణరహిత ఆత్మ కేంద్రం</b></td><td><b>0% (మాయ లేదు!)</b></td><td>కర్మాతీత స్థితి — కొత్త ఆగామి అంటదు → మోక్షం!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
       <div class="grid-2d">
         <div class="panel-2d">
           <div class="section-h">◎ త్రైత సిద్ధాంత గుణచక్రము (మాయాచక్రము)</div>
@@ -4604,6 +4769,8 @@ window.onThreeReady = function init3D() {
   rebuild3DVisuals();
   animate3D();
   if (document.getElementById('view-kala')?.classList.contains('active')) activateCurrentKalaSubPane();
+  if (document.getElementById('view-karma')?.classList.contains('active') && !karma3dReady) initKarma3D();
+  if (document.getElementById('view-guna')?.classList.contains('active') && !guna3dReady) initGuna3D();
 };
 
 function setupOrbitControls(canvas) {
@@ -5558,6 +5725,8 @@ function renderAllUI() {
   drawWheel108();
   if (kala3dReady) rebuildKala3DVisuals();
   if (realSkyReady) updateRealSkySceneData();
+  if (karma3dReady) rebuildKarma3DVisuals();
+  if (guna3dReady) updateGuna3DStateVisuals();
 }
 
 // ==================== 12. TRANSIT & NAVIGATION CONTROLS ====================
@@ -5719,8 +5888,26 @@ function switchTab(tab, btn) {
       activateCurrentKalaSubPane();
     }, 55);
   }
-  if (tab === 'karma') { renderKarmaPersonalAxes(); }
-  if (tab === 'guna')  { renderGunaPairExplorer(); }
+  if (tab === 'karma') {
+    if (typeof karma3dCtrl !== 'undefined') {
+      karma3dCtrl.showSpotlight = true;
+      document.getElementById('btnK3dBeam')?.classList.add('active');
+    }
+    renderKarmaPersonalAxes();
+    setTimeout(() => {
+      if (typeof THREE !== 'undefined' && !karma3dReady) initKarma3D();
+      onResizeKarma3D();
+      rebuildKarma3DVisuals();
+    }, 55);
+  }
+  if (tab === 'guna')  {
+    renderGunaPairExplorer();
+    setTimeout(() => {
+      if (typeof THREE !== 'undefined' && !guna3dReady) initGuna3D();
+      onResizeGuna3D();
+      updateGuna3DStateVisuals();
+    }, 55);
+  }
   if (tab === 'dob') renderKundaliPaper();
   if (tab === 'guide') renderDailyGuide();
   if (tab === 'report') renderFullReport();
@@ -5782,6 +5969,11 @@ function showKarmaDetail(num) {
   const h = KARMA_HOUSES[num-1], opp = KARMA_HOUSES[h.opp-1];
   const box = document.getElementById('karmaDetailBox'); box.className = `step-box ${h.type}`;
   box.innerHTML = `<span class="step-num">${h.num}వ స్థానం (${h.part}) — ${h.typeLabel}</span><b>వివరం:</b> ${h.full}<br><b>1×7 వ్యతిరేకం:</b> ${opp.num}వ (${opp.full})`;
+  if (typeof karma3dCtrl !== 'undefined' && karma3dCtrl.selectedHouse !== num) {
+    karma3dCtrl.selectedHouse = num;
+    if (karma3dReady) rebuildKarma3DVisuals();
+    else updateKarma3DUIOnly();
+  }
 }
 
 function renderGuna2D() {
@@ -5820,6 +6012,7 @@ function setGunaJeevaState(st) {
   const box = document.getElementById('gunaStateExplain'); box.className = `step-box ${info.cls}`;
   box.innerHTML = `<span class="step-num">ప్రస్తుత స్థితి: ${info.t}</span>${info.d}`;
   renderGuna2D();
+  syncGuna3DButtonsAndVisuals();
 }
 
 // ==================== 14. SAFE RACE-FREE EXTERNAL LOADER (THREE.JS + VSOP87) ====================
@@ -7715,6 +7908,10 @@ function toggleKarmaJnanaAgni() {
   if (tA) tA.innerHTML = karmaJnanaAgniOn
     ? '<b style="color:#86efac;">✨ కొత్త ఆగామి కర్మ అంటదు!</b> జ్ఞాని 4వ గుణరహిత ఆత్మ స్థానంలో నిలిచి కర్మాచరణ చేయడం వల్ల కొత్త బంధం జమ కాదు — చివరి మరణంలో మోక్షం సిద్ధించును.'
     : 'అజ్ఞానంతో మనిషి చేసే కొత్త పాపపుణ్యాలు గ్రహ కిరణాల ద్వారా తిరిగి పైకి ఎక్కి ఇక్కడ జమ అవుతాయి; <b>69 సంవత్సరాల 5 నెలల 10 దినాలకు</b> ఇవి సంచితంగా మారుతాయి.';
+  const b3d = document.getElementById('btnKarma3dFire');
+  if (b3d) b3d.textContent = karmaJnanaAgniOn ? '↺ జ్ఞానాగ్ని ఆపు' : '🔥 జ్ఞానాగ్ని (3D)';
+  if (karma3dReady) rebuildKarma3DVisuals();
+  showToast(karmaJnanaAgniOn ? '🔥 జ్ఞానాగ్ని (గీత 4:37): క్రింది సంచిత–ఆగామి కర్మలు భస్మమవుతున్నాయి! పై ప్రారబ్ధ కుప్పలు అనుభవించి ఖర్చవుతాయి.' : '↺ సాధారణ అజ్ఞాన స్థితి పునరుద్ధరించబడింది');
 }
 
 function renderKarmaPersonalAxes() {
@@ -9457,6 +9654,1065 @@ function animateRealSky() {
   });
   if (retEl && !retShown) retEl.style.display = 'none';
   layer.innerHTML = lblHtml;
+}
+
+
+// ==================== NEW ENGINE C: ☸ 3D KARMACHAKRAM (NATURAL TEXTURED HEAPS + CRYSTAL-CLEAR OUTER KARMA BAND) ====================
+let karma3dScene, karma3dCamera, karma3dRenderer, karma3dReady = false;
+let karma3dWheelGrp, karma3dTopMat, karma3dHeapsGrp, karma3dBeamGrp, karma3dFireGrp;
+let karma3dSanchitaRim, karma3dAgamiRim;
+let karma3dDialCanvas = null, karma3dDialTex = null;
+let karma3dPickables = [];
+let karma3dClock = 0;
+let karma3dPunyaTex = null, karma3dPapaTex = null, karma3dBumpTex = null;
+
+const karma3dCtrl = {
+  selectedHouse: 10,
+  personalHeights: true,
+  showSpotlight: true,
+  autoSpin: false,
+  isTouching: false,
+  holdUntil: 0,
+  theta: -0.52,
+  phi: 0.74,
+  radius: 11.4,
+  targetTheta: -0.52,
+  targetPhi: 0.74,
+  targetRadius: 11.4
+};
+
+const K3D_R = 4.35;
+const K3D_THICK = 0.54;
+
+// Ultra-clear 2-line Karma Nameplate titles for the outer band (so "పలానా కర్మ" is unmistakable!)
+const KARMA_3D_LABELS = [
+  { main: 'శరీర ప్రారంభం',   sub: 'ఆరోగ్యం • రూపం' },
+  { main: 'అజ్ఞాన జీవితం',    sub: 'ధనం • వాక్కు • కుటుంబం' },
+  { main: 'ప్రపంచ ధనం',       sub: 'సోదర • ధైర్యం' },
+  { main: 'స్థూల స్థిరాస్తులు ★', sub: 'ఇల్లు • భూమి • వాహనం' },
+  { main: 'ప్రపంచ జ్ఞానం',    sub: 'విద్య • బుద్ధి • సంతానం' },
+  { main: 'శత్రు • ఋణ • రోగ', sub: 'రోగం • అప్పు • వివాదం' },
+  { main: 'భార్య • కళత్రం',    sub: 'వివాహం • భాగస్వామ్యం' },
+  { main: 'జ్ఞాన జీవితం',     sub: 'ఆయువు • ప్రమాద రక్షణ' },
+  { main: 'పరమాత్మ ధనం',     sub: 'భాగ్యం • తండ్రి • గురువు' },
+  { main: 'సూక్ష్మ ఆస్తి ★',   sub: 'వృత్తి • కీర్తి • గౌరవం' },
+  { main: 'పరమాత్మ జ్ఞానం',   sub: 'లాభం • గ్రాహితశక్తి' },
+  { main: 'శరీర అంత్యము',     sub: 'వ్యయం • మరణం • మోక్షం' }
+];
+
+// Deterministic PRNG so grain texture & bumps look rich and consistent
+function seededRand(seed) {
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+}
+
+// Matte natural piled-grain/earth texture (NOT smooth/glossy plastic!)
+function createHeapGrainTexture(isPunya) {
+  const S = 512, c = document.createElement('canvas'); c.width = S; c.height = S;
+  const ctx = c.getContext('2d');
+  const rng = seededRand(isPunya ? 1081 : 2089);
+
+  const g = ctx.createLinearGradient(0, 0, 0, S);
+  if (isPunya) {
+    // Rich natural leaf/lime green piled grain
+    g.addColorStop(0.00, '#bef264');
+    g.addColorStop(0.32, '#84cc16');
+    g.addColorStop(0.70, '#4d7c0f');
+    g.addColorStop(1.00, '#14532d');
+  } else {
+    // Natural terracotta/coral-crimson piled heap
+    g.addColorStop(0.00, '#f87171');
+    g.addColorStop(0.32, '#ef4444');
+    g.addColorStop(0.70, '#b91c1c');
+    g.addColorStop(1.00, '#7f1d1d');
+  }
+  ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+
+  // Layered poured-grain micro-granules & clumps (gives unmistakable rough heaped look!)
+  for (let i = 0; i < 4200; i++) {
+    const x = rng() * S, y = rng() * S;
+    const rx = 1.4 + rng() * 3.8, ry = 1.1 + rng() * 2.6;
+    const bright = rng() > 0.48;
+    if (isPunya) {
+      ctx.fillStyle = bright
+        ? `rgba(236, 252, 203, ${0.14 + rng() * 0.24})`
+        : `rgba(14, 58, 28, ${0.16 + rng() * 0.26})`;
+    } else {
+      ctx.fillStyle = bright
+        ? `rgba(254, 215, 215, ${0.14 + rng() * 0.22})`
+        : `rgba(69, 10, 10, ${0.18 + rng() * 0.28})`;
+    }
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, rng() * Math.PI, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Subtle organic poured-slope ripples (broken/irregular, not neat geometric rings)
+  for (let k = 0; k < 180; k++) {
+    const x = rng() * S, y = rng() * S, len = 14 + rng() * 30;
+    ctx.strokeStyle = isPunya ? 'rgba(10, 46, 22, 0.22)' : 'rgba(55, 8, 8, 0.24)';
+    ctx.lineWidth = 1.5 + rng() * 2;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + len * 0.5, y + (rng() - 0.5) * 9, x + len, y + (rng() - 0.5) * 5);
+    ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
+  return tex;
+}
+
+// Matching granular grayscale Bump Map so 3D lighting catches rough grain facets instead of looking smooth!
+function createHeapBumpTexture() {
+  const S = 512, c = document.createElement('canvas'); c.width = S; c.height = S;
+  const ctx = c.getContext('2d');
+  const rng = seededRand(4093);
+  ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, S, S);
+  for (let i = 0; i < 4500; i++) {
+    const x = rng() * S, y = rng() * S, r = 1.5 + rng() * 4.5;
+    const v = Math.floor(rng() > 0.5 ? (150 + rng() * 105) : (25 + rng() * 95));
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
+  return tex;
+}
+
+// Natural, uneven poured-grain/earth Heap geometry (wider settled base, organic ridges & clumps — NOT a smooth egg/bullet!)
+function createMoundGeometry(baseRadius, height, seed = 1) {
+  const radSegs = 32, hSegs = 18;
+  const geom = new THREE.CylinderGeometry(0.012, baseRadius, height, radSegs, hSegs, false);
+  const pos = geom.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const t = Math.max(0, Math.min(1, (y + height / 2) / height));
+    const ang = Math.atan2(z, x);
+
+    // Same v2 rough poured-grain heap profile, with slimmer bottom (no wide flared skirt!)
+    const reposeSlope = Math.pow(1 - t, 0.86);
+    const peakSoften = (t > 0.86) ? (1 - 0.18 * ((t - 0.86) / 0.14)) : 1;
+
+    // Multi-frequency organic ridges & poured-clump irregularities (exact v2 rough style!)
+    const env = Math.sin(Math.min(1, t * 1.05) * Math.PI);
+    const baseSpread = 1 + 0.055 * Math.sin(ang * 3 + seed * 1.9) + 0.032 * Math.cos(ang * 5 - seed * 1.3);
+    const roughRidges =
+      Math.sin(ang * 5 + t * 5.2 + seed * 2.1) * 0.072 +
+      Math.cos(ang * 9 - t * 8.4 + seed * 1.4) * 0.044 +
+      Math.sin(ang * 13 + t * 12.0 - seed * 0.9) * 0.026;
+
+    const curR = Math.hypot(x, z);
+    if (curR > 1e-5) {
+      const targetR = baseRadius * reposeSlope * peakSoften * (baseSpread * (1 - t * 0.35) + roughRidges * env);
+      pos.setX(i, (x / curR) * Math.max(0.008, targetR));
+      pos.setZ(i, (z / curR) * Math.max(0.008, targetR));
+    }
+
+    // Subtle uneven vertical clumping along slopes (base stays strictly flush at y = 0!)
+    const yBump = (t > 0.04 && t < 0.98)
+      ? (Math.sin(ang * 6 + t * 10 + seed) * 0.032 + Math.cos(ang * 11 - t * 7 + seed * 2) * 0.020) * height * env
+      : 0;
+    pos.setY(i, Math.max(0, t * height + yBump));
+  }
+  geom.computeVertexNormals();
+  return geom;
+}
+
+function paintKarma3dTopCanvas(canvas) {
+  const S = 2048, cx = S/2, cy = S/2, R = S * 0.490;
+  const innerR     = R * 0.205; // Center hub
+  const labelInR   = R * 0.585; // Dedicated wide outer Karma Nameplate Band (exact Red-Box Zone!)
+  const rimR       = R * 0.880; // Outer numbered rim (1..12)
+  if (canvas.width !== S) { canvas.width = S; canvas.height = S; }
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, S, S);
+
+  const selH = karma3dCtrl.selectedHouse;
+  const birthSign = state.natalChart ? state.natalChart.lagnaSign : 1;
+
+  for (let i = 0; i < 12; i++) {
+    const h = KARMA_HOUSES[i];
+    const lblObj = KARMA_3D_LABELS[i];
+    const a0 = -Math.PI/2 + i*(Math.PI/6), a1 = a0 + Math.PI/6, am = (a0+a1)/2;
+    const isSel = (h.num === selH);
+    const rasiName = LAGNAS[(birthSign + i) % 12].name;
+
+    // 1. Inner Heap Floor Wedge (innerR .. labelInR)
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a0)*innerR, cy+Math.sin(a0)*innerR);
+    ctx.arc(cx, cy, labelInR, a0, a1); ctx.arc(cx, cy, innerR, a1, a0, true); ctx.closePath();
+    if (h.type === 'punya')      ctx.fillStyle = isSel ? '#0f513d' : '#092726';
+    else if (h.type === 'papa')  ctx.fillStyle = isSel ? '#5e1628' : '#2a101b';
+    else                         ctx.fillStyle = isSel ? '#2f346b' : '#141a34';
+    ctx.fill();
+
+    // 2. DEDICATED OUTER KARMA NAMEPLATE BAND (labelInR .. rimR — EXACT RED-BOX ZONE!)
+    ctx.beginPath();
+    ctx.arc(cx, cy, rimR, a0, a1); ctx.arc(cx, cy, labelInR, a1, a0, true); ctx.closePath();
+    if (isSel) {
+      ctx.fillStyle = h.type === 'punya' ? '#064e3b' : (h.type === 'papa' ? '#7f1d1d' : '#1e295b');
+    } else {
+      ctx.fillStyle = h.type === 'punya' ? '#072f29' : (h.type === 'papa' ? '#360d18' : '#0f1733');
+    }
+    ctx.fill();
+
+    // Crisp colored accent stripe along top of the nameplate band
+    ctx.beginPath();
+    ctx.arc(cx, cy, labelInR + 4, a0 + 0.015, a1 - 0.015);
+    ctx.lineWidth = isSel ? 9 : 5;
+    ctx.strokeStyle = isSel ? '#fde047' : (h.type==='punya'?'#4ade80':(h.type==='papa'?'#f87171':'#f5c542'));
+    ctx.stroke();
+
+    // 3. Outer Number Ring Band (rimR .. R-5)
+    ctx.beginPath(); ctx.arc(cx, cy, R-5, a0, a1); ctx.arc(cx, cy, rimR, a1, a0, true); ctx.closePath();
+    ctx.fillStyle = isSel ? '#fde047' : (h.type==='punya'?'#15803d':(h.type==='papa'?'#b91c1c':'#a16207'));
+    ctx.fill();
+
+    // Crisp gold sector divider
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a0)*innerR, cy+Math.sin(a0)*innerR);
+    ctx.lineTo(cx+Math.cos(a0)*R, cy+Math.sin(a0)*R);
+    ctx.lineWidth = isSel ? 8 : 3.5;
+    ctx.strokeStyle = isSel ? '#fef08a' : '#f5c542';
+    ctx.stroke();
+
+    // 4. Number Badge in outer rim
+    const nr = (R - 5 + rimR) / 2, nx = cx + Math.cos(am) * nr, ny = cy + Math.sin(am) * nr;
+    ctx.beginPath(); ctx.arc(nx, ny, 38, 0, Math.PI*2);
+    ctx.fillStyle = isSel ? '#991b1b' : '#0f172a'; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = '#fef08a'; ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 38px "Noto Sans Telugu", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(h.num), nx, ny + 3);
+
+    // 5. CRYSTAL-CLEAR, LARGE KARMA NAMEPLATE TEXT IN THE WIDE OUTER BAND (EXACT RED-BOX ZONE!)
+    const tx = cx + Math.cos(am) * (R * 0.735), ty = cy + Math.sin(am) * (R * 0.735);
+    ctx.save();
+    ctx.translate(tx, ty);
+    let rot = am + Math.PI / 2;
+    const isBottomHalf = (am > 0 && am < Math.PI);
+    if (isBottomHalf) rot += Math.PI;
+    ctx.rotate(rot);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+    // Keep Line 1 (main Karma) outermost / clearest, Line 2 (everyday keywords), Line 3 (nature + Rasi)
+    const y1 = -52, y2 = 4, y3 = 52;
+    const maxW1 = 360, maxW2 = 335, maxW3 = 310;
+
+    // Line 1: Main Karma Name (HUGE bold white with heavy outline!)
+    ctx.font = '800 44px "Noto Sans Telugu", sans-serif';
+    ctx.lineWidth = 10; ctx.strokeStyle = '#020617'; ctx.lineJoin = 'round';
+    ctx.strokeText(lblObj.main, 0, y1, maxW1);
+    ctx.fillStyle = isSel ? '#fef08a' : '#ffffff';
+    ctx.fillText(lblObj.main, 0, y1, maxW1);
+
+    // Line 2: Clear Specific Karma Keywords ("పలానా కర్మ" immediately clear!)
+    ctx.font = '800 30px "Noto Sans Telugu", sans-serif';
+    ctx.lineWidth = 8; ctx.strokeStyle = '#020617';
+    ctx.strokeText(lblObj.sub, 0, y2, maxW2);
+    ctx.fillStyle = '#bae6fd';
+    ctx.fillText(lblObj.sub, 0, y2, maxW2);
+
+    // Line 3: Punya/Papa Tag + Rasi Name
+    const natTxt = h.type === 'punya' ? `✔ పుణ్యం • ${rasiName}` : (h.type === 'papa' ? `✖ పాపం • ${rasiName}` : `⚖ పుణ్యం+పాపం • ${rasiName}`);
+    ctx.font = '800 26px "Noto Sans Telugu", sans-serif';
+    ctx.lineWidth = 7; ctx.strokeStyle = '#020617';
+    ctx.strokeText(natTxt, 0, y3, maxW3);
+    ctx.fillStyle = h.type === 'punya' ? '#86efac' : (h.type === 'papa' ? '#fca5a5' : '#fde047');
+    ctx.fillText(natTxt, 0, y3, maxW3);
+
+    ctx.restore();
+  }
+
+  // Outer divider circles
+  ctx.beginPath(); ctx.arc(cx, cy, labelInR, 0, Math.PI*2); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(245,197,66,0.65)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, rimR, 0, Math.PI*2); ctx.lineWidth = 5; ctx.strokeStyle = '#f5c542'; ctx.stroke();
+
+  // Subtle Punya (1-5-9) & Papa (3-7-11) inner triangles around center hub
+  function drawTriK(nums, col) {
+    ctx.beginPath();
+    nums.forEach((n, k) => {
+      const a = -Math.PI/2 + (n - 0.5)*(Math.PI/6);
+      const px = cx+Math.cos(a)*(R*0.265), py = cy+Math.sin(a)*(R*0.265);
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.closePath(); ctx.lineWidth = 4.5; ctx.strokeStyle = col; ctx.stroke();
+  }
+  drawTriK([1,5,9], 'rgba(134,239,172,0.72)');
+  drawTriK([3,7,11], 'rgba(253,164,175,0.72)');
+
+  // Center Hub
+  ctx.beginPath(); ctx.arc(cx, cy, innerR, 0, Math.PI*2);
+  ctx.fillStyle = '#0f172a'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#f5c542'; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fde047'; ctx.font = '800 38px "Noto Sans Telugu", sans-serif';
+  ctx.fillText('కర్మచక్రము', cx, cy - 28);
+  ctx.fillStyle = '#a3e635'; ctx.font = '800 24px "Noto Sans Telugu", sans-serif';
+  ctx.fillText('రాశి = కుప్ప', cx, cy + 8);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '700 19px "Noto Sans Telugu", sans-serif';
+  ctx.fillText('పుణ్య • పాప కుప్పలు', cx, cy + 40);
+}
+
+function initKarma3D() {
+  if (karma3dReady || typeof THREE === 'undefined') return;
+  const canvas = document.getElementById('canvasKarma3d');
+  const stage  = document.getElementById('karma3dStage');
+  if (!canvas || !stage) return;
+  karma3dReady = true;
+
+  karma3dScene = new THREE.Scene();
+  karma3dScene.background = new THREE.Color(0x070c1a);
+  const w = stage.clientWidth || 620, h = stage.clientHeight || 480;
+  karma3dCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+  karma3dRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  karma3dRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  karma3dRenderer.setSize(w, h);
+
+  // Side-angled key light so the rough poured-heap bump ridges show rich natural depth!
+  karma3dScene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const keyL = new THREE.DirectionalLight(0xfffbeb, 1.05); keyL.position.set(8, 11, 7); karma3dScene.add(keyL);
+  const fillL = new THREE.DirectionalLight(0xbae6fd, 0.35); fillL.position.set(-8, 5, -7); karma3dScene.add(fillL);
+
+  const stGeo = new THREE.BufferGeometry(), sp = [];
+  for (let i = 0; i < 340; i++) sp.push((Math.random()-0.5)*42, (Math.random()-0.5)*30, (Math.random()-0.5)*42);
+  stGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  karma3dScene.add(new THREE.Points(stGeo, new THREE.PointsMaterial({ color: 0xfef3c7, size: 0.075, transparent: true, opacity: 0.52 })));
+
+  karma3dPunyaTex = createHeapGrainTexture(true);
+  karma3dPapaTex  = createHeapGrainTexture(false);
+  karma3dBumpTex  = createHeapBumpTexture();
+
+  karma3dWheelGrp = new THREE.Group();
+  karma3dScene.add(karma3dWheelGrp);
+
+  // 3-Tier Karma Disk Side Rim: Top = Prarabdha (Gold), Middle = Sanchita (Blue), Bottom = Agami (Crimson)
+  const tierH = K3D_THICK / 3;
+  const prarabdhaRim = new THREE.Mesh(
+    new THREE.CylinderGeometry(K3D_R, K3D_R, tierH, 72, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.62, roughness: 0.28, side: THREE.DoubleSide })
+  );
+  prarabdhaRim.position.y = tierH;
+  karma3dWheelGrp.add(prarabdhaRim);
+
+  karma3dSanchitaRim = new THREE.Mesh(
+    new THREE.CylinderGeometry(K3D_R * 1.01, K3D_R * 1.01, tierH, 72, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.42, roughness: 0.38, side: THREE.DoubleSide, emissive: 0x1e3a8a, emissiveIntensity: 0.28 })
+  );
+  karma3dSanchitaRim.position.y = 0;
+  karma3dWheelGrp.add(karma3dSanchitaRim);
+
+  karma3dAgamiRim = new THREE.Mesh(
+    new THREE.CylinderGeometry(K3D_R * 1.02, K3D_R * 1.02, tierH, 72, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x991b1b, metalness: 0.42, roughness: 0.42, side: THREE.DoubleSide, emissive: 0x7f1d1d, emissiveIntensity: 0.25 })
+  );
+  karma3dAgamiRim.position.y = -tierH;
+  karma3dWheelGrp.add(karma3dAgamiRim);
+
+  const topCollar = new THREE.Mesh(
+    new THREE.TorusGeometry(K3D_R, 0.048, 14, 84),
+    new THREE.MeshStandardMaterial({ color: 0xf5c542, metalness: 0.72, roughness: 0.25 })
+  );
+  topCollar.rotation.x = Math.PI / 2; topCollar.position.y = K3D_THICK / 2;
+  karma3dWheelGrp.add(topCollar);
+
+  const botDisk = new THREE.Mesh(
+    new THREE.CircleGeometry(K3D_R * 1.02, 72),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6, side: THREE.DoubleSide })
+  );
+  botDisk.rotation.x = Math.PI / 2; botDisk.position.y = -K3D_THICK / 2;
+  karma3dWheelGrp.add(botDisk);
+
+  karma3dDialCanvas = document.createElement('canvas');
+  karma3dDialCanvas.width = 2048; karma3dDialCanvas.height = 2048;
+  karma3dDialTex = new THREE.CanvasTexture(karma3dDialCanvas);
+  karma3dDialTex.anisotropy = 8;
+  karma3dTopMat = new THREE.MeshBasicMaterial({ map: karma3dDialTex, side: THREE.DoubleSide });
+  const topFace = new THREE.Mesh(new THREE.CircleGeometry(K3D_R - 0.01, 72), karma3dTopMat);
+  topFace.rotation.x = -Math.PI / 2; topFace.position.y = K3D_THICK / 2 + 0.006;
+  karma3dWheelGrp.add(topFace);
+
+  karma3dHeapsGrp = new THREE.Group(); karma3dWheelGrp.add(karma3dHeapsGrp);
+  karma3dBeamGrp  = new THREE.Group(); karma3dWheelGrp.add(karma3dBeamGrp);
+  karma3dFireGrp  = new THREE.Group(); karma3dWheelGrp.add(karma3dFireGrp);
+
+  // Touch & Mouse 3D Orbit + Pinch Zoom + Tap-on-Heap
+  const raycaster = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  let dragging = false, lx = 0, ly = 0, downT = 0, moved = 0, pinchD = 0, touches = 0;
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; karma3dCtrl.isTouching = true; lx = e.clientX; ly = e.clientY; downT = Date.now(); moved = 0;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    moved += Math.hypot(dx, dy);
+    karma3dCtrl.targetTheta -= dx * 0.0075;
+    karma3dCtrl.targetPhi = Math.max(0.08, Math.min(Math.PI * 0.47, karma3dCtrl.targetPhi - dy * 0.0068));
+    lx = e.clientX; ly = e.clientY;
+  });
+  const endK3d = (e, cancel) => {
+    if (!dragging) return;
+    dragging = false; karma3dCtrl.isTouching = (touches > 0);
+    if (!cancel && moved < 9 && (Date.now() - downT) < 350 && e && karma3dPickables.length) {
+      const rect = canvas.getBoundingClientRect();
+      ptr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      ptr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(ptr, karma3dCamera);
+      const hits = raycaster.intersectObjects(karma3dPickables, true);
+      if (hits.length) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData?.houseNum) obj = obj.parent;
+        if (obj && obj.userData?.houseNum) selectKarma3dHouse(obj.userData.houseNum);
+      }
+    } else if (karma3dCtrl.autoSpin) karma3dCtrl.holdUntil = Date.now() + 2000;
+  };
+  canvas.addEventListener('pointerup', e => endK3d(e, false));
+  canvas.addEventListener('pointercancel', e => endK3d(e, true));
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    karma3dCtrl.targetRadius = Math.max(5.8, Math.min(20, karma3dCtrl.targetRadius + e.deltaY * 0.008));
+  }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    touches = e.touches.length; karma3dCtrl.isTouching = true;
+    if (e.touches.length === 2) { dragging = false; pinchD = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+      karma3dCtrl.targetRadius = Math.max(5.8, Math.min(20, karma3dCtrl.targetRadius - (d - pinchD) * 0.03));
+      pinchD = d;
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchend', e => { touches = e.touches.length; if (touches === 0) karma3dCtrl.isTouching = false; }, { passive: true });
+
+  window.addEventListener('resize', onResizeKarma3D);
+  rebuildKarma3DVisuals();
+  animateKarma3D();
+}
+
+function onResizeKarma3D() {
+  if (!karma3dRenderer || !karma3dCamera) return;
+  const st = document.getElementById('karma3dStage');
+  if (!st || !st.clientWidth) return;
+  karma3dCamera.aspect = st.clientWidth / st.clientHeight;
+  karma3dCamera.updateProjectionMatrix();
+  karma3dRenderer.setSize(st.clientWidth, st.clientHeight);
+}
+
+function makeHeapLabelSprite(text, bgHex, borderHex, textCol = '#ffffff') {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 68;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = bgHex;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(10, 8, 236, 52, 18) : ctx.rect(10, 8, 236, 52); ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = borderHex; ctx.stroke();
+  ctx.fillStyle = textCol; ctx.font = '800 30px "Noto Sans Telugu", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, 128, 36);
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  spr.scale.set(0.88, 0.24, 1);
+  return spr;
+}
+
+// Add tiny scattered base grain clumps around the foot of a mound for realistic piled look
+function addBaseGranules(parentGrp, cx, cz, baseR, yTop, mat, seed) {
+  const rng = seededRand(seed * 97 + 13);
+  const count = 5;
+  for (let k = 0; k < count; k++) {
+    const a = (k / count) * Math.PI * 2 + rng() * 0.6;
+    const dist = baseR * (0.78 + rng() * 0.16);
+    const sz = 0.028 + rng() * 0.022;
+    const clump = new THREE.Mesh(new THREE.DodecahedronGeometry(sz, 0), mat);
+    clump.scale.set(1.25, 0.65, 1.15);
+    clump.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+    clump.position.set(cx + Math.cos(a) * dist, yTop + sz * 0.32, cz + Math.sin(a) * dist);
+    parentGrp.add(clump);
+  }
+}
+
+function rebuildKarma3DVisuals() {
+  updateKarma3DUIOnly();
+  if (!karma3dReady || !state.natalChart || !state.transitChart) return;
+
+  paintKarma3dTopCanvas(karma3dDialCanvas);
+  karma3dDialTex.needsUpdate = true;
+
+  while (karma3dHeapsGrp.children.length) karma3dHeapsGrp.remove(karma3dHeapsGrp.children[0]);
+  while (karma3dBeamGrp.children.length)  karma3dBeamGrp.remove(karma3dBeamGrp.children[0]);
+  while (karma3dFireGrp.children.length)  karma3dFireGrp.remove(karma3dFireGrp.children[0]);
+  karma3dPickables = [];
+
+  const birthSign = state.natalChart.lagnaSign;
+  const n30 = compute30HandsFromChart(state.natalChart, birthSign);
+  const t30 = compute30HandsFromChart(state.transitChart, birthSign);
+  const yTop = K3D_THICK / 2 + 0.01;
+
+  if (karma3dSanchitaRim && karma3dAgamiRim) {
+    if (karmaJnanaAgniOn) {
+      karma3dSanchitaRim.material.color.setHex(0xea580c);
+      karma3dSanchitaRim.material.emissive.setHex(0xf59e0b);
+      karma3dSanchitaRim.material.emissiveIntensity = 0.82;
+      karma3dAgamiRim.material.color.setHex(0x7c2d12);
+      karma3dAgamiRim.material.emissive.setHex(0xd97706);
+      karma3dAgamiRim.material.emissiveIntensity = 0.52;
+    } else {
+      karma3dSanchitaRim.material.color.setHex(0x1d4ed8);
+      karma3dSanchitaRim.material.emissive.setHex(0x1e3a8a);
+      karma3dSanchitaRim.material.emissiveIntensity = 0.28;
+      karma3dAgamiRim.material.color.setHex(0x991b1b);
+      karma3dAgamiRim.material.emissive.setHex(0x7f1d1d);
+      karma3dAgamiRim.material.emissiveIntensity = 0.25;
+    }
+  }
+
+  // Build Natural Matte Textured Poured Heaps seated in the inner-mid band (0.34 R .. 0.56 R)
+  // leaving the entire outer band (0.585 R .. 0.88 R) 100% open & readable for the Karma Nameplates!
+  KARMA_HOUSES.forEach((h, i) => {
+    const ang = (i + 0.5) * (Math.PI / 6);
+    const lIdx = (birthSign + i) % 12;
+    const nCell = n30[lIdx], tCell = t30[lIdx];
+    const mScore = nCell.all.filter(x => x.isMitra).length + 0.6 * tCell.all.filter(x => x.isMitra).length;
+    const sScore = nCell.all.filter(x => !x.isMitra).length + 0.6 * tCell.all.filter(x => !x.isMitra).length;
+    const isSel = (h.num === karma3dCtrl.selectedHouse);
+
+    // Realistic natural heap proportions (wide settled base, not tall skinny bullets!)
+    const punyaH = karma3dCtrl.personalHeights ? Math.min(1.12, 0.40 + mScore * 0.145) : 0.72;
+    const papaH  = karma3dCtrl.personalHeights ? Math.min(1.12, 0.40 + sScore * 0.145) : 0.72;
+    const midR = K3D_R * 0.445;
+    const centerXZ = polarToXZ(ang, midR);
+
+    const punyaMat = new THREE.MeshStandardMaterial({
+      map: karma3dPunyaTex, bumpMap: karma3dBumpTex, bumpScale: 0.11,
+      roughness: 0.88, metalness: 0.02,
+      emissive: isSel ? 0x4d7c0f : 0x14532d, emissiveIntensity: isSel ? 0.30 : 0.08
+    });
+    const papaMat = new THREE.MeshStandardMaterial({
+      map: karma3dPapaTex, bumpMap: karma3dBumpTex, bumpScale: 0.11,
+      roughness: 0.88, metalness: 0.02,
+      emissive: isSel ? 0xb91c1c : 0x450a0a, emissiveIntensity: isSel ? 0.30 : 0.08
+    });
+
+    if (h.type === 'punya') {
+      const m = new THREE.Mesh(createMoundGeometry(0.33, punyaH, i * 3 + 1), punyaMat);
+      m.position.set(centerXZ.x, yTop, centerXZ.z);
+      m.userData = { houseNum: h.num };
+      karma3dHeapsGrp.add(m); karma3dPickables.push(m);
+      addBaseGranules(karma3dHeapsGrp, centerXZ.x, centerXZ.z, 0.31, yTop, punyaMat, i + 1);
+      if (isSel) {
+        const lbl = makeHeapLabelSprite('పుణ్యము', 'rgba(20,83,45,0.92)', '#a3e635', '#ecfccb');
+        lbl.position.set(centerXZ.x, yTop + punyaH + 0.25, centerXZ.z);
+        karma3dHeapsGrp.add(lbl);
+      }
+    } else if (h.type === 'papa') {
+      const m = new THREE.Mesh(createMoundGeometry(0.33, papaH, i * 3 + 2), papaMat);
+      m.position.set(centerXZ.x, yTop, centerXZ.z);
+      m.userData = { houseNum: h.num };
+      karma3dHeapsGrp.add(m); karma3dPickables.push(m);
+      addBaseGranules(karma3dHeapsGrp, centerXZ.x, centerXZ.z, 0.31, yTop, papaMat, i + 21);
+      if (isSel) {
+        const lbl = makeHeapLabelSprite('పాపము', 'rgba(127,29,29,0.92)', '#f87171', '#fee2e2');
+        lbl.position.set(centerXZ.x, yTop + papaH + 0.25, centerXZ.z);
+        karma3dHeapsGrp.add(lbl);
+      }
+    } else {
+      // Twin nestled uneven heaps (Red పాపము + Green పుణ్యము) with slimmer bottom width
+      const twinR = K3D_R * 0.450;
+      const papaXZ  = polarToXZ(ang - 0.088, twinR * 1.01);
+      const punyaXZ = polarToXZ(ang + 0.088, twinR * 0.97);
+
+      const mq = new THREE.Mesh(createMoundGeometry(0.24, papaH * 0.92, i * 5 + 3), papaMat);
+      mq.position.set(papaXZ.x, yTop, papaXZ.z); mq.userData = { houseNum: h.num };
+      karma3dHeapsGrp.add(mq); karma3dPickables.push(mq);
+      addBaseGranules(karma3dHeapsGrp, papaXZ.x, papaXZ.z, 0.23, yTop, papaMat, i + 41);
+
+      const mp = new THREE.Mesh(createMoundGeometry(0.24, punyaH * 0.92, i * 5 + 7), punyaMat);
+      mp.position.set(punyaXZ.x, yTop, punyaXZ.z); mp.userData = { houseNum: h.num };
+      karma3dHeapsGrp.add(mp); karma3dPickables.push(mp);
+      addBaseGranules(karma3dHeapsGrp, punyaXZ.x, punyaXZ.z, 0.23, yTop, punyaMat, i + 61);
+
+      if (isSel) {
+        const lp = makeHeapLabelSprite('పుణ్యము', 'rgba(20,83,45,0.92)', '#a3e635', '#ecfccb');
+        lp.scale.set(0.70, 0.20, 1); lp.position.set(punyaXZ.x, yTop + punyaH * 0.92 + 0.22, punyaXZ.z);
+        const lq = makeHeapLabelSprite('పాపము', 'rgba(127,29,29,0.92)', '#f87171', '#fee2e2');
+        lq.scale.set(0.70, 0.20, 1); lq.position.set(papaXZ.x, yTop + papaH * 0.92 + 0.22, papaXZ.z);
+        karma3dHeapsGrp.add(lp, lq);
+      }
+    }
+
+    // Subtle Kendra Halo on ONLY 4th & 10th Rasis (2 Kendras!)
+    if (h.kendra) {
+      const kRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.39, 0.022, 10, 32),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 })
+      );
+      kRing.rotation.x = Math.PI / 2;
+      kRing.position.set(centerXZ.x, yTop + 0.03, centerXZ.z);
+      karma3dHeapsGrp.add(kRing);
+      const kSpr = makeHeapLabelSprite(`★ ${h.num}వ కేంద్రం`, 'rgba(12,74,110,0.90)', '#38bdf8');
+      kSpr.position.set(centerXZ.x, yTop + Math.max(punyaH, papaH) + 0.44, centerXZ.z);
+      karma3dHeapsGrp.add(kSpr);
+    }
+  });
+
+  // Live 2-Hour Running Lagna Overhead Focus Beam (ON by default when opening Karmachakram)
+  if (karma3dCtrl.showSpotlight && state.isAwake) {
+    const runH = getHouseNum(state.transitChart.lagnaSign);
+    const rAng = (runH - 0.5) * (Math.PI / 6);
+    const rXZ = polarToXZ(rAng, K3D_R * 0.45);
+    const beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.58, 2.8, 24, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.20, side: THREE.DoubleSide })
+    );
+    beam.position.set(rXZ.x, yTop + 1.4, rXZ.z);
+    karma3dBeamGrp.add(beam);
+  }
+
+  // 🔥 3D Jnana Agni Flame Ring on Sanchita & Agami layers when toggled ON
+  if (karmaJnanaAgniOn) {
+    for (let k = 0; k < 40; k++) {
+      const a = (k / 40) * Math.PI * 2;
+      const fl = new THREE.Mesh(
+        new THREE.ConeGeometry(0.10, 0.40, 8),
+        new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0xf97316 : 0xfacc15, transparent: true, opacity: 0.82 })
+      );
+      const xz = polarToXZ(a, K3D_R + 0.14);
+      fl.position.set(xz.x, -0.05, xz.z);
+      fl.userData = { phase: Math.random() * Math.PI * 2 };
+      karma3dFireGrp.add(fl);
+    }
+  }
+}
+
+function animateKarma3D() {
+  requestAnimationFrame(animateKarma3D);
+  if (!karma3dRenderer || !karma3dScene) return;
+  const isVis = document.getElementById('view-karma')?.classList.contains('active');
+  if (!isVis) return;
+
+  karma3dClock += 0.016;
+  karma3dCtrl.theta  += (karma3dCtrl.targetTheta  - karma3dCtrl.theta)  * 0.11;
+  karma3dCtrl.phi    += (karma3dCtrl.targetPhi    - karma3dCtrl.phi)    * 0.11;
+  karma3dCtrl.radius += (karma3dCtrl.targetRadius - karma3dCtrl.radius) * 0.11;
+  karma3dCamera.position.set(
+    karma3dCtrl.radius * Math.sin(karma3dCtrl.phi) * Math.sin(karma3dCtrl.theta),
+    karma3dCtrl.radius * Math.cos(karma3dCtrl.phi),
+    karma3dCtrl.radius * Math.sin(karma3dCtrl.phi) * Math.cos(karma3dCtrl.theta)
+  );
+  karma3dCamera.lookAt(0, 0.25, 0);
+
+  if (karma3dCtrl.autoSpin && !karma3dCtrl.isTouching && Date.now() >= karma3dCtrl.holdUntil) {
+    karma3dWheelGrp.rotation.y -= 0.0020;
+  }
+
+  karma3dFireGrp.children.forEach(fl => {
+    const p = fl.userData.phase;
+    const s = 0.8 + Math.sin(karma3dClock * 9 + p) * 0.35;
+    fl.scale.set(1, s, 1);
+    fl.position.y = -0.08 + Math.sin(karma3dClock * 7 + p) * 0.12;
+  });
+
+  karma3dRenderer.render(karma3dScene, karma3dCamera);
+}
+
+function selectKarma3dHouse(hNum) {
+  karma3dCtrl.selectedHouse = hNum;
+  showKarmaDetail(hNum);
+  rebuildKarma3DVisuals();
+}
+
+function updateKarma3DUIOnly() {
+  if (!state.natalChart || !state.transitChart) return;
+  const selH = karma3dCtrl.selectedHouse;
+  const h = KARMA_HOUSES[selH - 1], opp = KARMA_HOUSES[h.opp - 1];
+  const birthSign = state.natalChart.lagnaSign;
+  const lIdx = (birthSign + selH - 1) % 12;
+  const n30 = compute30HandsFromChart(state.natalChart, birthSign);
+  const t30 = compute30HandsFromChart(state.transitChart, birthSign);
+  const nM = n30[lIdx].all.filter(x => x.isMitra).length, nS = n30[lIdx].all.length - nM;
+  const tM = t30[lIdx].all.filter(x => x.isMitra).length, tS = t30[lIdx].all.length - tM;
+
+  const hudR = document.getElementById('karma3dHudRasi');
+  if (hudR) hudR.textContent = `☸ ${h.num}వ రాశి • ${KARMA_3D_LABELS[selH-1].main} (${h.pill})`;
+  const hudM = document.getElementById('karma3dHudMode');
+  if (hudM) hudM.textContent = karmaJnanaAgniOn ? '🔥 జ్ఞానాగ్ని ఆన్ (సంచితం దహనం!)' : (karma3dCtrl.personalHeights ? '👤 నా జాతక కుప్పల ఎత్తు' : '⚖️ సమాన శాస్త్ర కుప్పలు');
+
+  const strip = document.getElementById('karma3dRasiStrip');
+  if (strip) {
+    strip.innerHTML = KARMA_HOUSES.map(kh => {
+      const cls = kh.type === 'punya' ? 'mitra' : (kh.type === 'papa' ? 'shatru' : '');
+      return `<button class="w108-rasi-pill ${cls} ${kh.num===selH?'active':''}" onclick="selectKarma3dHouse(${kh.num})">${kh.num}వ${kh.kendra?'★':''}<br><span style="opacity:.85;">${kh.short.slice(0,6)}</span></button>`;
+    }).join('');
+  }
+
+  const box = document.getElementById('karma3dSelectedBox');
+  if (box) {
+    box.className = `step-box ${h.type}`;
+    const heapDesc = h.type === 'punya'
+      ? 'ఇక్కడ కేవలం <b style="color:#a3e635;">పుణ్య కుప్ప</b> మాత్రమే పోయబడింది.'
+      : (h.type === 'papa'
+        ? 'ఇక్కడ కేవలం <b style="color:#fca5a5;">పాప కుప్ప</b> మాత్రమే పోయబడింది (మిత్ర గ్రహం ఉంటే ఎదురు 1×7 పుణ్య రాశి నుండి పుణ్యం ఇస్తుంది).'
+        : 'ఇది సరి సంఖ్య రాశి — ఇక్కడ <b style="color:#a3e635;">పుణ్య కుప్ప</b> &amp; <b style="color:#fca5a5;">పాప కుప్ప</b> రెండూ జంటగా పోయబడి ఉన్నాయి!');
+    box.innerHTML = `<span class="step-num">⛰ ఎంచుకున్న 3D రాశి కుప్ప: ${h.num}వ రాశి (${LAGNAS[lIdx].name} • ${h.part}) — ${h.typeLabel}</span>`
+      + `${heapDesc}<br>• <b>అంశాలు:</b> ${h.full}<br>`
+      + `• <b>మీ కుప్ప బలం:</b> జన్మ <span style="color:#86efac;"><b>${nM} మిత్ర</b></span> / <span style="color:#fca5a5;"><b>${nS} శత్రు</b></span> &nbsp;•&nbsp; నేటి గోచారం <span style="color:#86efac;"><b>${tM} మిత్ర</b></span> / <span style="color:#fca5a5;"><b>${tS} శత్రు</b></span><br>`
+      + `• <b>1×7 వ్యతిరేక రాశి:</b> <b>${opp.num}వ రాశి (${opp.short} — ${opp.typeLabel})</b>`;
+  }
+}
+
+function toggleKarma3dPersonalHeights() {
+  karma3dCtrl.personalHeights = !karma3dCtrl.personalHeights;
+  const b = document.getElementById('btnK3dPersonal');
+  if (b) {
+    b.classList.toggle('active', karma3dCtrl.personalHeights);
+    b.textContent = karma3dCtrl.personalHeights ? '👤 నా జాతక కుప్పల ఎత్తు' : '⚖️ సమాన శాస్త్ర ఎత్తు';
+  }
+  rebuildKarma3DVisuals();
+}
+function toggleKarma3dSpotlight() {
+  karma3dCtrl.showSpotlight = !karma3dCtrl.showSpotlight;
+  document.getElementById('btnK3dBeam')?.classList.toggle('active', karma3dCtrl.showSpotlight);
+  rebuildKarma3DVisuals();
+}
+function toggleKarma3dSpin() {
+  karma3dCtrl.autoSpin = !karma3dCtrl.autoSpin;
+  const b = document.getElementById('btnK3dSpin');
+  if (b) { b.textContent = karma3dCtrl.autoSpin ? '⏸ ఆపు' : '▶ చక్రం తిప్పు'; b.classList.toggle('active', karma3dCtrl.autoSpin); }
+}
+function setKarma3dCam(mode) {
+  ['btnK3dCamIso','btnK3dCamLow','btnK3dCamTop'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  if (mode === 'iso') { karma3dCtrl.targetTheta = -0.52; karma3dCtrl.targetPhi = 0.74; karma3dCtrl.targetRadius = 11.4; document.getElementById('btnK3dCamIso')?.classList.add('active'); }
+  if (mode === 'low') { karma3dCtrl.targetTheta = -0.35; karma3dCtrl.targetPhi = 1.22; karma3dCtrl.targetRadius = 10.2; document.getElementById('btnK3dCamLow')?.classList.add('active'); }
+  if (mode === 'top') { karma3dCtrl.targetTheta = 0.0;   karma3dCtrl.targetPhi = 0.08; karma3dCtrl.targetRadius = 12.0; document.getElementById('btnK3dCamTop')?.classList.add('active'); }
+}
+
+// ==================== NEW ENGINE D: ◎ 3D GUNACHAKRAM (EXACT SAME CALM COLORS AS MAIN 3D CHAKRALU!) ====================
+let guna3dScene, guna3dCamera, guna3dRenderer, guna3dReady = false;
+let guna3dDiskGrp, guna3dTamasaSyms, guna3dRajasaSyms, guna3dSattvikaSyms, guna3dJeevaGrp, guna3dShieldMesh, guna3dShadowBeam;
+let guna3dClock = 0;
+
+const guna3dCtrl = {
+  sizeLevel: 3, // 1 = largest .. 9 = smallest (Book p.39)
+  isAwake: true,
+  autoSpin: true,
+  isTouching: false,
+  holdUntil: 0,
+  theta: -0.45,
+  phi: 0.76,
+  radius: 11.6,
+  targetTheta: -0.45,
+  targetPhi: 0.76,
+  targetRadius: 11.6
+};
+
+const G3D_R = 4.35;
+
+function create3DSturdyCross(scale) {
+  const g = new THREE.Group();
+  // Exact soft pastel pink (#fce7f3) matching createGunaDualTextures() — calm, zero neon!
+  const mat = new THREE.MeshBasicMaterial({ color: 0xfce7f3, transparent: true, opacity: 0.62 });
+  const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.26 * scale, 0.045 * scale, 0.055 * scale), mat);
+  const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.055 * scale, 0.045 * scale, 0.26 * scale), mat);
+  b1.rotation.y = Math.PI / 4; b2.rotation.y = Math.PI / 4;
+  g.add(b1, b2);
+  return g;
+}
+
+function initGuna3D() {
+  if (guna3dReady || typeof THREE === 'undefined') return;
+  const canvas = document.getElementById('canvasGuna3d');
+  const stage  = document.getElementById('guna3dStage');
+  if (!canvas || !stage) return;
+  guna3dReady = true;
+
+  guna3dScene = new THREE.Scene();
+  // Exact same deep cosmic background (#070c1a) as main 3D Chakralu tab!
+  guna3dScene.background = new THREE.Color(0x070c1a);
+  const w = stage.clientWidth || 620, h = stage.clientHeight || 480;
+  guna3dCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+  guna3dRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  guna3dRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  guna3dRenderer.setSize(w, h);
+
+  // Exact same calm studio lighting as main 3D Chakralu (no loud green point light!)
+  guna3dScene.add(new THREE.AmbientLight(0xffffff, 0.92));
+  const dl = new THREE.DirectionalLight(0xfff7dd, 0.72); dl.position.set(6, 12, 8); guna3dScene.add(dl);
+
+  const stGeo = new THREE.BufferGeometry(), sp = [];
+  for (let i = 0; i < 360; i++) sp.push((Math.random()-0.5)*42, (Math.random()-0.5)*28, (Math.random()-0.5)*42);
+  stGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  guna3dScene.add(new THREE.Points(stGeo, new THREE.PointsMaterial({ color: 0xfde68a, size: 0.075, transparent: true, opacity: 0.50 })));
+
+  // EXACT SAME Gunachakram Glass Disk & Colors as Main 3D Chakralu (createGunaDualTextures()!)
+  guna3dDiskGrp = new THREE.Group();
+  guna3dScene.add(guna3dDiskGrp);
+
+  const diskThick = 0.14;
+  const rim = new THREE.Mesh(
+    new THREE.CylinderGeometry(G3D_R, G3D_R, diskThick, 72, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.65, roughness: 0.25, side: THREE.DoubleSide })
+  );
+  guna3dDiskGrp.add(rim);
+
+  const gTex = createGunaDualTextures();
+  const bgOpacity = Math.min(0.88, (state.glassOpacity || 0.58) + 0.18);
+  const bgFace = new THREE.Mesh(
+    new THREE.CircleGeometry(G3D_R, 72),
+    new THREE.MeshBasicMaterial({ map: gTex.tBg, transparent: true, opacity: bgOpacity, side: THREE.DoubleSide, depthWrite: false })
+  );
+  bgFace.rotation.x = -Math.PI / 2; bgFace.position.y = diskThick / 2 + 0.002;
+  guna3dDiskGrp.add(bgFace);
+
+  const txFace = new THREE.Mesh(
+    new THREE.CircleGeometry(G3D_R, 72),
+    new THREE.MeshBasicMaterial({ map: gTex.tTx, transparent: true, opacity: 0.98, side: THREE.DoubleSide, depthWrite: false })
+  );
+  txFace.rotation.x = -Math.PI / 2; txFace.position.y = diskThick / 2 + 0.010;
+  guna3dDiskGrp.add(txFace);
+
+  // Subtle translucent pastel 3D relief symbols (matching the exact palette of createGunaDualTextures!)
+  // They scale gently with the 1-9 Book slider without adding any extra colors!
+  guna3dTamasaSyms = new THREE.Group();
+  guna3dRajasaSyms = new THREE.Group();
+  guna3dSattvikaSyms = new THREE.Group();
+  guna3dScene.add(guna3dTamasaSyms, guna3dRajasaSyms, guna3dSattvikaSyms);
+
+  const ySym = diskThick / 2 + 0.045;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + 0.15;
+    const xz = polarToXZ(a, G3D_R * 0.86);
+    const cr = create3DSturdyCross(1.0);
+    cr.position.set(xz.x, ySym, xz.z);
+    cr.userData = { isGunaSym: true };
+    guna3dTamasaSyms.add(cr);
+  }
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + 0.2;
+    const xz = polarToXZ(a, G3D_R * 0.605);
+    const vx = new THREE.Mesh(
+      new THREE.TorusGeometry(0.13, 0.022, 8, 20),
+      new THREE.MeshBasicMaterial({ color: 0xfef9c3, transparent: true, opacity: 0.62 })
+    );
+    vx.rotation.x = Math.PI / 2;
+    vx.position.set(xz.x, ySym, xz.z);
+    vx.userData = { isGunaSym: true };
+    guna3dRajasaSyms.add(vx);
+  }
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + 0.25;
+    const xz = polarToXZ(a, G3D_R * 0.36);
+    const wv = new THREE.Mesh(
+      new THREE.TorusGeometry(0.11, 0.020, 8, 18, Math.PI * 1.3),
+      new THREE.MeshBasicMaterial({ color: 0xd1fae5, transparent: true, opacity: 0.65 })
+    );
+    wv.rotation.x = Math.PI / 2; wv.rotation.z = a;
+    wv.position.set(xz.x, ySym, xz.z);
+    wv.userData = { isGunaSym: true };
+    guna3dSattvikaSyms.add(wv);
+  }
+
+  // Exact same 3-Layer 3D Jeeva as main 3D Chakralu (white core + cyan Buddhi + gold Chittam + red wireframe Aham)
+  guna3dJeevaGrp = new THREE.Group();
+  guna3dJeevaGrp.add(
+    new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 20), new THREE.MeshBasicMaterial({ color: 0xffffff })),
+    new THREE.Mesh(new THREE.SphereGeometry(0.25, 20, 20), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42 })),
+    new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 20), new THREE.MeshBasicMaterial({ color: 0xf5c542, transparent: true, opacity: 0.28 })),
+    new THREE.Mesh(new THREE.SphereGeometry(0.43, 20, 20), new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.24, wireframe: true }))
+  );
+  const jLbl = makeHeapLabelSprite('జీవుడు', 'rgba(15,23,42,0.88)', '#fde047', '#fef08a');
+  jLbl.scale.set(0.75, 0.21, 1); jLbl.position.y = 0.62;
+  guna3dJeevaGrp.add(jLbl);
+  guna3dScene.add(guna3dJeevaGrp);
+
+  // Soft Golden Brahmayogi Atma Dome Shield (Diagram 32 — calm translucent gold)
+  guna3dShieldMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(G3D_R * 0.245, 32, 24, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.26, side: THREE.DoubleSide })
+  );
+  guna3dShieldMesh.position.y = diskThick / 2 + 0.01;
+  guna3dShieldMesh.visible = false;
+  guna3dScene.add(guna3dShieldMesh);
+
+  // Soft subtle Karma Shadow Column (low opacity so it never overpowers the calm chakra colors)
+  guna3dShadowBeam = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.14, 0.52, 2.4, 24, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.14, side: THREE.DoubleSide })
+  );
+  guna3dShadowBeam.position.set(G3D_R * 0.86, 1.35, 0);
+  guna3dScene.add(guna3dShadowBeam);
+
+  // Touch & Mouse 3D Orbit + Pinch Zoom
+  let dragging = false, lx = 0, ly = 0, pinchD = 0, touches = 0;
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; guna3dCtrl.isTouching = true; lx = e.clientX; ly = e.clientY;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    guna3dCtrl.targetTheta -= (e.clientX - lx) * 0.0075;
+    guna3dCtrl.targetPhi = Math.max(0.08, Math.min(Math.PI * 0.47, guna3dCtrl.targetPhi - (e.clientY - ly) * 0.0068));
+    lx = e.clientX; ly = e.clientY;
+  });
+  const endG3d = () => { dragging = false; guna3dCtrl.isTouching = (touches > 0); if (guna3dCtrl.autoSpin) guna3dCtrl.holdUntil = Date.now() + 2000; };
+  canvas.addEventListener('pointerup', endG3d);
+  canvas.addEventListener('pointercancel', endG3d);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    guna3dCtrl.targetRadius = Math.max(5.5, Math.min(20, guna3dCtrl.targetRadius + e.deltaY * 0.008));
+  }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    touches = e.touches.length; guna3dCtrl.isTouching = true;
+    if (e.touches.length === 2) { dragging = false; pinchD = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+      guna3dCtrl.targetRadius = Math.max(5.5, Math.min(20, guna3dCtrl.targetRadius - (d - pinchD) * 0.03));
+      pinchD = d;
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchend', e => { touches = e.touches.length; if (touches === 0) guna3dCtrl.isTouching = false; }, { passive: true });
+
+  window.addEventListener('resize', onResizeGuna3D);
+  updateGuna3DStateVisuals();
+  animateGuna3D();
+}
+
+function onResizeGuna3D() {
+  if (!guna3dRenderer || !guna3dCamera) return;
+  const st = document.getElementById('guna3dStage');
+  if (!st || !st.clientWidth) return;
+  guna3dCamera.aspect = st.clientWidth / st.clientHeight;
+  guna3dCamera.updateProjectionMatrix();
+  guna3dRenderer.setSize(st.clientWidth, st.clientHeight);
+}
+
+function renderGunaScale9Grid() {
+  const wrap = document.getElementById('gunaScale9Grid');
+  if (!wrap) return;
+  const labels = ['అతి పెద్దది','చాలా పెద్దది','పెద్దది','మధ్యమ+','మధ్యమం','మధ్యమ-','చిన్నది','చాలా చిన్నది','అతి చిన్నది'];
+  wrap.innerHTML = labels.map((lbl, idx) => {
+    const n = idx + 1;
+    return `<div class="g9-cell ${n===guna3dCtrl.sizeLevel?'active':''}" onclick="onGuna3dSizeSlider(${n})">
+      <div style="font-size:14px; font-weight:800; color:${n<=3?'#fca5a5':(n<=6?'#fde047':'#86efac')};">${n}</div>
+      <div style="font-size:9px; color:#cbd5e1;">${lbl}</div>
+    </div>`;
+  }).join('');
+}
+
+function syncGuna3DButtonsAndVisuals() {
+  const st = state.guna2dState;
+  ['g3dBtnTamasa','g3dBtnRajasa','g3dBtnSattvika','g3dBtnYoga'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  const m = { tamasa:'g3dBtnTamasa', rajasa:'g3dBtnRajasa', sattvika:'g3dBtnSattvika', yoga:'g3dBtnYoga' }[st];
+  if (m) document.getElementById(m)?.classList.add('active');
+  updateGuna3DStateVisuals();
+}
+
+function updateGuna3DStateVisuals() {
+  renderGunaScale9Grid();
+  const st = state.guna2dState;
+  const sz = guna3dCtrl.sizeLevel;
+  const meta = {
+    tamasa:   { r: G3D_R * 0.86, col: 0xfce7f3, cls:'papa',  title:'❌ తామసుడు (29వ పటం)', desc:'జీవుడు బయటి తామస వలయంలో (×) ఉన్నాడు — కర్మ నీడ నేరుగా జీవుని బుద్ధి–చిత్తం–అహం పొరలను ప్రేరేపించి అజ్ఞాన/తమోగుణ కార్యాలు చేయిస్తుంది.' },
+    rajasa:   { r: G3D_R * 0.60, col: 0xfef08a, cls:'mixed', title:'◎ రాజసుడు (30వ పటం)', desc:'జీవుడు మధ్య రాజస సుడి వలయంలో (◎) ఉన్నాడు — ప్రాపంచిక కోరికలు, ఆశ–నిరాశల సుడిగుండంలో తిరుగుతూ ఉంటాడు.' },
+    sattvika: { r: G3D_R * 0.36, col: 0xa7f3d0, cls:'punya', title:'〜 సాత్త్వికుడు (31వ పటం)', desc:'జీవుడు లోపలి సాత్త్విక వలయంలో (〜) ఉన్నాడు — దయ, దానం, వినయం, జ్ఞాన శ్రద్ధలతో ప్రశాంతంగా ఉంటాడు.' },
+    yoga:     { r: 0,            col: 0xfde68a, cls:'punya', title:'ॐ బ్రహ్మయోగి (32వ పటం — 4వ ఆత్మ స్థానం)', desc:'జీవుడు 3 గుణ వలయాలను దాటి గుణరహిత 4వ ఆత్మ కేంద్రంలో నిలిచాడు! బయట మాయా వలయాలపై కర్మ నీడ పడినా అది జీవున్ని తాకదు — కొత్త ఆగామి అంటదు!' }
+  }[st];
+
+  const hudS = document.getElementById('guna3dHudState');
+  if (hudS) hudS.textContent = meta.title + (guna3dCtrl.isAwake ? '' : ' • 🌙 నిద్ర విరామం');
+  const hudZ = document.getElementById('guna3dHudSize');
+  if (hudZ) hudZ.textContent = `📏 గుణ పరిమాణం: #${sz} (${sz<=3?'బలమైన/దీర్ఘ ప్రభావం':(sz<=6?'మధ్యమ ప్రభావం':'సూక్ష్మ/క్షణిక ప్రభావం')})`;
+  const sl = document.getElementById('guna3dSizeSlider'); if (sl) sl.value = sz;
+  const stxt = document.getElementById('guna3dSizeTxt'); if (stxt) stxt.textContent = `పరిమాణం #${sz} / 9`;
+
+  const box = document.getElementById('guna3dLiveBox');
+  if (box) {
+    box.className = `step-box ${guna3dCtrl.isAwake ? meta.cls : 'cyan'}`;
+    box.innerHTML = `<span class="step-num">${meta.title} • పరిమాణం #${sz}/9</span>`
+      + (guna3dCtrl.isAwake
+        ? `${meta.desc}`
+        : `🌙 <b>గాఢ నిద్ర (త్రి + రా = రాత్రి • పుట 126–128):</b> సూర్యుని ఆజ్ఞతో 12 గ్రహాల కిరణాలూ కాంతిహీనమై గుణచక్రంపై కర్మ నీడ పడటం ఆగిపోయింది — అందుకే గాఢ నిద్రలో సుఖదుఃఖ అనుభవం పూర్తిగా విశ్రాంతి తీసుకుంటుంది!`);
+  }
+
+  if (!guna3dReady) return;
+  const symScale = 1.42 - (sz - 1) * 0.10;
+  [guna3dTamasaSyms, guna3dRajasaSyms, guna3dSattvikaSyms].forEach(grp => {
+    grp.children.forEach(ch => { if (ch.userData?.isGunaSym) ch.scale.set(symScale, symScale, symScale); });
+  });
+
+  guna3dShieldMesh.visible = (st === 'yoga');
+  guna3dShadowBeam.visible = guna3dCtrl.isAwake;
+  guna3dShadowBeam.material.color.setHex(meta.col);
+  const beamR = (st === 'yoga') ? G3D_R * 0.78 : meta.r;
+  guna3dShadowBeam.position.set(beamR, 1.35, 0);
+}
+
+function animateGuna3D() {
+  requestAnimationFrame(animateGuna3D);
+  if (!guna3dRenderer || !guna3dScene) return;
+  const isVis = document.getElementById('view-guna')?.classList.contains('active');
+  if (!isVis) return;
+
+  guna3dClock += 0.016;
+  guna3dCtrl.theta  += (guna3dCtrl.targetTheta  - guna3dCtrl.theta)  * 0.11;
+  guna3dCtrl.phi    += (guna3dCtrl.targetPhi    - guna3dCtrl.phi)    * 0.11;
+  guna3dCtrl.radius += (guna3dCtrl.targetRadius - guna3dCtrl.radius) * 0.11;
+  guna3dCamera.position.set(
+    guna3dCtrl.radius * Math.sin(guna3dCtrl.phi) * Math.sin(guna3dCtrl.theta),
+    guna3dCtrl.radius * Math.cos(guna3dCtrl.phi),
+    guna3dCtrl.radius * Math.sin(guna3dCtrl.phi) * Math.cos(guna3dCtrl.theta)
+  );
+  guna3dCamera.lookAt(0, 0.25, 0);
+
+  const sleepMul = guna3dCtrl.isAwake ? 1.0 : 0.14;
+  if (guna3dCtrl.autoSpin && !guna3dCtrl.isTouching && Date.now() >= guna3dCtrl.holdUntil) {
+    guna3dDiskGrp.rotation.y      -= 0.0018 * sleepMul;
+    guna3dTamasaSyms.rotation.y   -= 0.0018 * sleepMul;
+    guna3dRajasaSyms.rotation.y   += 0.0036 * sleepMul;
+    guna3dSattvikaSyms.rotation.y -= 0.0012 * sleepMul;
+  }
+
+  const st = state.guna2dState;
+  const targetR = st === 'tamasa' ? G3D_R*0.86 : (st === 'rajasa' ? G3D_R*0.60 : (st === 'sattvika' ? G3D_R*0.36 : 0));
+  const jAng = (st === 'yoga') ? 0 : (guna3dClock * (st === 'rajasa' ? 0.36 : 0.16) * sleepMul);
+  const tx = Math.cos(jAng) * targetR, tz = Math.sin(jAng) * targetR;
+  guna3dJeevaGrp.position.x += (tx - guna3dJeevaGrp.position.x) * 0.10;
+  guna3dJeevaGrp.position.z += (tz - guna3dJeevaGrp.position.z) * 0.10;
+  guna3dJeevaGrp.position.y += (0.50 + Math.sin(guna3dClock * 2.4) * 0.035 - guna3dJeevaGrp.position.y) * 0.10;
+  guna3dJeevaGrp.rotation.y += 0.012 * sleepMul;
+
+  if (guna3dShadowBeam.visible && st !== 'yoga') {
+    guna3dShadowBeam.position.x = guna3dJeevaGrp.position.x;
+    guna3dShadowBeam.position.z = guna3dJeevaGrp.position.z;
+  }
+
+  guna3dRenderer.render(guna3dScene, guna3dCamera);
+}
+
+function onGuna3dSizeSlider(val) {
+  guna3dCtrl.sizeLevel = parseInt(val) || 3;
+  updateGuna3DStateVisuals();
+}
+function toggleGuna3dSpin() {
+  guna3dCtrl.autoSpin = !guna3dCtrl.autoSpin;
+  const b = document.getElementById('btnG3dSpin');
+  if (b) { b.textContent = guna3dCtrl.autoSpin ? '⏸ వలయాలు ఆపు' : '▶ వలయాలు తిప్పు'; b.classList.toggle('active', guna3dCtrl.autoSpin); }
+}
+function toggleGuna3dSleep() {
+  guna3dCtrl.isAwake = !guna3dCtrl.isAwake;
+  const b = document.getElementById('btnG3dSleep');
+  if (b) {
+    b.textContent = guna3dCtrl.isAwake ? '☀ మెలుకువ (కర్మ నీడ ఆన్)' : '🌙 గాఢ నిద్ర (త్రి+రా విరామం)';
+    b.classList.toggle('active', !guna3dCtrl.isAwake);
+  }
+  updateGuna3DStateVisuals();
+}
+function setGuna3dCam(mode) {
+  ['btnG3dCamIso','btnG3dCamTop','btnG3dCamJeeva'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  if (mode === 'iso')   { guna3dCtrl.targetTheta = -0.45; guna3dCtrl.targetPhi = 0.76; guna3dCtrl.targetRadius = 11.6; document.getElementById('btnG3dCamIso')?.classList.add('active'); }
+  if (mode === 'top')   { guna3dCtrl.targetTheta = 0.0;   guna3dCtrl.targetPhi = 0.08; guna3dCtrl.targetRadius = 12.2; document.getElementById('btnG3dCamTop')?.classList.add('active'); }
+  if (mode === 'jeeva') { guna3dCtrl.targetTheta = -0.25; guna3dCtrl.targetPhi = 0.96; guna3dCtrl.targetRadius = 6.8;  document.getElementById('btnG3dCamJeeva')?.classList.add('active'); }
 }
 
 // ==================== 15. INITIALIZATION ====================
