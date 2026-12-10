@@ -4909,7 +4909,8 @@
       border-color: rgba(217, 119, 6, 0.4) !important;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1) !important;
     }
-    [data-theme="bright"] .ht-tab-bar {
+    [data-theme="bright"] .ht-tab-bar,
+    [data-theme="bright"] .ht-quick-bar {
       background: rgba(15, 23, 42, 0.04) !important;
       border-color: rgba(15, 23, 42, 0.08) !important;
     }
@@ -5258,6 +5259,8 @@ body {
   position: relative;
   z-index: 20;
 }
+.ht-tab-bar > * { min-height: 33px !important; }
+.ht-quick-bar > * { min-height: 32px !important; }
 .ht-tab-bar {
   width: 100%;
   display: flex;
@@ -5378,8 +5381,9 @@ body {
 @media (max-width: 768px) {
   .home-thraitha-topbar { padding: 8px 8px; margin: 8px auto 12px auto; border-radius: 13px; }
   .ht-tab-bar { gap: 4px; padding: 4px; }
+  .ht-tab-bar > *, .ht-quick-bar > * { min-height: 29px !important; }
   .ht-tab-btn { padding: 5px 8px; font-size: 10.5px; border-radius: 7px; }
-  .ht-quick-bar { gap: 5px; margin-top: 6px; }
+  .ht-quick-bar { gap: 5px; margin-top: 6px; padding: 4px; }
   .ht-live-btn, .ht-qc-btn { padding: 4.5px 8px; font-size: 10.5px; border-radius: 7px; }
 }
 </style>
@@ -5679,16 +5683,16 @@ body {
       </div>
       <div class="ht-tab-bar">
         <a href="/thraitha_3d_chakras?tab=dob" class="ht-tab-btn ht-tab-highlight">📋 జాఫతకము (DOB)</a>
-        <a href="/thraitha_3d_chakras?tab=mudra" class="ht-tab-btn">🔱 దేవుని ముద్ర &amp; చిహ్నం</a>
-        <a href="/thraitha_3d_chakras?tab=planner" class="ht-tab-btn">🕒 టైమ్‌టేబుల్ &amp; స్కానర్</a>
-        <a href="/thraitha_3d_chakras?tab=lab" class="ht-tab-btn">🧠 కర్మ ప్రయోగశాల</a>
         <a href="/thraitha_3d_chakras?tab=match" class="ht-tab-btn">🤝 పొంతన</a>
-      </div>
-      <div class="ht-quick-bar">
-        <a href="/thraitha_3d_chakras?tab=live" class="ht-live-btn" title="కాలాన్ని నేనే (పరమాత్మ) — ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం &amp; 3D చక్రాలు"><span class="ht-live-dot"></span><span>LIVE</span></a>
         <a href="/thraitha_3d_chakras?tab=kala" class="ht-qc-btn ht-qc-kala">☀ కాలచక్రం</a>
         <a href="/thraitha_3d_chakras?tab=karma" class="ht-qc-btn ht-qc-karma">☸ కర్మచక్రం</a>
         <a href="/thraitha_3d_chakras?tab=guna" class="ht-qc-btn ht-qc-guna">◎ గుణచక్రం</a>
+        <a href="/thraitha_3d_chakras?tab=live" class="ht-live-btn" title="కాలాన్ని నేనే (పరమాత్మ) — ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం &amp; 3D చక్రాలు"><span class="ht-live-dot"></span><span>LIVE</span></a>
+      </div>
+      <div class="ht-quick-bar">
+        <a href="/thraitha_3d_chakras?tab=mudra" class="ht-tab-btn">🔱 దేవుని ముద్ర &amp; చిహ్నం</a>
+        <a href="/thraitha_3d_chakras?tab=planner" class="ht-tab-btn">🕒 టైమ్‌టేబుల్ &amp; స్కానర్</a>
+        <a href="/thraitha_3d_chakras?tab=lab" class="ht-tab-btn">🧠 కర్మ ప్రయోగశాల</a>
         <a href="/dwadasa_grahamulu" class="ht-qc-btn ht-qc-dwadasa" title="ద్వాదశ గ్రహముల సంపూర్ణ లక్షణాలు, వర్గ విభజన &amp; ఫలితాలు">🪐 ద్వాదశ గ్రహములు</a>
         <a href="/rashulu" class="ht-qc-btn ht-qc-lagnalu" title="12 లగ్నాలు — లగ్నాధిపతులు, వర్గ విభజన &amp; 9 పాదాలు">🧭 12 లగ్నాలు</a>
         <a href="/nakshatrams" class="ht-qc-btn ht-qc-nakshatralu" title="27 నక్షత్రాలు — అధిపతులు, నామాక్షరాలు &amp; 108 పాదాలు">★ 27 నక్షత్రాలు</a>
