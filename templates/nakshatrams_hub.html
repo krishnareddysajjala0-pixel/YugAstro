@@ -1,39 +1,216 @@
-{% extends "base_page.html" %}
+<!DOCTYPE html>
+<html lang="te" class="notranslate">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title if page_title else '27 నక్షత్రాలు — అధిపతులు, నామాక్షరాలు & 4 పాదాల వివరాలు | YUGASTRO' }}</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/thraitha_reference.css">
+</head>
+<body>
+  <header class="ref-topbar">
+    <div class="ref-nav-group">
+      <a href="/" class="ref-btn-link">← హోమ్</a>
+      <a href="/thraitha_3d_chakras" class="ref-btn-link">🌐 3D చక్రాలు</a>
+      <a href="/dwadasa_grahamulu" class="ref-btn-link">🪐 ద్వాదశ గ్రహములు</a>
+      <a href="/rashulu" class="ref-btn-link">🧭 12 లగ్నాలు</a>
+    </div>
+    <div>
+      <div class="ref-brand-title">★ 27 నక్షత్రాలు — అధిపతులు, నామాక్షరాలు &amp; 108 పాదాలు</div>
+      <div class="ref-brand-sub">అశ్విని నుండి రేవతి వరకు 27 నక్షత్రాల పూర్తి వివరాలు</div>
+    </div>
+    <div class="ref-nav-group">
+      <button type="button" class="ref-btn-link" onclick="window.print()">🖨 PDF / ప్రింట్</button>
+    </div>
+  </header>
 
-{% block page_content %}
-<div class="page-card">
-  <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
-    <a href="/" style="color: var(--text-muted); text-decoration: none;">{{ _('హోమ్') }}</a> &rsaquo; 
-    <span style="color: var(--accent-gold);">{{ _('27 నక్షత్రాలు') }}</span>
-  </div>
+  <main class="ref-container">
+    <section class="ref-hero">
+      <h1>27 నక్షత్రాలు &amp; 108 పాదాల సమగ్ర కోశం (Nakshatras Master Reference)</h1>
+      <p>ప్రతి నక్షత్రానికి 13°20′ పరిధి, అధిపతి, అధిదేవత, లగ్నం (రాశి), చిహ్నం మరియు 4 పాదాల పేరు నామాక్షరాలు (Starting Letters). క్రింది సెర్చ్ బాక్స్ లో మీ పేరు అక్షరం టైప్ చేసి మీ నక్షత్రం సులభంగా కనుగొనండి.</p>
 
-  <h1 class="page-title">{{ _('27 నక్షత్రాలు - స్వభావం, అధిపతులు, నామాక్షరములు & ఫలితాలు') }}</h1>
-  
-  <p style="font-size: 1.05rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 24px;">
-    {{ _('త్రైత జ్యోతిష్య శాస్త్రంలో లగ్నం చక్రాన్ని 27 నక్షత్రాలుగా విభజించారు. ప్రతి నక్షత్రానికి ఒక అధిపతి గ్రహం, అధిదేవత, 4 పాదాలు మరియు') }} <strong>{{ _('పేరు నామాక్షరములు (Starting Letters)') }}</strong> {{ _('ఉంటాయి. మీ జన్మ నక్షత్ర వివరాలను క్రింది జాబితా నుండి ఎంచుకుని పూర్తిగా తెలుసుకోండి.') }}
-  </p>
+      <div class="ref-varga-summary">
+        <div class="ref-varga-box guru" onclick="setVargaFilter('guru')">
+          <h3><span>🟡 గురు వర్గ నక్షత్రాధిపతులు</span><span style="font-size:11px;opacity:.85;">ఫిల్టర్ →</span></h3>
+          <div class="ref-mini-chips">
+            <span class="ref-mini-chip">కేతువు (అశ్విని, మఖ, మూల)</span>
+            <span class="ref-mini-chip">సూర్యుడు (కృత్తిక, ఉత్తర, ఉత్తరాషాఢ)</span>
+            <span class="ref-mini-chip">చంద్రుడు (రోహిణి, హస్త, శ్రవణం)</span>
+            <span class="ref-mini-chip">కుజుడు (మృగశిర, చిత్త, ధనిష్ఠ)</span>
+            <span class="ref-mini-chip">గురువు (పునర్వసు, విశాఖ, పూర్వాభాద్ర)</span>
+          </div>
+        </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px;">
-    {% for slug, name_te, name_en, lord, deity, rashi, symbol, letters in nakshatras %}
-    <a href="/nakshatram/{{ slug }}" style="background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; text-decoration: none; color: var(--text-main); transition: all 0.25s ease;" onmouseover="this.style.borderColor='#818cf8'; this.style.transform='translateY(-3px)';" onmouseout="this.style.borderColor='var(--card-border)'; this.style.transform='none';">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-        <span style="font-weight: 700; font-size: 1.1rem; color: var(--accent-gold);">{{ loop.index }}. {{ name_te }}</span>
-        <span style="font-size: 0.8rem; background: rgba(99, 102, 241, 0.2); color: #818cf8; padding: 2px 8px; border-radius: 10px;">{{ name_en }}</span>
+        <div class="ref-varga-box shani" onclick="setVargaFilter('shani')">
+          <h3><span>⚫ శని వర్గ నక్షత్రాధిపతులు</span><span style="font-size:11px;opacity:.85;">ఫిల్టర్ →</span></h3>
+          <div class="ref-mini-chips">
+            <span class="ref-mini-chip">శుక్రుడు (భరణి, పుబ్బ, పూర్వాషాఢ)</span>
+            <span class="ref-mini-chip">రాహువు (ఆర్ద్ర, స్వాతి, శతభిషం)</span>
+            <span class="ref-mini-chip">శని (పుష్యమి, అనూరాధ, ఉత్తరాభాద్ర)</span>
+            <span class="ref-mini-chip">బుధుడు (ఆశ్లేష, జ్యేష్ఠ, రేవతి)</span>
+          </div>
+        </div>
       </div>
-      <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
-        <div><strong>{{ _('అధిపతి:') }}</strong> {{ lord }}</div>
-        <div><strong>{{ _('దేవత:') }}</strong> {{ deity }}</div>
-        <div><strong>{{ _('లగ్నం (లగ్నం):') }}</strong> {{ rashi }}</div>
-        <div style="margin-top: 6px; font-weight: 600; color: #fbbf24; background: rgba(251, 191, 36, 0.1); padding: 4px 8px; border-radius: 6px;"><strong>{{ _('నామాక్షరాలు:') }}</strong> {{ letters }}</div>
-      </div>
-    </a>
-    {% endfor %}
-  </div>
+    </section>
 
-  <div class="cta-box">
-    <h3>{{ _('మీ జన్మ నక్షత్రం ఏమిటో తెలుసుకోవాలనుకుంటున్నారా?') }}</h3>
-    <p>{{ _('మీ పుట్టిన సమయం మరియు స్థలం నమోదు చేసి ఖచ్చితమైన జన్మ నక్షత్రము మరియు లగ్నాన్ని లెక్కించండి.') }}</p>
-    <a href="/" class="cta-btn"><i class="fas fa-magic"></i> {{ _('జన్మ నక్షత్రం తెలుసుకోండి') }}</a>
-  </div>
-</div>
-{% endblock %}
+    <section class="ref-controls">
+      <div class="ref-pill-group">
+        <button type="button" class="ref-pill-btn active" data-varga="all" onclick="setVargaFilter('all')">🌟 అన్నీ (27)</button>
+        <button type="button" class="ref-pill-btn" data-varga="guru" onclick="setVargaFilter('guru')">🟡 గురు వర్గ అధిపతులు (15)</button>
+        <button type="button" class="ref-pill-btn" data-varga="shani" onclick="setVargaFilter('shani')">⚫ శని వర్గ అధిపతులు (12)</button>
+      </div>
+
+      <input type="search" id="nakSearchInput" class="ref-search" placeholder="🔍 నక్షత్రం, నామాక్షరం (చూ, ఓ, కా...), అధిపతి, లగ్నం వెతకండి..." oninput="applyFilters()">
+
+      <div class="ref-pill-group">
+        <button type="button" class="ref-pill-btn active" data-view="cards" onclick="setViewMode('cards')">🃏 కార్డులు</button>
+        <button type="button" class="ref-pill-btn" data-view="table" onclick="setViewMode('table')">📊 27 నక్షత్రాల పట్టిక</button>
+      </div>
+    </section>
+
+    <section id="viewCards" class="ref-view-pane active">
+      <div class="ref-cards-grid">
+        {% for n in nakshatras %}
+        <article class="ref-card varga-{{ n.lord_varga }}" data-varga="{{ n.lord_varga }}" data-search="{{ n.search_blob }}">
+          <div class="ref-card-head">
+            <div style="display:flex; align-items:center; gap:9px;">
+              <span class="ref-num-badge">{{ n.number }}</span>
+              <div>
+                <div class="ref-card-title">{{ n.name_te }}</div>
+                <div class="ref-card-en">{{ n.name_en }}</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+              <span class="ref-badge {{ n.lord_varga }}">{{ n.lord_varga_label }}</span>
+              <span class="ref-badge deg">{{ n.deg_range }}</span>
+            </div>
+          </div>
+
+          <div class="ref-attr-grid">
+            <div class="ref-attr">
+              <span class="ref-attr-lbl">👑 అధిపతి</span>
+              <div class="ref-attr-val">{{ n.lord_te }}</div>
+            </div>
+            <div class="ref-attr">
+              <span class="ref-attr-lbl">🙏 అధిదేవత</span>
+              <div class="ref-attr-val">{{ n.deity_te }}</div>
+            </div>
+            <div class="ref-attr">
+              <span class="ref-attr-lbl">🧭 లగ్నం / రాశి</span>
+              <div class="ref-attr-val">{{ n.rashi_span }}</div>
+            </div>
+            <div class="ref-attr">
+              <span class="ref-attr-lbl">🔱 చిహ్నం</span>
+              <div class="ref-attr-val">{{ n.symbol_te }}</div>
+            </div>
+          </div>
+
+          <div class="ref-highlight-box">
+            <span class="ref-attr-lbl" style="color:#fde047;">🔤 నామాక్షరాలు (4 పాదాలు — పాదం 1 నుండి 4)</span>
+            <div class="ref-syllable-list">
+              {% for pi in n.pada_items %}
+              <span class="ref-syllable-pill">{{ pi.pada }}వ: {{ pi.letter }} ({{ pi.lagnam }})</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <details class="ref-details">
+            <summary><span>📜 పాద ఫలితాలు, గుణాలు &amp; వృత్తి</span><span>▾</span></summary>
+            <div class="ref-details-body">
+              <div>{{ n.overview }}</div>
+              {% if n.strengths %}<div><strong style="color:#86efac;">✔ బలాలు:</strong> {{ n.strengths | join(', ') }}</div>{% endif %}
+              {% if n.career %}<div><strong style="color:#93c5fd;">💼 వృత్తి/వ్యాపారం:</strong> {{ n.career }}</div>{% endif %}
+              {% for pi in n.pada_items %}
+              <div><strong style="color:#fde68a;">పాదం {{ pi.pada }} ({{ pi.letter }}):</strong> {{ pi.desc }}</div>
+              {% endfor %}
+            </div>
+          </details>
+
+          <div class="ref-card-footer">
+            <span style="font-size:11px; color:#94a3b8;">పాదాలు #{{ n.pada_start_idx }}–#{{ n.pada_end_idx }} / 108</span>
+            <a href="/nakshatram/{{ n.slug }}" class="ref-more-link">పూర్తి పేజీ చూడండి →</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div id="nakNoResults" class="ref-empty">ఎంచుకున్న ఫిల్టర్ / శోధనకు సరిపోయే నక్షత్రాలు లేవు.</div>
+    </section>
+
+    <section id="viewTable" class="ref-view-pane">
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>నక్షత్రం</th>
+              <th>డిగ్రీలు</th>
+              <th>అధిపతి</th>
+              <th>దేవత</th>
+              <th>లగ్నం (రాశి)</th>
+              <th>1వ పాదం</th>
+              <th>2వ పాదం</th>
+              <th>3వ పాదం</th>
+              <th>4వ పాదం</th>
+              <th>వివరాలు</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for n in nakshatras %}
+            <tr>
+              <td><strong>{{ n.number }}</strong></td>
+              <td><strong style="color:#fde047;">{{ n.name_te }}</strong><br><small style="color:#94a3b8;">{{ n.name_en }}</small></td>
+              <td>{{ n.deg_range }}</td>
+              <td><span class="ref-badge {{ n.lord_varga }}">{{ n.lord_te }}</span></td>
+              <td>{{ n.deity_te }}</td>
+              <td>{{ n.rashi_span }}</td>
+              {% for pi in n.pada_items %}
+              <td><strong style="color:#fef08a;">{{ pi.letter }}</strong><br><small style="color:#94a3b8;">{{ pi.lagnam }}</small></td>
+              {% endfor %}
+              <td><a href="/nakshatram/{{ n.slug }}" class="ref-more-link">వివరాలు →</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentVarga = 'all';
+
+    function setVargaFilter(varga) {
+      currentVarga = varga;
+      document.querySelectorAll('.ref-pill-btn[data-varga]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-varga') === varga);
+      });
+      setViewMode('cards');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('nakSearchInput').value || '').trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll('.ref-card').forEach(card => {
+        const vargaOk = (currentVarga === 'all' || card.getAttribute('data-varga') === currentVarga);
+        const searchOk = (!q || (card.getAttribute('data-search') || '').toLowerCase().includes(q));
+        const vis = vargaOk && searchOk;
+        card.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      });
+      const empty = document.getElementById('nakNoResults');
+      if (empty) empty.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    function setViewMode(mode) {
+      document.querySelectorAll('.ref-pill-btn[data-view]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-view') === mode);
+      });
+      document.getElementById('viewCards')?.classList.toggle('active', mode === 'cards');
+      document.getElementById('viewTable')?.classList.toggle('active', mode === 'table');
+    }
+  </script>
+</body>
+</html>

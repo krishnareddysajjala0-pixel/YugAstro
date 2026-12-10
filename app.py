@@ -5888,9 +5888,126 @@ def terms_page():
 def disclaimer_page():
     return render_template('disclaimer.html', page_title='నిరాకరణ | RAVAN ASTRO', meta_description='రావణ ఆస్ట్రో జ్యోతిష్య ఫలితాలు, సూచనలు మరియు బాధ్యతా నిరాకరణ.', canonical_url='https://ravanastro.vercel.app/disclaimer')
 
+def _format_deg_dm(deg):
+    """Format decimal degrees cleanly as DD°MM′."""
+    total_mins = int(round(deg * 60))
+    d, m = divmod(total_mins, 60)
+    return f"{d:02d}°{m:02d}′"
+
+
+_THRAITHA_SHORT_LAGNAMS = [
+    'మేషం', 'వృషభం', 'మిథునం', 'కర్కాటకం', 'సింహం', 'కన్య',
+    'తులా', 'వృశ్చికం', 'ధనస్సు', 'మకరం', 'కుంభం', 'మీనం'
+]
+_THRAITHA_GURU_LAGNA_INDICES = {0, 3, 4, 7, 8, 11}
+_THRAITHA_GURU_LORDS = {
+    'గురు', 'గురుడు', 'గురువు', 'సూర్యుడు', 'చంద్రుడు', 'కుజుడు', 'కేతువు', 'కేతు', 'భూమి'
+}
+
+
+def _build_rashulu_hub_data():
+    """Return enriched 12 Lagnam records with Thraitha varga, spans, and 9 padas."""
+    nak_short_names = [n[1] for n in astrology_data.NAKSHATRAS_LIST]
+    records = []
+    for idx, (slug, name_te, name_en, lord, element, symbol) in enumerate(astrology_data.RASHULU_LIST):
+        detail = astrology_data.get_rashi_data(slug) or {}
+        is_guru = idx in _THRAITHA_GURU_LAGNA_INDICES
+        pada_groups = {}
+        for g_pada in range(idx * 9, (idx + 1) * 9):
+            n_name = nak_short_names[g_pada // 4]
+            pada_groups.setdefault(n_name, []).append((g_pada % 4) + 1)
+        padas_summary = ', '.join(
+            f"{n_name} ({min(ps)}–{max(ps)})" if len(ps) > 1 else f"{n_name} ({ps[0]})"
+            for n_name, ps in pada_groups.items()
+        )
+        rec = {
+            'slug': slug,
+            'number': idx + 1,
+            'name_te': name_te,
+            'name_en': name_en,
+            'lord_te': lord,
+            'element_te': element,
+            'symbol_te': symbol,
+            'varga': 'guru' if is_guru else 'shani',
+            'varga_label': 'గురు వర్గం' if is_guru else 'శని వర్గం',
+            'deg_range': f"{idx * 30}° – {(idx + 1) * 30}°",
+            'padas_summary': padas_summary,
+            'overview': detail.get('overview', ''),
+            'strengths': detail.get('strengths', []),
+            'cautions': detail.get('cautions', []),
+            'career': detail.get('career', ''),
+            'relationships': detail.get('relationships', ''),
+            'health': detail.get('health', ''),
+        }
+        rec['search_blob'] = ' '.join([
+            rec['name_te'], rec['name_en'], rec['lord_te'], rec['element_te'],
+            rec['symbol_te'], rec['varga_label'], rec['padas_summary'], rec['overview']
+        ])
+        records.append(rec)
+    return records
+
+
+def _build_nakshatrams_hub_data():
+    """Return enriched 27 Nakshatra records with spans, varga, and per-pada syllables."""
+    nak_span = 360.0 / 27.0
+    records = []
+    for idx, (slug, name_te, name_en, lord, deity, rashi, symbol, letters) in enumerate(astrology_data.NAKSHATRAS_LIST):
+        detail = astrology_data.get_nakshatra_data(slug) or {}
+        is_guru = lord.strip() in _THRAITHA_GURU_LORDS
+        letter_list = [x.strip() for x in letters.split(',') if x.strip()]
+        padas_detail = detail.get('padas', [])
+        pada_items = []
+        for p_idx in range(4):
+            g_pada = idx * 4 + p_idx
+            lag_name = _THRAITHA_SHORT_LAGNAMS[g_pada // 9]
+            desc = padas_detail[p_idx].get('desc', '') if p_idx < len(padas_detail) else ''
+            pada_items.append({
+                'pada': p_idx + 1,
+                'letter': letter_list[p_idx] if p_idx < len(letter_list) else '',
+                'lagnam': lag_name,
+                'desc': desc,
+            })
+        rashi_span = ' → '.join(dict.fromkeys(pi['lagnam'] for pi in pada_items))
+        rec = {
+            'slug': slug,
+            'number': idx + 1,
+            'name_te': name_te,
+            'name_en': name_en,
+            'lord_te': lord,
+            'deity_te': deity,
+            'rashi_te': rashi,
+            'rashi_span': rashi_span,
+            'symbol_te': symbol,
+            'letters': letters,
+            'lord_varga': 'guru' if is_guru else 'shani',
+            'lord_varga_label': 'గురు వర్గం' if is_guru else 'శని వర్గం',
+            'deg_range': f"{_format_deg_dm(idx * nak_span)} – {_format_deg_dm((idx + 1) * nak_span)}",
+            'pada_start_idx': idx * 4 + 1,
+            'pada_end_idx': idx * 4 + 4,
+            'pada_items': pada_items,
+            'overview': detail.get('overview', ''),
+            'strengths': detail.get('strengths', []),
+            'career': detail.get('career', ''),
+        }
+        rec['search_blob'] = ' '.join([
+            rec['name_te'], rec['name_en'], rec['lord_te'], rec['deity_te'],
+            rec['rashi_te'], rec['rashi_span'], rec['symbol_te'], rec['letters'],
+            rec['lord_varga_label'], rec['overview']
+        ])
+        records.append(rec)
+    return records
+
+
 @app.route('/nakshatrams')
 def nakshatrams_hub():
-    return render_template('nakshatrams_hub.html', nakshatras=astrology_data.NAKSHATRAS_LIST, page_title='27 నక్షత్రాలు - స్వభావం, అధిపతులు & నామాక్షరములు | RAVAN ASTRO', meta_description='అశ్విని నుంచి రేవతి వరకు 27 నక్షత్రాల అధిపతులు, నామాక్షరములు, పాదాలు మరియు లక్షణాలు తెలుగులో తెలుసుకోండి.', canonical_url='https://ravanastro.vercel.app/nakshatrams')
+    return render_template(
+        'nakshatrams_hub.html',
+        nakshatras=_build_nakshatrams_hub_data(),
+        page_title='27 నక్షత్రాలు - స్వభావం, అధిపతులు & నామాక్షరములు | YUGASTRO',
+        meta_description='అశ్విని నుంచి రేవతి వరకు 27 నక్షత్రాల అధిపతులు, నామాక్షరములు, పాదాలు మరియు లక్షణాలు తెలుగులో తెలుసుకోండి.',
+        canonical_url='https://ravanastro.vercel.app/nakshatrams',
+    )
+
 
 @app.route('/nakshatram/<slug>')
 def nakshatra_detail(slug):
@@ -5899,9 +6016,16 @@ def nakshatra_detail(slug):
         return "Nakshatra not found", 404
     return render_template('nakshatra_detail.html', data=data, page_title=f"{data['name_te']} - వివరాలు & 4 పాదాలు | RAVAN ASTRO", meta_description=data['intro'], canonical_url=f"https://ravanastro.vercel.app/nakshatram/{slug}")
 
+
 @app.route('/rashulu')
 def rashulu_hub():
-    return render_template('rashulu_hub.html', rashulu=astrology_data.RASHULU_LIST, page_title='12 లగ్నాలు - స్వభావం & అధిపతులు | RAVAN ASTRO', meta_description='త్రైత సిద్ధాంతం ప్రకారం 12 లగ్నాలు (లగ్నాలు), లగ్నాధిపతులు మరియు ద్వాదశ గ్రహాల స్వభావం.', canonical_url='https://ravanastro.vercel.app/rashulu')
+    return render_template(
+        'rashulu_hub.html',
+        rashulu=_build_rashulu_hub_data(),
+        page_title='12 లగ్నాలు - స్వభావం & అధిపతులు | YUGASTRO',
+        meta_description='త్రైత సిద్ధాంతం ప్రకారం 12 లగ్నాలు, లగ్నాధిపతులు మరియు ద్వాదశ గ్రహాల స్వభావం.',
+        canonical_url='https://ravanastro.vercel.app/rashulu',
+    )
 
 @app.route('/rashi/<slug>')
 def rashi_detail(slug):
@@ -5929,50 +6053,118 @@ def gocharalu_hub():
     dvadasha_list, current_date = get_calculated_dvadasha_transits(today_str)
     return render_template('gocharalu_hub.html', transits=astrology_data.GOCHARALU_DATA, dvadasha_transits=dvadasha_list, current_date=current_date, page_title='గ్రహ గోచారాలు 2026 | RAVAN ASTRO', meta_description='2026 శని, గురు, రాహు-కేతు మరియు ద్వాదశ గ్రహముల లగ్న సంచారముల వివరాలు తెలుగులో.', canonical_url='https://ravanastro.vercel.app/gocharalu')
 
-def format_qna_content(raw_text):
-    if "###" not in raw_text and "**జవాబు:**" not in raw_text:
-        return f'<div class="standard-text" style="color: #e2e8f0; line-height: 1.8;">{raw_text}</div>'
-    
-    lines = raw_text.strip().split('\n')
-    html_parts = []
-    
-    for line in lines:
-        line_str = line.strip()
-        if not line_str or line_str == "---":
-            continue
-        if line_str.startswith("###"):
-            q_title = line_str.replace("###", "").strip()
-            html_parts.append(f'''
-            <div class="qna-question-box" style="background: rgba(245, 158, 11, 0.1); border-left: 4px solid #f59e0b; border: 1px solid rgba(245, 158, 11, 0.25); padding: 14px 18px; border-radius: 8px; margin-top: 22px; margin-bottom: 12px;">
-              <span style="color: #fbbf24; font-weight: 700; font-size: 1.08rem; display: flex; align-items: center; gap: 8px;">
-                <i class="fas fa-question-circle" style="color: #f59e0b;"></i> {q_title}
-              </span>
-            </div>
-            ''')
-        elif line_str.startswith("**జవాబు:**"):
-            ans_text = line_str.replace("**జవాబు:**", "").strip()
-            html_parts.append(f'''
-            <div class="qna-answer-box" style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.18); padding: 16px 20px; border-radius: 8px; margin-bottom: 18px;">
-              <div style="font-size: 0.98rem; line-height: 1.8;">
-                <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-weight: 700; padding: 3px 10px; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.4); margin-right: 8px; display: inline-block; font-size: 0.88rem;">జవాబు</span>
-                <span style="color: #e2e8f0;">{ans_text}</span>
-              </div>
-            </div>
-            ''')
-        else:
-            html_parts.append(f'<p style="color: #cbd5e1; line-height: 1.8; margin-bottom: 12px;">{line_str}</p>')
-            
-    return "".join(html_parts)
+def _md_inline_to_html(text):
+    """Convert minimal Markdown bold emphasis into safe HTML strong tags."""
+    import html as _html
+    escaped = _html.escape(text)
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', escaped)
 
+
+def _format_lesson_body(raw_text):
+    """Render article markdown sections and bullets cleanly into HTML."""
+    parts = []
+    for raw_line in raw_text.strip().splitlines():
+        line = raw_line.strip()
+        if not line or line == '---':
+            continue
+        if line.startswith('###'):
+            heading = _md_inline_to_html(line.lstrip('#').strip())
+            parts.append(f'<h4 class="pj-subhead">{heading}</h4>')
+        elif line.startswith('>'):
+            quote_txt = _md_inline_to_html(line.lstrip('>').strip())
+            parts.append(
+                f'<blockquote style="background:rgba(245,197,66,0.12);border-left:3.5px solid #f5c542;padding:8px 12px;border-radius:8px;margin:8px 0;color:#fef08a;">{quote_txt}</blockquote>'
+            )
+        elif line.startswith('- '):
+            parts.append(f'<p>• {_md_inline_to_html(line[2:].strip())}</p>')
+        else:
+            parts.append(f'<p>{_md_inline_to_html(line)}</p>')
+    return ''.join(parts)
+
+
+def _classify_qna_topic(question, answer):
+    """Assign a concise Telugu topic pill to a Q&A item."""
+    combined = f"{question} {answer}"
+    if any(k in combined for k in ('పెళ్ళి', 'వివాహ', 'భార్యాభర్త')):
+        return 'వివాహం & కుటుంబం'
+    if any(k in combined for k in ('ప్రమాద', '963', 'పాము కాటు', 'ఎముక', 'వాహన')):
+        return 'ప్రమాదాలు & 963'
+    if any(k in combined for k in ('గ్రహ', 'కూరులు', 'సౌమ్యులు')):
+        return '12 గ్రహాలు'
+    if any(k in combined for k in ('కర్మ', 'దశాచార', 'ముహూర్త')):
+        return 'కర్మ & ముహూర్తం'
+    return 'సిద్ధాంత జ్ఞానం'
+
+
+def _build_prasna_javabu_data():
+    """Build structured 34 Q&A entries and 9 Thraitha Basics lessons."""
+    qna_items = []
+    qna_art = astrology_data.BASICS_ARTICLES.get('jyothishyamulo-prashnalu-34-qna', {})
+    raw_qna = qna_art.get('content', '')
+    cur_num, cur_q, cur_ans_lines = '', '', []
+
+    def _flush_qna():
+        if not cur_q:
+            return
+        ans_text = ' '.join(cur_ans_lines).replace('**జవాబు:**', '').strip()
+        qna_items.append({
+            'num': cur_num or str(len(qna_items) + 1),
+            'question': cur_q,
+            'answer_html': _md_inline_to_html(ans_text),
+            'topic': _classify_qna_topic(cur_q, ans_text),
+            'search_blob': f"{cur_num} {cur_q} {ans_text}",
+        })
+
+    for raw_line in raw_qna.splitlines():
+        line = raw_line.strip()
+        if not line or line == '---':
+            continue
+        if line.startswith('###'):
+            _flush_qna()
+            header = line.lstrip('#').strip()
+            m = re.match(r'^([0-9\-]+)\)\s*(.+)$', header)
+            if m:
+                cur_num, cur_q = m.group(1), m.group(2).strip()
+            else:
+                cur_num, cur_q = str(len(qna_items) + 1), header
+            cur_ans_lines = []
+        else:
+            cur_ans_lines.append(line)
+    _flush_qna()
+
+    lessons = []
+    for slug, art in astrology_data.BASICS_ARTICLES.items():
+        if slug == 'jyothishyamulo-prashnalu-34-qna':
+            continue
+        title = art.get('title', '')
+        m = re.match(r'^(\d+)\.\s*(.+)$', title)
+        num = m.group(1) if m else str(len(lessons) + 1)
+        clean_title = m.group(2) if m else title
+        lessons.append({
+            'num': num,
+            'slug': slug,
+            'title': clean_title,
+            'intro': art.get('intro', ''),
+            'body_html': _format_lesson_body(art.get('content', '')),
+            'search_blob': f"{title} {art.get('intro', '')} {art.get('content', '')}".replace('**', '').replace('###', ''),
+        })
+    return qna_items, lessons
+
+
+@app.route('/prasna_javabu')
+@app.route('/prasna-javabu')
 @app.route('/jyotishyam-basics')
-def jyotishyam_basics_hub():
-    formatted_articles = {}
-    for slug, article in astrology_data.BASICS_ARTICLES.items():
-        art_copy = article.copy()
-        art_copy['formatted_content'] = format_qna_content(article['content'])
-        formatted_articles[slug] = art_copy
-        
-    return render_template('jyotishyam_basics.html', articles=formatted_articles, page_title='జ్యోతిష్య ప్రాథమిక పాఠాలు | RAVAN ASTRO', meta_description='త్రైత సిద్ధాంత జ్యోతిష్య ప్రాథమిక పాఠాలు, 4 చక్రాలు, 12 గ్రహాలు మరియు ప్రారబ్ద కర్మ రహస్యాలు.', canonical_url='https://ravanastro.vercel.app/jyotishyam-basics')
+def prasna_javabu_page():
+    """Render formatted Thraitha Astrology Q&A (34 Questions) and Basics lessons."""
+    qna_items, lessons = _build_prasna_javabu_data()
+    return render_template(
+        'prasna_javabu.html',
+        qna_items=qna_items,
+        lessons=lessons,
+        page_title='ప్రశ్న - జవాబులు (34 Q&A & జ్యోతిష్య ప్రాథమిక పాఠాలు) | YUGASTRO',
+        meta_description='త్రైత సిద్ధాంత జ్యోతిష్యములో 34 ముఖ్యమైన ప్రశ్నలు - జవాబులు మరియు ప్రాథమిక పాఠాలు.',
+        canonical_url='https://skrastro.vercel.app/prasna_javabu',
+    )
 
 @app.route('/kaala_chakramu')
 @app.route('/kala-chakramu')

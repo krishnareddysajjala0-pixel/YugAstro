@@ -1,38 +1,223 @@
-{% extends "base_page.html" %}
+<!DOCTYPE html>
+<html lang="te" class="notranslate">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title if page_title else '12 లగ్నాలు — సంపూర్ణ వివరాలు & ఫలితాలు | YUGASTRO' }}</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/thraitha_reference.css">
+</head>
+<body>
+  <header class="ref-topbar">
+    <div class="ref-nav-group">
+      <a href="/" class="ref-btn-link">← హోమ్</a>
+      <a href="/thraitha_3d_chakras" class="ref-btn-link">🌐 3D చక్రాలు</a>
+      <a href="/dwadasa_grahamulu" class="ref-btn-link">🪐 ద్వాదశ గ్రహములు</a>
+      <a href="/nakshatrams" class="ref-btn-link">★ 27 నక్షత్రాలు</a>
+    </div>
+    <div>
+      <div class="ref-brand-title">🧭 12 లగ్నాలు (12 Lagnams) — సంపూర్ణ వివరాలు &amp; ఫలితాలు</div>
+      <div class="ref-brand-sub">గురు/శని వర్గ విభజన • లగ్నాధిపతులు • తత్వాలు • 9 నక్షత్ర పాదాలు</div>
+    </div>
+    <div class="ref-nav-group">
+      <button type="button" class="ref-btn-link" onclick="window.print()">🖨 PDF / ప్రింట్</button>
+    </div>
+  </header>
 
-{% block page_content %}
-<div class="page-card">
-  <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
-    <a href="/" style="color: var(--text-muted); text-decoration: none;">{{ _('హోమ్') }}</a> &rsaquo; 
-    <span style="color: var(--accent-gold);">{{ _('12 లగ్నాలు (లగ్నాలు)') }}</span>
-  </div>
+  <main class="ref-container">
+    <section class="ref-hero">
+      <h1>త్రైత సిద్ధాంత ద్వాదశ లగ్నాల సమగ్ర వివరాలు (12 Lagnams Reference)</h1>
+      <p>మేషం నుండి మీనం వరకు 12 లగ్నాల వర్గ విభజన (గురువర్గం vs శనివర్గం), లగ్నాధిపతులు, తత్వం, చిహ్నం, డిగ్రీ పరిధి మరియు ప్రతి లగ్నంలోని 9 నక్షత్ర పాదాల వివరాలు.</p>
 
-  <h1 class="page-title">{{ _('12 లగ్నాలు (12 Lagnams) - లగ్నాధిపతులు') }}</h1>
-  
-  <p style="font-size: 1.05rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 24px;">
-    {{ _('ద్వాదశ లగ్నాలు (12 లగ్నాలు) మరియు 12 గ్రహములు ప్రతి లగ్నంలో విస్తరించి ఉన్న విధానం, మరియు ఆయా లగ్నాధిపతుల వివరాలు క్రింది లగ్నాన్ని ఎంచుకొని చూడవచ్చు.') }}
-  </p>
+      <div class="ref-varga-summary">
+        <div class="ref-varga-box guru" onclick="setVargaFilter('guru')">
+          <h3><span>🟡 గురు వర్గ లగ్నాలు (6)</span><span style="font-size:11px;opacity:.85;">ఫిల్టర్ చేయండి →</span></h3>
+          <div class="ref-mini-chips">
+            {% for r in rashulu if r.varga == 'guru' %}
+            <span class="ref-mini-chip">{{ r.number }}. {{ r.name_te }} ({{ r.lord_te }})</span>
+            {% endfor %}
+          </div>
+        </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
-    {% for slug, name_te, name_en, lord, element, symbol in rashulu %}
-    <a href="/rashi/{{ slug }}" style="background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; text-decoration: none; color: var(--text-main); transition: all 0.25s ease;" onmouseover="this.style.borderColor='#818cf8'; this.style.transform='translateY(-3px)';" onmouseout="this.style.borderColor='var(--card-border)'; this.style.transform='none';">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-        <span style="font-weight: 700; font-size: 1.1rem; color: var(--accent-gold);">{{ loop.index }}. {{ name_te }}</span>
-        <span style="font-size: 0.8rem; background: rgba(99, 102, 241, 0.2); color: #818cf8; padding: 2px 8px; border-radius: 10px;">{{ name_en }}</span>
+        <div class="ref-varga-box shani" onclick="setVargaFilter('shani')">
+          <h3><span>⚫ శని వర్గ లగ్నాలు (6)</span><span style="font-size:11px;opacity:.85;">ఫిల్టర్ చేయండి →</span></h3>
+          <div class="ref-mini-chips">
+            {% for r in rashulu if r.varga == 'shani' %}
+            <span class="ref-mini-chip">{{ r.number }}. {{ r.name_te }} ({{ r.lord_te }})</span>
+            {% endfor %}
+          </div>
+        </div>
       </div>
-      <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
-        <div><strong>{{ _('లగ్నాధిపతి:') }}</strong> {{ lord }}</div>
-        <div><strong>{{ _('తత్వం:') }}</strong> {{ element }}</div>
-        <div><strong>{{ _('చిహ్నం:') }}</strong> {{ symbol }}</div>
-      </div>
-    </a>
-    {% endfor %}
-  </div>
+    </section>
 
-  <div class="cta-box">
-    <h3>{{ _('మీ జన్మ లగ్నం మరియు గ్రహ స్థితులు తెలుసా?') }}</h3>
-    <p>{{ _('మీ జన్మ తేది మరియు సమయంతో త్రైత విధానంలో 12 గ్రహాల స్థితులు మరియు లగ్న ఫలితాలు పొందండి.') }}</p>
-    <a href="/" class="cta-btn"><i class="fas fa-chart-pie"></i>  {{ _('కుండలి చక్రం లెక్కించండి') }}</a>
-  </div>
-</div>
-{% endblock %}
+    <section class="ref-controls">
+      <div class="ref-pill-group">
+        <button type="button" class="ref-pill-btn active" data-varga="all" onclick="setVargaFilter('all')">🌟 అన్నీ (12)</button>
+        <button type="button" class="ref-pill-btn" data-varga="guru" onclick="setVargaFilter('guru')">🟡 గురు వర్గం (6)</button>
+        <button type="button" class="ref-pill-btn" data-varga="shani" onclick="setVargaFilter('shani')">⚫ శని వర్గం (6)</button>
+      </div>
+
+      <input type="search" id="rashiSearchInput" class="ref-search" placeholder="🔍 లగ్నం, అధిపతి, తత్వం, నక్షత్రం వెతకండి..." oninput="applyFilters()">
+
+      <div class="ref-pill-group">
+        <button type="button" class="ref-pill-btn active" data-view="cards" onclick="setViewMode('cards')">🃏 కార్డులు</button>
+        <button type="button" class="ref-pill-btn" data-view="table" onclick="setViewMode('table')">📊 పట్టిక (Table)</button>
+        <button type="button" class="ref-pill-btn" data-view="diagrams" onclick="setViewMode('diagrams')">🖼 పటాలు</button>
+      </div>
+    </section>
+
+    <section id="viewCards" class="ref-view-pane active">
+      <div class="ref-cards-grid">
+        {% for r in rashulu %}
+        <article class="ref-card varga-{{ r.varga }}" data-varga="{{ r.varga }}" data-search="{{ r.search_blob }}">
+          <div class="ref-card-head">
+            <div style="display:flex; align-items:center; gap:9px;">
+              <span class="ref-num-badge">{{ r.number }}</span>
+              <div>
+                <div class="ref-card-title">{{ r.name_te }}</div>
+                <div class="ref-card-en">{{ r.name_en }}</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+              <span class="ref-badge {{ r.varga }}">{{ r.varga_label }}</span>
+              <span class="ref-badge deg">{{ r.deg_range }}</span>
+            </div>
+          </div>
+
+          <div class="ref-attr-grid">
+            <div class="ref-attr">
+              <span class="ref-attr-lbl">👑 లగ్నాధిపతి</span>
+              <div class="ref-attr-val">{{ r.lord_te }}</div>
+            </div>
+            <div class="ref-attr">
+              <span class="ref-attr-lbl">🜂 తత్వం</span>
+              <div class="ref-attr-val">{{ r.element_te }}</div>
+            </div>
+            <div class="ref-attr" style="grid-column: 1 / -1;">
+              <span class="ref-attr-lbl">🔱 చిహ్నం</span>
+              <div class="ref-attr-val">{{ r.symbol_te }}</div>
+            </div>
+          </div>
+
+          <div class="ref-highlight-box">
+            <span class="ref-attr-lbl" style="color:#fde047;">★ ఈ లగ్నంలోని 9 నక్షత్ర పాదాలు</span>
+            <div style="font-size:12px; font-weight:700; color:#fef08a; margin-top:2px;">{{ r.padas_summary }}</div>
+          </div>
+
+          <p class="ref-overview">{{ r.overview }}</p>
+
+          <details class="ref-details">
+            <summary><span>📜 పూర్తి గుణగణాలు, వృత్తి &amp; ఆరోగ్యం</span><span>▾</span></summary>
+            <div class="ref-details-body">
+              {% if r.strengths %}<div><strong style="color:#86efac;">✔ బలాలు:</strong> {{ r.strengths | join(', ') }}</div>{% endif %}
+              {% if r.cautions %}<div><strong style="color:#fca5a5;">⚠ జాగ్రత్తలు:</strong> {{ r.cautions | join(', ') }}</div>{% endif %}
+              {% if r.career %}<div><strong style="color:#93c5fd;">💼 వృత్తి/వ్యాపారం:</strong> {{ r.career }}</div>{% endif %}
+              {% if r.relationships %}<div><strong style="color:#f9a8d4;">🤝 సంబంధాలు:</strong> {{ r.relationships }}</div>{% endif %}
+              {% if r.health %}<div><strong style="color:#fde68a;">🩺 ఆరోగ్యం:</strong> {{ r.health }}</div>{% endif %}
+            </div>
+          </details>
+
+          <div class="ref-card-footer">
+            <span style="font-size:11px; color:#94a3b8;">1/12 రాశి చక్రం</span>
+            <a href="/rashi/{{ r.slug }}" class="ref-more-link">పూర్తి పేజీ చూడండి →</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div id="rashiNoResults" class="ref-empty">ఎంచుకున్న ఫిల్టర్ / శోధనకు సరిపోయే లగ్నాలు లేవు.</div>
+    </section>
+
+    <section id="viewTable" class="ref-view-pane">
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>లగ్నం (Rashi)</th>
+              <th>వర్గం</th>
+              <th>డిగ్రీలు</th>
+              <th>లగ్నాధిపతి</th>
+              <th>తత్వం</th>
+              <th>చిహ్నం</th>
+              <th>9 నక్షత్ర పాదాలు</th>
+              <th>వివరాలు</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rashulu %}
+            <tr>
+              <td><strong>{{ r.number }}</strong></td>
+              <td><strong style="color:#fde047;">{{ r.name_te }}</strong><br><small style="color:#94a3b8;">{{ r.name_en }}</small></td>
+              <td><span class="ref-badge {{ r.varga }}">{{ r.varga_label }}</span></td>
+              <td>{{ r.deg_range }}</td>
+              <td><strong>{{ r.lord_te }}</strong></td>
+              <td>{{ r.element_te }}</td>
+              <td>{{ r.symbol_te }}</td>
+              <td style="font-size:11.5px; color:#fef08a;">{{ r.padas_summary }}</td>
+              <td><a href="/rashi/{{ r.slug }}" class="ref-more-link">పూర్తి వివరాలు →</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="viewDiagrams" class="ref-view-pane">
+      <div class="ref-diagrams-grid">
+        <div class="ref-diagram-card">
+          <img src="/static/images/diagrams/patam_16_mesha_meena_lagnam.svg" alt="మేష-మీన లగ్నాలు">
+          <h3>మేష – మీన లగ్నాల విధానం</h3>
+        </div>
+        <div class="ref-diagram-card">
+          <img src="/static/images/diagrams/patam_17_vrishabha_mithuna_lagnam.svg" alt="వృషభ-మిథున లగ్నాలు">
+          <h3>వృషభ – మిథున లగ్నాల విధానం</h3>
+        </div>
+        <div class="ref-diagram-card">
+          <img src="/static/images/diagrams/patam_48_108_padas_lagnams.svg" alt="108 పాదాలు & 12 లగ్నాలు">
+          <h3>108 పాదాలు &amp; 12 లగ్నాల చక్రం</h3>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentVarga = 'all';
+
+    function setVargaFilter(varga) {
+      currentVarga = varga;
+      document.querySelectorAll('.ref-pill-btn[data-varga]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-varga') === varga);
+      });
+      setViewMode('cards');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('rashiSearchInput').value || '').trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll('.ref-card').forEach(card => {
+        const vargaOk = (currentVarga === 'all' || card.getAttribute('data-varga') === currentVarga);
+        const searchOk = (!q || (card.getAttribute('data-search') || '').toLowerCase().includes(q));
+        const vis = vargaOk && searchOk;
+        card.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      });
+      const empty = document.getElementById('rashiNoResults');
+      if (empty) empty.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    function setViewMode(mode) {
+      document.querySelectorAll('.ref-pill-btn[data-view]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-view') === mode);
+      });
+      const map = { cards: 'viewCards', table: 'viewTable', diagrams: 'viewDiagrams' };
+      Object.entries(map).forEach(([k, id]) => {
+        document.getElementById(id)?.classList.toggle('active', k === mode);
+      });
+    }
+  </script>
+</body>
+</html>
