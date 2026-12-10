@@ -5992,6 +5992,145 @@ def thraitha_3d_chakras_page():
     return render_template('thraitha_3d_chakras.html', page_title='త్రైత సిద్ధాంతం — 3D చక్రాలు • కర్మ ప్రయోగశాల | YUGASTRO', meta_description='త్రైత సిద్ధాంతం సంపూర్ణ ప్రాక్టికల్ 3D చక్రాలు, కర్మ ప్రయోగశాల మరియు టైమ్‌టేబుల్ స్కానర్.', canonical_url='https://skrastro.vercel.app/thraitha_3d_chakras')
 
 
+def _build_dwadasa_planets_data():
+    """Return all 12 planets with chart3 characteristics enriched from astro_constants rules."""
+    ac = load_rules('astro_constants.json')
+    loc = load_localized_constants()
+    own_houses = ac.get('OWN_HOUSE_RULES', {})
+    bitter_enemies = ac.get('BITTER_ENEMIES', {})
+    rulerships = loc.get('PLANET_RULERSHIPS', {})
+    display_alias = {'గురు': 'గురువు', 'రాహు': 'రాహువు', 'కేతు': 'కేతువు'}
+
+    base_rows = [
+        {
+            'key': 'గురు', 'name': 'గురువు', 'varga': 'guru', 'varga_label': 'గురు వర్గం',
+            'color_name': 'పసుపు', 'color_css': '#eab308', 'color_border': '#ca8a04',
+            'gemstone': 'పుష్యరాగం', 'grain': 'సెనగలు', 'taste': 'పూర్తి తీపి',
+            'direction': 'ఈశాన్యం', 'day': 'గురువారం',
+            'diseases': ['మర్మస్థాన రోగాలు', 'శుక్ల నష్టం'],
+            'gender': 'పురుషుడు', 'karakatva': 'పుత్రుడు', 'caste': 'బ్రాహ్మణ',
+        },
+        {
+            'key': 'సూర్యుడు', 'name': 'సూర్యుడు', 'varga': 'guru', 'varga_label': 'గురు వర్గం',
+            'color_name': 'గోధుమ', 'color_css': '#b45309', 'color_border': '#78350f',
+            'gemstone': 'కెంపు', 'grain': 'గోధుమలు', 'taste': 'మిరప కారం',
+            'direction': 'తూర్పు', 'day': 'ఆదివారం',
+            'diseases': ['అతిసారం', 'జ్వరం', 'శ్వాస సమస్యలు'],
+            'gender': 'పురుషుడు', 'karakatva': 'తండ్రి', 'caste': 'క్షత్రియ',
+        },
+        {
+            'key': 'చంద్రుడు', 'name': 'చంద్రుడు', 'varga': 'guru', 'varga_label': 'గురు వర్గం',
+            'color_name': 'తెలుపు', 'color_css': '#ffffff', 'color_border': '#94a3b8',
+            'gemstone': 'ముత్యం', 'grain': 'బియ్యం', 'taste': 'ఉప్పు',
+            'direction': 'వాయువ్యం', 'day': 'సోమవారం',
+            'diseases': ['పాండురోగం', 'కామెర్లు', 'మూత్ర సమస్యలు'],
+            'gender': 'స్త్రీ', 'karakatva': 'తల్లి', 'caste': 'బ్రాహ్మణ',
+        },
+        {
+            'key': 'కుజుడు', 'name': 'కుజుడు', 'varga': 'guru', 'varga_label': 'గురు వర్గం',
+            'color_name': 'ఎరుపు', 'color_css': '#ef4444', 'color_border': '#b91c1c',
+            'gemstone': 'పగడం', 'grain': 'కందులు', 'taste': 'వేప చేదు',
+            'direction': 'దక్షిణం', 'day': 'మంగళవారం',
+            'diseases': ['వరిబీజాలు', 'కత్తి గాయాలు', 'మశూచి'],
+            'gender': 'పురుషుడు', 'karakatva': 'సోదరులు', 'caste': 'నాయిబ్రాహ్మణ',
+        },
+        {
+            'key': 'కేతు', 'name': 'కేతువు', 'varga': 'guru', 'varga_label': 'గురు వర్గం',
+            'color_name': 'మిశ్రమ',
+            'color_css': 'linear-gradient(135deg, #ef4444, #eab308, #10b981, #3b82f6)',
+            'color_border': '#94a3b8',
+            'gemstone': 'వైఢూర్యం', 'grain': 'ఉలవలు', 'taste': 'ఉప్పు',
+            'direction': 'పైకి', 'day': 'గురువారం',
+            'diseases': ['దురద', 'రహస్య వ్యాధులు', 'క్యాన్సర్'],
+            'gender': 'నపుంసక', 'karakatva': 'నిరాకార జ్ఞానం', 'caste': 'ఇస్లామీయులు',
+        },
+        {
+            'key': 'భూమి', 'name': 'భూమి', 'varga': 'guru', 'varga_label': 'గురు వర్గం',
+            'color_name': 'నీలం', 'color_css': '#3b82f6', 'color_border': '#1d4ed8',
+            'gemstone': 'నల్లరాయి', 'grain': 'జొన్నలు', 'taste': 'బీరకాయ చేదు',
+            'direction': 'క్రిందికి', 'day': 'మంగళవారం',
+            'diseases': ['అరికాళ్ళ/చేతుల మంట', 'కాళ్ళు చేతులు చీలుట'],
+            'gender': 'పురుషుడు', 'karakatva': 'అజ్ఞానం', 'caste': 'జైనులు',
+        },
+        {
+            'key': 'శని', 'name': 'శని', 'varga': 'shani', 'varga_label': 'శని వర్గం',
+            'color_name': 'నలుపు', 'color_css': '#18181b', 'color_border': '#71717a',
+            'gemstone': 'నీలం', 'grain': 'నువ్వులు', 'taste': 'కరక్కాయ వగరు',
+            'direction': 'పడమర', 'day': 'శనివారం',
+            'diseases': ['మూలవ్యాధి', 'కీళ్ళ వ్యాధులు'],
+            'gender': 'నపుంసక', 'karakatva': 'ఆయువు', 'caste': 'మాదిగ, మాల',
+        },
+        {
+            'key': 'మిత్ర', 'name': 'మిత్ర', 'varga': 'shani', 'varga_label': 'శని వర్గం',
+            'color_name': 'వక్క రంగు', 'color_css': '#8D4024', 'color_border': '#b45309',
+            'gemstone': 'ఎర్రరాయి', 'grain': 'రాగులు', 'taste': 'లేత తీపి',
+            'direction': 'పైకి', 'day': 'శుక్రవారం',
+            'diseases': ['తలనొప్పి', 'వెన్నెముక నొప్పి', 'మనోరోగాలు'],
+            'gender': 'స్త్రీ', 'karakatva': 'మిత్రుడు', 'caste': 'క్రైస్తవులు',
+        },
+        {
+            'key': 'చిత్ర', 'name': 'చిత్ర', 'varga': 'shani', 'varga_label': 'శని వర్గం',
+            'color_name': 'లేత పసుపు', 'color_css': '#fef08a', 'color_border': '#ca8a04',
+            'gemstone': 'తెల్లరాయి', 'grain': 'అలసందలు', 'taste': 'చింత పులుపు',
+            'direction': 'క్రిందికి', 'day': 'శనివారం',
+            'diseases': ['మోకాళ్ళ నొప్పి', 'గుండెనొప్పి'],
+            'gender': 'నపుంసక', 'karakatva': 'శత్రువు', 'caste': 'సిక్కులు',
+        },
+        {
+            'key': 'బుధుడు', 'name': 'బుధుడు', 'varga': 'shani', 'varga_label': 'శని వర్గం',
+            'color_name': 'ఆకుపచ్చ', 'color_css': '#22c55e', 'color_border': '#16a34a',
+            'gemstone': 'పచ్చ', 'grain': 'పెసలు', 'taste': 'వగరు',
+            'direction': 'ఉత్తరం', 'day': 'బుధవారం',
+            'diseases': ['ఉదర బాధలు', 'కుష్ఠు', 'మర్మావయవాల బాధలు'],
+            'gender': 'నపుంసకుడు', 'karakatva': 'మామ', 'caste': 'వైశ్య',
+        },
+        {
+            'key': 'శుక్రుడు', 'name': 'శుక్రుడు', 'varga': 'shani', 'varga_label': 'శని వర్గం',
+            'color_name': 'తెలుపు', 'color_css': '#ffffff', 'color_border': '#94a3b8',
+            'gemstone': 'వజ్రం', 'grain': 'బొబ్బర్లు', 'taste': 'నిమ్మ పులుపు',
+            'direction': 'ఆగ్నేయం', 'day': 'శుక్రవారం',
+            'diseases': ['మధుమేహం', 'సుఖవ్యాధులు', 'మూత్ర రోగాలు'],
+            'gender': 'స్త్రీ', 'karakatva': 'భార్య', 'caste': 'నంభీబ్రాహ్మణ',
+        },
+        {
+            'key': 'రాహు', 'name': 'రాహువు', 'varga': 'shani', 'varga_label': 'శని వర్గం',
+            'color_name': 'సిమెంటు', 'color_css': '#94a3b8', 'color_border': '#64748b',
+            'gemstone': 'గోమేధికం', 'grain': 'మినుములు', 'taste': 'మిరియాల కారం',
+            'direction': 'నైరుతి', 'day': 'బుధవారం',
+            'diseases': ['మూర్చ', 'అపస్మారం', 'మశూచి'],
+            'gender': 'స్త్రీ', 'karakatva': 'చోరులు', 'caste': 'వాల్మీకి (బోయ)',
+        },
+    ]
+
+    for row in base_rows:
+        k = row['key']
+        row['own_house'] = own_houses.get(k, '')
+        raw_enemy = bitter_enemies.get(k, '')
+        row['bitter_enemy'] = display_alias.get(raw_enemy, raw_enemy)
+        row['rulership'] = rulerships.get(k, '')
+        row['search_blob'] = ' '.join([
+            row['name'], row['varga_label'], row['own_house'], row['bitter_enemy'],
+            row['color_name'], row['gemstone'], row['grain'], row['taste'],
+            row['direction'], row['day'], row['gender'], row['karakatva'], row['caste'],
+            ' '.join(row['diseases']), row['rulership']
+        ])
+    return base_rows
+
+
+@app.route('/dwadasa_grahamulu')
+@app.route('/dwadasa-grahamulu')
+def dwadasa_grahamulu_page():
+    """Render all 12 planets characteristics and rules in an interactive format."""
+    planets = _build_dwadasa_planets_data()
+    return render_template(
+        'dwadasa_grahamulu.html',
+        planets=planets,
+        page_title='ద్వాదశ గ్రహములు — సంపూర్ణ లక్షణాలు & ఫలితాలు | YUGASTRO',
+        meta_description='త్రైత సిద్ధాంత ద్వాదశ గ్రహాల రంగు, రత్నం, ధాన్యం, రుచి, దిశ, దినం, వ్యాధులు, లింగం, కారకత్వం, జాతి మరియు ఆధీన విషయాలు.',
+        canonical_url='https://skrastro.vercel.app/dwadasa_grahamulu',
+    )
+
+
 @app.route("/calendar_view", methods=["GET", "POST"])
 def calendar_view():
     input_date = request.form.get("calendar_date")
