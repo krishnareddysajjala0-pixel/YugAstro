@@ -19,8 +19,8 @@ body {
 }
 
 .ref-topbar {
-  position: sticky;
-  top: 0;
+  position: relative;
+  top: auto;
   z-index: 50;
   background: rgba(7, 12, 26, 0.95);
   border-bottom: 1.5px solid var(--border);

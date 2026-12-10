@@ -28,8 +28,9 @@
     st.textContent =
       ':root,[data-theme="bright"],[data-theme="dark"]{--font-te:"Noto Sans Telugu","Plus Jakarta Sans",system-ui,-apple-system,sans-serif;--font-en:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif}' +
 
-      /* Uniform Top Buttons Bar (Arranged Symmetrically Across All Pages) */
-      '.home-thraitha-topbar,.yug-uniform-topbar{width:calc(100% - 16px);max-width:1220px;margin:8px auto 12px auto;padding:10px 12px;border-radius:18px;background:linear-gradient(165deg,rgba(13,20,42,0.95),rgba(5,8,19,0.98));border:1px solid rgba(251,191,36,0.44);box-shadow:inset 0 1px 0 rgba(254,240,138,0.14),0 12px 32px rgba(0,0,0,0.44);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;z-index:2000;box-sizing:border-box;flex:0 0 auto;align-self:center;font-family:"Noto Sans Telugu","Plus Jakarta Sans",system-ui,-apple-system,sans-serif}' +
+      /* Uniform Top Buttons Bar (Stationary at top of page across all routes) */
+      '.home-thraitha-topbar,.yug-uniform-topbar,header.topbar,.top-control-bar-wrapper{position:relative!important;top:auto!important;bottom:auto!important}' +
+      '.home-thraitha-topbar,.yug-uniform-topbar{width:calc(100% - 16px);max-width:1220px;margin:8px auto 12px auto;padding:10px 12px;border-radius:18px;background:linear-gradient(165deg,rgba(13,20,42,0.95),rgba(5,8,19,0.98));border:1px solid rgba(251,191,36,0.44);box-shadow:inset 0 1px 0 rgba(254,240,138,0.14),0 12px 32px rgba(0,0,0,0.44);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:2000;box-sizing:border-box;flex:0 0 auto;align-self:center;font-family:"Noto Sans Telugu","Plus Jakarta Sans",system-ui,-apple-system,sans-serif}' +
       '.ht-top-bd-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin-bottom:9px;padding:2px 2px}' +
       '.yug-row0-left{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-self:start;min-width:0}' +
       '.yug-row0-right{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;justify-self:end}' +
