@@ -741,6 +741,263 @@
     .timeline-4-grid { grid-template-columns: 1fr; }
     .ratio-bar-wrap { font-size: 9.5px; }
   }
+
+  /* ==================== PRACTICAL ENHANCEMENTS CSS ==================== */
+  .tester-chip {
+    border: 1.5px solid rgba(255,255,255,0.16); background: rgba(12,20,44,0.9);
+    color: #f1f5f9; padding: 6px 9px; border-radius: 9px; font-family: inherit;
+    font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex;
+    align-items: center; gap: 6px; transition: .15s;
+  }
+  .tester-chip:hover { border-color: #fde047; transform: translateY(-1px); }
+  .tester-chip.t-active-good { background: rgba(20,83,45,0.65); border-color: #4ade80; color: #dcfce7; box-shadow: 0 0 12px rgba(74,222,128,0.28); }
+  .tester-chip.t-active-bad  { background: rgba(127,29,29,0.65); border-color: #f87171; color: #fee2e2; box-shadow: 0 0 12px rgba(248,113,113,0.28); }
+  .muhurtham-card {
+    background: rgba(12, 20, 44, 0.92); border: 1.5px solid rgba(74,222,128,0.48);
+    border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .muhurtham-rank {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #0f172a;
+    font-size: 11px; font-weight: 800; flex-shrink: 0;
+  }
+  .kundali-transit-bar {
+    display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px;
+    padding: 7px 10px; margin-bottom: 10px; color: #1e3a8a; font-size: 11.5px; font-weight: 700;
+  }
+  .kundali-transit-bar.open { display: flex; }
+
+  /* ==================== TOPBAR QUICK 3-CHAKRA BUTTONS (RED-BOX SLOT) ==================== */
+  .quick-chakra-bar {
+    display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap;
+  }
+  .qc-btn {
+    border: 1.5px solid rgba(245,197,66,0.52);
+    background: rgba(18, 29, 60, 0.94);
+    color: #fef08a; border-radius: 8px; padding: 4px 8px;
+    font-family: inherit; font-size: 10.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; transition: .16s;
+  }
+  .qc-btn:hover { background: rgba(245,197,66,0.22); border-color: #fde047; transform: translateY(-1px); }
+  .qc-btn.active {
+    background: linear-gradient(135deg, #f5c542, #d97706);
+    color: #0f172a; border-color: #fef08a;
+    box-shadow: 0 0 10px rgba(245,197,66,0.45);
+  }
+  .qc-btn.qc-kala  { border-color: rgba(56,189,248,0.65); color: #bae6fd; }
+  .qc-btn.qc-karma { border-color: rgba(245,197,66,0.65); color: #fde68a; }
+  .qc-btn.qc-guna  { border-color: rgba(52,211,153,0.65); color: #a7f3d0; }
+  .qc-btn.qc-kala.active, .qc-btn.qc-karma.active, .qc-btn.qc-guna.active { color: #0f172a; }
+
+  /* ==================== 3D KHAGOLA KALACHAKRAM (COSMOS -> EARTH) STAGE ==================== */
+  .kala3d-shell {
+    position: relative; width: 100%; height: 470px; border-radius: 14px; overflow: hidden;
+    border: 2px solid rgba(56,189,248,0.55); background: #040814;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.65); touch-action: none; margin-bottom: 10px;
+  }
+  #canvasKala3d { width: 100%; height: 100%; display: block; }
+  .kala3d-hud-top {
+    position: absolute; top: 8px; left: 8px; right: 8px; z-index: 10;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    pointer-events: none;
+  }
+  .kala3d-hud-chip {
+    background: rgba(7, 12, 26, 0.88); border: 1px solid rgba(245,197,66,0.6);
+    color: #fef08a; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    backdrop-filter: blur(6px); pointer-events: auto;
+  }
+  .kala3d-float-lbl {
+    position: absolute; pointer-events: none; z-index: 8; transform: translate(-50%, -50%);
+    background: rgba(7,12,26,0.88); border: 1px solid rgba(245,197,66,0.75);
+    color: #fff; padding: 2px 7px; border-radius: 7px; font-size: 10px; font-weight: 800; white-space: nowrap;
+  }
+  .kala3d-ctrl-bar {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; align-items: center;
+  }
+  .karma-tank-box {
+    border-radius: 14px; overflow: hidden; border: 2px solid rgba(245,197,66,0.45);
+    background: rgba(9, 14, 32, 0.92);
+  }
+  .karma-tank-layer {
+    padding: 10px 12px; border-bottom: 1px dashed rgba(255,255,255,0.16); transition: all .3s ease;
+  }
+  .karma-tank-layer:last-child { border-bottom: none; }
+  .karma-tank-layer.burned {
+    background: linear-gradient(90deg, rgba(234,88,12,0.35), rgba(250,204,21,0.22)) !important;
+    border-color: #fb923c !important;
+  }
+  .guna-pair-btn {
+    border: 1.5px solid rgba(255,255,255,0.16); background: rgba(12,20,44,0.9);
+    color: #f1f5f9; padding: 7px 10px; border-radius: 10px; font-family: inherit;
+    font-size: 11px; font-weight: 800; cursor: pointer; transition: .16s;
+  }
+  .guna-pair-btn:hover { border-color: #fde047; }
+  .guna-pair-btn.active {
+    background: linear-gradient(135deg, rgba(245,197,66,0.28), rgba(20,83,45,0.55));
+    border-color: #4ade80; color: #fef08a;
+  }
+  @media (max-width: 900px) {
+    .kala3d-shell { height: 390px; }
+    .qc-btn { padding: 3.5px 6.5px; font-size: 10px; }
+  }
+
+  /* ==================== KALACHAKRAM 3-MODE SWITCHER + 108 WHEEL + STELLARIUM REAL SKY ==================== */
+  .kala-mode-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    background: rgba(9, 15, 34, 0.88); padding: 6px; border-radius: 12px;
+    border: 1px solid rgba(245, 197, 66, 0.35);
+  }
+  .kala-mode-btn {
+    flex: 1; min-width: 155px; border: 1.5px solid rgba(255,255,255,0.14);
+    background: rgba(15, 24, 52, 0.9); color: #cbd5e1;
+    padding: 8px 10px; border-radius: 9px; font-family: inherit;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; transition: .18s; text-align: center;
+  }
+  .kala-mode-btn:hover { border-color: #fde047; color: #fef08a; }
+  .kala-mode-btn.active {
+    background: linear-gradient(135deg, #f5c542, #d97706);
+    color: #0f172a; border-color: #fef08a;
+    box-shadow: 0 3px 14px rgba(245,197,66,0.42);
+  }
+  .kala-subpane { display: none; }
+  .kala-subpane.active { display: block; }
+
+  .wheel108-stage {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, #111b36, #060a16 74%);
+    border: 2px solid rgba(245,197,66,0.52); border-radius: 16px; padding: 12px;
+    margin-bottom: 10px; position: relative;
+  }
+  #canvasWheel108 {
+    width: 100%; max-width: 660px; aspect-ratio: 1 / 1; height: auto;
+    display: block; cursor: pointer; touch-action: manipulation;
+  }
+
+  .realsky-shell {
+    position: relative; width: 100%; height: 520px; border-radius: 14px; overflow: hidden;
+    border: 2px solid rgba(56, 189, 248, 0.6); background: #020510;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.75); touch-action: none; margin-bottom: 10px;
+  }
+  #canvasRealSky { width: 100%; height: 100%; display: block; }
+  .sky-hud-top {
+    position: absolute; top: 8px; left: 8px; right: 8px; z-index: 12;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    pointer-events: none;
+  }
+  .sky-hud-chip {
+    background: rgba(5, 10, 24, 0.86); border: 1px solid rgba(56,189,248,0.65);
+    color: #e0f2fe; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    backdrop-filter: blur(6px); pointer-events: auto;
+  }
+  .sky-reticle {
+    position: absolute; pointer-events: none; z-index: 9;
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 2px dashed #fde047; transform: translate(-50%, -50%);
+    box-shadow: 0 0 16px rgba(250,204,21,0.55); display: none;
+    animation: skyPulse 1.5s infinite;
+  }
+  @keyframes skyPulse {
+    0%   { transform: translate(-50%, -50%) scale(0.92); opacity: 0.95; }
+    50%  { transform: translate(-50%, -50%) scale(1.12); opacity: 0.55; }
+    100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.95; }
+  }
+  .sky-float-lbl {
+    position: absolute; pointer-events: none; z-index: 8; transform: translate(-50%, -50%);
+    font-size: 10.5px; font-weight: 800; white-space: nowrap;
+    text-shadow: 0 1px 4px #000, 0 0 8px #000;
+  }
+  .sky-compass-lbl {
+    color: #fde047; background: rgba(7,12,26,0.75); border: 1px solid rgba(245,197,66,0.55);
+    padding: 1.5px 7px; border-radius: 999px; font-size: 10px;
+  }
+  .sky-planet-lbl {
+    color: #ffffff; background: rgba(7,12,26,0.78); border: 1px solid rgba(255,255,255,0.35);
+    padding: 1.5px 6px; border-radius: 6px; font-size: 10px;
+  }
+  .sky-rasi-lbl {
+    color: rgba(186, 230, 253, 0.82); font-size: 9.5px; letter-spacing: 0.3px;
+  }
+  .sky-planet-strip {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px;
+  }
+  .sky-p-btn {
+    border: 1.5px solid rgba(255,255,255,0.16); background: rgba(12,20,44,0.92);
+    color: #f1f5f9; padding: 5px 9px; border-radius: 999px; font-family: inherit;
+    font-size: 10.5px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; transition: .15s;
+  }
+  .sky-p-btn:hover { border-color: #fde047; transform: translateY(-1px); }
+  .sky-p-btn.active {
+    background: linear-gradient(135deg, rgba(245,197,66,0.32), rgba(14,116,144,0.55));
+    border-color: #fde047; color: #fef08a; box-shadow: 0 0 12px rgba(245,197,66,0.35);
+  }
+  .sky-p-btn.is-up { border-color: rgba(74, 222, 128, 0.52); }
+  .sky-p-btn.is-down { opacity: 0.76; }
+  .sky-telemetry-card {
+    background: rgba(10, 17, 38, 0.92); border: 1.5px solid rgba(56,189,248,0.45);
+    border-radius: 12px; padding: 10px 12px; margin-top: 8px;
+  }
+  @media (max-width: 900px) {
+    .realsky-shell { height: 420px; }
+    .kala-mode-btn { min-width: 120px; font-size: 10.5px; padding: 7px 6px; }
+  }
+
+  /* ==================== 3D 108-PADA KALACHAKRAM STAGE & TELEMETRY ==================== */
+  .wheel108-3d-shell {
+    position: relative; width: 100%; height: 540px; border-radius: 16px; overflow: hidden;
+    border: 2px solid rgba(245,197,66,0.58);
+    background: radial-gradient(circle at center, #111c3a, #050915 76%);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.72); touch-action: none; margin-bottom: 10px;
+  }
+  #canvasWheel1083d { width: 100%; height: 100%; display: block; cursor: grab; }
+  #canvasWheel1083d:active { cursor: grabbing; }
+  .w108-hud-top {
+    position: absolute; top: 8px; left: 8px; right: 8px; z-index: 10;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    pointer-events: none;
+  }
+  .w108-hud-chip {
+    background: rgba(7, 12, 26, 0.88); border: 1px solid rgba(245,197,66,0.62);
+    color: #fef08a; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    backdrop-filter: blur(6px); pointer-events: auto;
+  }
+  .w108-hint-bot {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 10;
+    background: rgba(7, 12, 26, 0.82); border: 1px solid rgba(56,189,248,0.45);
+    color: #bae6fd; padding: 3px 11px; border-radius: 999px; font-size: 10px; font-weight: 700;
+    pointer-events: none; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis;
+  }
+  .w108-tele-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px;
+  }
+  .w108-tele-card {
+    background: rgba(11, 18, 40, 0.92); border: 1.5px solid rgba(245,197,66,0.34);
+    border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .w108-rasi-strip {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 8px 0;
+  }
+  .w108-rasi-pill {
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(12,20,44,0.9);
+    color: #e2e8f0; border-radius: 8px; padding: 4px 2px; font-family: inherit;
+    font-size: 9.5px; font-weight: 800; cursor: pointer; text-align: center; transition: .15s;
+    line-height: 1.25;
+  }
+  .w108-rasi-pill.mitra { border-color: rgba(74,222,128,0.45); }
+  .w108-rasi-pill.shatru { border-color: rgba(248,113,113,0.45); }
+  .w108-rasi-pill.active {
+    background: linear-gradient(135deg, #dc2626, #991b1b); color: #fef08a;
+    border-color: #fde047; box-shadow: 0 0 10px rgba(239,68,68,0.55);
+  }
+  @media (max-width: 900px) {
+    .wheel108-3d-shell { height: 410px; }
+    .w108-tele-grid { grid-template-columns: 1fr 1fr; }
+    .w108-rasi-strip { grid-template-columns: repeat(6, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .w108-tele-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -770,8 +1027,6 @@
     <button class="tab-btn" data-tab="guide" onclick="switchTab('guide', this)">🧭 అనుకూల మార్గదర్శి</button>
     <button class="tab-btn" data-tab="report" onclick="switchTab('report', this)">📑 ఫలితాలు &amp; రోగాలు</button>
     <button class="tab-btn" data-tab="match" onclick="switchTab('match', this)">🤝 పొంతన</button>
-    <button class="tab-btn" data-tab="karma" onclick="switchTab('karma', this)">☸ కర్మచక్రం</button>
-    <button class="tab-btn" data-tab="guna" onclick="switchTab('guna', this)">◎ గుణచక్రం</button>
   </div>
 
   <div class="live-pill-bar">
@@ -786,6 +1041,11 @@
     <button class="btn-icon" onclick="saveSnapshot()">📸 PNG</button>
     <button class="btn-icon" onclick="printCurrentView()">🖨 PDF</button>
     <button class="btn-icon top-live-btn is-live" id="topLiveBtn" onclick="jumpTo3DLive()" title="కాలాన్ని నేనే (పరమాత్మ) — ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం &amp; 3D చక్రాలకు వెళ్ళండి"><span class="live-dot-pulse" id="topLiveDot"></span><span>LIVE</span></button>
+    <div class="quick-chakra-bar" aria-label="కాలచక్రం, కర్మచక్రం, గుణచక్రం తక్షణ బటన్లు">
+      <button class="qc-btn qc-kala" id="qcBtnKala" onclick="switchTabByName('kala')" title="కాలచక్రం — 3D ఖగోళం → భూమి ప్రత్యక్ష ప్రదర్శన &amp; గ్రంథ జ్ఞానం">☀ కాలచక్రం</button>
+      <button class="qc-btn qc-karma" id="qcBtnKarma" onclick="switchTabByName('karma')" title="కర్మచక్రం — సంపూర్ణ కర్మపత్రం &amp; వడపోత జ్ఞానం">☸ కర్మచక్రం</button>
+      <button class="qc-btn qc-guna" id="qcBtnGuna" onclick="switchTabByName('guna')" title="గుణచక్రం — 324 కర్మలు &amp; త్రిగుణ మాయాచక్రం">◎ గుణచక్రం</button>
+    </div>
     <button class="btn-icon" id="topStopVoiceBtn" style="display:none; border-color:#f87171; color:#fca5a5;" onclick="stopTeluguSpeech()">⏹ ఆపు</button>
   </div>
 </header>
@@ -864,8 +1124,9 @@
             <span style="font-size:11px; color:#475569; display:block;" id="ephemEngineTag">ఖగోళ ఇంజిన్: లహిరి అయనాంశం (అంతర్నిర్మిత ఖచ్చిత గణితం)</span>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="jf-mini-btn blue" onclick="setKundaliMode('hands30')">☸ 30 హస్తాలు</button>
-            <button class="jf-mini-btn amber" onclick="setKundaliMode('nak108')">★ 108 పాదాలు</button>
+            <button class="jf-mini-btn blue" id="btnKModeHands" onclick="setKundaliMode('hands30')">☸ జన్మ 30 హస్తాలు</button>
+            <button class="jf-mini-btn green" id="btnKModeTransit" onclick="setKundaliMode('transit30')">🌐 గోచార 30 హస్తాలు</button>
+            <button class="jf-mini-btn amber" id="btnKModeNak" onclick="setKundaliMode('nak108')">★ 108 పాదాలు</button>
             <button class="jf-mini-btn red" onclick="switchTabByName('3d')">🌐 3D చక్రాలలో చూడు</button>
             <button class="jf-mini-btn green" onclick="switchTabByName('guide')">🧭 అనుకూల మార్గదర్శి</button>
             <button class="jf-mini-btn purple" onclick="switchTabByName('report')">📑 ఫలితాలు &amp; రోగాలు</button>
@@ -877,6 +1138,14 @@
           </div>
         </div>
 
+        <div id="kundaliTransitDateBar" class="kundali-transit-bar no-print">
+          <span>🌐 గోచార 30 హస్తాల తేదీ &amp; సమయం (మీ జన్మలగ్నానికి మిత్ర–శత్రు రంగులతో):</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <input type="date" id="kTransitDateIn" onchange="onKundaliTransitDateChange()" style="padding:4px 7px; border-radius:7px; border:1.5px solid #93c5fd; font-family:inherit; font-size:11.5px; font-weight:700; color:#0f172a;">
+            <input type="time" id="kTransitTimeIn" onchange="onKundaliTransitDateChange()" style="padding:4px 7px; border-radius:7px; border:1.5px solid #93c5fd; font-family:inherit; font-size:11.5px; font-weight:700; color:#0f172a;">
+            <button class="jf-mini-btn dark" style="padding:5px 9px;" onclick="setLiveTransitNow(true)">⚫ నేటి లైవ్</button>
+          </div>
+        </div>
         <div id="kundali30PaperGrid" class="k30-paper-grid"></div>
       </div>
 
@@ -993,6 +1262,10 @@
           <button class="ctrl-btn" id="modeYoga" onclick="setSimMode('yoga')">ॐ బ్రహ్మయోగం</button>
           <button class="ctrl-btn accent-green" id="modeMoksha" onclick="setSimMode('moksha')">✨ మోక్ష మార్గం</button>
         </div>
+        <div class="btn-grid" style="margin-bottom:5px;">
+          <button class="ctrl-btn accent-cyan" id="btnOrbitDemo" onclick="toggleOrbitDemo()">🪐 గ్రహ గమనం (8↻ 4↺)</button>
+          <button class="ctrl-btn active accent-gold" id="btnChakraSpinPause" onclick="toggle3DChakraSpin()">⏸ చక్రాలు ఆపు</button>
+        </div>
         <div class="btn-grid" style="margin-bottom:4px;">
           <button class="ctrl-btn active" id="togLabels3d" onclick="toggleLabels3D()">🏷 లేబుల్స్</button>
           <button class="ctrl-btn active" id="togBrahma" onclick="toggleBrahmaDisk()">ॐ పై చక్రం</button>
@@ -1068,6 +1341,7 @@
       <button class="mob-btn" onclick="switchTabByName('dob')">📋 DOB</button>
       <button class="mob-btn" id="mobSleepBtn" onclick="toggleAwakeSleep()">☀ మెలుకువ</button>
       <button class="mob-btn" id="mobMudraBtn" onclick="toggle3DSymbolViewQuick()">🔱 ముద్ర</button>
+      <button class="mob-btn active" id="mobSpinBtn" onclick="toggle3DChakraSpin()">⏸ ఆపు</button>
       <button class="mob-btn" id="mobRayModeBtn" onclick="toggleRayViewQuick()">🎯 ఫోకస్</button>
       <button class="mob-btn" onclick="toggleSidePanel('right')">⚖️ తీర్పు</button>
     </div>
@@ -1447,6 +1721,45 @@
         </div>
       </div>
 
+
+      <!-- SECTION 1B (NEW ③): THRAITHA SIDDHANTHA SHUBHA MUHURTHAM FINDER -->
+      <div class="panel-2d" style="border-color:#4ade80;">
+        <div class="section-h">
+          <span>✨ శుభకార్య ముహూర్త అన్వేషిణి (త్రైత సిద్ధాంతం — టాప్ 5 శుభ సమయాలు)</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;" class="no-print">
+            <button class="jf-mini-btn blue" onclick="speakMuhurthamResults()">🔊 టాప్ 5 వినండి</button>
+          </div>
+        </div>
+        <div class="section-p">
+          మీరు చేయదలచిన కార్యాన్ని ఎంచుకోండి — <b>మిత్ర వారం + ఆ కర్మ స్థానంపై గోచార మిత్ర బలం + 1×7 బద్ధశత్రు లేని సమయం + అనుకూల 2గం. లగ్న సూర్యుడు</b> ఆధారంగా రాబోయే రోజుల్లోని <b>టాప్ 5 ఉత్తమ శుభ సమయాలను</b> స్వయంగా వెతికి చూపుతుంది.
+        </div>
+        <div style="display:grid; grid-template-columns:2fr 1fr auto; gap:8px; margin-bottom:10px; align-items:end;">
+          <div>
+            <label style="display:block; font-size:10.5px; color:#bbf7d0; font-weight:700; margin-bottom:3px;">శుభకార్యం ఎంచుకోండి:</label>
+            <select id="muhurthamTaskSelect" onchange="runMuhurthamFinder(false)"
+              style="width:100%; padding:7px 9px; border-radius:8px; background:#0f172a; color:#fde047; border:1px solid rgba(74,222,128,0.45); font-family:inherit; font-size:11.5px; font-weight:700;">
+              <option value="business">💰 వ్యాపారం • ధన చలామణి • కొత్త ఒప్పందం (3, 10 స్థానాలు)</option>
+              <option value="house">🏠 ఇల్లు • భూమి • వాహనం కొనుగోలు (4వ కేంద్ర స్థానం)</option>
+              <option value="education">🎓 విద్య • పరీక్ష • కొత్త నైపుణ్యం ప్రారంభం (5వ పుణ్య స్థానం)</option>
+              <option value="marriage">💍 వివాహ చర్చలు • భాగస్వామ్యం (7వ కళత్ర స్థానం)</option>
+              <option value="spiritual">🕉 గురుకార్యం • దైవజ్ఞానం • దీక్ష (9, 11 స్థానాలు)</option>
+              <option value="career">🏆 ఉద్యోగం • పదోన్నతి • ప్రముఖులతో భేటీ (10వ కేంద్ర స్థానం)</option>
+              <option value="travel">🚗 ప్రయాణం • సాధారణ శుభకార్యం (1, 9, 10 స్థానాలు)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:10.5px; color:#bbf7d0; font-weight:700; margin-bottom:3px;">పరిధి:</label>
+            <select id="muhurthamDaysSelect" onchange="runMuhurthamFinder(false)"
+              style="width:100%; padding:7px 9px; border-radius:8px; background:#0f172a; color:#fff; border:1px solid rgba(74,222,128,0.45); font-family:inherit; font-size:11.5px; font-weight:700;">
+              <option value="15">రాబోయే 15 రోజులు</option>
+              <option value="30" selected>రాబోయే 30 రోజులు</option>
+            </select>
+          </div>
+          <button class="jf-mini-btn green" style="padding:8px 14px;" onclick="runMuhurthamFinder(true)">🔎 శుభ సమయాలు వెతుకు</button>
+        </div>
+        <div id="muhurthamResultsWrap" class="grid-2-eq"></div>
+      </div>
+
       <!-- SECTION 2: PAST LIFE EVENT SCIENTIFIC PROOF CHECKER -->
       <div class="panel-2d" style="border-color:#38bdf8;">
         <div class="section-h">
@@ -1646,6 +1959,229 @@
   </div>
 </section>
 
+
+<!-- ==================== NEW TAB: ☀ కాలచక్రం (3D ఖగోళం → భూమి ప్రత్యక్ష ప్రదర్శన & సంపూర్ణ గ్రంథ జ్ఞానం) ==================== -->
+<section id="view-kala" class="view-section">
+  <div class="view-scroll">
+    <div class="container">
+
+      <!-- SECTION 1: UNIFIED 3-MODE KALACHAKRAM (108-PADA LIVE WHEEL • STELLARIUM REAL SKY • 3D KHAGOLA) -->
+      <div class="panel-2d" style="border-color:#38bdf8;">
+        <div class="section-h">
+          <span>☀ త్రైత సిద్ధాంత కాలచక్రం — 108 పాదాలు • 🔭 నిజ గ్రహం వీక్షణ • 🌍 3D ఖగోళం</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="jf-mini-btn blue" onclick="speakKalaChakramGuide()">🔊 కాలచక్రం వినండి</button>
+            <button class="jf-mini-btn red" onclick="switchTabByName('3d'); setCameraView('kala');">🌐 4-చక్రాల 3D జూమ్</button>
+            <button class="jf-mini-btn green" onclick="printCurrentView()">🖨 A4 PDF</button>
+          </div>
+        </div>
+
+        <!-- 3-MODE SWITCHER BAR -->
+        <div class="kala-mode-bar no-print">
+          <button class="kala-mode-btn active" id="kalaModeBtnWheel" onclick="setKalaSubMode('wheel108')">⏱ లైవ్ 108 పాదాల కాలచక్రం</button>
+          <button class="kala-mode-btn" id="kalaModeBtnSky" onclick="setKalaSubMode('realsky')">🔭 నిజ గ్రహం వీక్షణ (ఆకాశం)</button>
+          <button class="kala-mode-btn" id="kalaModeBtnCosmos" onclick="setKalaSubMode('cosmos3d')">🌍 3D ఖగోళం → భూమి</button>
+        </div>
+
+        <!-- ==================== SUB-MODE 1: ⏱ 3D LIVE 108-PADA KALACHAKRAM ==================== -->
+        <div id="kalaPane-wheel108" class="kala-subpane active">
+          <div class="section-p" style="margin-bottom:8px;">
+            <b>3D ఇంటరాక్టివ్ 108 పాదాల కాలచక్రం:</b> వేలితో / మౌస్‌తో <b>360° తిప్పుకొని, ఏటవాలుగా వంచి, జూమ్ చేసి</b> చూడండి! 12 గ్రహాలూ తమ <b>ఒరిజినల్ 3D బంతుల (గోళాల) రూపంలో</b> (శని వలయాలు, భూమి, చిత్ర ఇంద్రధనుస్సు, మిత్ర వక్కపేడు వలయంతో) ఖచ్చితమైన రాశి–పాదంపై కూర్చుని, తమ స్వంత రంగు కిరణాలను (శని = నలుపు!) ప్రసరిస్తాయి. ఏ 3D గ్రహాన్ని ట్యాప్ చేసినా వివరాలు కనిపిస్తాయి!
+          </div>
+
+          <!-- 3D 108-PADA STAGE (WITH AUTOMATIC 2D OFFLINE FALLBACK) -->
+          <div class="wheel108-3d-shell" id="wheel108Stage3d">
+            <canvas id="canvasWheel1083d"></canvas>
+            <div class="w108-hud-top">
+              <div class="w108-hud-chip" id="w108HudLagna">☀ లగ్నం: --</div>
+              <div class="w108-hud-chip" style="border-color:#38bdf8; color:#bae6fd;" id="w108HudClock">⏱ --:--:--</div>
+            </div>
+            <div class="w108-hint-bot">👆 1 వేలితో 3D తిప్పండి • 2 వేళ్ళతో జూమ్ చేయండి • గ్రహం బంతిపై ట్యాప్ చేస్తే పూర్తి వివరాలు</div>
+          </div>
+
+          <!-- Hidden / Offline-Only 2D Fallback Canvas -->
+          <div class="wheel108-stage" id="wheel108FallbackWrap" style="display:none;">
+            <canvas id="canvasWheel108"></canvas>
+          </div>
+
+          <!-- ROW 1: 3D CAMERA & MOTION CONTROLS -->
+          <div class="kala3d-ctrl-bar no-print" style="justify-content:center; margin-bottom:6px;">
+            <button class="ctrl-btn accent-gold active" id="btnW108Live" onclick="onW108LiveClick()">⚫ లైవ్ సమయం</button>
+            <button class="ctrl-btn accent-cyan" id="btnW108Play" onclick="toggleW108Play()">▶ 24గం. తిప్పు</button>
+            <button class="ctrl-btn active" id="btnW108Spd1" onclick="setW108Speed(1)">1×</button>
+            <button class="ctrl-btn" id="btnW108Spd2" onclick="setW108Speed(6)">6×</button>
+            <button class="ctrl-btn" id="btnW108Spd3" onclick="setW108Speed(22)">22×</button>
+            <button class="ctrl-btn active accent-green" id="btnW108Rays" onclick="toggleW108Rays()">✨ 30 హస్తాల కిరణాలు</button>
+            <button class="ctrl-btn accent-cyan" id="btnW108Orbit" onclick="toggleW108OrbitDemo()">🪐 గ్రహ గమనం (8↻ 4↺)</button>
+            <button class="ctrl-btn" id="btnW108Spin" onclick="toggleW108AutoSpin()">▶ చక్రం తిప్పు</button>
+          </div>
+
+          <!-- ROW 2: 3D VIEW ANGLES + DATE PICKER + VOICE + REAL SKY -->
+          <div class="kala3d-ctrl-bar no-print" style="justify-content:center; margin-bottom:6px;">
+            <button class="ctrl-btn active" id="btnW108CamIso" onclick="setW108Camera('iso')">🌐 3D ఏటవాలు</button>
+            <button class="ctrl-btn" id="btnW108CamTop" onclick="setW108Camera('top')">⬇ పైనుండి (2D లా)</button>
+            <button class="ctrl-btn" id="btnW108CamClose" onclick="setW108Camera('close')">🔍 గ్రహాల జూమ్</button>
+            <input type="date" id="w108DateInput" onchange="onW108DateChange()"
+              style="padding:5px 8px; border-radius:8px; background:#0f172a; color:#fde047; border:1px solid var(--border); font-family:inherit; font-size:11px; font-weight:700;">
+            <button class="ctrl-btn accent-green" onclick="openRealSkyFocusedOnLagna()">🔭 నిజ ఆకాశంలో చూడు</button>
+            <button class="ctrl-btn accent-gold" onclick="speakW108Moment()">🔊 ఈ క్షణం వినండి</button>
+          </div>
+
+          <!-- ROW 3: 24-HOUR TIME SCRUBBER -->
+          <div class="slider-row no-print" style="margin-bottom:6px;">
+            <div class="slider-label">
+              <span>🕒 24 గంటల కాలచక్ర సమయ పరీక్ష (108 పాదాలు &amp; 12 లగ్నాలు)</span>
+              <span id="w108SliderTxt" style="color:#fde047; font-weight:800;">--:-- --</span>
+            </div>
+            <input type="range" id="w108TimeSlider" min="0" max="1439" value="720" oninput="onW108Slider(this.value)">
+          </div>
+
+          <!-- ROW 4: 12 QUICK-JUMP RASI PILLS -->
+          <div class="w108-rasi-strip no-print" id="w108RasiQuickStrip"></div>
+
+          <!-- ROW 5: 4-CARD ESSENTIAL LIVE PANCHANG & 30-HANDS TELEMETRY -->
+          <div class="w108-tele-grid" id="w108TelemetryGrid"></div>
+
+          <div id="w108LiveSummaryBox" class="step-box mixed" style="margin-top:8px; margin-bottom:0;"></div>
+        </div>
+
+        <!-- ==================== SUB-MODE 2: 🔭 నిజ గ్రహం వీక్షణ (STELLARIUM 3D REAL SKY) ==================== -->
+        <div id="kalaPane-realsky" class="kala-subpane">
+          <div class="section-p" style="margin-bottom:8px;">
+            <b>స్టెల్లారియం (Stellarium) తరహా నిజ ఆకాశ దర్శిని:</b> మీరు ఉన్న స్థలం (<b id="skyPlaceInline">Tadipatri</b>) నుండి ఈ క్షణం ఆకాశంలో ఏ దిక్కున, భూమి నుండి ఎంత ఎత్తులో ఏ గ్రహం ఉందో 360° లో ప్రత్యక్షంగా చూడండి! క్రింది ఏ గ్రహాన్ని ట్యాప్ చేసినా కెమెరా ఆ గ్రహం వైపు తిరిగి జూమ్ అవుతుంది.
+          </div>
+
+          <!-- 12-PLANET QUICK SLEW STRIP -->
+          <div class="sky-planet-strip no-print" id="skyPlanetPickerStrip"></div>
+
+          <!-- 3D STELLARIUM REAL SKY DOME -->
+          <div class="realsky-shell" id="realSkyShell">
+            <canvas id="canvasRealSky"></canvas>
+            <div class="sky-hud-top">
+              <div class="sky-hud-chip" id="skyHudClock">🔭 లైవ్ ఆకాశం • --</div>
+              <div class="sky-hud-chip" style="border-color:#f5c542; color:#fef08a;" id="skyHudFocus">🎯 ఫోకస్: శని</div>
+            </div>
+            <div id="skyReticle" class="sky-reticle"></div>
+            <div id="skyLabelsLayer" style="position:absolute; inset:0; pointer-events:none; overflow:hidden;"></div>
+          </div>
+
+          <!-- STELLARIUM CONTROLS -->
+          <div class="kala3d-ctrl-bar no-print">
+            <button class="ctrl-btn accent-gold active" id="btnSkyAtmo" onclick="toggleSkyNightMode()">🌃 రాత్రి ఆకాశం (స్పష్టమైన స్టార్స్)</button>
+            <button class="ctrl-btn accent-green" id="btnSkyGround" onclick="toggleSkyGround()">🌍 భూమి పారదర్శకం: ఆఫ్</button>
+            <button class="ctrl-btn active accent-cyan" id="btnSkyEcliptic" onclick="toggleSkyEcliptic()">✨ క్రాంతివృత్తం &amp; 12 రాశులు</button>
+            <button class="ctrl-btn" id="btnSkyPlay" onclick="toggleSkyTimePlay()">▶ ఆకాశ గమనం</button>
+            <button class="ctrl-btn accent-red" id="btnSkyGyro" onclick="toggleSkyGyroSensor()">📱 ఫోన్ సెన్సార్ (AR)</button>
+            <button class="ctrl-btn" onclick="resetSkyToWide()">🌌 పూర్తి ఆకాశం</button>
+          </div>
+
+          <div class="slider-row no-print" style="margin-bottom:6px;">
+            <div class="slider-label">
+              <span>🔍 టెలిస్కోప్ జూమ్ (గ్రహం ఉపరితలం &amp; వలయాలు దగ్గరగా చూడటానికి)</span>
+              <span id="skyZoomVal" style="color:#38bdf8; font-weight:800;">1.0× (విశాల ఆకాశం)</span>
+            </div>
+            <input type="range" id="skyZoomSlider" min="10" max="120" value="18" oninput="onSkyZoomSlider(this.value)">
+          </div>
+
+          <!-- SELECTED PLANET REAL-SKY TELEMETRY CARD -->
+          <div id="skyTelemetryCard" class="sky-telemetry-card"></div>
+        </div>
+
+        <!-- ==================== SUB-MODE 3: 🌍 3D ఖగోళం → భూమి (PRESERVED!) ==================== -->
+        <div id="kalaPane-cosmos3d" class="kala-subpane">
+          <div class="section-p">
+            ఖగోళంలో 360° వ్యాపించి ఉన్న <b>12 లగ్నాలు (108 నక్షత్ర పాదాలు)</b> మధ్యలో ఉన్న <b>భూమి</b>పైకి <b>12 గ్రహాల 30 హస్తాల కిరణాలు</b> నేరుగా ఎలా ప్రసరిస్తాయో, మరియు <b>భూమి 24 గంటల్లో ఒకసారి తిరగడం (భూభ్రమణం)</b> వల్ల తూర్పు క్షితిజంపై ప్రతి <b>~2 గంటలకు నడుస్తున్న లగ్నం</b> ఎలా మారుతుందో క్రింది 3D ఖగోళంలో ప్రత్యక్షంగా తిప్పుకొని చూడండి!
+          </div>
+
+          <!-- 3D KHAGOLA CANVAS -->
+          <div class="kala3d-shell" id="kala3dShell">
+            <canvas id="canvasKala3d"></canvas>
+            <div class="kala3d-hud-top">
+              <div class="kala3d-hud-chip" id="kala3dHudLagna">☀ తూర్పు క్షితిజ లగ్నం: --</div>
+              <div class="kala3d-hud-chip" style="border-color:#38bdf8; color:#bae6fd;" id="kala3dHudEarth">🌍 భూమి: Tadipatri • 24గం. భ్రమణం</div>
+            </div>
+            <div id="kalaLblEarth" class="kala3d-float-lbl" style="display:none; border-color:#38bdf8; color:#bae6fd;">🌍 భూమి (మనిషి స్థానం)</div>
+            <div id="kalaLblHorizon" class="kala3d-float-lbl" style="display:none; background:rgba(185,28,28,0.94); border-color:#fde047; color:#fef08a;">☀ తూర్పు క్షితిజం (2గం. లగ్న కిరణం)</div>
+            <div id="kalaLblBelt" class="kala3d-float-lbl" style="display:none; border-color:#4ade80; color:#bbf7d0;">ఖగోళ కాలచక్రం (360° • 12 రాశులు • 108 పాదాలు)</div>
+          </div>
+
+          <!-- 3D KHAGOLA CONTROLS -->
+          <div class="kala3d-ctrl-bar no-print">
+            <button class="ctrl-btn accent-gold" id="btnKalaEarthSpin" onclick="toggleKalaEarthSpin()">▶ 24గం. భూభ్రమణం (లగ్న మార్పు)</button>
+            <button class="ctrl-btn accent-cyan" id="btnKalaOrbitDemo" onclick="toggleKalaOrbitDemo()">🪐 గ్రహ గమనం (8↻ 4↺)</button>
+            <button class="ctrl-btn active accent-green" id="btnKalaRayAll" onclick="toggleKalaRayMode()">🌈 12 గ్రహాల కిరణాలు → భూమి</button>
+            <button class="ctrl-btn active" id="btnKalaPause" onclick="toggleKala3DPause()">⏸ ఆపు</button>
+            <button class="ctrl-btn" onclick="setKalaCam('cosmos')">🌌 ఖగోళ పూర్తి</button>
+            <button class="ctrl-btn" onclick="setKalaCam('earth')">🌍 భూమి దగ్గర</button>
+            <button class="ctrl-btn" onclick="setKalaCam('top')">⬆ పైనుండి 360°</button>
+          </div>
+
+          <div id="kala3dLiveExplanation" class="step-box cyan" style="margin-bottom:0;"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: BOOK-BASED COMPLETE KALACHAKRAM ARCHITECTURE -->
+      <div class="panel-2d" style="border-color:#f5c542;">
+        <div class="section-h"><span>📖 గ్రంథ ఆధారిత కాలచక్ర సంపూర్ణ జ్ఞానం (360° • 108 పాదాలు • 30 హస్తాలు • 2:1 వర్గాలు)</span></div>
+        <div class="grid-2-eq" style="margin-bottom:10px;">
+          <div class="step-box punya" style="margin-bottom:0;">
+            <span class="step-num">① ఖగోళ గణితం &amp; 2 గంటల లగ్న రహస్యం (పుట 62, 141)</span>
+            • <b>మొత్తం కాలచక్రం:</b> 360° = <b>12 లగ్నాలు × 30°</b> = <b>27 నక్షత్రాలు × 4 పాదాలు = 108 పాదాలు</b>.<br>
+            • <b>1 లగ్నం:</b> 30° = <b>9 నక్షత్ర పాదాలు</b> = సుమారు <b>2 గంటలు (5 ఘడియలు)</b>.<br>
+            • <b>1 నక్షత్ర పాదం:</b> 3° 20′ = సుమారు <b>13 నిమిషాల 20 సెకన్లు</b>.<br>
+            • <b>ప్రాక్టికల్ సత్యం:</b> భూమి తన అక్షంపై 24 గంటల్లో 360° తిరగడం వల్ల, భూమిపై ఉన్న మనిషికి తూర్పు దిక్కున ప్రతి 2 గంటలకు ఒక కొత్త రాశి ఎదురుగా వస్తుంది — అదే ఆ సమయపు <b>గోచార లగ్న సూర్యుడు</b>!
+          </div>
+          <div class="step-box mixed" style="margin-bottom:0;">
+            <span class="step-num">② సూర్య కిరణ ఆజ్ఞ, సవ్య–అపసవ్య గమనం &amp; 30 హస్తాలు</span>
+            • <b>30 హస్తాలు (12 గ్రహాల చూపులు):</b> <b>గురువు</b> (1,5,7,9 = 4), <b>కుజుడు</b> (1,4,7,8 = 4), <b>శని</b> (1,3,7,10 = 4), మిగతా <b>9 గ్రహాలు</b> (1,7 = 18) → <b>మొత్తం 30 హస్తాలు</b> భూమి మీదికి కిరణాలు ప్రసరిస్తాయి.<br>
+            • <b>దిశ (పుట 170, 262):</b> 8 గ్రహాలు <b>సవ్య దిశ (↻)</b> లో, <b>రాహువు, కేతువు, మిత్ర, చిత్ర</b> 4 గ్రహాలు <b>అపసవ్య దిశ (↺)</b> లో సంచరిస్తాయి.<br>
+            • <b>జంట బంధాలు:</b> సూర్య–భూమి (180°), రాహు–కేతు (180°), చిత్ర (రాహు+1 పాదం), మిత్ర (కేతు+1 పాదం).<br>
+            • <b>నిద్ర నియమం (పుట 126–128):</b> పగలు/మెలుకువలో సూర్య ఆజ్ఞతో కిరణాలు పనిచేస్తాయి; గాఢ నిద్ర (త్రి+రా = రాత్రి) లో అన్ని గ్రహ కిరణాలూ కాంతిహీనమై విరామం తీసుకుంటాయి.
+          </div>
+        </div>
+
+        <!-- 2:1 Party Comparison -->
+        <div class="grid-2-eq">
+          <div class="step-box cyan" style="margin-bottom:0;">
+            <span class="step-num">☀ గురు పార్టీ (బేసి లగ్న వర్గం — 6 గ్రహాలు • 6 స్వంత ఇళ్ళు)</span>
+            మేషం (<b>కుజుడు</b>) • కర్కాటకం (<b>చంద్రుడు</b>) • సింహం (<b>సూర్యుడు</b>) • వృశ్చికం (<b>భూమి</b>) • ధనస్సు (<b>కేతువు</b>) • మీనం (<b>గురువు</b>).
+          </div>
+          <div class="step-box punya" style="margin-bottom:0;">
+            <span class="step-num">⚫ శని పార్టీ (సరి లగ్న వర్గం — 6 గ్రహాలు • 6 స్వంత ఇళ్ళు)</span>
+            వృషభం (<b>మిత్ర</b>) • మిథునం (<b>చిత్ర</b>) • కన్య (<b>బుధుడు</b>) • తుల (<b>శుక్రుడు</b>) • మకరం (<b>రాహువు</b>) • కుంభం (<b>శని</b>).
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: LIVE COSMIC POSITION OF ALL 12 PLANETS RIGHT NOW -->
+      <div class="panel-2d" style="border-color:#4ade80;">
+        <div class="section-h">
+          <span>🪐 ఈ క్షణం ఖగోళంలో 12 గ్రహాల ప్రత్యక్ష స్థితి &amp; భూమిపై కిరణ ప్రభావం</span>
+          <span style="font-size:10.5px; color:#86efac;" id="kalaLiveTableSubtitle">లైవ్ గోచారం</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="karma-grid-table" style="margin-top:0;">
+            <thead>
+              <tr>
+                <th>గ్రహం &amp; స్వంత రంగు</th>
+                <th>గమనం</th>
+                <th>ప్రస్తుత ఖగోళ రాశి &amp; డిగ్రీ</th>
+                <th>నక్షత్రం – పాదం</th>
+                <th>మీ లగ్నం నుండి</th>
+                <th>హస్తాలు (భూమిపై)</th>
+                <th>వర్గ స్థితి</th>
+                <th class="no-print">ఆకాశం</th>
+              </tr>
+            </thead>
+            <tbody id="kalaLivePlanetsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ==================== TAB 6: ☸ కర్మచక్రం (2D) ==================== -->
 <section id="view-karma" class="view-section">
   <div class="view-scroll">
@@ -1670,6 +2206,68 @@
             <tbody id="karmaFullTableBody"></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- COMPLETE BOOK-BASED KARMACHAKRAM MODULES -->
+      <div class="panel-2d" style="border-color:#f5c542;">
+        <div class="section-h">
+          <span>📚 కర్మచక్రం సంపూర్ణ గ్రంథ విజ్ఞానం — 3 కర్మ పొరలు (ప్రారబ్ధ • సంచిత • ఆగామి) &amp; జ్ఞానాగ్ని</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="jf-mini-btn red" id="btnKarmaJnanaAgni" onclick="toggleKarmaJnanaAgni()">🔥 జ్ఞానాగ్ని పరీక్ష (గీత 4:37)</button>
+            <button class="jf-mini-btn blue" onclick="speakKarmaChakramFull()">🔊 కర్మచక్రం వినండి</button>
+            <button class="jf-mini-btn amber" onclick="switchTabByName('3d'); setCameraView('karma');">🌐 3D కర్మచక్రం జూమ్</button>
+          </div>
+        </div>
+        <div class="section-p">
+          మనిషి తలలోని 7వ ఆకాశంలో <b>కాలచక్రానికి క్రింద, గుణచక్రానికి పైన</b> కర్మచక్రం (కర్మపత్రం) ఉంటుంది. ఖగోళంలోని గ్రహ కిరణం ఫోకస్ లైట్‌లా పడినప్పుడు, కర్మచక్రం <b>రంగు పేపర్‌లా</b> పనిచేసి ఆ కర్మ ఫలాన్ని క్రింది గుణచక్రంపైకి పంపుతుంది (47వ పటం, పుట 95, 124).
+        </div>
+
+        <div class="grid-2-eq">
+          <!-- Interactive 3-Layer Karma Tank -->
+          <div class="karma-tank-box">
+            <div class="karma-tank-layer" style="background:rgba(20,83,45,0.28);">
+              <div style="font-weight:800; color:#86efac; font-size:12px;">① పై పొర (తేలుతూ ఉండేది) — ప్రారబ్ధ కర్మ (ఈ జన్మ ఫలం)</div>
+              <div style="font-size:11px; color:#e2e8f0; margin-top:3px; line-height:1.48;">
+                పుట్టినప్పుడే 12 స్థానాలలో (జాఫతకము) నిర్ణయించబడిన కర్మ. కాలచక్రంలోని గ్రహ కిరణాలు పడినప్పుడు మాత్రమే <b>అనుభవించి ఖర్చవుతుంది</b> — దీనిని జ్ఞాని కూడా అనుభవించవలసిందే (గీత 4:37).
+              </div>
+            </div>
+            <div class="karma-tank-layer" id="karmaLayerSanchita" style="background:rgba(30,58,138,0.28);">
+              <div style="font-weight:800; color:#7dd3fc; font-size:12px;">② మధ్య/క్రింది పొర (అణిగి ఉండేది) — సంచిత కర్మ (గత జన్మల నిల్వ)</div>
+              <div style="font-size:11px; color:#e2e8f0; margin-top:3px; line-height:1.48;" id="karmaSanchitaTxt">
+                అనేక జన్మలుగా కూడబెట్టుకున్న పాపపుణ్యాల పెద్ద నిల్వ. ఇందులో నుండే ప్రతి కొత్త జన్మకు కొంత భాగం ప్రారబ్ధంగా బయటకు వస్తుంది.
+              </div>
+            </div>
+            <div class="karma-tank-layer" id="karmaLayerAgami" style="background:rgba(127,29,29,0.26);">
+              <div style="font-weight:800; color:#fca5a5; font-size:12px;">③ అడుగు పొర (కొత్తగా జమయ్యేది) — ఆగామి కర్మ (ప్రతి 69 సం. 5 నె. 10 ది.)</div>
+              <div style="font-size:11px; color:#e2e8f0; margin-top:3px; line-height:1.48;" id="karmaAgamiTxt">
+                అజ్ఞానంతో మనిషి చేసే కొత్త పాపపుణ్యాలు గ్రహ కిరణాల ద్వారా తిరిగి పైకి ఎక్కి ఇక్కడ జమ అవుతాయి; <b>69 సంవత్సరాల 5 నెలల 10 దినాలకు</b> ఇవి సంచితంగా మారుతాయి.
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Filter Rules -->
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="step-box punya" style="margin-bottom:0;">
+              <span class="step-num">✔ వడపోత సూత్రం 1 — పుణ్య కోణం (1, 5, 9 స్థానాలు)</span>
+              మిత్ర గ్రహం ఉంటే సంపూర్ణ పుణ్య ఫలం లభిస్తుంది; శత్రు గ్రహం (లేదా హస్తం) పడితే ఆ పుణ్యాన్ని అడ్డుకుని ఇబ్బంది కలిగిస్తుంది (పుట 214, 261).
+            </div>
+            <div class="step-box papa" style="margin-bottom:0;">
+              <span class="step-num">🔄 వడపోత సూత్రం 2 — పాప కోణం (3, 7, 11 స్థానాలు • పుట 220)</span>
+              పాప స్థానంలో <b>మిత్ర గ్రహం</b> ఉంటే అది పాపాన్ని ముట్టుకోకుండా, తన 7వ హస్తం ద్వారా ఎదురుగా ఉన్న <b>పుణ్య స్థానం (9, 1, 5)</b> నుండి పుణ్యాన్ని గ్రహించి ఇస్తుంది! శత్రు గ్రహం ఉంటే పాప కర్మ అనుభవానికి వస్తుంది.
+            </div>
+            <div class="step-box mixed" style="margin-bottom:0;">
+              <span class="step-num">⚖️ వడపోత సూత్రం 3 — సరి స్థానాలు (2,4,6,8,10,12) &amp; ఖాళీ స్థానం</span>
+              సరి స్థానాలలో పుణ్యం + పాపం రెండూ ఉంటాయి — మిత్ర గ్రహాలు పుణ్యాన్ని, శత్రు గ్రహాలు పాపాన్ని వేరుగా తీసుకుంటాయి. ఏ గ్రహమూ/హస్తమూ లేని <b>ఖాళీ స్థానం తటస్థంగా / సర్వసాధారణంగా</b> ఉంటుంది. కేంద్రాలు కేవలం <b>4వ (అంగీ), 10వ (అర్ధాంగీ)</b> మాత్రమే!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONALIZED 1x7 OPPOSITE AXES (ANGI 1-6 vs ARDHANGI 7-12) -->
+      <div class="panel-2d" style="border-color:#38bdf8;">
+        <div class="section-h"><span>⚖️ అంగీ (1–6) × అర్ధాంగీ (7–12) — 6 వ్యతిరేక (1×7) జతలపై మీ వ్యక్తిగత కర్మ బలం</span></div>
+        <div class="section-p">కర్మచక్రంలోని ప్రతి స్థానానికి సరిగ్గా ఎదురుగా (7వ స్థానం) దాని వ్యతిరేక/పూరక జత ఉంటుంది (పుట 100–110). మీ జన్మ 30 + నేటి గోచారం 30 ఆధారంగా 6 జతల స్థితి:</div>
+        <div id="karmaAxesGrid" class="grid-2-eq"></div>
       </div>
     </div>
   </div>
@@ -1716,6 +2314,52 @@
           </div>
           <div id="gunaStateExplain" class="step-box papa" style="margin-top:8px;"></div>
         </div>
+      </div>
+
+      <!-- COMPLETE BOOK-BASED GUNACHAKRAM MODULES -->
+      <div class="panel-2d" style="border-color:#34d399;">
+        <div class="section-h">
+          <span>📚 గుణచక్రం (మాయాచక్రం) సంపూర్ణ గ్రంథ జ్ఞానం — 3 వలయాలు × 108 = 324 కర్మలు</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="jf-mini-btn blue" onclick="speakGunaChakramFull()">🔊 గుణచక్రం వినండి</button>
+            <button class="jf-mini-btn amber" onclick="switchTabByName('3d'); setCameraView('guna');">🌐 3D గుణచక్రం జూమ్</button>
+          </div>
+        </div>
+        <div class="grid-3-eq" style="margin-bottom:10px;">
+          <div class="step-box papa" style="margin-bottom:0;">
+            <span class="step-num">① బయటి వలయం — తామస గుణం (×) • 108</span>
+            6 చెడు గుణాలు × 9 పరిమాణాలు = <b>54 పాపం</b> + 6 మంచి గుణాలు × 9 = <b>54 పుణ్యం</b>. అజ్ఞానం, మొండితనం, సోమరితనం, అతి నిద్ర, హింసా ప్రవృత్తి ఇక్కడ ప్రేరేపితమవుతాయి (29వ పటం).
+          </div>
+          <div class="step-box mixed" style="margin-bottom:0;">
+            <span class="step-num">② మధ్య వలయం — రాజస గుణం (సుడి ◎) • 108</span>
+            6 చెడు × 9 = <b>54 పాపం</b> + 6 మంచి × 9 = <b>54 పుణ్యం</b>. సుడిగుండంలా ప్రాపంచిక కోరికలు, పరుగులు, ఆశ–నిరాశలు, అధిక వ్యామోహాలు ఇక్కడ నడుస్తాయి (30వ పటం).
+          </div>
+          <div class="step-box punya" style="margin-bottom:0;">
+            <span class="step-num">③ లోపలి వలయం — సాత్త్విక (〜) • 108 &amp; 4వ ఆత్మ కేంద్రం</span>
+            శాంతం, దయ, వినయం, జ్ఞాన శ్రద్ధ (31వ పటం). వీటికి లోపల ఉండే <b>4వ గుణరహిత ఆత్మ స్థానంలో</b> మాయ లేదు — అక్కడికి చేరినవాడే <b>బ్రహ్మయోగి</b> (32వ పటం)!
+          </div>
+        </div>
+
+        <div class="grid-2-eq">
+          <div class="step-box cyan" style="margin-bottom:0;">
+            <span class="step-num">❓ గుణచక్రానికి 12 నిలువు గీతలు ఎందుకు ఉండవు? (పుట 36–41)</span>
+            కాలచక్రం (12 రాశులు), కర్మచక్రం (12 స్థానాలు) లకు 12 భాగాలు ఉంటాయి; కానీ <b>గుణచక్రం కేవలం 3 ఏకకేంద్ర వలయాలుగా మాత్రమే</b> ఉంటుంది. ఎందుకంటే ఏ రాశి నుండి వచ్చిన కర్మ నీడైనా మనిషిలోని తమో–రజో–సత్త్వ గుణాల ద్వారానే అనుభవానికి రావాలి! పైగా ప్రతి గుణంలో <b>1 (అతి పెద్దది) నుండి 9 (అతి చిన్నది)</b> వరకు 9 పరిమాణాలు ఉంటాయి.
+          </div>
+          <div class="step-box mixed" style="margin-bottom:0;">
+            <span class="step-num">🧠 జీవుని 3 పొరలు (12వ పటం) &amp; నిద్ర విరామం (పుట 126–128)</span>
+            గుణచక్రంలో గుణం మేల్కొనగానే జీవుని 3 పొరలు వరుసగా స్పందిస్తాయి: <b>① బుద్ధి</b> (ఆలోచన) → <b>② చిత్తం</b> (మనస్సు ఆచరణ) → <b>③ అహం</b> (“నేను చేస్తున్నాను” అనే భావం). <b>గాఢ నిద్ర (త్రి+రా = రాత్రి)</b> వేళ సూర్యుని ఆజ్ఞతో కిరణాలు కాంతిహీనమై గుణచక్రంపై కర్మ నీడ పడదు — అందుకే నిద్రలో దుఃఖ అనుభవం ఆగిపోతుంది!
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 6 BAD x 6 GOOD OPPOSITE GUNA PAIR EXPLORER -->
+      <div class="panel-2d" style="border-color:#f5c542;">
+        <div class="section-h">
+          <span>⚖️ 6 చెడు × 6 మంచి వ్యతిరేక గుణ జతల ప్రాక్టికల్ పరీక్ష (అజ్ఞాన బంధం × జ్ఞాన విముక్తి)</span>
+        </div>
+        <div class="section-p">క్రింది 6 వ్యతిరేక గుణ జతలలో దేనినైనా క్లిక్ చేసి — ఆ గుణం ప్రేరేపితమైనప్పుడు అజ్ఞాని ఎలా బంధింపబడతాడు, జ్ఞాని విచక్షణతో ఎలా 4వ ఆత్మ స్థానంలో నిలబడతాడో చూడండి:</div>
+        <div id="gunaPairButtonsWrap" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+        <div id="gunaPairDetailBox"></div>
       </div>
     </div>
   </div>
@@ -2294,7 +2938,10 @@ const state = {
   symbol3DMode: 'chihnam', // 'chihnam' (default astrology/karma) | 'mudra' (Devuni Mudra cover)
   show7Aakash: true,
   glassOpacity: 0.58,
-  guna2dState: 'tamasa'
+  guna2dState: 'tamasa',
+  orbitDemo: false,
+  guideTesterCat: 'color',
+  guideTesterPlanetId: 'shani'
 };
 
 function fmtDM(deg) {
@@ -2442,10 +3089,9 @@ function evaluate3LayerVerdict(targetLagnaIdx) {
 
 // ==================== 5. TAB 1: DOB FORM & 30-HANDS KUNDALI ====================
 function initCityDropdown() {
-  const sel = document.getElementById('inCitySelect');
-  sel.innerHTML = CITIES.map((c, idx) => `<option value="${idx}">${c.label}</option>`).join('');
+  document.getElementById('inCitySelect').innerHTML = CITIES.map((c, idx) => `<option value="${idx}">${c.label}</option>`).join('');
   const tadIdx = CITIES.findIndex(c => c.name === 'Tadipatri');
-  sel.value = tadIdx >= 0 ? tadIdx : 0;
+  document.getElementById('inCitySelect').value = tadIdx >= 0 ? tadIdx : 0;
 }
 function onCitySelectChange() {
   const c = CITIES[parseInt(document.getElementById('inCitySelect').value)];
@@ -2588,16 +3234,55 @@ function calculateAndSave(shouldSave) {
 
 function setKundaliMode(m) {
   state.kundaliMode = m;
-  document.getElementById('kundaliHeaderTitle').textContent = m === 'hands30'
-    ? '☸ 30 హస్తముల జన్మ కుండలి (జాఫతకము)'
-    : '★ నక్షత్ర కుండలి (108 పాదాలలో 12 గ్రహాలు)';
+  const titles = {
+    hands30:   '☸ 30 హస్తముల జన్మ కుండలి (జాఫతకము)',
+    transit30: '🌐 30 హస్తముల గోచార కుండలి (మీ జన్మలగ్న దృష్టితో)',
+    nak108:    '★ నక్షత్ర కుండలి (108 పాదాలలో 12 గ్రహాలు)'
+  };
+  document.getElementById('kundaliHeaderTitle').textContent = titles[m] || titles.hands30;
+  const bar = document.getElementById('kundaliTransitDateBar');
+  if (bar) bar.classList.toggle('open', m === 'transit30');
   renderKundaliPaper();
+}
+
+function onKundaliTransitDateChange() {
+  const dVal = document.getElementById('kTransitDateIn')?.value;
+  const tVal = document.getElementById('kTransitTimeIn')?.value || '12:00';
+  if (!dVal) return;
+  const [hh, mm] = tVal.split(':').map(Number);
+  state.isLiveTransit = false;
+  state.isPlayingDay = false;
+  state.transitDateStr = dVal;
+  state.transitMinutes = hh * 60 + mm;
+  const tdEl = document.getElementById('transitDateInput');
+  if (tdEl) tdEl.value = dVal;
+  const tsEl = document.getElementById('timeSlider');
+  if (tsEl) tsEl.value = Math.floor(state.transitMinutes);
+  document.getElementById('btnLive')?.classList.remove('active');
+  recomputeTransit();
+  renderKundaliPaper();
+  update3DUI();
+  rebuild3DVisuals();
 }
 
 function renderKundaliPaper() {
   const nc = state.natalChart;
   const np = state.natalPanchang;
-  const natal30 = compute30HandsFromChart(nc, nc.lagnaSign);
+  const tc = state.transitChart || nc;
+  const isTransitView = (state.kundaliMode === 'transit30');
+  const grid30 = isTransitView
+    ? compute30HandsFromChart(tc, nc.lagnaSign)
+    : compute30HandsFromChart(nc, nc.lagnaSign);
+
+  const kBar = document.getElementById('kundaliTransitDateBar');
+  if (kBar) kBar.classList.toggle('open', isTransitView);
+  const kD = document.getElementById('kTransitDateIn'), kT = document.getElementById('kTransitTimeIn');
+  if (kD && state.transitDateStr) kD.value = state.transitDateStr;
+  if (kT) {
+    const th = Math.floor(state.transitMinutes / 60) % 24, tm = Math.floor(state.transitMinutes % 60);
+    kT.value = `${String(th).padStart(2,'0')}:${String(tm).padStart(2,'0')}`;
+  }
+
   const [yy, mm, dd] = state.profile.date.split('-').map(Number);
   const wdName = WEEKDAYS_TE[new Date(yy, mm - 1, dd).getDay()];
   const vargTxt = LAGNAS[nc.lagnaSign].vargam === 'shani' ? 'శని పార్టీ' : 'గురు పార్టీ';
@@ -2605,6 +3290,28 @@ function renderKundaliPaper() {
 
   document.getElementById('kundali30PaperGrid').innerHTML = order.map(item => {
     if (item === 'CENTER') {
+      if (isTransitView) {
+        const tDateStr = state.transitDateStr || getLocalDateStr(new Date());
+        const [ty, tm2, td] = tDateStr.split('-').map(Number);
+        const tWd = WEEKDAYS_PLANETS[new Date(ty, tm2 - 1, td).getDay()];
+        const tWdMitra = isMitraVargam(tWd.vargam);
+        const tRunIdx = tc.lagnaSign, tRunH = getHouseNum(tRunIdx);
+        const tSpec = detectOwnHousesAndBaddhaShatrus(tc, nc.lagnaSign);
+        const ownStr = tSpec.ownHouseList.length ? tSpec.ownHouseList.map(o => `${o.planet.name}(${LAGNAS[o.signIdx].name})`).join(', ') : 'లేవు';
+        const clashStr = tSpec.clashes.length ? tSpec.clashes.map(c => `${c.pA.short}×${c.pB.short}`).join(', ') : 'లేవు ✓';
+        return `<div class="kp-center" style="border-color:#2563eb; background:#f8fafc;">
+          <table class="kp-info-table">
+            <tr><td>వీక్షణ:</td><td style="color:#0284c7;">🌐 గోచార 30 హస్తాలు ${state.isLiveTransit?'(⚫ లైవ్)':''}</td></tr>
+            <tr><td>జాతకుడు:</td><td>${state.profile.name} (${LAGNAS[nc.lagnaSign].name} • ${vargTxt})</td></tr>
+            <tr><td>గోచార తేదీ:</td><td>${tDateStr} • ${fmtShortTime12(state.transitMinutes)}</td></tr>
+            <tr><td>ఆనాటి వారం:</td><td style="color:${tWdMitra?'#15803d':'#dc2626'};">${tWd.name} (${tWd.rulerTxt}) • ${tWdMitra?'మిత్ర ✔':'శత్రు ⚠'}</td></tr>
+            <tr><td>నడుస్తున్న 2గం. లగ్నం:</td><td style="color:#b91c1c;">☀ ${LAGNAS[tRunIdx].name} ${fmtDM(tc.lagnaLon % 30)} (${tRunH}వ • ${KARMA_HOUSES[tRunH-1].short})</td></tr>
+            <tr><td>గోచార స్వంత ఇల్లు:</td><td style="color:#1e3a8a;">${ownStr}</td></tr>
+            <tr><td>గోచార 1×7 బద్ధశత్రు:</td><td style="color:${tSpec.clashes.length?'#dc2626':'#15803d'};">${clashStr}</td></tr>
+            <tr><td>గమనిక:</td><td style="font-size:10px; color:#475569;">గడుల రంగులు &amp; 1–12 స్థాన సంఖ్యలు మీ జన్మలగ్నం (${LAGNAS[nc.lagnaSign].name}) ఆధారంగా చూపబడ్డాయి.</td></tr>
+          </table>
+        </div>`;
+      }
       return `<div class="kp-center">
         <table class="kp-info-table">
           <tr><td>వర్గము:</td><td>${vargTxt}</td></tr>
@@ -2627,53 +3334,53 @@ function renderKundaliPaper() {
     }
 
     const l = LAGNAS[item], hNum = getHouseNum(item), k = KARMA_HOUSES[hNum - 1];
-    const isM = isMitraVargam(l.vargam), isLagna = item === nc.lagnaSign, cell = natal30[item];
+    const isM = isMitraVargam(l.vargam), isLagna = item === nc.lagnaSign, isRunTransit = isTransitView && item === tc.lagnaSign;
+    const cell = grid30[item];
 
     let innerHtml = '';
-    if (state.kundaliMode === 'hands30') {
-      let rows = '';
-      cell.direct.forEach(x => {
-        rows += `<div class="kp-direct ${x.isMitra ? 'mitra' : 'shatru'}">● <b>${x.planet.name}</b> <span class="kp-deg">${fmtDM(x.degInSign)}</span></div>`;
-      });
-      if (isLagna) {
-        rows += `<div class="kp-direct lagna-lbl">★ <b>లగ్నం</b> <span class="kp-deg">${fmtDM(nc.lagnaLon % 30)}</span></div>`;
-      }
+    if (state.kundaliMode === 'hands30' || isTransitView) {
+      let directRows = '';
+      if (isRunTransit) directRows += `<div class="kp-direct" style="color:#b91c1c; background:#fef08a; border-radius:5px; padding:1px 4px;">☀ 2గం. లగ్నం ${fmtDM(tc.lagnaLon % 30)}</div>`;
+      cell.direct.forEach(x => { directRows += `<div class="kp-direct ${x.isMitra ? 'mitra' : 'shatru'}">● <b>${x.planet.name}</b> <span class="kp-deg">${fmtDM(x.degInSign)}</span></div>`; });
+      if (isLagna && !isTransitView) directRows += `<div class="kp-direct lagna-lbl">★ <b>లగ్నం</b> <span class="kp-deg">${fmtDM(nc.lagnaLon % 30)}</span></div>`;
+      if (isLagna && isTransitView) directRows += `<div class="kp-direct lagna-lbl">★ <b>జన్మలగ్నం</b></div>`;
+
+      let handRows = '';
       cell.hands.forEach(x => {
-        rows += `<div class="kp-hand-pill ${x.isMitra ? 'mitra' : 'shatru'}">${x.planet.name} <span class="kp-deg">${fmtDM(x.degInSign)}</span> <span class="kp-gold-dot"></span></div>`;
+        handRows += `<div class="kp-hand-pill ${x.isMitra ? 'mitra' : 'shatru'}">${x.planet.name} <span class="kp-deg">${fmtDM(x.degInSign)}</span> <span class="kp-gold-dot"></span></div>`;
       });
-      if (!rows) rows = `<div class="kp-empty-house">తటస్థం / సాధారణం</div>`;
-      innerHtml = `<div class="kp-cell-center">${rows}</div>`;
+
+      const emptyNote = (!directRows && !handRows) ? `<div class="kp-empty-house">తటస్థం / సాధారణం</div>` : '';
+      innerHtml = `
+        <div class="kp-cell-center">
+          ${directRows || emptyNote}
+        </div>
+        ${handRows ? `<div class="kp-hands-zone">${handRows}</div>` : ''}`;
     } else {
-      // NAKSHATRA KUNDALI (108 పాదాలు) MODE:
-      // Show ALL 9 Nakshatra Padas in each kundali box as previous,
-      // displaying full names of planets, Lagna, and hands with degrees, centered in the pada row!
       let padaHtml = '<div class="pada-list">';
       const startPadaIdx = item * 9;
       for (let p = 0; p < 9; p++) {
         const gIdx = startPadaIdx + p;
         const nName = NAKSHATRAS[Math.floor(gIdx / 4)], pNum = (gIdx % 4) + 1;
-        const pHere = PLANET_META.filter(pm => Math.floor(nc.lons[pm.id] / (360 / 108)) === gIdx);
-        const lagHere = Math.floor(nc.lagnaLon / (360 / 108)) === gIdx;
-        const hHere = cell.hands.filter(x => Math.floor((item * 30 + x.degInSign) / (360 / 108)) === gIdx);
-
         const occList = [];
-        if (lagHere) {
+
+        if (Math.floor(nc.lagnaLon / (360 / 108)) === gIdx) {
           occList.push(`<span class="kp-occ lagna" style="color:#d97706; font-weight:800;">★ లగ్నం ${fmtDM(nc.lagnaLon % 30)}</span>`);
         }
-        pHere.forEach(pm => {
-          const isM = isMitraVargam(pm.vargam);
-          occList.push(`<span class="kp-occ direct ${isM ? 'mitra' : 'shatru'}" style="color:${isM ? '#15803d' : '#dc2626'}; font-weight:800;">● ${pm.name} ${fmtDM(nc.lons[pm.id] % 30)}</span>`);
+        cell.direct.forEach(x => {
+          const pLon = nc.lons[x.planet.id];
+          if (Math.floor(pLon / (360 / 108)) === gIdx) {
+            occList.push(`<span class="kp-occ direct ${x.isMitra ? 'mitra' : 'shatru'}" style="color:${x.isMitra ? '#15803d' : '#dc2626'}; font-weight:800;">● ${x.planet.name} ${fmtDM(x.degInSign)}</span>`);
+          }
         });
-        hHere.forEach(x => {
-          occList.push(`<span class="kp-occ hand ${x.isMitra ? 'mitra' : 'shatru'}">${x.planet.name} ${fmtDM(x.degInSign)} <span class="kp-gold-dot"></span></span>`);
+        cell.hands.forEach(x => {
+          if (Math.floor((item * 30 + x.degInSign) / (360 / 108)) === gIdx) {
+            occList.push(`<span class="kp-occ hand ${x.isMitra ? 'mitra' : 'shatru'}">${x.planet.name} ${fmtDM(x.degInSign)} <span class="kp-gold-dot"></span></span>`);
+          }
         });
 
         const hasOcc = occList.length > 0;
-        const occHtml = hasOcc ? occList.join(' ') : '·';
-        padaHtml += `<div class="pada-row ${hasOcc ? 'has-occupant' : ''}">
-          <span class="pada-lbl">${nName.slice(0, 5)}-${pNum}</span>
-          <span class="pada-val">${occHtml}</span>
-        </div>`;
+        padaHtml += `<div class="pada-row ${hasOcc ? 'has-occupant' : ''}"><span class="pada-lbl">${nName.slice(0, 5)}-${pNum}</span><span class="pada-val">${hasOcc ? occList.join(' ') : '·'}</span></div>`;
       }
       padaHtml += '</div>';
       innerHtml = padaHtml;
@@ -2835,6 +3542,20 @@ function renderDailyGuide() {
       </div>
     </div>
 
+    <!-- 1B (NEW ⑤): INSTANT RAY TESTER CARD (COLOR • GRAIN • TASTE • GEM • DIRECTION) -->
+    <div class="panel-2d" style="border-color:#38bdf8;">
+      <div class="section-h">
+        <span>🧪 నిత్యజీవిత తక్షణ కిరణ పరీక్ష — రంగు • ధాన్యం • రుచి • రత్నం • దిశ (పుట 195–203)</span>
+        <button class="jf-mini-btn blue no-print" onclick="speakGuideTesterResult()">🔊 ఫలితం వినండి</button>
+      </div>
+      <div class="section-p">
+        మీరు ధరించే రంగు, తినే ధాన్యం/రుచి, రత్నం లేదా దిశను ట్యాప్ చేయండి — అది మీ <b>${birthLagna.name} లగ్నానికి</b> ఏ గ్రహ కిరణాన్ని ఆకర్షిస్తుందో వెంటనే చూడండి:
+      </div>
+      <div id="guideTesterCatBar" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;"></div>
+      <div id="guideTesterChips" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+      <div id="guideTesterResultBox"></div>
+    </div>
+
     <!-- 2. FAVORABLE & UNFAVORABLE DAYS OF THE WEEK (BOOK p.203) -->
     <div class="panel-2d">
       <div class="section-h">
@@ -2981,6 +3702,79 @@ function renderDailyGuide() {
     </div>
   `;
   document.getElementById('dailyGuideContainer').innerHTML = html;
+  renderGuideTesterWidget();
+}
+
+function setGuideTesterCat(cat) {
+  state.guideTesterCat = cat;
+  renderGuideTesterWidget();
+}
+
+function selectGuideTesterPlanet(pid) {
+  state.guideTesterPlanetId = pid;
+  renderGuideTesterWidget();
+}
+
+function renderGuideTesterWidget() {
+  const catBar = document.getElementById('guideTesterCatBar');
+  const chipsEl = document.getElementById('guideTesterChips');
+  const resEl = document.getElementById('guideTesterResultBox');
+  if (!catBar || !chipsEl || !resEl || !state.natalChart) return;
+
+  const cats = [
+    { id:'color', lbl:'👕 వస్త్ర రంగు', field:'clothColor' },
+    { id:'grain', lbl:'🌾 ధాన్యం',      field:'grain' },
+    { id:'taste', lbl:'👅 రుచి',        field:'taste' },
+    { id:'gem',   lbl:'💎 రత్నం',       field:'gem' },
+    { id:'dir',   lbl:'🧭 దిశ',         field:'dir' }
+  ];
+  const curCat = cats.find(c => c.id === state.guideTesterCat) || cats[0];
+
+  catBar.innerHTML = cats.map(c =>
+    `<button class="scripture-pill ${c.id===curCat.id?'active':''}" onclick="setGuideTesterCat('${c.id}')">${c.lbl}</button>`
+  ).join('');
+
+  chipsEl.innerHTML = PLANET_META.map(pm => {
+    const isSel = pm.id === state.guideTesterPlanetId;
+    const isM = isMitraVargam(pm.vargam);
+    const activeCls = isSel ? (isM ? 't-active-good' : 't-active-bad') : '';
+    return `<button class="tester-chip ${activeCls}" onclick="selectGuideTesterPlanet('${pm.id}')">
+      <span class="color-dot" style="background:${pm.swatchBg};"></span>
+      <span>${pm[curCat.field]}</span>
+    </button>`;
+  }).join('');
+
+  const pm = getPlanetMeta(state.guideTesterPlanetId) || PLANET_META[0];
+  const isM = isMitraVargam(pm.vargam);
+  const pSign = Math.floor(state.natalChart.lons[pm.id] / 30);
+  const hNum = getHouseNum(pSign);
+  const bl = LAGNAS[state.natalChart.lagnaSign];
+
+  resEl.innerHTML = `
+    <div class="verdict-banner ${isM ? 'v-strong-good' : 'v-strong-bad'}" style="margin-bottom:6px;">
+      <span class="color-dot" style="background:${pm.swatchBg}; vertical-align:middle; margin-right:6px;"></span>
+      ${curCat.lbl}: <b>${pm[curCat.field]}</b> → <b>${pm.name}</b> కిరణ ఆకర్షణ (${bl.name} లగ్నానికి ${isM ? '✔ మిత్ర గ్రహం — శుభం!' : '⚠ శత్రు గ్రహం — జాగ్రత్త!'})
+    </div>
+    <div class="step-box ${isM ? 'punya' : 'papa'}" style="margin-bottom:0;">
+      <span class="step-num">📖 గ్రంథ వివరణ (పుట 195–203) • మీ జన్మ కుండలిలో ${pm.name}: ${LAGNAS[pSign].name} (${hNum}వ స్థానం — ${KARMA_HOUSES[hNum-1].short})</span>
+      ${isM
+        ? `ఈ <b>${pm[curCat.field]}</b> మీ మిత్ర గ్రహమైన <b>${pm.name}</b> యొక్క శుభ కిరణాలను శరీరంపై అధికంగా ఆకర్షిస్తుంది. దీనివల్ల <b>${pm.karakatva}</b> విషయాలలో అనుకూలత, ఆరోగ్య బలం మరియు మనశ్శాంతి పెరుగుతాయి.`
+        : `ఈ <b>${pm[curCat.field]}</b> మీ శత్రు గ్రహమైన <b>${pm.name}</b> కిరణాలను ప్రేరేపిస్తుంది. ముఖ్యమైన వేళల్లో దీనిని తగ్గించడం ఉత్తమం.<br>🍽 <b>ఆరోగ్య జాగ్రత్త:</b> ${pm.allergyTip} (${pm.diseases}).`
+      }
+      <div style="font-size:10px; color:#fde68a; margin-top:4px;">
+        <b>${pm.name} సంపూర్ణ గుర్తులు:</b> రంగు: ${pm.clothColor} • ధాన్యం: ${pm.grain} • రుచి: ${pm.taste} • రత్నం: ${pm.gem} • దిశ: ${pm.dir}
+      </div>
+    </div>
+  `;
+}
+
+function speakGuideTesterResult() {
+  const pm = getPlanetMeta(state.guideTesterPlanetId) || PLANET_META[0];
+  const isM = isMitraVargam(pm.vargam);
+  const fieldMap = { color:'clothColor', grain:'grain', taste:'taste', gem:'gem', dir:'dir' };
+  const val = pm[fieldMap[state.guideTesterCat] || 'clothColor'];
+  const bl = LAGNAS[state.natalChart.lagnaSign];
+  speakTelugu(`${val} అనేది ${pm.name} గ్రహానికి చెందినది. మీ ${bl.name} లగ్నానికి ${pm.name} ${isM ? 'మిత్ర గ్రహం కాబట్టి ఇది మీకు శుభ కిరణాలను అందిస్తుంది, చాలా అనుకూలం.' : 'శత్రు గ్రహం కాబట్టి దీనిని మితంగా వాడటం లేదా ముఖ్య సమయాలలో దూరంగా ఉండటం మంచిది. ' + pm.allergyTip}`);
 }
 
 // ==================== 7. TAB 4: 📑 12 స్థానాల ఫలితాలు & రోగాల నివేదిక (BOOK p.199-200, 213-238) ====================
@@ -3616,6 +4410,86 @@ function createPlanetBadgeSprite(pm, isMitra, isNatalStyle = false) {
   return spr;
 }
 
+
+let orbitDemoGroup = null;
+let orbitDemoNodes = {};
+
+function createPlanetRayMaterial(pm) {
+  if (pm.id === 'shani') {
+    // శని గ్రహం నలుపు రంగు — ఖచ్చితమైన నలుపు కిరణం!
+    return new THREE.MeshBasicMaterial({ color: 0x050609, transparent: true, opacity: 0.98 });
+  }
+  if (pm.style === 'rainbow' || pm.style === 'striped' || pm.style === 'earth' || pm.style === 'areca') {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 32; const ctx = c.getContext('2d');
+    if (pm.style === 'rainbow') {
+      const cols = ['#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#a855f7'];
+      cols.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect((256/cols.length)*i, 0, 256/cols.length + 2, 32); });
+    } else if (pm.style === 'striped') {
+      const cols = ['#ea580c','#0d9488','#facc15','#7c2d12'];
+      for (let i = 0; i < 16; i++) { ctx.fillStyle = cols[i % 4]; ctx.fillRect(i * 16, 0, 17, 32); }
+    } else if (pm.style === 'earth') {
+      const g = ctx.createLinearGradient(0, 0, 256, 0);
+      g.addColorStop(0, '#0284c7'); g.addColorStop(0.5, '#22c55e'); g.addColorStop(1, '#0284c7');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 32);
+    } else if (pm.style === 'areca') {
+      const g = ctx.createLinearGradient(0, 0, 256, 0);
+      g.addColorStop(0, '#9E4A32'); g.addColorStop(0.5, '#7B3422'); g.addColorStop(1, '#562013');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 32);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 1);
+    return new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.95 });
+  }
+  return new THREE.MeshBasicMaterial({ color: new THREE.Color(pm.color).getHex(), transparent: true, opacity: 0.94 });
+}
+
+function createPlanetBeadMesh(pm) {
+  if (pm.id === 'shani') {
+    const grp = new THREE.Group();
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 12), new THREE.MeshBasicMaterial({ color: 0x050609 })));
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.118, 12, 12), new THREE.MeshBasicMaterial({ color: 0x94a3b8, wireframe: true, transparent: true, opacity: 0.45 })));
+    return grp;
+  }
+  return new THREE.Mesh(new THREE.SphereGeometry(0.088, 10, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(pm.color).getHex() }));
+}
+
+function syncSpinButtonsUI() {
+  const paused = !!rotCtrl.userPaused;
+  const bL = document.getElementById('btnChakraSpinPause');
+  const bM = document.getElementById('mobSpinBtn');
+  if (bL) {
+    bL.textContent = paused ? '▶ చక్రాలు తిప్పు' : '⏸ చక్రాలు ఆపు';
+    bL.classList.toggle('active', !paused);
+  }
+  if (bM) {
+    bM.textContent = paused ? '▶ తిప్పు' : '⏸ ఆపు';
+    bM.classList.toggle('active', !paused);
+  }
+}
+
+function toggle3DChakraSpin() {
+  rotCtrl.userPaused = !rotCtrl.userPaused;
+  if (!rotCtrl.userPaused) rotCtrl.holdUntil = 0;
+  syncSpinButtonsUI();
+  showToast(rotCtrl.userPaused
+    ? '⏸ చక్రాలు నిలబడ్డాయి — స్వేచ్ఛగా తిప్పుకొని చూడండి'
+    : '▶ చక్రాలు మళ్ళీ గ్రంథ వేగంతో నెమ్మదిగా తిరుగుతున్నాయి');
+}
+
+function toggleOrbitDemo() {
+  state.orbitDemo = !state.orbitDemo;
+  const btn = document.getElementById('btnOrbitDemo');
+  if (btn) btn.classList.toggle('active', state.orbitDemo);
+  if (state.orbitDemo && state.symbol3DMode === 'mudra') {
+    set3DSymbolView('chihnam');
+  }
+  rebuild3DVisuals();
+  showToast(state.orbitDemo
+    ? '🪐 12 గ్రహాల ప్రత్యక్ష గమనం: 8 గ్రహాలు సవ్య దిశ (↻) • రాహు, కేతు, మిత్ర, చిత్ర అపసవ్య దిశ (↺)!'
+    : '🪐 గ్రహ గమనం ఆపబడింది — యదార్థ గోచార స్థానాలు పునరుద్ధరించబడ్డాయి.');
+}
+
 let threeInitialized = false;
 window.onThreeReady = function init3D() {
   if (threeInitialized || typeof THREE === 'undefined') return;
@@ -3704,6 +4578,7 @@ window.onThreeReady = function init3D() {
   gunaGroup.add(gunaGlass);
 
   planetMarkersGroup = new THREE.Group(); chakraRigGroup.add(planetMarkersGroup);
+  orbitDemoGroup = new THREE.Group(); chakraRigGroup.add(orbitDemoGroup);
   raysGroup = new THREE.Group(); chakraRigGroup.add(raysGroup);
 
   arrowMesh = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.62, 16), new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.8 }));
@@ -3726,6 +4601,7 @@ window.onThreeReady = function init3D() {
   window.addEventListener('resize', onResize3D);
   rebuild3DVisuals();
   animate3D();
+  if (document.getElementById('view-kala')?.classList.contains('active')) activateCurrentKalaSubPane();
 };
 
 function setupOrbitControls(canvas) {
@@ -3758,6 +4634,7 @@ function setupOrbitControls(canvas) {
         rotCtrl.holdUntil = 0;
         showToast('▶ చక్రాలు మళ్ళీ గ్రంథ వేగంతో నెమ్మదిగా తిరుగుతున్నాయి');
       }
+      syncSpinButtonsUI();
     } else if (!rotCtrl.userPaused) {
       rotCtrl.holdUntil = Date.now() + 2500;
     }
@@ -3846,6 +4723,8 @@ function rebuild3DVisuals() {
   gunaGlass.userData.txMat.map = gt.tTx; gunaGlass.userData.txMat.needsUpdate = true;
 
   while (planetMarkersGroup.children.length) planetMarkersGroup.remove(planetMarkersGroup.children[0]);
+  if (orbitDemoGroup) { while (orbitDemoGroup.children.length) orbitDemoGroup.remove(orbitDemoGroup.children[0]); }
+  orbitDemoNodes = {};
   while (raysGroup.children.length) raysGroup.remove(raysGroup.children[0]);
 
   const transit30 = compute30HandsFromChart(state.transitChart, state.natalChart.lagnaSign);
@@ -3984,14 +4863,83 @@ function rebuild3DVisuals() {
     }
   }
 
-  if (state.layers.transit) {
+  if (state.orbitDemo && !isMudra && orbitDemoGroup) {
+    // 🪐 Build live Orbital Motion Demo: 8 Savya (↻) vs 4 Apasavya (↺) + Sacred 180°/1-Pada Pair Chords
+    planetMarkersGroup.visible = false;
+    const orbitRadii = {
+      chandra: DISK_R*0.52, budha: DISK_R*0.56, shukra: DISK_R*0.60, surya: DISK_R*0.64, bhumi: DISK_R*0.64,
+      kuja: DISK_R*0.69, guru: DISK_R*0.74, shani: DISK_R*0.79,
+      rahu: DISK_R*0.84, ketu: DISK_R*0.84, chitra: DISK_R*0.88, mitra: DISK_R*0.88
+    };
+    const orbitSpeeds = {
+      chandra: 0.48, budha: 0.34, shukra: 0.28, surya: 0.22, bhumi: 0.22,
+      kuja: 0.17, guru: 0.12, shani: 0.085,
+      rahu: -0.15, ketu: -0.15, chitra: -0.15, mitra: -0.15
+    };
+    // Subtle orbit rings (Cyan = Savya, Pink = Apasavya)
+    [DISK_R*0.64, DISK_R*0.84].forEach((rr, idx) => {
+      const oRing = new THREE.Mesh(
+        new THREE.RingGeometry(rr - 0.014, rr + 0.014, 72),
+        new THREE.MeshBasicMaterial({ color: idx===0 ? 0x38bdf8 : 0xf472b6, side: THREE.DoubleSide, transparent: true, opacity: 0.42 })
+      );
+      oRing.rotation.x = -Math.PI / 2; oRing.position.y = Y_KALA + 0.09;
+      orbitDemoGroup.add(oRing);
+    });
+    PLANET_META.forEach(pm => {
+      const holder = new THREE.Group();
+      const sphR = pm.hands.length === 4 ? 0.17 : 0.135;
+      const sph = new THREE.Mesh(new THREE.SphereGeometry(sphR, 20, 20), createPlanetSphereMaterial(pm));
+      holder.add(sph);
+      if (pm.id === 'shani' || pm.id === 'mitra') {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(sphR * 1.28, sphR * 1.72, 28),
+          new THREE.MeshBasicMaterial({ color: pm.id === 'shani' ? 0x94a3b8 : 0xA65A3E, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        ring.rotation.x = Math.PI * 0.36; holder.add(ring);
+      }
+      if (APASAVYA_IDS.has(pm.id)) {
+        const rRing = new THREE.Mesh(
+          new THREE.RingGeometry(sphR * 1.48, sphR * 1.66, 24),
+          new THREE.MeshBasicMaterial({ color: 0xf472b6, side: THREE.DoubleSide, transparent: true, opacity: 0.78 })
+        );
+        rRing.rotation.x = -Math.PI / 2; rRing.position.y = -0.14; holder.add(rRing);
+      }
+      const spr = createPlanetBadgeSprite(pm, isMitraVargam(pm.vargam), false);
+      spr.position.y = 0.38; holder.add(spr);
+      const baseAng = lonToAngle(state.transitChart.lons[pm.id]);
+      const rad = orbitRadii[pm.id] || DISK_R * 0.65;
+      const p0 = polarToXZ(baseAng, rad);
+      holder.position.set(p0.x, Y_KALA + 0.25, p0.z);
+      orbitDemoGroup.add(holder);
+      orbitDemoNodes[pm.id] = { holder, baseAng, rad, speed: orbitSpeeds[pm.id] || 0.15 };
+    });
+    // Pair bond lines: Surya-Bhumi (180° Gold) and Rahu-Ketu (180° Pink)
+    const sbGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    const sbLine = new THREE.Line(sbGeo, new THREE.LineBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.78 }));
+    orbitDemoGroup.add(sbLine);
+    const rkGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    const rkLine = new THREE.Line(rkGeo, new THREE.LineBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.78 }));
+    orbitDemoGroup.add(rkLine);
+    orbitDemoNodes._sbLine = sbLine;
+    orbitDemoNodes._rkLine = rkLine;
+  }
+
+  if (state.layers.transit && !state.orbitDemo) {
     transit30[runIdx].all.forEach(item => {
       const pm = item.planet, start = transitPos[pm.id];
       const mid = start.clone().lerp(hubPos, 0.5); mid.y = Y_KALA + 0.42 + Math.min(1.15, start.distanceTo(hubPos)*0.22);
       const curve = new THREE.QuadraticBezierCurve3(start, mid, hubPos);
-      const col = pm.id === 'shani' ? 0x38bdf8 : new THREE.Color(pm.color).getHex();
-      raysGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 30, pm.hands.length===4?0.046:0.032, 8, false), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.92 })));
-      const bead = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      const rRad = pm.hands.length === 4 ? 0.048 : 0.034;
+      const rayMat = createPlanetRayMaterial(pm);
+      raysGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, rRad, 10, false), rayMat));
+      if (pm.id === 'shani') {
+        // నలుపు కిరణం చీకటి నేపథ్యంలో కూడా స్పష్టంగా గుర్తించబడటానికి సన్నని పొగ-సిల్వర్ అంచు
+        raysGroup.add(new THREE.Mesh(
+          new THREE.TubeGeometry(curve, 32, rRad * 1.48, 10, false),
+          new THREE.MeshBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.28, depthWrite: false })
+        ));
+      }
+      const bead = createPlanetBeadMesh(pm);
       bead.userData = { curve, speed: 0.65, offset: Math.random(), dir: state.simMode==='agami'?-1:1 };
       raysGroup.add(bead);
     });
@@ -4096,6 +5044,35 @@ function animate3D() {
       jeevaGroup.position.set(0, Y_GUNA + 0.35 + prog * (Y_KALA - Y_GUNA), 0);
     }
   }
+  // Animate 12 Planets Orbital Motion Demo (8 Savya ↻ vs 4 Apasavya ↺ with locked 180° & 1-Pada pairs)
+  if (state.orbitDemo && state.isAwake && orbitDemoNodes && orbitDemoNodes.surya) {
+    const tOrb = animClock;
+    const suryaAng = orbitDemoNodes.surya.baseAng + tOrb * orbitDemoNodes.surya.speed;
+    const rahuAng  = orbitDemoNodes.rahu.baseAng  + tOrb * orbitDemoNodes.rahu.speed;
+    const padaRad  = d2r(360.0 / 108.0);
+    const lockedAngs = {
+      surya:  suryaAng,
+      bhumi:  suryaAng + Math.PI,
+      rahu:   rahuAng,
+      ketu:   rahuAng + Math.PI,
+      chitra: rahuAng + padaRad,
+      mitra:  rahuAng + Math.PI + padaRad
+    };
+    PLANET_META.forEach(pm => {
+      const nd = orbitDemoNodes[pm.id];
+      if (!nd) return;
+      const ang = (lockedAngs[pm.id] !== undefined) ? lockedAngs[pm.id] : (nd.baseAng + tOrb * nd.speed);
+      const xz = polarToXZ(ang, nd.rad);
+      nd.holder.position.set(xz.x, Y_KALA + 0.25, xz.z);
+    });
+    if (orbitDemoNodes._sbLine) {
+      orbitDemoNodes._sbLine.geometry.setFromPoints([orbitDemoNodes.surya.holder.position.clone(), orbitDemoNodes.bhumi.holder.position.clone()]);
+    }
+    if (orbitDemoNodes._rkLine) {
+      orbitDemoNodes._rkLine.geometry.setFromPoints([orbitDemoNodes.rahu.holder.position.clone(), orbitDemoNodes.ketu.holder.position.clone()]);
+    }
+  }
+
   if (raysGroup) raysGroup.children.forEach(ch => {
     if (ch.userData && ch.userData.curve && ch.userData.speed) {
       let t = (animClock * ch.userData.speed + ch.userData.offset) % 1;
@@ -4480,7 +5457,15 @@ function startLiveTicker() {
     state.transitMinutes = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
     recomputeTransit();
     update3DUI();
-    if (prevSign !== state.transitChart.lagnaSign) rebuild3DVisuals();
+    if (prevSign !== state.transitChart.lagnaSign) {
+      rebuild3DVisuals();
+      if (kala3dReady) rebuildKala3DVisuals();
+    }
+    if (document.getElementById('view-kala')?.classList.contains('active')) {
+      renderKalaInfoTables();
+      if (kalaSubMode === 'wheel108' && !w108Ctrl.playing) drawWheel108();
+      if (kalaSubMode === 'realsky' && realSkyReady && !skyCtrl.playing) updateRealSkySceneData();
+    }
   }, 1000);
 }
 
@@ -4559,11 +5544,18 @@ function renderAllUI() {
   refreshMatchSavedDropdown();
   computeAndRenderMatching(false);
   renderDailyPlanner();
+  runMuhurthamFinder(false);
   render12MonthScanner(false);
   renderKarmaLab();
   renderMudraTab();
   update3DUI();
   renderColorLegend();
+  renderKalaInfoTables();
+  renderKarmaPersonalAxes();
+  renderGunaPairExplorer();
+  drawWheel108();
+  if (kala3dReady) rebuildKala3DVisuals();
+  if (realSkyReady) updateRealSkySceneData();
 }
 
 // ==================== 12. TRANSIT & NAVIGATION CONTROLS ====================
@@ -4703,6 +5695,10 @@ function toggleSidePanel(side) {
 function switchTab(tab, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  ['qcBtnKala','qcBtnKarma','qcBtnGuna'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  const qcMap = { kala:'qcBtnKala', karma:'qcBtnKarma', guna:'qcBtnGuna' };
+  if (qcMap[tab]) document.getElementById(qcMap[tab])?.classList.add('active');
+
   document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
   const sec = document.getElementById('view-' + tab);
   if (sec) sec.classList.add('active');
@@ -4715,11 +5711,19 @@ function switchTab(tab, btn) {
       rebuild3DVisuals();
     }, 50);
   }
+  if (tab === 'kala') {
+    renderKalaInfoTables();
+    setTimeout(() => {
+      activateCurrentKalaSubPane();
+    }, 55);
+  }
+  if (tab === 'karma') { renderKarmaPersonalAxes(); }
+  if (tab === 'guna')  { renderGunaPairExplorer(); }
   if (tab === 'dob') renderKundaliPaper();
   if (tab === 'guide') renderDailyGuide();
   if (tab === 'report') renderFullReport();
   if (tab === 'match') { refreshMatchSavedDropdown(); computeAndRenderMatching(false); }
-  if (tab === 'planner') { renderDailyPlanner(); render12MonthScanner(false); }
+  if (tab === 'planner') { renderDailyPlanner(); runMuhurthamFinder(false); render12MonthScanner(false); }
   if (tab === 'lab') { renderKarmaLab(); }
   if (tab === 'mudra') { renderMudraTab(); }
 }
@@ -4889,7 +5893,8 @@ function initPlannerControls() {
   const peCity = document.getElementById('peCity');
   if (peCity) {
     peCity.innerHTML = CITIES.filter(c => c.name !== 'Custom').map((c, idx) => `<option value="${idx}">${c.label}</option>`).join('');
-    peCity.value = 1; // Tadipatri default
+    const tadIdx = CITIES.filter(c => c.name !== 'Custom').findIndex(c => c.name === 'Tadipatri');
+    peCity.value = tadIdx >= 0 ? tadIdx : 0;
   }
   const peDate = document.getElementById('peDate');
   if (peDate) peDate.value = getLocalDateStr(new Date());
@@ -6050,6 +7055,2408 @@ function speakSelectedScriptureTopic() {
   speakTelugu(`${cur.title}. భగవద్గీతలో: ${clean(cur.gitaTxt)}. బైబిల్ లో: ${clean(cur.bibleTxt)}. ఖుర్ఆన్ లో: ${clean(cur.quranTxt)}.`);
 }
 
+
+// ==================== NEW ③: THRAITHA SIDDHANTHA SHUBHA MUHURTHAM FINDER ====================
+let lastMuhurthamResults = [];
+
+function runMuhurthamFinder(notify = false) {
+  const wrap = document.getElementById('muhurthamResultsWrap');
+  if (!wrap || !state.natalChart) return;
+
+  const taskKey = document.getElementById('muhurthamTaskSelect')?.value || 'business';
+  const daysRange = parseInt(document.getElementById('muhurthamDaysSelect')?.value || '30');
+  const taskMap = {
+    business:  { name:'వ్యాపారం & ధన చలామణి',   houses:[3, 10, 9] },
+    house:     { name:'ఇల్లు, భూమి & వాహనం',     houses:[4, 10] },
+    education: { name:'విద్య & కొత్త నైపుణ్యం',  houses:[5, 9, 1] },
+    marriage:  { name:'వివాహ & భాగస్వామ్య చర్చలు', houses:[7, 1, 9] },
+    spiritual: { name:'గురుకార్యం & దైవజ్ఞానం',  houses:[9, 11, 5] },
+    career:    { name:'ఉద్యోగం & కీర్తి',        houses:[10, 9, 1] },
+    travel:    { name:'ప్రయాణం & శుభకార్యం',     houses:[1, 9, 10] }
+  };
+  const task = taskMap[taskKey] || taskMap.business;
+  const lat = state.profile.lat || 14.9091, lon = state.profile.lon || 78.0092;
+  const birthSign = state.natalChart.lagnaSign;
+  const natal30 = compute30HandsFromChart(state.natalChart, birthSign);
+  const suryaMitra = isMitraVargam('guru');
+  const today = new Date();
+  const candidates = [];
+
+  for (let dOff = 0; dOff < daysRange; dOff++) {
+    const dtDay = new Date(today.getFullYear(), today.getMonth(), today.getDate() + dOff, 12, 0, 0);
+    const dStr = getLocalDateStr(dtDay);
+    const wdObj = WEEKDAYS_PLANETS[dtDay.getDay()];
+    const wdMitra = isMitraVargam(wdObj.vargam);
+    const dayChart = computeFullSiderealChart(dtDay, lat, lon);
+    const t30 = compute30HandsFromChart(dayChart, birthSign);
+    const spec = detectOwnHousesAndBaddhaShatrus(dayChart, birthSign);
+    const clashHouses = new Set();
+    spec.clashes.forEach(c => { clashHouses.add(c.houseA); clashHouses.add(c.houseB); });
+    const ownMitraSigns = new Set(spec.ownHouseList.filter(o => o.isMitra).map(o => o.signIdx));
+
+    // Scan daytime practical windows (6:00 AM to 8:30 PM = 360..1230 mins, step 6 mins)
+    const daySlots = [];
+    let curS = -1, stM = 360;
+    for (let m = 360; m <= 1230; m += 6) {
+      const dtM = dateObjFromIST(dStr, `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`);
+      const s = Math.floor(computeAscendantOnly(dtM, lat, lon) / 30);
+      if (curS === -1) { curS = s; stM = m; }
+      else if (s !== curS || m === 1230) {
+        if (m - stM >= 24) daySlots.push({ sign: curS, startM: stM, endM: m, midM: Math.floor((stM + m)/2) });
+        curS = s; stM = m;
+      }
+    }
+
+    let bestForDay = null;
+    daySlots.forEach(sl => {
+      const hNum = getHouseNum(sl.sign);
+      const kh = KARMA_HOUSES[hNum - 1];
+      const nC = natal30[sl.sign], tC = t30[sl.sign];
+      const nM = nC.all.filter(x => x.isMitra).length, nS = nC.all.length - nM;
+      const tM = tC.all.filter(x => x.isMitra).length, tS = tC.all.length - tM;
+
+      let score = 40;
+      score += wdMitra ? 26 : -22;
+      if (task.houses.includes(hNum)) score += 16;
+      if (kh.type === 'punya' || kh.kendra) score += 8;
+      if ([6, 8, 12].includes(hNum)) score -= 18;
+      score += (tM * 10) - (tS * 9);
+      score += (nM * 5) - (nS * 5);
+      if (suryaMitra) score += 6;
+      if (ownMitraSigns.has(sl.sign)) score += 10;
+      if (clashHouses.has(hNum)) score -= 16;
+
+      if (!bestForDay || score > bestForDay.score) {
+        bestForDay = {
+          dateStr: dStr, wdObj, wdMitra, sign: sl.sign, hNum, kh,
+          startM: sl.startM, endM: sl.endM, midM: sl.midM,
+          tM, tS, nM, nS, hasClash: clashHouses.has(hNum), hasOwnMitra: ownMitraSigns.has(sl.sign),
+          score: Math.min(99, Math.max(15, Math.round(score))),
+          taskMatch: task.houses.includes(hNum)
+        };
+      }
+    });
+    if (bestForDay) candidates.push(bestForDay);
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+  lastMuhurthamResults = candidates.slice(0, 5);
+
+  wrap.innerHTML = lastMuhurthamResults.map((c, idx) => `
+    <div class="muhurtham-card" style="border-color:${c.score>=75?'#4ade80':'#f5c542'};">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <div style="display:flex; align-items:center; gap:7px;">
+          <span class="muhurtham-rank">${idx + 1}</span>
+          <div>
+            <div style="font-weight:800; color:#fde047; font-size:12.5px;">${c.dateStr} • ${c.wdObj.name}</div>
+            <div style="font-size:11px; color:#86efac; font-weight:800;">🕒 ${fmtShortTime12(c.startM)} → ${fmtShortTime12(c.endM)} IST</div>
+          </div>
+        </div>
+        <span class="pill-status ${c.score>=75?'ps-best':'ps-good'}">బలం: ${c.score}%</span>
+      </div>
+      <div style="font-size:11px; color:#f1f5f9; line-height:1.45;">
+        <b>లగ్నం:</b> ${LAGNAS[c.sign].name} (${c.hNum}వ స్థానం — ${c.kh.short}) ${c.taskMatch ? '<span style="color:#4ade80; font-weight:800;">★ కార్య స్థానం</span>' : ''}<br>
+        <b>కారణం:</b> ${c.wdMitra ? '✔ మిత్ర వారం' : '⚠ శత్రు వారం'} • గోచారం: <span style="color:#86efac;">${c.tM} మిత్ర</span> / <span style="color:#fca5a5;">${c.tS} శత్రు</span> • జన్మ: ${c.nM}మి/${c.nS}శ
+        ${c.hasOwnMitra ? ' • <b style="color:#fde047;">★ స్వంత ఇంట మిత్ర గ్రహం</b>' : ''}
+        ${c.hasClash ? ' • <span style="color:#fca5a5;">⚔ 1×7 జాగ్రత్త</span>' : ' • <span style="color:#86efac;">✔ 1×7 ఘర్షణ లేదు</span>'}
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:2px;" class="no-print">
+        <button class="ctrl-btn accent-gold" style="padding:4px 10px;" onclick="jumpPlannerSlotTo3D('${c.dateStr}', ${c.midM})">🌐 ఈ సమయాన్ని 3D లో చూడు</button>
+      </div>
+    </div>
+  `).join('');
+
+  if (notify) showToast(`✨ ${task.name} కోసం టాప్ 5 శుభ సమయాలు సిద్ధమయ్యాయి!`);
+}
+
+function speakMuhurthamResults() {
+  if (!lastMuhurthamResults.length) runMuhurthamFinder(false);
+  if (!lastMuhurthamResults.length) return;
+  const top3 = lastMuhurthamResults.slice(0, 3).map((c, i) =>
+    `${i+1}వ ఉత్తమ సమయం: ${c.dateStr} ${c.wdObj.name}, ${fmtShortTime12(c.startM)} నుండి ${fmtShortTime12(c.endM)} వరకు, ${LAGNAS[c.sign].name} లగ్నం`
+  ).join('. ');
+  speakTelugu(`${state.profile.name} గారి శుభకార్య ముహూర్త అన్వేషిణి ఫలితాలు. ${top3}.`);
+}
+
+
+// ==================== NEW: ☀ 3D KHAGOLA KALACHAKRAM (COSMOS -> EARTH PRACTICAL ENGINE) ====================
+let kalaScene, kalaCamera, kalaRenderer, kala3dReady = false;
+let kalaEarthMesh, kalaEarthGroup, kalaBeltGroup, kalaPlanetsGroup, kalaRaysGroup, kalaHorizonGroup;
+let kalaHorizonArrow, kalaEarthMarker;
+let kalaAnimClock = 0;
+let kalaOrbitNodes = {};
+const kalaCtrl = {
+  earthSpinDemo: false,
+  orbitDemo: false,
+  rayAll12: true,
+  paused: false,
+  isTouching: false,
+  holdUntil: 0,
+  spinMinutes: 720,
+  theta: -0.65, phi: 0.96, radius: 12.6,
+  targetTheta: -0.65, targetPhi: 0.96, targetRadius: 12.6
+};
+
+const KALA_BELT_R = 4.65;
+const KALA_EARTH_R = 1.28;
+
+function createEarthCanvasTexture() {
+  const W = 1024, H = 512;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const og = ctx.createLinearGradient(0, 0, 0, H);
+  og.addColorStop(0, '#0c4a6e'); og.addColorStop(0.5, '#0369a1'); og.addColorStop(1, '#0c4a6e');
+  ctx.fillStyle = og; ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = 'rgba(186, 230, 253, 0.16)'; ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(250, 204, 21, 0.42)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.stroke();
+
+  const blobs = [
+    [220, 155, 85, 58], [285, 315, 52, 82],
+    [520, 145, 55, 38], [545, 280, 62, 85],
+    [700, 150, 130, 68],
+    [715, 222, 26, 44],
+    [825, 345, 55, 38]
+  ];
+  blobs.forEach(([x, y, rx, ry], idx) => {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = idx === 5 ? '#22c55e' : '#15803d';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(134, 239, 172, 0.45)'; ctx.lineWidth = 2; ctx.stroke();
+  });
+
+  // Glowing golden marker on Andhra Pradesh, India (~15N, 78E)
+  ctx.beginPath(); ctx.arc(716, 226, 9, 0, Math.PI * 2);
+  ctx.fillStyle = '#fde047'; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = '#dc2626'; ctx.stroke();
+
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.65)';
+  ctx.fillRect(0, 0, W, 22); ctx.fillRect(0, H - 22, W, 22);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function createKalaCelestialBeltTexture() {
+  const S = 2048, cx = S/2, cy = S/2, R = S * 0.485, inR = R * 0.68;
+  const c = document.createElement('canvas'); c.width = S; c.height = S;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, S, S);
+
+  const runIdx = state.transitChart ? state.transitChart.lagnaSign : 0;
+  for (let i = 0; i < 12; i++) {
+    const a0 = -Math.PI/2 + i * (Math.PI/6), a1 = a0 + Math.PI/6, am = (a0 + a1) / 2;
+    const lag = LAGNAS[i], isM = isMitraVargam(lag.vargam), isRun = (i === runIdx);
+    const hNum = getHouseNum(i);
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, a0, a1);
+    ctx.arc(cx, cy, inR, a1, a0, true);
+    ctx.closePath();
+    ctx.fillStyle = isRun ? 'rgba(250, 204, 21, 0.85)' : (isM ? 'rgba(13, 148, 136, 0.56)' : 'rgba(225, 29, 72, 0.52)');
+    ctx.fill();
+    ctx.lineWidth = isRun ? 8 : 3.5;
+    ctx.strokeStyle = isRun ? '#dc2626' : '#f5c542';
+    ctx.stroke();
+
+    // 9 Nakshatra Pada ticks per Rasi (108 total)
+    for (let p = 1; p < 9; p++) {
+      const ap = a0 + (p / 9) * (Math.PI / 6);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ap) * (R - 26), cy + Math.sin(ap) * (R - 26));
+      ctx.lineTo(cx + Math.cos(ap) * R, cy + Math.sin(ap) * R);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(254, 240, 138, 0.72)'; ctx.stroke();
+    }
+
+    const tx = cx + Math.cos(am) * ((R + inR) * 0.5), ty = cy + Math.sin(am) * ((R + inR) * 0.5);
+    ctx.save(); ctx.translate(tx, ty);
+    let rot = am + Math.PI/2; if (am > 0 && am < Math.PI) rot += Math.PI;
+    ctx.rotate(rot); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 54px "Noto Sans Telugu", sans-serif';
+    ctx.lineWidth = 10; ctx.strokeStyle = '#020617';
+    ctx.strokeText(lag.name, 0, -18);
+    ctx.fillStyle = isRun ? '#991b1b' : '#ffffff';
+    ctx.fillText(lag.name, 0, -18);
+    ctx.font = '800 30px "Noto Sans Telugu", sans-serif';
+    ctx.lineWidth = 6;
+    ctx.strokeText(`${hNum}వ • ${lag.lord}`, 0, 28);
+    ctx.fillStyle = isRun ? '#1e1b4b' : '#fef08a';
+    ctx.fillText(`${hNum}వ • ${lag.lord}`, 0, 28);
+    ctx.restore();
+  }
+
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.lineWidth = 10; ctx.strokeStyle = '#f5c542'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, inR, 0, Math.PI*2); ctx.lineWidth = 7; ctx.strokeStyle = '#38bdf8'; ctx.stroke();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function initKala3D() {
+  if (kala3dReady || typeof THREE === 'undefined') return;
+  const canvas = document.getElementById('canvasKala3d');
+  const shell = document.getElementById('kala3dShell');
+  if (!canvas || !shell) return;
+  kala3dReady = true;
+
+  kalaScene = new THREE.Scene();
+  kalaScene.background = new THREE.Color(0x040814);
+  const w = shell.clientWidth || 600, h = shell.clientHeight || 420;
+  kalaCamera = new THREE.PerspectiveCamera(44, w / h, 0.1, 120);
+  kalaRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  kalaRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  kalaRenderer.setSize(w, h);
+
+  kalaScene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const sunLight = new THREE.DirectionalLight(0xfff7dd, 1.05);
+  sunLight.position.set(10, 6, 8);
+  kalaScene.add(sunLight);
+  const backRim = new THREE.PointLight(0x38bdf8, 0.55, 35);
+  backRim.position.set(-8, -4, -8);
+  kalaScene.add(backRim);
+
+  const stGeo = new THREE.BufferGeometry(), sp = [];
+  for (let i = 0; i < 600; i++) sp.push((Math.random()-0.5)*56, (Math.random()-0.5)*42, (Math.random()-0.5)*56);
+  stGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  kalaScene.add(new THREE.Points(stGeo, new THREE.PointsMaterial({ color: 0xfef9c3, size: 0.09, transparent: true, opacity: 0.65 })));
+
+  kalaEarthGroup = new THREE.Group();
+  kalaScene.add(kalaEarthGroup);
+
+  const earthMat = new THREE.MeshStandardMaterial({
+    map: createEarthCanvasTexture(), roughness: 0.55, metalness: 0.12
+  });
+  kalaEarthMesh = new THREE.Mesh(new THREE.SphereGeometry(KALA_EARTH_R, 40, 32), earthMat);
+  kalaEarthGroup.add(kalaEarthMesh);
+
+  const atmo = new THREE.Mesh(
+    new THREE.SphereGeometry(KALA_EARTH_R * 1.07, 32, 24),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, side: THREE.BackSide })
+  );
+  kalaEarthGroup.add(atmo);
+
+  const axisPole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.025, 0.025, KALA_EARTH_R * 2.8, 12),
+    new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.65 })
+  );
+  kalaEarthGroup.add(axisPole);
+
+  kalaHorizonGroup = new THREE.Group();
+  kalaScene.add(kalaHorizonGroup);
+
+  kalaEarthMarker = new THREE.Mesh(
+    new THREE.SphereGeometry(0.11, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0xfde047 })
+  );
+  kalaHorizonGroup.add(kalaEarthMarker);
+
+  kalaHorizonArrow = new THREE.Group();
+  const hBeam = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.032, 0.065, KALA_BELT_R - KALA_EARTH_R, 14),
+    new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.78 })
+  );
+  hBeam.rotation.x = Math.PI / 2;
+  hBeam.position.z = -(KALA_EARTH_R + (KALA_BELT_R - KALA_EARTH_R) / 2);
+  kalaHorizonArrow.add(hBeam);
+  const hTip = new THREE.Mesh(
+    new THREE.ConeGeometry(0.18, 0.45, 16),
+    new THREE.MeshBasicMaterial({ color: 0xef4444 })
+  );
+  hTip.rotation.x = -Math.PI / 2;
+  hTip.position.z = -(KALA_BELT_R - 0.15);
+  kalaHorizonArrow.add(hTip);
+  kalaHorizonGroup.add(kalaHorizonArrow);
+
+  kalaBeltGroup = new THREE.Group();
+  kalaScene.add(kalaBeltGroup);
+  const beltDisk = new THREE.Mesh(
+    new THREE.CircleGeometry(KALA_BELT_R, 72),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.92, side: THREE.DoubleSide, depthWrite: false })
+  );
+  beltDisk.rotation.x = -Math.PI / 2;
+  beltDisk.name = 'beltFace';
+  kalaBeltGroup.add(beltDisk);
+
+  kalaPlanetsGroup = new THREE.Group();
+  kalaScene.add(kalaPlanetsGroup);
+  kalaRaysGroup = new THREE.Group();
+  kalaScene.add(kalaRaysGroup);
+
+  let dragging = false, lx = 0, ly = 0, pinchD = 0;
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; kalaCtrl.isTouching = true; lx = e.clientX; ly = e.clientY;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    kalaCtrl.targetTheta -= (e.clientX - lx) * 0.0075;
+    kalaCtrl.targetPhi = Math.max(0.12, Math.min(Math.PI * 0.48, kalaCtrl.targetPhi - (e.clientY - ly) * 0.0065));
+    lx = e.clientX; ly = e.clientY;
+  });
+  const endKalaDrag = () => {
+    dragging = false; kalaCtrl.isTouching = false;
+    if (!kalaCtrl.paused) kalaCtrl.holdUntil = Date.now() + 2000;
+  };
+  canvas.addEventListener('pointerup', endKalaDrag);
+  canvas.addEventListener('pointercancel', endKalaDrag);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    kalaCtrl.targetRadius = Math.max(4.8, Math.min(20, kalaCtrl.targetRadius + e.deltaY * 0.008));
+  }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    kalaCtrl.isTouching = true;
+    if (e.touches.length === 2) {
+      dragging = false;
+      pinchD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      kalaCtrl.targetRadius = Math.max(4.8, Math.min(20, kalaCtrl.targetRadius - (d - pinchD) * 0.03));
+      pinchD = d;
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchend', e => { if (e.touches.length === 0) kalaCtrl.isTouching = false; }, { passive: true });
+
+  window.addEventListener('resize', onResizeKala3D);
+  rebuildKala3DVisuals();
+  animateKala3D();
+}
+
+function onResizeKala3D() {
+  if (!kalaRenderer || !kalaCamera) return;
+  const shell = document.getElementById('kala3dShell');
+  if (!shell || !shell.clientWidth) return;
+  kalaCamera.aspect = shell.clientWidth / shell.clientHeight;
+  kalaCamera.updateProjectionMatrix();
+  kalaRenderer.setSize(shell.clientWidth, shell.clientHeight);
+}
+
+function rebuildKala3DVisuals() {
+  if (!kala3dReady || !state.natalChart || !state.transitChart) return;
+  const tc = state.transitChart;
+
+  const beltFace = kalaBeltGroup.getObjectByName('beltFace');
+  if (beltFace) {
+    if (beltFace.material.map) beltFace.material.map.dispose();
+    beltFace.material.map = createKalaCelestialBeltTexture();
+    beltFace.material.needsUpdate = true;
+  }
+
+  while (kalaPlanetsGroup.children.length) kalaPlanetsGroup.remove(kalaPlanetsGroup.children[0]);
+  while (kalaRaysGroup.children.length) kalaRaysGroup.remove(kalaRaysGroup.children[0]);
+  kalaOrbitNodes = {};
+
+  const runLon = tc.lagnaLon, runIdx = tc.lagnaSign;
+  const runAng = lonToAngle(runLon);
+  const transit30 = compute30HandsFromChart(tc, state.natalChart.lagnaSign);
+
+  kalaHorizonGroup.rotation.y = -runAng;
+  kalaEarthMarker.position.set(0, 0.15, -KALA_EARTH_R * 1.02);
+
+  const kRadii = {
+    chandra: 2.35, budha: 2.65, shukra: 2.90, surya: 3.18, bhumi: 3.18,
+    kuja: 3.46, guru: 3.74, shani: 4.02,
+    rahu: 4.30, ketu: 4.30, chitra: 4.48, mitra: 4.48
+  };
+  const kSpeeds = {
+    chandra: 0.44, budha: 0.30, shukra: 0.25, surya: 0.18, bhumi: 0.18,
+    kuja: 0.14, guru: 0.095, shani: 0.07,
+    rahu: -0.12, ketu: -0.12, chitra: -0.12, mitra: -0.12
+  };
+  const earthHitTarget = polarToXZ(runAng, KALA_EARTH_R * 1.03);
+  const earthHitVec = new THREE.Vector3(earthHitTarget.x, 0.14, earthHitTarget.z);
+  const activeIds = new Set(transit30[runIdx].all.map(x => x.planet.id));
+
+  PLANET_META.forEach(pm => {
+    const lon = tc.lons[pm.id];
+    const ang = lonToAngle(lon);
+    const rad = kRadii[pm.id] || 3.4;
+    const xz = polarToXZ(ang, rad);
+    const yOff = APASAVYA_IDS.has(pm.id) ? 0.55 : 0.35;
+
+    const holder = new THREE.Group();
+    const sphR = pm.hands.length === 4 ? 0.21 : 0.16;
+    holder.add(new THREE.Mesh(new THREE.SphereGeometry(sphR, 20, 20), createPlanetSphereMaterial(pm)));
+    if (pm.id === 'shani' || pm.id === 'mitra') {
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(sphR * 1.32, sphR * 1.82, 28),
+        new THREE.MeshBasicMaterial({ color: pm.id === 'shani' ? 0x94a3b8 : 0xA65A3E, side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
+      );
+      ring.rotation.x = Math.PI * 0.38; holder.add(ring);
+    }
+    if (APASAVYA_IDS.has(pm.id)) {
+      const rr = new THREE.Mesh(
+        new THREE.RingGeometry(sphR * 1.5, sphR * 1.7, 24),
+        new THREE.MeshBasicMaterial({ color: 0xf472b6, side: THREE.DoubleSide, transparent: true, opacity: 0.72 })
+      );
+      rr.rotation.x = -Math.PI / 2; rr.position.y = -0.16; holder.add(rr);
+    }
+    const spr = createPlanetBadgeSprite(pm, isMitraVargam(pm.vargam), false);
+    spr.position.y = 0.45; holder.add(spr);
+    holder.position.set(xz.x, yOff, xz.z);
+    kalaPlanetsGroup.add(holder);
+    kalaOrbitNodes[pm.id] = { holder, baseAng: ang, rad, yOff, speed: kSpeeds[pm.id] || 0.12 };
+
+    const shouldDrawRay = state.isAwake && !kalaCtrl.orbitDemo && (kalaCtrl.rayAll12 || activeIds.has(pm.id));
+    if (shouldDrawRay) {
+      const startV = new THREE.Vector3(xz.x, yOff, xz.z);
+      const endV = activeIds.has(pm.id) ? earthHitVec.clone() : new THREE.Vector3(xz.x * (KALA_EARTH_R / rad), 0.12, xz.z * (KALA_EARTH_R / rad));
+      const midV = startV.clone().lerp(endV, 0.5);
+      midV.y += activeIds.has(pm.id) ? 0.55 : 0.28;
+      const curve = new THREE.QuadraticBezierCurve3(startV, midV, endV);
+      const tubeR = activeIds.has(pm.id) ? 0.044 : 0.022;
+      kalaRaysGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 26, tubeR, 8, false), createPlanetRayMaterial(pm)));
+      if (pm.id === 'shani') {
+        kalaRaysGroup.add(new THREE.Mesh(
+          new THREE.TubeGeometry(curve, 26, tubeR * 1.5, 8, false),
+          new THREE.MeshBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.30, depthWrite: false })
+        ));
+      }
+      const bead = createPlanetBeadMesh(pm);
+      bead.userData = { curve, speed: activeIds.has(pm.id) ? 0.62 : 0.36, offset: Math.random() };
+      kalaRaysGroup.add(bead);
+    }
+  });
+
+  const lag = LAGNAS[runIdx], hNum = getHouseNum(runIdx);
+  const hudL = document.getElementById('kala3dHudLagna');
+  if (hudL) hudL.textContent = `☀ తూర్పు క్షితిజం: ${lag.name} ${fmtDM(runLon % 30)} (${hNum}వ • ${KARMA_HOUSES[hNum-1].short})`;
+  const hudE = document.getElementById('kala3dHudEarth');
+  if (hudE) hudE.textContent = `🌍 ${state.profile.place} • ${fmtShortTime12(state.transitMinutes)} • ${transit30[runIdx].all.length} హస్తాల కిరణాలు`;
+  const expEl = document.getElementById('kala3dLiveExplanation');
+  if (expEl) {
+    const activeNames = transit30[runIdx].all.map(x => `<b style="color:${x.isMitra?'#86efac':'#fca5a5'};">${x.planet.name}(${x.handNum})</b>`).join(', ');
+    expEl.innerHTML = `<span class="step-num">🌍 ఈ క్షణం ఖగోళం → భూమి ప్రత్యక్ష స్థితి (${lag.name} • ${hNum}వ స్థానం)</span>`
+      + `భూమిపై ఉన్న <b>${state.profile.place}</b> తూర్పు దిక్కుకు సరిగ్గా ఎదురుగా ఖగోళంలోని <b>${lag.name}</b> రాశి (${fmtDM(runLon%30)}) ఉంది. `
+      + (activeNames ? `ప్రస్తుతం ఈ లగ్నం మీదుగా భూమిపైకి <b>${activeNames}</b> కిరణాలు తమ స్వంత శాస్త్ర రంగులలో ప్రసరిస్తున్నాయి!` : `ప్రస్తుతం ఈ లగ్నంలో గోచార గ్రహ హస్తాలు లేవు — కేవలం 2గం. లగ్న సూర్య కిరణం మాత్రమే పడుతోంది.`);
+  }
+}
+
+function animateKala3D() {
+  requestAnimationFrame(animateKala3D);
+  if (!kalaRenderer || !kalaScene) return;
+  const isVis = document.getElementById('view-kala')?.classList.contains('active');
+  if (!isVis) return;
+
+  kalaAnimClock += 0.016;
+
+  if (kalaCtrl.earthSpinDemo) {
+    state.isLiveTransit = false;
+    state.transitMinutes = (state.transitMinutes + 2.4) % 1440;
+    const prevSign = state.transitChart.lagnaSign;
+    recomputeTransit();
+    const ang = lonToAngle(state.transitChart.lagnaLon);
+    kalaHorizonGroup.rotation.y = -ang;
+    kalaEarthMesh.rotation.y += 0.022;
+    if (prevSign !== state.transitChart.lagnaSign) {
+      rebuildKala3DVisuals();
+      renderKalaInfoTables();
+    } else {
+      const rIdx = state.transitChart.lagnaSign;
+      const hudL = document.getElementById('kala3dHudLagna');
+      if (hudL) hudL.textContent = `☀ తూర్పు క్షితిజం: ${LAGNAS[rIdx].name} ${fmtDM(state.transitChart.lagnaLon % 30)} (${getHouseNum(rIdx)}వ)`;
+      const hudE = document.getElementById('kala3dHudEarth');
+      if (hudE) hudE.textContent = `🌍 భూభ్రమణం • ${fmtShortTime12(state.transitMinutes)} IST`;
+    }
+  } else if (!kalaCtrl.paused && !kalaCtrl.isTouching && Date.now() >= kalaCtrl.holdUntil) {
+    kalaEarthMesh.rotation.y += state.isAwake ? 0.0032 : 0.0006;
+  }
+
+  if (kalaCtrl.orbitDemo && kalaOrbitNodes.surya && state.isAwake) {
+    const tO = kalaAnimClock;
+    const sAng = kalaOrbitNodes.surya.baseAng + tO * kalaOrbitNodes.surya.speed;
+    const rAng = kalaOrbitNodes.rahu.baseAng  + tO * kalaOrbitNodes.rahu.speed;
+    const pRad = d2r(360.0 / 108.0);
+    const locked = { surya: sAng, bhumi: sAng + Math.PI, rahu: rAng, ketu: rAng + Math.PI, chitra: rAng + pRad, mitra: rAng + Math.PI + pRad };
+    PLANET_META.forEach(pm => {
+      const nd = kalaOrbitNodes[pm.id];
+      if (!nd) return;
+      const a = (locked[pm.id] !== undefined) ? locked[pm.id] : (nd.baseAng + tO * nd.speed);
+      const xz = polarToXZ(a, nd.rad);
+      nd.holder.position.set(xz.x, nd.yOff, xz.z);
+    });
+  }
+
+  if (kalaRaysGroup) kalaRaysGroup.children.forEach(ch => {
+    if (ch.userData && ch.userData.curve && ch.userData.speed) {
+      const t = (kalaAnimClock * ch.userData.speed + ch.userData.offset) % 1;
+      ch.position.copy(ch.userData.curve.getPoint(t));
+    }
+  });
+
+  kalaCtrl.theta += (kalaCtrl.targetTheta - kalaCtrl.theta) * 0.1;
+  kalaCtrl.phi   += (kalaCtrl.targetPhi   - kalaCtrl.phi)   * 0.1;
+  kalaCtrl.radius += (kalaCtrl.targetRadius - kalaCtrl.radius) * 0.1;
+  kalaCamera.position.set(
+    kalaCtrl.radius * Math.sin(kalaCtrl.phi) * Math.sin(kalaCtrl.theta),
+    kalaCtrl.radius * Math.cos(kalaCtrl.phi),
+    kalaCtrl.radius * Math.sin(kalaCtrl.phi) * Math.cos(kalaCtrl.theta)
+  );
+  kalaCamera.lookAt(0, 0, 0);
+
+  const shell = document.getElementById('kala3dShell');
+  const setKPos = (id, vec) => {
+    const el = document.getElementById(id);
+    if (!el || !shell) return;
+    const v = vec.clone().project(kalaCamera);
+    if (v.z < 1) {
+      el.style.display = 'block';
+      el.style.left = ((v.x * 0.5 + 0.5) * shell.clientWidth) + 'px';
+      el.style.top  = ((-v.y * 0.5 + 0.5) * shell.clientHeight) + 'px';
+    } else el.style.display = 'none';
+  };
+  setKPos('kalaLblEarth', new THREE.Vector3(0, -KALA_EARTH_R - 0.42, 0));
+  const hTipW = new THREE.Vector3(0, 0.45, -KALA_BELT_R * 0.65).applyAxisAngle(new THREE.Vector3(0,1,0), kalaHorizonGroup.rotation.y);
+  setKPos('kalaLblHorizon', hTipW);
+  setKPos('kalaLblBelt', new THREE.Vector3(-KALA_BELT_R * 0.85, 0.25, 0));
+
+  kalaRenderer.render(kalaScene, kalaCamera);
+}
+
+function toggleKalaEarthSpin() {
+  kalaCtrl.earthSpinDemo = !kalaCtrl.earthSpinDemo;
+  const b = document.getElementById('btnKalaEarthSpin');
+  if (b) {
+    b.classList.toggle('active', kalaCtrl.earthSpinDemo);
+    b.textContent = kalaCtrl.earthSpinDemo ? '⏸ భూభ్రమణం ఆపు' : '▶ 24గం. భూభ్రమణం (లగ్న మార్పు)';
+  }
+  showToast(kalaCtrl.earthSpinDemo ? '🌍 24 గంటల భూభ్రమణం మొదలైంది — తూర్పు క్షితిజం 12 లగ్నాలను దాటడం చూడండి!' : '⏸ భూభ్రమణం ఆపబడింది');
+}
+
+function toggleKalaOrbitDemo() {
+  kalaCtrl.orbitDemo = !kalaCtrl.orbitDemo;
+  document.getElementById('btnKalaOrbitDemo')?.classList.toggle('active', kalaCtrl.orbitDemo);
+  rebuildKala3DVisuals();
+  showToast(kalaCtrl.orbitDemo ? '🪐 8 గ్రహాలు సవ్య దిశ (↻) • 4 గ్రహాలు (రాహు, కేతు, మిత్ర, చిత్ర) అపసవ్య దిశ (↺)!' : '🪐 యదార్థ లైవ్ ఖగోళ స్థానాలు పునరుద్ధరించబడ్డాయి');
+}
+
+function toggleKalaRayMode() {
+  kalaCtrl.rayAll12 = !kalaCtrl.rayAll12;
+  const b = document.getElementById('btnKalaRayAll');
+  if (b) b.textContent = kalaCtrl.rayAll12 ? '🌈 12 గ్రహాల కిరణాలు → భూమి' : '🎯 లగ్న ఫోకస్ కిరణాలు';
+  rebuildKala3DVisuals();
+}
+
+function toggleKala3DPause() {
+  kalaCtrl.paused = !kalaCtrl.paused;
+  const b = document.getElementById('btnKalaPause');
+  if (b) { b.textContent = kalaCtrl.paused ? '▶ తిప్పు' : '⏸ ఆపు'; b.classList.toggle('active', !kalaCtrl.paused); }
+}
+
+function setKalaCam(mode) {
+  const m = { cosmos: [-0.65, 0.96, 12.6], earth: [-0.45, 1.08, 6.2], top: [0, 0.14, 11.8] }[mode];
+  if (m) [kalaCtrl.targetTheta, kalaCtrl.targetPhi, kalaCtrl.targetRadius] = m;
+}
+
+function renderKalaInfoTables() {
+  const tb = document.getElementById('kalaLivePlanetsTable');
+  if (!tb || !state.natalChart || !state.transitChart) return;
+  const tc = state.transitChart;
+  const sub = document.getElementById('kalaLiveTableSubtitle');
+  if (sub) sub.textContent = `${state.isLiveTransit ? '⚫ లైవ్' : state.transitDateStr} • ${fmtShortTime12(state.transitMinutes)} IST`;
+
+  tb.innerHTML = PLANET_META.map(pm => {
+    const lon = tc.lons[pm.id];
+    const sIdx = Math.floor(lon / 30), deg = lon % 30;
+    const pSerial = Math.floor(lon / (360 / 108)) + 1;
+    const nName = NAKSHATRAS[Math.floor((pSerial - 1) / 4)], pNum = ((pSerial - 1) % 4) + 1;
+    const hNum = getHouseNum(sIdx);
+    const isM = isMitraVargam(pm.vargam);
+    const isOwn = (sIdx === pm.ownSign);
+    const isApa = APASAVYA_IDS.has(pm.id);
+    const targetHouses = pm.hands.map(h => `${getHouseNum((sIdx + h - 1) % 12)}వ(${h})`).join(', ');
+    return `<tr>
+      <td style="font-weight:800; white-space:nowrap;">
+        <span class="color-dot" style="background:${pm.swatchBg}; vertical-align:middle; margin-right:5px;"></span>${pm.name}
+        <div style="font-size:9px; color:#94a3b8;">${pm.colorName}</div>
+      </td>
+      <td style="color:${isApa?'#f472b6':'#38bdf8'}; font-weight:800; white-space:nowrap;">${isApa ? '↺ అపసవ్య' : '↻ సవ్య'}</td>
+      <td><b style="color:var(--gold);">${LAGNAS[sIdx].name}</b> ${fmtDM(deg)} ${isOwn ? '<span style="color:#4ade80; font-size:9.5px;">★స్వంత</span>' : ''}</td>
+      <td style="font-size:10px;">${nName}-${pNum} <span style="color:#94a3b8;">(#${pSerial})</span></td>
+      <td><b>${hNum}వ</b> (${KARMA_HOUSES[hNum-1].short})</td>
+      <td style="font-size:10px; color:#cbd5e1;">${targetHouses}</td>
+      <td style="color:${isM?'#4ade80':'#fca5a5'}; font-weight:800; white-space:nowrap;">${isM ? '✔ మిత్ర' : '⚠ శత్రు'}</td>
+      <td class="no-print"><button class="ctrl-btn accent-cyan" style="padding:3px 7px; font-size:9.5px;" onclick="openRealSkyPlanet('${pm.id}')">🔭 చూడు</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function speakKalaChakramGuide() {
+  const tc = state.transitChart;
+  const rIdx = tc.lagnaSign, hNum = getHouseNum(rIdx);
+  speakTelugu(`కాలచక్రం. ఖగోళంలో మూడు వందల అరవై డిగ్రీల పరిధిలో పన్నెండు లగ్నాలు, నూట ఎనిమిది నక్షత్ర పాదాలు ఉన్నాయి. భూమి తన అక్షంపై ఇరవై నాలుగు గంటల్లో ఒకసారి తిరగడం వల్ల తూర్పు దిక్కున ప్రతి రెండు గంటలకు ఒక లగ్నం మారుతుంది. ప్రస్తుతం మీకు ${LAGNAS[rIdx].name} లగ్నం, ${hNum}వ స్థానం నడుస్తోంది. ఎనిమిది గ్రహాలు సవ్య దిశలో, రాహు, కేతు, మిత్ర, చిత్ర నాలుగు గ్రహాలు అపసవ్య దిశలో తిరుగుతూ తమ స్వంత రంగు కిరణాలను భూమి మీదికి ప్రసరిస్తాయి.`);
+}
+
+// ==================== NEW: ☸ COMPLETE KARMACHAKRAM INTERACTIVE LOGIC ====================
+let karmaJnanaAgniOn = false;
+function toggleKarmaJnanaAgni() {
+  karmaJnanaAgniOn = !karmaJnanaAgniOn;
+  const btn = document.getElementById('btnKarmaJnanaAgni');
+  const lS = document.getElementById('karmaLayerSanchita');
+  const lA = document.getElementById('karmaLayerAgami');
+  const tS = document.getElementById('karmaSanchitaTxt');
+  const tA = document.getElementById('karmaAgamiTxt');
+  if (btn) btn.textContent = karmaJnanaAgniOn ? '↺ సాధారణ అజ్ఞాన స్థితి' : '🔥 జ్ఞానాగ్ని పరీక్ష (గీత 4:37)';
+  if (lS) lS.classList.toggle('burned', karmaJnanaAgniOn);
+  if (lA) lA.classList.toggle('burned', karmaJnanaAgniOn);
+  if (tS) tS.innerHTML = karmaJnanaAgniOn
+    ? '<b style="color:#fef08a;">🔥 జ్ఞానాగ్నిలో భస్మమవుతోంది!</b> “జ్ఞానాగ్నిః సర్వకర్మాణి భస్మసాత్కురుతే” (గీత 4:37) ప్రకారం దైవజ్ఞాన సాధన ద్వారా అణిగి ఉన్న సంచిత కర్మంతా దహనమవుతుంది!'
+    : 'అనేక జన్మలుగా కూడబెట్టుకున్న పాపపుణ్యాల పెద్ద నిల్వ. ఇందులో నుండే ప్రతి కొత్త జన్మకు కొంత భాగం ప్రారబ్ధంగా బయటకు వస్తుంది.';
+  if (tA) tA.innerHTML = karmaJnanaAgniOn
+    ? '<b style="color:#86efac;">✨ కొత్త ఆగామి కర్మ అంటదు!</b> జ్ఞాని 4వ గుణరహిత ఆత్మ స్థానంలో నిలిచి కర్మాచరణ చేయడం వల్ల కొత్త బంధం జమ కాదు — చివరి మరణంలో మోక్షం సిద్ధించును.'
+    : 'అజ్ఞానంతో మనిషి చేసే కొత్త పాపపుణ్యాలు గ్రహ కిరణాల ద్వారా తిరిగి పైకి ఎక్కి ఇక్కడ జమ అవుతాయి; <b>69 సంవత్సరాల 5 నెలల 10 దినాలకు</b> ఇవి సంచితంగా మారుతాయి.';
+}
+
+function renderKarmaPersonalAxes() {
+  const wrap = document.getElementById('karmaAxesGrid');
+  if (!wrap || !state.natalChart || !state.transitChart) return;
+  const n30 = compute30HandsFromChart(state.natalChart, state.natalChart.lagnaSign);
+  const t30 = compute30HandsFromChart(state.transitChart, state.natalChart.lagnaSign);
+  const pairs = [[1,7],[2,8],[3,9],[4,10],[5,11],[6,12]];
+  wrap.innerHTML = pairs.map(([a, b]) => {
+    const ka = KARMA_HOUSES[a-1], kb = KARMA_HOUSES[b-1];
+    const la = (state.natalChart.lagnaSign + a - 1) % 12;
+    const lb = (state.natalChart.lagnaSign + b - 1) % 12;
+    const naM = n30[la].all.filter(x=>x.isMitra).length, naS = n30[la].all.length - naM;
+    const nbM = n30[lb].all.filter(x=>x.isMitra).length, nbS = n30[lb].all.length - nbM;
+    const taM = t30[la].all.filter(x=>x.isMitra).length, taS = t30[la].all.length - taM;
+    const tbM = t30[lb].all.filter(x=>x.isMitra).length, tbS = t30[lb].all.length - tbM;
+    return `<div class="score-card" style="border-color:rgba(245,197,66,0.35);">
+      <div style="font-weight:800; color:var(--gold); font-size:12px; margin-bottom:4px;">
+        ${a}వ (${ka.short}) ⟷ ${b}వ (${kb.short})
+      </div>
+      <div style="font-size:10.5px; color:#e2e8f0; line-height:1.5;">
+        • <b>అంగీ ${a}వ (${LAGNAS[la].name} • ${ka.pill}):</b> జన్మ <span style="color:#86efac;">${naM}మి</span>/<span style="color:#fca5a5;">${naS}శ</span> • గోచారం <span style="color:#86efac;">${taM}మి</span>/<span style="color:#fca5a5;">${taS}శ</span><br>
+        • <b>అర్ధాంగీ ${b}వ (${LAGNAS[lb].name} • ${kb.pill}):</b> జన్మ <span style="color:#86efac;">${nbM}మి</span>/<span style="color:#fca5a5;">${nbS}శ</span> • గోచారం <span style="color:#86efac;">${tbM}మి</span>/<span style="color:#fca5a5;">${tbS}శ</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function speakKarmaChakramFull() {
+  speakTelugu('కర్మచక్రము. మనిషి తలలోని కర్మపత్రంలో పన్నెండు స్థానాలు ఉంటాయి. ఒకటి, ఐదు, తొమ్మిది పుణ్య కోణాలు. మూడు, ఏడు, పదకొండు పాప కోణాలు. సరి స్థానాలు పుణ్య పాప మిశ్రమాలు. నాలుగు, పది మాత్రమే కేంద్రాలు. కర్మచక్రం పైభాగంలో ప్రారబ్ధ కర్మ తేలుతూ గ్రహ కిరణాల వెలుగులో అనుభవానికి వస్తుంది. క్రింది భాగంలో సంచిత, ఆగామి కర్మలు అణిగి ఉంటాయి. దైవజ్ఞానం అనే జ్ఞానాగ్నిలో సంచిత, ఆగామి కర్మలు భస్మమవుతాయి.');
+}
+
+// ==================== NEW: ◎ COMPLETE GUNACHAKRAM 6x6 PAIR EXPLORER ====================
+const GUNA_6_PAIRS = [
+  { bad:'కామము',     good:'దానము',     ring:'తామస/రాజస → సాత్త్విక', badDesc:'అతి కోరిక, భోగలాలసతో చిత్తం అశాంతికి లోనై కొత్త ఆగామి పాప కర్మను పోగుచేస్తుంది.', goodDesc:'దాన గుణం, తృప్తి మరియు బ్రహ్మవిద్యా విచక్షణతో కోరికను 4వ గుణరహిత ఆత్మ స్థానంలో అణచివేయవచ్చు.' },
+  { bad:'క్రోధము',   good:'దయ',       ring:'తామస (×) → సాత్త్విక (〜)', badDesc:'కోపం బుద్ధిని కప్పివేసి మాట–చేతల ద్వారా సంబంధాలను, ఆరోగ్యాన్ని నాశనం చేస్తుంది.', goodDesc:'దయ, క్షమ మరియు “ఇది గుణాల ఆట మాత్రమే” అనే సాక్షి భావంతో క్రోధం నుండి తక్షణ విముక్తి లభిస్తుంది.' },
+  { bad:'లోభము',     good:'ఔదార్యము',  ring:'రాజస (◎) → సాత్త్విక (〜)', badDesc:'అతి పిసినారితనం, పరుల సొమ్ముపై ఆశ మనశ్శాంతిని దూరం చేసి దుఃఖ కర్మను పెంచుతుంది.', goodDesc:'ఔదార్యం, న్యాయబద్ధ సంపాదన మరియు పంచుకునే స్వభావం పుణ్య వలయాన్ని బలపరుస్తాయి.' },
+  { bad:'మోహము',     good:'వైరాగ్యము', ring:'తామస/రాజస → ఆత్మ', badDesc:'“ఇదంతా నాది, నేనే చేస్తున్నాను” అనే అజ్ఞాన వ్యామోహమే జన్మమరణ చక్రానికి మూల కారణం.', goodDesc:'వైరాగ్యం (వివేక దృష్టి) వల్ల ప్రకృతి వేరు–ఆత్మ వేరు అని తెలిసి జీవుడు ఆత్మ కేంద్రం వైపు సాగుతాడు.' },
+  { bad:'మదము',     good:'వినయము',    ring:'రాజస (◎) → సాత్త్విక (〜)', badDesc:'అహంకారం, గర్వం గురువును మరియు సత్యజ్ఞానాన్ని గ్రహించకుండా అడ్డుగోడగా నిలుస్తాయి.', goodDesc:'వినయం, శ్రద్ధ (“శ్రద్ధావాన్ లభతే జ్ఞానం”) ఉన్నవారికి మాత్రమే సూక్ష్మ దైవజ్ఞానం అందుతుంది.' },
+  { bad:'మత్సరము',   good:'ప్రేమ',     ring:'తామస (×) → సాత్త్విక (〜)', badDesc:'ఇతరుల అభివృద్ధిని చూసి ఓర్వలేని అసూయ మనసును నిరంతరం దహిస్తూ రోగాలకు దారితీస్తుంది.', goodDesc:'సమస్త జీవులలో ఉన్నది ఒక్క ఆత్మే అనే నిష్కల్మష ప్రేమ గుణరహిత బ్రహ్మయోగానికి మార్గం వేస్తుంది.' }
+];
+let selectedGunaPairIdx = 0;
+
+function selectGunaPair(idx) {
+  selectedGunaPairIdx = idx;
+  renderGunaPairExplorer();
+}
+
+function renderGunaPairExplorer() {
+  const btnWrap = document.getElementById('gunaPairButtonsWrap');
+  const detBox = document.getElementById('gunaPairDetailBox');
+  if (!btnWrap || !detBox) return;
+
+  btnWrap.innerHTML = GUNA_6_PAIRS.map((p, i) =>
+    `<button class="guna-pair-btn ${i===selectedGunaPairIdx?'active':''}" onclick="selectGunaPair(${i})">❌ ${p.bad} ⟷ ✔ ${p.good}</button>`
+  ).join('');
+
+  const cur = GUNA_6_PAIRS[selectedGunaPairIdx] || GUNA_6_PAIRS[0];
+  detBox.innerHTML = `
+    <div class="grid-2-eq">
+      <div class="step-box papa" style="margin-bottom:0;">
+        <span class="step-num">❌ చెడు గుణం: ${cur.bad} (1–9 పరిమాణాలు • పాప ప్రేరణ)</span>
+        ${cur.badDesc}
+      </div>
+      <div class="step-box punya" style="margin-bottom:0;">
+        <span class="step-num">✔ వ్యతిరేక మంచి గుణం: ${cur.good} (${cur.ring})</span>
+        ${cur.goodDesc}
+      </div>
+    </div>
+  `;
+}
+
+function speakGunaChakramFull() {
+  speakTelugu('గుణచక్రము లేదా మాయాచక్రము. దీనికి పన్నెండు నిలువు గీతలు ఉండవు, కేవలం మూడు ఏకకేంద్ర వలయాలు ఉంటాయి. బయట తామస వలయం నూట ఎనిమిది, మధ్యలో రాజస వలయం నూట ఎనిమిది, లోపల సాత్త్విక వలయం నూట ఎనిమిది, మొత్తం మూడు వందల ఇరవై నాలుగు కర్మలు. వీటికి లోపల ఉన్న నాల్గవ గుణరహిత ఆత్మ స్థానంలో మాయ ఉండదు. జీవుడు జ్ఞాన విచక్షణతో ఆత్మ స్థానంలో నిలబడితే బ్రహ్మయోగ స్థితి సిద్ధిస్తుంది.');
+}
+
+
+// ==================== NEW: 3-MODE KALACHAKRAM SWITCHER ====================
+let kalaSubMode = 'wheel108'; // 'wheel108' | 'realsky' | 'cosmos3d'
+
+function setKalaSubMode(mode) {
+  kalaSubMode = mode;
+  ['wheel108','realsky','cosmos3d'].forEach(m => {
+    document.getElementById('kalaPane-' + m)?.classList.toggle('active', m === mode);
+  });
+  document.getElementById('kalaModeBtnWheel')?.classList.toggle('active', mode === 'wheel108');
+  document.getElementById('kalaModeBtnSky')?.classList.toggle('active', mode === 'realsky');
+  document.getElementById('kalaModeBtnCosmos')?.classList.toggle('active', mode === 'cosmos3d');
+  activateCurrentKalaSubPane();
+}
+
+function activateCurrentKalaSubPane() {
+  if (kalaSubMode === 'wheel108') {
+    if (typeof THREE !== 'undefined' && !w1083dReady) initWheel1083D();
+    onResizeWheel1083D();
+    drawWheel108();
+  } else if (kalaSubMode === 'realsky') {
+    if (typeof THREE !== 'undefined' && !realSkyReady) initRealSky3D();
+    onResizeRealSky();
+    updateRealSkySceneData();
+  } else if (kalaSubMode === 'cosmos3d') {
+    if (typeof THREE !== 'undefined' && !kala3dReady) initKala3D();
+    onResizeKala3D();
+    rebuildKala3DVisuals();
+  }
+}
+
+function openRealSkyPlanet(pid) {
+  switchTabByName('kala');
+  setKalaSubMode('realsky');
+  setTimeout(() => {
+    focusRealSkyPlanet(pid, true);
+    document.getElementById('realSkyShell')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 120);
+}
+
+function openRealSkyFocusedOnLagna() {
+  setKalaSubMode('realsky');
+  setTimeout(() => {
+    if (state.transitChart) {
+      const t30 = compute30HandsFromChart(state.transitChart, state.natalChart.lagnaSign);
+      const runList = t30[state.transitChart.lagnaSign].direct;
+      const targetPid = runList.length ? runList[0].planet.id : 'surya';
+      focusRealSkyPlanet(targetPid, true);
+    }
+  }, 120);
+}
+
+// ==================== ENGINE A: ⏱ 3D INTERACTIVE LIVE 108-PADA KALACHAKRAM (3D SPHERES + TOUCH ORBIT) ====================
+const w108Ctrl = {
+  playing: false,
+  speed: 1,
+  lastTs: 0,
+  showRays: true,
+  orbitDemo: false,
+  autoSpin: false,
+  isTouching: false,
+  holdUntil: 0,
+  selectedPid: null,
+  theta: 0.0,
+  phi: 0.62,
+  radius: 12.2,
+  targetTheta: 0.0,
+  targetPhi: 0.62,
+  targetRadius: 12.2
+};
+
+let w108Scene, w108Camera, w108Renderer, w1083dReady = false;
+let w108WheelGroup, w108DiskTopMat, w108PlanetsGroup, w108RaysGroup, w108NeedlesGroup;
+let w108RedNeedleGrp, w108BlueNeedleGrp, w108FocusHub;
+let w108DialCanvas = null, w108DialTex = null;
+let w108AnimClock = 0;
+let w108OrbitNodes = {};
+let w108Pickables = [];
+const W108_R = 4.45;
+const W108_THICK = 0.18;
+
+function getSignOuterColor(signIdx) {
+  const lord = getPlanetMeta(LAGNAS[signIdx].lordId);
+  if (!lord) return '#f5c542';
+  if (lord.id === 'chandra') return '#e2e8f0';
+  if (lord.id === 'shukra') return '#f9a8d4';
+  return lord.color;
+}
+
+// High-resolution 2048x2048 108-Pada Kalachakram Dial painter (used as 3D Disk Top Texture AND 2D offline fallback!)
+function paintWheel108DialCanvas(canvas, pxSize, draw2DPlanetsAndNeedles) {
+  if (!canvas || !state.natalChart || !state.transitChart) return;
+  const ctx = canvas.getContext('2d');
+  if (canvas.width !== pxSize || canvas.height !== pxSize) {
+    canvas.width = pxSize;
+    canvas.height = pxSize;
+  }
+
+  const S = pxSize, cx = S / 2, cy = S / 2;
+  const R = S * 0.492;
+  const rRimIn   = R * 0.942; // Outer 12-planet colored rim
+  const r108In   = R * 0.858; // 1..108 numbered Pada ring
+  const rSubIn   = R * 0.788; // 1-2-3-4 Nakshatra Pada numbers
+  const rNakIn   = R * 0.674; // 27 Telugu Nakshatras ring
+  const rRasiIn  = R * 0.340; // 12 Rasis -> Center Golden Hub
+
+  ctx.clearRect(0, 0, S, S);
+
+  const tc = state.transitChart;
+  const runLon = tc.lagnaLon, runSign = tc.lagnaSign;
+  const moonLon = tc.lons.chandra, moonSign = Math.floor(moonLon / 30);
+  const runPada108 = Math.floor(runLon / (360 / 108)) + 1;
+  const moonPada108 = Math.floor(moonLon / (360 / 108)) + 1;
+  const runNakIdx = Math.floor((runPada108 - 1) / 4);
+  const runPada4 = ((runPada108 - 1) % 4) + 1;
+  const moonNakIdx = Math.floor((moonPada108 - 1) / 4);
+  const moonPada4 = ((moonPada108 - 1) % 4) + 1;
+
+  // 1. Base parchment circle
+  const baseGrad = ctx.createRadialGradient(cx, cy, rRasiIn, cx, cy, R);
+  baseGrad.addColorStop(0, '#fffbeb');
+  baseGrad.addColorStop(0.75, '#fef3c7');
+  baseGrad.addColorStop(1, '#fde68a');
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.fillStyle = baseGrad; ctx.fill();
+
+  // 2. Outer 12-Planet Color Rim
+  for (let i = 0; i < 12; i++) {
+    const a0 = -Math.PI / 2 + i * (Math.PI / 6), a1 = a0 + Math.PI / 6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, a0, a1);
+    ctx.arc(cx, cy, rRimIn, a1, a0, true);
+    ctx.closePath();
+    ctx.fillStyle = getSignOuterColor(i);
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.5, S * 0.002);
+    ctx.strokeStyle = '#1e293b';
+    ctx.stroke();
+  }
+
+  // 3. 108 Pada Outer Ring (1..108) & 1-2-3-4 Sub-ring
+  const step108 = (Math.PI * 2) / 108;
+  for (let p = 0; p < 108; p++) {
+    const num = p + 1;
+    const a0 = -Math.PI / 2 + p * step108, a1 = a0 + step108, am = (a0 + a1) / 2;
+    const isRunP = (num === runPada108);
+    const isMoonP = (num === moonPada108);
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, rRimIn, a0, a1);
+    ctx.arc(cx, cy, r108In, a1, a0, true);
+    ctx.closePath();
+    ctx.fillStyle = isRunP ? '#dc2626' : (isMoonP ? '#2563eb' : (p % 2 === 0 ? '#fffdf5' : '#fef3c7'));
+    ctx.fill();
+    ctx.lineWidth = Math.max(0.8, S * 0.001);
+    ctx.strokeStyle = 'rgba(120, 53, 15, 0.34)';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r108In, a0, a1);
+    ctx.arc(cx, cy, rSubIn, a1, a0, true);
+    ctx.closePath();
+    const nakGroup = Math.floor(p / 4);
+    ctx.fillStyle = isRunP ? '#fecaca' : (isMoonP ? '#bfdbfe' : (nakGroup % 2 === 0 ? '#f8fafc' : '#eff6ff'));
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(100, 116, 139, 0.34)';
+    ctx.stroke();
+
+    const rN = (rRimIn + r108In) / 2;
+    ctx.save();
+    ctx.translate(cx + Math.cos(am) * rN, cy + Math.sin(am) * rN);
+    ctx.rotate(am + Math.PI / 2);
+    ctx.fillStyle = (isRunP || isMoonP) ? '#ffffff' : '#0f172a';
+    ctx.font = `800 ${Math.max(9, S * 0.0138)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(num), 0, 0);
+    ctx.restore();
+
+    const rS = (r108In + rSubIn) / 2;
+    ctx.save();
+    ctx.translate(cx + Math.cos(am) * rS, cy + Math.sin(am) * rS);
+    ctx.rotate(am + Math.PI / 2);
+    ctx.fillStyle = isRunP ? '#991b1b' : (isMoonP ? '#1d4ed8' : '#475569');
+    ctx.font = `700 ${Math.max(8, S * 0.0126)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String((p % 4) + 1), 0, 0);
+    ctx.restore();
+  }
+
+  // 4. 27 Nakshatra Ring
+  const step27 = (Math.PI * 2) / 27;
+  for (let n = 0; n < 27; n++) {
+    const a0 = -Math.PI / 2 + n * step27, a1 = a0 + step27, am = (a0 + a1) / 2;
+    const isRunN = (n === runNakIdx), isMoonN = (n === moonNakIdx);
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, rSubIn, a0, a1);
+    ctx.arc(cx, cy, rNakIn, a1, a0, true);
+    ctx.closePath();
+    ctx.fillStyle = isRunN ? '#fef08a' : (isMoonN ? '#dbeafe' : (n % 2 === 0 ? '#fffbeb' : '#f1f5f9'));
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.2, S * 0.0014);
+    ctx.strokeStyle = 'rgba(146, 64, 14, 0.48)';
+    ctx.stroke();
+
+    const rK = (rSubIn + rNakIn) / 2;
+    ctx.save();
+    ctx.translate(cx + Math.cos(am) * rK, cy + Math.sin(am) * rK);
+    let rot = am + Math.PI / 2;
+    if (am > 0 && am < Math.PI) rot += Math.PI;
+    ctx.rotate(rot);
+    ctx.fillStyle = isRunN ? '#b91c1c' : (isMoonN ? '#1d4ed8' : '#0f172a');
+    ctx.font = `800 ${Math.max(9.5, S * 0.0165)}px "Noto Sans Telugu", sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(NAKSHATRAS[n], 0, 0);
+    ctx.restore();
+  }
+
+  // 5. 12 Rasi Ring
+  const planetsBySign = Array.from({ length: 12 }, () => []);
+  PLANET_META.forEach(pm => {
+    const s = Math.floor(tc.lons[pm.id] / 30);
+    planetsBySign[s].push({ pm, deg: tc.lons[pm.id] % 30, isM: isMitraVargam(pm.vargam) });
+  });
+
+  for (let i = 0; i < 12; i++) {
+    const a0 = -Math.PI / 2 + i * (Math.PI / 6), a1 = a0 + Math.PI / 6, am = (a0 + a1) / 2;
+    const lag = LAGNAS[i], hNum = getHouseNum(i), isM = isMitraVargam(lag.vargam);
+    const isRun = (i === runSign);
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, rNakIn, a0, a1);
+    ctx.arc(cx, cy, rRasiIn, a1, a0, true);
+    ctx.closePath();
+    ctx.fillStyle = isRun ? 'rgba(254, 240, 138, 0.94)' : (isM ? 'rgba(220, 252, 231, 0.95)' : 'rgba(255, 228, 230, 0.95)');
+    ctx.fill();
+    ctx.lineWidth = isRun ? Math.max(3, S * 0.004) : Math.max(1.5, S * 0.0022);
+    ctx.strokeStyle = isRun ? '#dc2626' : '#b45309';
+    ctx.stroke();
+
+    // Strong 12-Rasi divider line out to outer rim
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a0) * rRasiIn, cy + Math.sin(a0) * rRasiIn);
+    ctx.lineTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R);
+    ctx.lineWidth = Math.max(1.8, S * 0.0025);
+    ctx.strokeStyle = '#78350f';
+    ctx.stroke();
+
+    // Rasi Name + House Number placed cleanly near inner Rasi band so 3D spheres shine in the outer band!
+    const rTitle = rRasiIn + (rNakIn - rRasiIn) * 0.30;
+    ctx.save();
+    ctx.translate(cx + Math.cos(am) * rTitle, cy + Math.sin(am) * rTitle);
+    let rot = am + Math.PI / 2;
+    if (am > 0 && am < Math.PI) rot += Math.PI;
+    ctx.rotate(rot);
+    ctx.fillStyle = isRun ? '#991b1b' : (isM ? '#065f46' : '#9f1239');
+    ctx.font = `800 ${Math.max(11, S * 0.0225)}px "Noto Sans Telugu", sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(lag.name, 0, -S * 0.009);
+    ctx.fillStyle = '#334155';
+    ctx.font = `800 ${Math.max(8.5, S * 0.0145)}px "Noto Sans Telugu", sans-serif`;
+    ctx.fillText(`${hNum}వ • ${lag.lord}`, 0, S * 0.012);
+    ctx.restore();
+
+    if (draw2DPlanetsAndNeedles) {
+      const plist = planetsBySign[i];
+      plist.forEach((entry, idx) => {
+        const spread = (idx - (plist.length - 1) / 2) * (Math.PI / 32);
+        const rP = rRasiIn + (rNakIn - rRasiIn) * (plist.length > 3 ? (idx % 2 === 0 ? 0.68 : 0.85) : 0.74);
+        const px = cx + Math.cos(am + spread) * rP;
+        const py = cy + Math.sin(am + spread) * rP;
+        const pr = Math.max(8.5, S * 0.018);
+
+        ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2);
+        ctx.fillStyle = entry.pm.color; ctx.fill();
+        ctx.lineWidth = Math.max(2, S * 0.003);
+        ctx.strokeStyle = entry.isM ? '#16a34a' : '#dc2626';
+        ctx.stroke();
+
+        ctx.fillStyle = entry.pm.textCol;
+        ctx.font = `800 ${Math.max(7.5, S * 0.014)}px "Noto Sans Telugu", sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(entry.pm.short, px, py + 0.5);
+      });
+    }
+  }
+
+  // 6. Optional 2D Needles (only in 2D offline fallback; in 3D we render true raised 3D glowing needles!)
+  if (draw2DPlanetsAndNeedles) {
+    function drawNeedle2D(lonDeg, col, outerRad, widthMul) {
+      const a = -Math.PI / 2 + d2r(lonDeg);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * rRasiIn, cy + Math.sin(a) * rRasiIn);
+      ctx.lineTo(cx + Math.cos(a) * outerRad, cy + Math.sin(a) * outerRad);
+      ctx.lineWidth = Math.max(2.6, S * widthMul);
+      ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * outerRad, cy + Math.sin(a) * outerRad, Math.max(4, S * 0.008), 0, Math.PI * 2);
+      ctx.fillStyle = col; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+      ctx.restore();
+    }
+    drawNeedle2D(moonLon, '#2563eb', r108In + (rRimIn - r108In) * 0.22, 0.0042);
+    drawNeedle2D(runLon,  '#dc2626', r108In + (rRimIn - r108In) * 0.38, 0.0056);
+  }
+
+  // 7. Center Golden-Parchment Live Dial
+  const hubG = ctx.createRadialGradient(cx, cy - rRasiIn * 0.25, rRasiIn * 0.1, cx, cy, rRasiIn);
+  hubG.addColorStop(0, '#fffbeb');
+  hubG.addColorStop(0.68, '#fef3c7');
+  hubG.addColorStop(1, '#d97706');
+  ctx.beginPath(); ctx.arc(cx, cy, rRasiIn, 0, Math.PI * 2);
+  ctx.fillStyle = hubG; ctx.fill();
+  ctx.lineWidth = Math.max(5, S * 0.0075);
+  ctx.strokeStyle = '#78350f'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, rRasiIn * 0.94, 0, Math.PI * 2);
+  ctx.lineWidth = Math.max(2, S * 0.0022);
+  ctx.strokeStyle = '#f59e0b'; ctx.stroke();
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#7c2d12';
+  ctx.font = `800 ${Math.max(12, S * 0.0235)}px "Noto Sans Telugu", sans-serif`;
+  ctx.fillText('త్రైత సిద్ధాంత కాలచక్రం', cx, cy - rRasiIn * 0.62);
+  ctx.fillStyle = '#475569';
+  ctx.font = `700 ${Math.max(9, S * 0.0145)}px "Noto Sans Telugu", sans-serif`;
+  ctx.fillText('12 రాశులు • 108 నక్షత్ర పాదాలు', cx, cy - rRasiIn * 0.45);
+
+  const clkStr = state.isLiveTransit ? fmtNowClock12(new Date()) : fmtTime12(state.transitMinutes);
+  const bw = rRasiIn * 1.34, bh = rRasiIn * 0.29;
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(cx - bw/2, cy - rRasiIn * 0.30, bw, bh, 12) : ctx.rect(cx - bw/2, cy - rRasiIn * 0.30, bw, bh);
+  ctx.fill();
+  ctx.strokeStyle = '#f5c542'; ctx.lineWidth = Math.max(2.5, S * 0.0028); ctx.stroke();
+  ctx.fillStyle = '#fde047';
+  ctx.font = `900 ${Math.max(14, S * 0.030)}px ui-monospace, monospace`;
+  ctx.fillText(clkStr, cx, cy - rRasiIn * 0.155);
+
+  const dStr = state.transitDateStr || getLocalDateStr(new Date());
+  const [dy, dm, dd] = dStr.split('-').map(Number);
+  const wdStr = WEEKDAYS_TE[new Date(dy, dm - 1, dd).getDay()];
+  let ss = state.transitMinutes - 382; if (ss < 0) ss += 1440;
+  const gh = String(Math.floor(ss / 24)).padStart(2, '0'), vgh = String(Math.floor((ss % 24) * 2.5)).padStart(2, '0');
+  ctx.fillStyle = '#1e293b';
+  ctx.font = `700 ${Math.max(9, S * 0.0155)}px "Noto Sans Telugu", sans-serif`;
+  ctx.fillText(`${dStr} • ${wdStr}`, cx, cy + rRasiIn * 0.10);
+  ctx.fillStyle = '#7c2d12';
+  ctx.font = `800 ${Math.max(10, S * 0.0165)}px "Noto Sans Telugu", sans-serif`;
+  ctx.fillText(`ఘడియలు: ${gh} • విఘడియలు: ${vgh}`, cx, cy + rRasiIn * 0.24);
+
+  const lw = rRasiIn * 1.24, lh = rRasiIn * 0.23;
+  ctx.fillStyle = '#991b1b';
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(cx - lw/2, cy + rRasiIn * 0.34, lw, lh, 99) : ctx.rect(cx - lw/2, cy + rRasiIn * 0.34, lw, lh);
+  ctx.fill();
+  ctx.fillStyle = '#fef08a';
+  ctx.font = `800 ${Math.max(11, S * 0.0205)}px "Noto Sans Telugu", sans-serif`;
+  ctx.fillText(`${LAGNAS[runSign].name} (${fmtDM(runLon % 30)})`, cx, cy + rRasiIn * 0.455);
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = `800 ${Math.max(9.5, S * 0.0155)}px "Noto Sans Telugu", sans-serif`;
+  ctx.fillText(`${NAKSHATRAS[runNakIdx]} • ${runPada4}వ పాదం (#${runPada108}/108)`, cx, cy + rRasiIn * 0.67);
+  ctx.fillStyle = '#1d4ed8';
+  ctx.font = `700 ${Math.max(8.5, S * 0.0135)}px "Noto Sans Telugu", sans-serif`;
+  ctx.fillText(`🌙 చంద్రుడు: ${LAGNAS[moonSign].name} • ${NAKSHATRAS[moonNakIdx]}-${moonPada4}`, cx, cy + rRasiIn * 0.81);
+}
+
+function initWheel1083D() {
+  if (w1083dReady || typeof THREE === 'undefined') return;
+  const canvas = document.getElementById('canvasWheel1083d');
+  const shell  = document.getElementById('wheel108Stage3d');
+  if (!canvas || !shell) return;
+  w1083dReady = true;
+
+  const fbWrap = document.getElementById('wheel108FallbackWrap');
+  if (fbWrap) fbWrap.style.display = 'none';
+  shell.style.display = 'block';
+
+  w108Scene = new THREE.Scene();
+  w108Scene.background = new THREE.Color(0x060b19);
+  const w = shell.clientWidth || 640, h = shell.clientHeight || 520;
+  w108Camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+  w108Renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  w108Renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  w108Renderer.setSize(w, h);
+
+  // Rich studio lighting so 3D planet spheres look tactile & glossy like real globes!
+  w108Scene.add(new THREE.AmbientLight(0xffffff, 0.92));
+  const keyL = new THREE.DirectionalLight(0xfffbeb, 0.95);
+  keyL.position.set(5, 11, 7);
+  w108Scene.add(keyL);
+  const rimL = new THREE.PointLight(0x38bdf8, 0.55, 28);
+  rimL.position.set(-7, 4, -7);
+  w108Scene.add(rimL);
+
+  // Cosmic starfield around the 3D 108-Pada Chakra
+  const stGeo = new THREE.BufferGeometry(), sp = [];
+  for (let i = 0; i < 420; i++) sp.push((Math.random()-0.5)*42, (Math.random()-0.5)*30, (Math.random()-0.5)*42);
+  stGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  w108Scene.add(new THREE.Points(stGeo, new THREE.PointsMaterial({ color: 0xfef3c7, size: 0.08, transparent: true, opacity: 0.6 })));
+
+  // Main rotatable 3D Chakra Group
+  w108WheelGroup = new THREE.Group();
+  w108Scene.add(w108WheelGroup);
+
+  // Gleaming metallic gold rim & beveled outer torus
+  const rimCylinder = new THREE.Mesh(
+    new THREE.CylinderGeometry(W108_R, W108_R * 1.015, W108_THICK, 80, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.72, roughness: 0.24, side: THREE.DoubleSide })
+  );
+  w108WheelGroup.add(rimCylinder);
+
+  const goldRingTop = new THREE.Mesh(
+    new THREE.TorusGeometry(W108_R, 0.052, 14, 90),
+    new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.78, roughness: 0.20, emissive: 0x713f12, emissiveIntensity: 0.28 })
+  );
+  goldRingTop.rotation.x = Math.PI / 2;
+  goldRingTop.position.y = W108_THICK / 2;
+  w108WheelGroup.add(goldRingTop);
+
+  // Bottom dark brass base
+  const bottomFace = new THREE.Mesh(
+    new THREE.CircleGeometry(W108_R, 72),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.55, roughness: 0.45, side: THREE.DoubleSide })
+  );
+  bottomFace.rotation.x = Math.PI / 2;
+  bottomFace.position.y = -W108_THICK / 2;
+  w108WheelGroup.add(bottomFace);
+
+  // Top 108-Pada Live Dial Face (2048x2048 CanvasTexture!)
+  w108DialCanvas = document.createElement('canvas');
+  w108DialCanvas.width = 2048; w108DialCanvas.height = 2048;
+  w108DialTex = new THREE.CanvasTexture(w108DialCanvas);
+  w108DialTex.anisotropy = 8;
+  w108DiskTopMat = new THREE.MeshBasicMaterial({ map: w108DialTex, side: THREE.DoubleSide });
+  const topFace = new THREE.Mesh(new THREE.CircleGeometry(W108_R - 0.01, 80), w108DiskTopMat);
+  topFace.rotation.x = -Math.PI / 2;
+  topFace.position.y = W108_THICK / 2 + 0.005;
+  w108WheelGroup.add(topFace);
+
+  // Center raised golden ring collar around the live digital hub
+  const hubCollar = new THREE.Mesh(
+    new THREE.TorusGeometry(W108_R * 0.336, 0.036, 12, 64),
+    new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.75, roughness: 0.22 })
+  );
+  hubCollar.rotation.x = Math.PI / 2;
+  hubCollar.position.y = W108_THICK / 2 + 0.02;
+  w108WheelGroup.add(hubCollar);
+
+  // Sub-groups for 3D Planets, 3D Needles, 3D Rays
+  w108NeedlesGroup = new THREE.Group(); w108WheelGroup.add(w108NeedlesGroup);
+  w108PlanetsGroup = new THREE.Group(); w108WheelGroup.add(w108PlanetsGroup);
+  w108RaysGroup    = new THREE.Group(); w108WheelGroup.add(w108RaysGroup);
+
+  // Build 3D Raised Needles (Red = Running Lagna, Blue = Moon)
+  function make3DNeedle(colorHex, tipColorHex, yElev, outerLen) {
+    const g = new THREE.Group();
+    const startR = W108_R * 0.34;
+    const len = outerLen - startR;
+    const rod = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.024, 0.036, len, 12),
+      new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.55, roughness: 0.25 })
+    );
+    rod.rotation.x = Math.PI / 2;
+    rod.position.set(0, yElev, -(startR + len / 2));
+    g.add(rod);
+    const tip = new THREE.Mesh(
+      new THREE.ConeGeometry(0.095, 0.26, 14),
+      new THREE.MeshStandardMaterial({ color: tipColorHex, emissive: colorHex, emissiveIntensity: 0.7 })
+    );
+    tip.rotation.x = -Math.PI / 2;
+    tip.position.set(0, yElev, -(outerLen + 0.06));
+    g.add(tip);
+    return g;
+  }
+  w108BlueNeedleGrp = make3DNeedle(0x2563eb, 0x60a5fa, W108_THICK / 2 + 0.08, W108_R * 0.88);
+  w108RedNeedleGrp  = make3DNeedle(0xdc2626, 0xfde047, W108_THICK / 2 + 0.13, W108_R * 0.91);
+  w108NeedlesGroup.add(w108BlueNeedleGrp, w108RedNeedleGrp);
+
+  w108FocusHub = new THREE.Mesh(
+    new THREE.SphereGeometry(0.16, 20, 20),
+    new THREE.MeshBasicMaterial({ color: 0xfef08a })
+  );
+  w108WheelGroup.add(w108FocusHub);
+
+  // Full Finger-Touch & Mouse 3D Orbit + Pinch Zoom + Raycaster Tap-on-Planet!
+  const raycaster = new THREE.Raycaster();
+  const pointerNDC = new THREE.Vector2();
+  let dragging = false, lx = 0, ly = 0, downTime = 0, movedDist = 0, pinchD = 0, activeTouches = 0;
+
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; w108Ctrl.isTouching = true;
+    lx = e.clientX; ly = e.clientY; downTime = Date.now(); movedDist = 0;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    movedDist += Math.hypot(dx, dy);
+    w108Ctrl.targetTheta -= dx * 0.0075;
+    w108Ctrl.targetPhi = Math.max(0.06, Math.min(Math.PI * 0.48, w108Ctrl.targetPhi - dy * 0.0068));
+    lx = e.clientX; ly = e.clientY;
+  });
+  const endW108Drag = (e, isCancel) => {
+    if (!dragging) return;
+    dragging = false;
+    w108Ctrl.isTouching = (activeTouches > 0);
+    if (!isCancel && movedDist < 9 && (Date.now() - downTime) < 350 && e && w108Pickables.length) {
+      const rect = canvas.getBoundingClientRect();
+      pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNDC, w108Camera);
+      const hits = raycaster.intersectObjects(w108Pickables, true);
+      if (hits.length) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData?.planetId) obj = obj.parent;
+        if (obj && obj.userData?.planetId) {
+          onW108PlanetClicked(obj.userData.planetId);
+        }
+      }
+    } else if (w108Ctrl.autoSpin) {
+      w108Ctrl.holdUntil = Date.now() + 2000;
+    }
+  };
+  canvas.addEventListener('pointerup', e => endW108Drag(e, false));
+  canvas.addEventListener('pointercancel', e => endW108Drag(e, true));
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    w108Ctrl.targetRadius = Math.max(5.5, Math.min(20, w108Ctrl.targetRadius + e.deltaY * 0.008));
+  }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    activeTouches = e.touches.length; w108Ctrl.isTouching = true;
+    if (e.touches.length === 2) {
+      dragging = false;
+      pinchD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      w108Ctrl.targetRadius = Math.max(5.5, Math.min(20, w108Ctrl.targetRadius - (d - pinchD) * 0.03));
+      pinchD = d;
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchend', e => {
+    activeTouches = e.touches.length;
+    if (activeTouches === 0) w108Ctrl.isTouching = false;
+  }, { passive: true });
+
+  window.addEventListener('resize', onResizeWheel1083D);
+  rebuildWheel1083DObjects();
+  animateWheel1083D();
+}
+
+function onResizeWheel1083D() {
+  if (!w108Renderer || !w108Camera) return;
+  const shell = document.getElementById('wheel108Stage3d');
+  if (!shell || !shell.clientWidth) return;
+  w108Camera.aspect = shell.clientWidth / shell.clientHeight;
+  w108Camera.updateProjectionMatrix();
+  w108Renderer.setSize(shell.clientWidth, shell.clientHeight);
+}
+
+function onW108PlanetClicked(pid) {
+  w108Ctrl.selectedPid = pid;
+  const pm = getPlanetMeta(pid);
+  if (!pm || !state.transitChart) return;
+  const lon = state.transitChart.lons[pid];
+  const sIdx = Math.floor(lon / 30), deg = lon % 30;
+  const p108 = Math.floor(lon / (360 / 108)) + 1;
+  const nName = NAKSHATRAS[Math.floor((p108 - 1) / 4)], p4 = ((p108 - 1) % 4) + 1;
+  const hNum = getHouseNum(sIdx), isM = isMitraVargam(pm.vargam);
+  showToast(`🪐 ${pm.name}: ${LAGNAS[sIdx].name} ${fmtDM(deg)} (${hNum}వ) • ${nName}-${p4} (#${p108}/108) • ${isM?'✔ మిత్ర':'⚠ శత్రు'}`);
+  updateWheel108TelemetryUI();
+}
+
+function rebuildWheel1083DObjects() {
+  if (!w1083dReady || !state.natalChart || !state.transitChart) return;
+  const tc = state.transitChart;
+
+  // 1. Repaint crisp 2048x2048 dial face onto 3D disk top
+  paintWheel108DialCanvas(w108DialCanvas, 2048, false);
+  w108DialTex.needsUpdate = true;
+
+  // 2. Align 3D Raised Needles (Red = Running Lagna, Blue = Moon)
+  const runAng  = lonToAngle(tc.lagnaLon);
+  const moonAng = lonToAngle(tc.lons.chandra);
+  w108RedNeedleGrp.rotation.y  = -runAng;
+  w108BlueNeedleGrp.rotation.y = -moonAng;
+
+  // 3. Rebuild 12 Authentic 3D Planet Spheres (చిన్న బంతులు) & 3D Rays
+  while (w108PlanetsGroup.children.length) w108PlanetsGroup.remove(w108PlanetsGroup.children[0]);
+  while (w108RaysGroup.children.length)    w108RaysGroup.remove(w108RaysGroup.children[0]);
+  w108OrbitNodes = {};
+  w108Pickables = [];
+
+  const yBase = W108_THICK / 2;
+  const pPosMap = {};
+
+  // Anti-overlap radial staggering when two planets sit close in longitude (< 9 deg)
+  const sortedP = [...PLANET_META].sort((a, b) => tc.lons[a.id] - tc.lons[b.id]);
+  const slotTier = {};
+  sortedP.forEach((pm, idx) => {
+    let tier = 0;
+    if (idx > 0) {
+      const prev = sortedP[idx - 1];
+      let d = Math.abs(tc.lons[pm.id] - tc.lons[prev.id]);
+      if (d > 180) d = 360 - d;
+      if (d < 10) tier = ((slotTier[prev.id] || 0) + 1) % 3;
+    }
+    slotTier[pm.id] = tier;
+  });
+
+  const orbitSpeeds = {
+    chandra: 0.45, budha: 0.31, shukra: 0.26, surya: 0.20, bhumi: 0.20,
+    kuja: 0.16, guru: 0.11, shani: 0.08,
+    rahu: -0.14, ketu: -0.14, chitra: -0.14, mitra: -0.14
+  };
+  const orbitRadii = {
+    chandra: W108_R*0.46, budha: W108_R*0.49, shukra: W108_R*0.52, surya: W108_R*0.55, bhumi: W108_R*0.55,
+    kuja: W108_R*0.58, guru: W108_R*0.61, shani: W108_R*0.635,
+    rahu: W108_R*0.655, ketu: W108_R*0.655, chitra: W108_R*0.67, mitra: W108_R*0.67
+  };
+
+  PLANET_META.forEach(pm => {
+    const lon = tc.lons[pm.id];
+    const ang = lonToAngle(lon);
+    const tier = slotTier[pm.id] || 0;
+    const rad = w108Ctrl.orbitDemo ? (orbitRadii[pm.id] || W108_R*0.56) : (W108_R * (0.555 + (tier - 1) * 0.055));
+    const xz = polarToXZ(ang, rad);
+    const sphR = pm.hands.length === 4 ? 0.21 : 0.165;
+    const ySph = yBase + sphR + 0.09;
+
+    const holder = new THREE.Group();
+    holder.userData = { planetId: pm.id };
+
+    // Real 3D Planet Sphere (చిన్న బంతి) using authentic Shastra textures!
+    const sph = new THREE.Mesh(new THREE.SphereGeometry(sphR, 24, 20), createPlanetSphereMaterial(pm));
+    sph.userData = { planetId: pm.id };
+    holder.add(sph);
+    w108Pickables.push(sph);
+
+    // Subtle glowing pedestal ring directly beneath the sphere on the disk
+    const isM = isMitraVargam(pm.vargam);
+    const ped = new THREE.Mesh(
+      new THREE.RingGeometry(sphR * 0.72, sphR * 1.15, 24),
+      new THREE.MeshBasicMaterial({ color: isM ? 0x16a34a : 0xdc2626, side: THREE.DoubleSide, transparent: true, opacity: 0.78 })
+    );
+    ped.rotation.x = -Math.PI / 2;
+    ped.position.y = -(sphR + 0.075);
+    holder.add(ped);
+
+    // Authentic Saturn & Mitra Rings
+    if (pm.id === 'shani' || pm.id === 'mitra') {
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(sphR * 1.30, sphR * 1.82, 32),
+        new THREE.MeshBasicMaterial({ color: pm.id === 'shani' ? 0x94a3b8 : 0xA65A3E, side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
+      );
+      ring.rotation.x = Math.PI * 0.36;
+      holder.add(ring);
+    }
+
+    // Apasavya (↺) pink motion marker under Rahu, Ketu, Mitra, Chitra
+    if (APASAVYA_IDS.has(pm.id)) {
+      const aRing = new THREE.Mesh(
+        new THREE.RingGeometry(sphR * 1.32, sphR * 1.50, 24),
+        new THREE.MeshBasicMaterial({ color: 0xf472b6, side: THREE.DoubleSide, transparent: true, opacity: 0.78 })
+      );
+      aRing.rotation.x = -Math.PI / 2;
+      aRing.position.y = -(sphR + 0.068);
+      holder.add(aRing);
+    }
+
+    // Crisp floating Telugu short badge right above the 3D sphere
+    const spr = createPlanetBadgeSprite(pm, isM, false);
+    spr.scale.set(0.46, 0.46, 1);
+    spr.position.y = sphR + 0.34;
+    spr.userData = { planetId: pm.id };
+    holder.add(spr);
+
+    holder.position.set(xz.x, ySph, xz.z);
+    w108PlanetsGroup.add(holder);
+    pPosMap[pm.id] = new THREE.Vector3(xz.x, ySph, xz.z);
+    w108OrbitNodes[pm.id] = { holder, sph, baseAng: ang, rad, ySph, speed: orbitSpeeds[pm.id] || 0.14 };
+  });
+
+  // Focus Hub on the running Lagna
+  const hubXZ = polarToXZ(runAng, W108_R * 0.56);
+  const hubPos = new THREE.Vector3(hubXZ.x, yBase + 0.24, hubXZ.z);
+  w108FocusHub.position.copy(hubPos);
+  w108FocusHub.visible = state.isAwake && !w108Ctrl.orbitDemo;
+
+  // Pair bond lines in Orbit Demo mode
+  if (w108Ctrl.orbitDemo) {
+    const sbLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+      new THREE.LineBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.85 })
+    );
+    const rkLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+      new THREE.LineBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.85 })
+    );
+    w108RaysGroup.add(sbLine, rkLine);
+    w108OrbitNodes._sbLine = sbLine;
+    w108OrbitNodes._rkLine = rkLine;
+  } else if (w108Ctrl.showRays && state.isAwake) {
+    // True Planet-Colored 3D Rays (including Saturn = Pure Black!) from all planets touching active Lagna
+    const transit30 = compute30HandsFromChart(tc, state.natalChart.lagnaSign);
+    transit30[tc.lagnaSign].all.forEach(item => {
+      const pm = item.planet, start = pPosMap[pm.id];
+      if (!start) return;
+      const mid = start.clone().lerp(hubPos, 0.5);
+      mid.y = yBase + 0.65 + Math.min(1.25, start.distanceTo(hubPos) * 0.25);
+      const curve = new THREE.QuadraticBezierCurve3(start, mid, hubPos);
+      const tubeR = pm.hands.length === 4 ? 0.048 : 0.034;
+      w108RaysGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, tubeR, 10, false), createPlanetRayMaterial(pm)));
+      if (pm.id === 'shani') {
+        w108RaysGroup.add(new THREE.Mesh(
+          new THREE.TubeGeometry(curve, 32, tubeR * 1.48, 10, false),
+          new THREE.MeshBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.30, depthWrite: false })
+        ));
+      }
+      const bead = createPlanetBeadMesh(pm);
+      bead.userData = { curve, speed: 0.62, offset: Math.random() };
+      w108RaysGroup.add(bead);
+    });
+  }
+}
+
+function animateWheel1083D() {
+  requestAnimationFrame(animateWheel1083D);
+  if (!w108Renderer || !w108Scene) return;
+  const isVis = document.getElementById('view-kala')?.classList.contains('active') && kalaSubMode === 'wheel108';
+  if (!isVis) return;
+
+  w108AnimClock += 0.016;
+
+  // Smooth camera orbit
+  w108Ctrl.theta  += (w108Ctrl.targetTheta  - w108Ctrl.theta)  * 0.11;
+  w108Ctrl.phi    += (w108Ctrl.targetPhi    - w108Ctrl.phi)    * 0.11;
+  w108Ctrl.radius += (w108Ctrl.targetRadius - w108Ctrl.radius) * 0.11;
+  w108Camera.position.set(
+    w108Ctrl.radius * Math.sin(w108Ctrl.phi) * Math.sin(w108Ctrl.theta),
+    w108Ctrl.radius * Math.cos(w108Ctrl.phi),
+    w108Ctrl.radius * Math.sin(w108Ctrl.phi) * Math.cos(w108Ctrl.theta)
+  );
+  w108Camera.lookAt(0, 0.1, 0);
+
+  // Optional gentle wheel rotation
+  if (w108Ctrl.autoSpin && !w108Ctrl.isTouching && Date.now() >= w108Ctrl.holdUntil) {
+    w108WheelGroup.rotation.y -= 0.0018;
+  }
+
+  // Gently spin each 3D planet globe on its own axis + pulse focus hub
+  Object.keys(w108OrbitNodes).forEach(k => {
+    if (k.startsWith('_')) return;
+    if (w108OrbitNodes[k]?.sph) w108OrbitNodes[k].sph.rotation.y += 0.014;
+  });
+  if (w108FocusHub && w108FocusHub.visible) {
+    const sc = 1 + Math.sin(w108AnimClock * 5) * 0.14;
+    w108FocusHub.scale.set(sc, sc, sc);
+  }
+
+  // Orbital Demo (8 Savya ↻ vs 4 Apasavya ↺ with locked 180° & 1-Pada pairs)
+  if (w108Ctrl.orbitDemo && w108OrbitNodes.surya) {
+    const tO = w108AnimClock;
+    const sAng = w108OrbitNodes.surya.baseAng + tO * w108OrbitNodes.surya.speed;
+    const rAng = w108OrbitNodes.rahu.baseAng  + tO * w108OrbitNodes.rahu.speed;
+    const pRad = d2r(360.0 / 108.0);
+    const locked = { surya: sAng, bhumi: sAng + Math.PI, rahu: rAng, ketu: rAng + Math.PI, chitra: rAng + pRad, mitra: rAng + Math.PI + pRad };
+    PLANET_META.forEach(pm => {
+      const nd = w108OrbitNodes[pm.id];
+      if (!nd) return;
+      const a = (locked[pm.id] !== undefined) ? locked[pm.id] : (nd.baseAng + tO * nd.speed);
+      const xz = polarToXZ(a, nd.rad);
+      nd.holder.position.set(xz.x, nd.ySph, xz.z);
+    });
+    if (w108OrbitNodes._sbLine) w108OrbitNodes._sbLine.geometry.setFromPoints([w108OrbitNodes.surya.holder.position.clone(), w108OrbitNodes.bhumi.holder.position.clone()]);
+    if (w108OrbitNodes._rkLine) w108OrbitNodes._rkLine.geometry.setFromPoints([w108OrbitNodes.rahu.holder.position.clone(), w108OrbitNodes.ketu.holder.position.clone()]);
+  }
+
+  // Animate 3D light beads flowing along planet rays
+  if (w108RaysGroup) w108RaysGroup.children.forEach(ch => {
+    if (ch.userData && ch.userData.curve && ch.userData.speed) {
+      const t = (w108AnimClock * ch.userData.speed + ch.userData.offset) % 1;
+      ch.position.copy(ch.userData.curve.getPoint(t));
+    }
+  });
+
+  w108Renderer.render(w108Scene, w108Camera);
+}
+
+// Updates HUD, Date/Slider, 12 Rasi Quick-Jump Strip, and 4-Card Essential Telemetry Grid below the 3D 108-Pada Wheel!
+function updateWheel108TelemetryUI() {
+  if (!state.natalChart || !state.transitChart) return;
+  const tc = state.transitChart;
+  const runLon = tc.lagnaLon, runSign = tc.lagnaSign, degInSign = runLon % 30;
+  const moonLon = tc.lons.chandra, moonSign = Math.floor(moonLon / 30);
+  const runPada108 = Math.floor(runLon / (360 / 108)) + 1;
+  const moonPada108 = Math.floor(moonLon / (360 / 108)) + 1;
+  const runNakIdx = Math.floor((runPada108 - 1) / 4), runPada4 = ((runPada108 - 1) % 4) + 1;
+  const moonNakIdx = Math.floor((moonPada108 - 1) / 4), moonPada4 = ((moonPada108 - 1) % 4) + 1;
+  const hNum = getHouseNum(runSign);
+  const kh = KARMA_HOUSES[hNum - 1];
+
+  // Remaining time in current Pada (~13m20s per 3.333°) and current Lagna (~120m per 30°)
+  const padaSpan = 360 / 108;
+  const remPadaDeg = padaSpan - (runLon % padaSpan);
+  const remPadaMins = remPadaDeg * 4; // 1° ≈ 4 min
+  const remPadaM = Math.floor(remPadaMins), remPadaS = Math.floor((remPadaMins - remPadaM) * 60);
+  const remLagnaMins = Math.round((30 - degInSign) * 4);
+  const remLH = Math.floor(remLagnaMins / 60), remLM = remLagnaMins % 60;
+
+  // Live Tithi & Weekday
+  const tIdx = Math.floor(norm360(moonLon - tc.lons.surya) / 12);
+  const tithiLive = `${tIdx < 15 ? 'శుక్ల పక్షం' : 'కృష్ణ పక్షం'} • ${TITHI_NAMES[tIdx]}`;
+  const dStr = state.transitDateStr || getLocalDateStr(new Date());
+  const [dy, dm, dd] = dStr.split('-').map(Number);
+  const wdObj = WEEKDAYS_PLANETS[new Date(dy, dm - 1, dd).getDay()];
+  const wdMitra = isMitraVargam(wdObj.vargam);
+  let ss = state.transitMinutes - 382; if (ss < 0) ss += 1440;
+  const gh = String(Math.floor(ss / 24)).padStart(2, '0'), vgh = String(Math.floor((ss % 24) * 2.5)).padStart(2, '0');
+  const clkStr = state.isLiveTransit ? fmtNowClock12(new Date()) : fmtTime12(state.transitMinutes);
+
+  const hudL = document.getElementById('w108HudLagna');
+  if (hudL) hudL.textContent = `☀ ${LAGNAS[runSign].name} ${fmtDM(degInSign)} (${hNum}వ) • ${NAKSHATRAS[runNakIdx]}-${runPada4} (#${runPada108}/108)`;
+  const hudC = document.getElementById('w108HudClock');
+  if (hudC) hudC.textContent = `⏱ ${clkStr} • ఘ:${gh} వి:${vgh}`;
+
+  const sl = document.getElementById('w108TimeSlider');
+  if (sl) sl.value = Math.floor(state.transitMinutes);
+  const slT = document.getElementById('w108SliderTxt');
+  if (slT) slT.textContent = `${clkStr} • ${LAGNAS[runSign].name} (${fmtDM(degInSign)})`;
+  const dIn = document.getElementById('w108DateInput');
+  if (dIn && dStr) dIn.value = dStr;
+
+  // 12 Quick-Jump Rasi Pills
+  const rStrip = document.getElementById('w108RasiQuickStrip');
+  if (rStrip) {
+    rStrip.innerHTML = LAGNAS.map(l => {
+      const isM = isMitraVargam(l.vargam), hn = getHouseNum(l.id);
+      return `<button class="w108-rasi-pill ${isM?'mitra':'shatru'} ${l.id===runSign?'active':''}" onclick="jumpW108ToLagna(${l.id})">${l.name}<br><span style="opacity:.82;">${hn}వ</span></button>`;
+    }).join('');
+  }
+
+  // 4-Card Live Essential Telemetry Grid
+  const tGrid = document.getElementById('w108TelemetryGrid');
+  const v = evaluate3LayerVerdict(runSign);
+  const t30 = compute30HandsFromChart(tc, state.natalChart.lagnaSign);
+  const activeHands = t30[runSign].all;
+  if (tGrid) {
+    tGrid.innerHTML = `
+      <div class="w108-tele-card" style="border-color:rgba(248,113,113,0.55);">
+        <div style="font-size:10.5px; font-weight:800; color:#fca5a5;">☀ నడుస్తున్న 2గం. లగ్న సూర్యుడు</div>
+        <div style="font-size:14px; font-weight:800; color:#fde047;">${LAGNAS[runSign].name} ${fmtDMS(degInSign)}</div>
+        <div style="font-size:10.5px; color:#e2e8f0;"><b>${NAKSHATRAS[runNakIdx]}</b> • ${runPada4}వ పాదం (<b>#${runPada108}/108</b>)</div>
+        <div style="font-size:10px; color:#86efac;">⏳ పాదం మిగిలింది: ~${remPadaM}ని ${remPadaS}సె • లగ్నం: ${remLH}గం ${remLM}ని</div>
+      </div>
+
+      <div class="w108-tele-card" style="border-color:rgba(96,165,250,0.55);">
+        <div style="font-size:10.5px; font-weight:800; color:#93c5fd;">🌙 లైవ్ చంద్రుడు &amp; తిథి</div>
+        <div style="font-size:14px; font-weight:800; color:#ffffff;">${LAGNAS[moonSign].name} ${fmtDM(moonLon % 30)}</div>
+        <div style="font-size:10.5px; color:#e2e8f0;"><b>${NAKSHATRAS[moonNakIdx]}</b> • ${moonPada4}వ పాదం (#${moonPada108}/108)</div>
+        <div style="font-size:10px; color:#fde68a;">🌓 ${tithiLive}</div>
+      </div>
+
+      <div class="w108-tele-card" style="border-color:${wdMitra?'rgba(74,222,128,0.55)':'rgba(248,113,113,0.55)'};">
+        <div style="font-size:10.5px; font-weight:800; color:var(--gold);">📅 వారం &amp; ఘడియలు (పుట 203)</div>
+        <div style="font-size:13.5px; font-weight:800; color:${wdMitra?'#86efac':'#fca5a5'};">${wdObj.name} • ${wdMitra?'✔ మిత్ర':'⚠ శత్రు'}</div>
+        <div style="font-size:10.5px; color:#e2e8f0;">అధిపతి: <b>${wdObj.rulerTxt}</b></div>
+        <div style="font-size:10px; color:#bae6fd;">⏱ ఘడియలు: <b>${gh}</b> • విఘడియలు: <b>${vgh}</b></div>
+      </div>
+
+      <div class="w108-tele-card" style="border-color:rgba(245,197,66,0.55);">
+        <div style="font-size:10.5px; font-weight:800; color:#fde047;">⚡ ${hNum}వ స్థానం (${kh.short}) తీర్పు</div>
+        <div style="font-size:11px; font-weight:800; color:#fff; line-height:1.3;">${v.verdictTitle}</div>
+        <div style="font-size:10px; color:#cbd5e1;">గోచార హస్తాలు (${activeHands.length}): ${activeHands.length ? activeHands.map(x=>`${x.planet.short}${x.handNum}`).join(' ') : 'తటస్థం'}</div>
+      </div>
+    `;
+  }
+
+  // Detailed summary / clicked planet card
+  const sumBox = document.getElementById('w108LiveSummaryBox');
+  if (sumBox) {
+    let selHtml = '';
+    if (w108Ctrl.selectedPid) {
+      const spm = getPlanetMeta(w108Ctrl.selectedPid);
+      if (spm) {
+        const sLon = tc.lons[spm.id], sS = Math.floor(sLon / 30), sP = Math.floor(sLon / (360/108)) + 1;
+        const sNak = NAKSHATRAS[Math.floor((sP-1)/4)], sP4 = ((sP-1)%4) + 1;
+        const sH = getHouseNum(sS), sM = isMitraVargam(spm.vargam);
+        selHtml = `<div style="margin-bottom:6px; padding:6px 8px; border-radius:8px; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.45);">
+          🎯 <b>ఎంచుకున్న 3D గ్రహం: ${spm.name}</b> (${spm.colorName}) → <b>${LAGNAS[sS].name} ${fmtDM(sLon%30)}</b> (${sH}వ స్థానం) • <b>${sNak}-${sP4} (#${sP}/108)</b> • <span style="color:${sM?'#4ade80':'#fca5a5'}; font-weight:800;">${sM?'✔ మిత్ర':'⚠ శత్రు'}</span>
+          <button class="ctrl-btn accent-cyan no-print" style="padding:2px 8px; margin-left:6px;" onclick="openRealSkyPlanet('${spm.id}')">🔭 నిజ ఆకాశంలో చూడు</button>
+        </div>`;
+      }
+    }
+    sumBox.innerHTML = selHtml
+      + `<span class="step-num">⏱ ${LAGNAS[runSign].name} (${hNum}వ స్థానం — ${kh.typeLabel}) • గోచార 30 హస్తాల వివరాలు</span>`
+      + `• <b>ప్రస్తుత లగ్నంపై పడే గ్రహాలు &amp; హస్తాలు (${activeHands.length}):</b> ${activeHands.length ? activeHands.map(x => `<span class="planet-tag ${x.isMitra?'tag-mitra':'tag-shatru'}" style="cursor:pointer;" onclick="onW108PlanetClicked('${x.planet.id}')">${x.planet.name}(${x.handNum})</span>`).join('') : '<span style="color:#94a3b8;">ఏవీ లేవు (తటస్థం)</span>'}<br>`
+      + `• ${v.filterNote}`;
+  }
+}
+
+function drawWheel108() {
+  if (!state.natalChart || !state.transitChart) return;
+  if (typeof THREE !== 'undefined') {
+    if (!w1083dReady && document.getElementById('view-kala')?.classList.contains('active') && kalaSubMode === 'wheel108') {
+      initWheel1083D();
+    }
+    if (w1083dReady) {
+      rebuildWheel1083DObjects();
+    }
+  } else {
+    // Offline 2D fallback seamlessly
+    const st3d = document.getElementById('wheel108Stage3d');
+    const fbWrap = document.getElementById('wheel108FallbackWrap');
+    const c2d = document.getElementById('canvasWheel108');
+    if (st3d) st3d.style.display = 'none';
+    if (fbWrap) fbWrap.style.display = 'flex';
+    if (c2d) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssSize = Math.min(660, Math.max(300, fbWrap.clientWidth - 24));
+      paintWheel108DialCanvas(c2d, Math.round(cssSize * dpr), true);
+    }
+  }
+  updateWheel108TelemetryUI();
+}
+
+function setW108Camera(preset) {
+  ['btnW108CamIso','btnW108CamTop','btnW108CamClose'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  if (preset === 'iso') {
+    w108Ctrl.targetTheta = 0.0; w108Ctrl.targetPhi = 0.62; w108Ctrl.targetRadius = 12.2;
+    document.getElementById('btnW108CamIso')?.classList.add('active');
+  } else if (preset === 'top') {
+    w108Ctrl.targetTheta = 0.0; w108Ctrl.targetPhi = 0.06; w108Ctrl.targetRadius = 12.6;
+    document.getElementById('btnW108CamTop')?.classList.add('active');
+  } else if (preset === 'close') {
+    const rAng = state.transitChart ? lonToAngle(state.transitChart.lagnaLon) : 0;
+    w108Ctrl.targetTheta = rAng; w108Ctrl.targetPhi = 0.88; w108Ctrl.targetRadius = 7.4;
+    document.getElementById('btnW108CamClose')?.classList.add('active');
+  }
+}
+
+function toggleW108Rays() {
+  w108Ctrl.showRays = !w108Ctrl.showRays;
+  document.getElementById('btnW108Rays')?.classList.toggle('active', w108Ctrl.showRays);
+  rebuildWheel1083DObjects();
+}
+
+function toggleW108OrbitDemo() {
+  w108Ctrl.orbitDemo = !w108Ctrl.orbitDemo;
+  document.getElementById('btnW108Orbit')?.classList.toggle('active', w108Ctrl.orbitDemo);
+  rebuildWheel1083DObjects();
+  showToast(w108Ctrl.orbitDemo ? '🪐 3D 108-పాదాలపై 8 గ్రహాలు సవ్య దిశ (↻) • 4 గ్రహాలు (రాహు, కేతు, మిత్ర, చిత్ర) అపసవ్య దిశ (↺)!' : '🪐 యదార్థ లైవ్ స్థానాలు పునరుద్ధరించబడ్డాయి');
+}
+
+function toggleW108AutoSpin() {
+  w108Ctrl.autoSpin = !w108Ctrl.autoSpin;
+  const b = document.getElementById('btnW108Spin');
+  if (b) {
+    b.textContent = w108Ctrl.autoSpin ? '⏸ ఆపు' : '▶ చక్రం తిప్పు';
+    b.classList.toggle('active', w108Ctrl.autoSpin);
+  }
+  showToast(w108Ctrl.autoSpin ? '▶ 3D 108-పాదాల కాలచక్రం నెమ్మదిగా తిరుగుతోంది' : '⏸ 3D కాలచక్రం ఆగింది — వేలితో స్వేచ్ఛగా తిప్పుకోండి');
+}
+
+function onW108DateChange() {
+  const val = document.getElementById('w108DateInput')?.value;
+  if (!val) return;
+  w108Ctrl.playing = false;
+  document.getElementById('btnW108Play').textContent = '▶ 24గం. తిప్పు';
+  document.getElementById('btnW108Live')?.classList.remove('active');
+  state.isLiveTransit = false;
+  state.transitDateStr = val;
+  document.getElementById('transitDateInput').value = val;
+  recomputeTransit();
+  drawWheel108();
+  update3DUI();
+  renderKalaInfoTables();
+}
+
+function jumpW108ToLagna(targetIdx) {
+  w108Ctrl.playing = false;
+  document.getElementById('btnW108Play').textContent = '▶ 24గం. తిప్పు';
+  document.getElementById('btnW108Live')?.classList.remove('active');
+  jumpToLagna(targetIdx);
+  drawWheel108();
+  renderKalaInfoTables();
+  showToast(`☀ 3D కాలచక్రం ${LAGNAS[targetIdx].name} (${getHouseNum(targetIdx)}వ స్థానం) కు మారింది!`);
+}
+
+function speakW108Moment() {
+  if (!state.transitChart) return;
+  const tc = state.transitChart;
+  const rS = tc.lagnaSign, hN = getHouseNum(rS);
+  const p108 = Math.floor(tc.lagnaLon / (360/108)) + 1;
+  const nName = NAKSHATRAS[Math.floor((p108-1)/4)], p4 = ((p108-1)%4) + 1;
+  const mS = Math.floor(tc.lons.chandra / 30);
+  const t30 = compute30HandsFromChart(tc, state.natalChart.lagnaSign);
+  const pNames = t30[rS].all.map(x => x.planet.name).join(', ');
+  speakTelugu(`ప్రస్తుత కాలచక్ర స్థితి. నడుస్తున్న లగ్నం ${LAGNAS[rS].name}, ${hN}వ స్థానం, ${nName} నక్షత్రం ${p4}వ పాదం, నూట ఎనిమిది పాదాలలో ${p108}వ పాదం. చంద్రుడు ${LAGNAS[mS].name} రాశిలో ఉన్నాడు. ${pNames ? 'ఈ లగ్నంపై ' + pNames + ' గ్రహ కిరణాలు పడుతున్నాయి.' : 'ప్రస్తుతం ఈ లగ్నంపై అదనపు గోచార హస్తాలు లేవు, తటస్థ సమయం.'}`);
+}
+
+function onW108LiveClick() {
+  w108Ctrl.playing = false;
+  document.getElementById('btnW108Play').textContent = '▶ 24గం. తిప్పు';
+  document.getElementById('btnW108Live')?.classList.add('active');
+  setLiveTransitNow(true);
+  drawWheel108();
+  showToast('⚫ 3D 108 పాదాల కాలచక్రం ప్రస్తుత లైవ్ సమయానికి సింక్ అయింది!');
+}
+
+function setW108Speed(mult) {
+  w108Ctrl.speed = mult;
+  ['btnW108Spd1','btnW108Spd2','btnW108Spd3'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  const m = { 1:'btnW108Spd1', 6:'btnW108Spd2', 22:'btnW108Spd3' }[mult];
+  if (m) document.getElementById(m)?.classList.add('active');
+}
+
+function toggleW108Play() {
+  w108Ctrl.playing = !w108Ctrl.playing;
+  const b = document.getElementById('btnW108Play');
+  if (b) { b.textContent = w108Ctrl.playing ? '⏸ ఆపు' : '▶ 24గం. తిప్పు'; b.classList.toggle('active', w108Ctrl.playing); }
+  if (w108Ctrl.playing) {
+    state.isLiveTransit = false;
+    document.getElementById('btnW108Live')?.classList.remove('active');
+    w108Ctrl.lastTs = performance.now();
+    requestAnimationFrame(stepW108Play);
+  }
+}
+
+function stepW108Play(ts) {
+  if (!w108Ctrl.playing) return;
+  const isVis = document.getElementById('view-kala')?.classList.contains('active') && kalaSubMode === 'wheel108';
+  if (!isVis) { w108Ctrl.playing = false; document.getElementById('btnW108Play').textContent = '▶ 24గం. తిప్పు'; return; }
+  const dtSec = Math.min(0.1, (ts - w108Ctrl.lastTs) / 1000);
+  w108Ctrl.lastTs = ts;
+  state.transitMinutes = (state.transitMinutes + dtSec * 3.5 * w108Ctrl.speed) % 1440;
+  recomputeTransit();
+  drawWheel108();
+  update3DUI();
+  requestAnimationFrame(stepW108Play);
+}
+
+function onW108Slider(val) {
+  w108Ctrl.playing = false;
+  document.getElementById('btnW108Play').textContent = '▶ 24గం. తిప్పు';
+  document.getElementById('btnW108Live')?.classList.remove('active');
+  state.isLiveTransit = false;
+  state.transitMinutes = parseFloat(val);
+  recomputeTransit();
+  drawWheel108();
+  update3DUI();
+  renderKalaInfoTables();
+}
+
+// ==================== ENGINE B: 🔭 నిజ గ్రహం వీక్షణ (STELLARIUM-STYLE 3D REAL SKY) ====================
+let skyScene, skyCamera, skyRenderer, realSkyReady = false;
+let skyDomeMesh, skyGroundMesh, skyStarsMesh, skyEclipticGroup, skyPlanetsGroup, skyGridGroup;
+let skyPlanetMeshes = {};
+let skyLatestAltAz = {};
+const skyCtrl = {
+  azDeg: 110, altDeg: 28,
+  targetAzDeg: 110, targetAltDeg: 28,
+  fov: 58, targetFov: 58,
+  focusPid: 'shani',
+  nightMode: true,
+  transparentGround: false,
+  showEcliptic: true,
+  playing: false,
+  gyroOn: false,
+  gyroHandler: null
+};
+
+const SKY_R = 62;
+const COMPASS_8_TE = [
+  { az:0,   lbl:'ఉత్తరం (N)' },
+  { az:45,  lbl:'ఈశాన్యం (NE)' },
+  { az:90,  lbl:'తూర్పు (E)' },
+  { az:135, lbl:'ఆగ్నేయం (SE)' },
+  { az:180, lbl:'దక్షిణం (S)' },
+  { az:225, lbl:'నైరుతి (SW)' },
+  { az:270, lbl:'పడమర (W)' },
+  { az:315, lbl:'వాయువ్యం (NW)' }
+];
+
+function azDegToTeluguDir(az) {
+  const dirs = ['ఉత్తరం (N)','ఈశాన్యం (NE)','తూర్పు (E)','ఆగ్నేయం (SE)','దక్షిణం (S)','నైరుతి (SW)','పడమర (W)','వాయువ్యం (NW)'];
+  return dirs[Math.round(norm360(az) / 45) % 8];
+}
+
+function eclipticToAltAz(tropLonDeg, eclLatDeg, jd, latDeg, lonDeg) {
+  const d = jd - 2451545.0, T = d / 36525.0;
+  const eps = d2r(23.439291 - 0.0130042 * T);
+  const lam = d2r(tropLonDeg), bet = d2r(eclLatDeg || 0);
+  const sinDec = Math.sin(bet) * Math.cos(eps) + Math.cos(bet) * Math.sin(eps) * Math.sin(lam);
+  const dec = Math.asin(Math.max(-1, Math.min(1, sinDec)));
+  const ra = Math.atan2(Math.sin(lam) * Math.cos(eps) - Math.tan(bet) * Math.sin(eps), Math.cos(lam));
+
+  const gmst = norm360(280.46061837 + 360.98564736629 * d + 0.000387933 * T * T - (T * T * T) / 38710000.0);
+  const lst = d2r(norm360(gmst + lonDeg));
+  const H = lst - ra;
+  const phi = d2r(latDeg);
+
+  const sinAlt = Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H);
+  const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+  const az = Math.atan2(-Math.sin(H) * Math.cos(dec), Math.sin(dec) * Math.cos(phi) - Math.cos(dec) * Math.sin(phi) * Math.cos(H));
+  return { altDeg: r2d(alt), azDeg: norm360(r2d(az)) };
+}
+
+function altAzToVec3(altDeg, azDeg, rad) {
+  const al = d2r(altDeg), az = d2r(azDeg);
+  return new THREE.Vector3(
+    rad * Math.cos(al) * Math.sin(az),
+    rad * Math.sin(al),
+    -rad * Math.cos(al) * Math.cos(az)
+  );
+}
+
+function createTelescopicPlanetMesh(pm) {
+  const grp = new THREE.Group();
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const ctx = c.getContext('2d');
+
+  if (pm.id === 'surya') {
+    const sph = new THREE.Mesh(new THREE.SphereGeometry(2.1, 28, 24), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+    grp.add(sph);
+    const corona = new THREE.Mesh(new THREE.SphereGeometry(3.2, 24, 20), new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.32 }));
+    grp.add(corona);
+    return grp;
+  }
+  if (pm.id === 'chandra') {
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(0, 0, 256, 128);
+    ctx.fillStyle = '#94a3b8';
+    [[55,48,18],[120,62,24],[185,44,16],[150,90,14],[82,88,12]].forEach(([x,y,r]) => { ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); });
+    const sph = new THREE.Mesh(new THREE.SphereGeometry(1.75, 28, 24), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(c), roughness: 0.85, emissive: 0x334155, emissiveIntensity: 0.45 }));
+    grp.add(sph);
+    return grp;
+  }
+  if (pm.id === 'guru') {
+    const bands = ['#d97706','#fef3c7','#b45309','#fde68a','#92400e','#fef3c7','#d97706'];
+    bands.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(0, (128/bands.length)*i, 256, 128/bands.length + 2); });
+    ctx.beginPath(); ctx.ellipse(150, 78, 22, 12, 0, 0, Math.PI*2); ctx.fillStyle = '#dc2626'; ctx.fill();
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(1.55, 28, 24), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })));
+    return grp;
+  }
+  if (pm.id === 'shani') {
+    const bands = ['#d4a359','#fef3c7','#a16207','#fde68a','#78350f'];
+    bands.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(0, (128/bands.length)*i, 256, 128/bands.length + 2); });
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(1.35, 28, 24), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })));
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(1.75, 3.1, 48),
+      new THREE.MeshBasicMaterial({ color: 0xfde68a, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+    );
+    ring.rotation.x = Math.PI * 0.36; ring.rotation.y = 0.25;
+    grp.add(ring);
+    return grp;
+  }
+  if (pm.id === 'kuja') {
+    ctx.fillStyle = '#c2410c'; ctx.fillRect(0, 0, 256, 128);
+    ctx.fillStyle = '#7c2d12';
+    [[70,55,28],[170,70,32],[120,30,18]].forEach(([x,y,r]) => { ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); });
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 256, 10);
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(1.18, 24, 20), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })));
+    return grp;
+  }
+  if (pm.id === 'shukra' || pm.id === 'budha') {
+    const col = pm.id === 'shukra' ? 0xfef9c3 : 0xd6d3d1;
+    const rad = pm.id === 'shukra' ? 1.25 : 0.95;
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(rad, 24, 20), new THREE.MeshBasicMaterial({ color: col })));
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(rad * 1.45, 16, 16), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.24 })));
+    return grp;
+  }
+  // Shadow / Thraitha Celestial Nodes (Rahu, Ketu, Bhumi, Mitra, Chitra) — luminous celestial rings on Ecliptic
+  const nodeCol = pm.id === 'bhumi' ? 0x0ea5e9 : new THREE.Color(pm.color).getHex();
+  grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.92, 20, 18), createPlanetSphereMaterial(pm)));
+  const halo = new THREE.Mesh(
+    new THREE.TorusGeometry(1.42, 0.08, 12, 32),
+    new THREE.MeshBasicMaterial({ color: nodeCol, transparent: true, opacity: 0.9 })
+  );
+  grp.add(halo);
+  return grp;
+}
+
+function initRealSky3D() {
+  if (realSkyReady || typeof THREE === 'undefined') return;
+  const canvas = document.getElementById('canvasRealSky');
+  const shell = document.getElementById('realSkyShell');
+  if (!canvas || !shell) return;
+  realSkyReady = true;
+
+  skyScene = new THREE.Scene();
+  const w = shell.clientWidth || 600, h = shell.clientHeight || 460;
+  skyCamera = new THREE.PerspectiveCamera(skyCtrl.fov, w / h, 0.1, 220);
+  skyCamera.position.set(0, 0, 0);
+  skyRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  skyRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  skyRenderer.setSize(w, h);
+
+  skyScene.add(new THREE.AmbientLight(0xffffff, 1.0));
+
+  // Sky Dome (BackSide sphere)
+  skyDomeMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(95, 32, 24),
+    new THREE.MeshBasicMaterial({ color: 0x050b1c, side: THREE.BackSide })
+  );
+  skyScene.add(skyDomeMesh);
+
+  // Realistic Starfield (1400 stars on sky sphere)
+  const sGeo = new THREE.BufferGeometry(), sPos = [], sCols = [];
+  const palette = [[1,1,1], [0.85,0.92,1], [1,0.95,0.8], [1,0.85,0.72]];
+  for (let i = 0; i < 1400; i++) {
+    const u = Math.random(), v = Math.random();
+    const th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1);
+    const rr = 86;
+    sPos.push(rr * Math.sin(ph) * Math.cos(th), rr * Math.cos(ph), rr * Math.sin(ph) * Math.sin(th));
+    const c = palette[i % palette.length];
+    sCols.push(c[0], c[1], c[2]);
+  }
+  sGeo.setAttribute('position', new THREE.Float32BufferAttribute(sPos, 3));
+  sGeo.setAttribute('color', new THREE.Float32BufferAttribute(sCols, 3));
+  skyStarsMesh = new THREE.Points(sGeo, new THREE.PointsMaterial({ size: 0.65, vertexColors: true, transparent: true, opacity: 0.92 }));
+  skyScene.add(skyStarsMesh);
+
+  // Subtle Altitude / Azimuth Grid & Horizon Ring
+  skyGridGroup = new THREE.Group();
+  [0, 30, 60].forEach(alt => {
+    const pts = [];
+    for (let az = 0; az <= 360; az += 5) pts.push(altAzToVec3(alt, az, 72));
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    skyGridGroup.add(new THREE.Line(g, new THREE.LineBasicMaterial({
+      color: alt === 0 ? 0x4ade80 : 0x38bdf8, transparent: true, opacity: alt === 0 ? 0.72 : 0.18
+    })));
+  });
+  for (let az = 0; az < 360; az += 45) {
+    const pts = [];
+    for (let alt = 0; alt <= 90; alt += 6) pts.push(altAzToVec3(alt, az, 72));
+    skyGridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14 })));
+  }
+  skyScene.add(skyGridGroup);
+
+  // Ground Hemisphere below Horizon (Alt < 0)
+  skyGroundMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(71, 36, 18, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0x071a14, side: THREE.BackSide, transparent: true, opacity: 0.92 })
+  );
+  skyScene.add(skyGroundMesh);
+
+  // Ecliptic + Zodiac Constellations Group
+  skyEclipticGroup = new THREE.Group();
+  skyScene.add(skyEclipticGroup);
+
+  // 12 Planets Group
+  skyPlanetsGroup = new THREE.Group();
+  skyScene.add(skyPlanetsGroup);
+  PLANET_META.forEach(pm => {
+    const mesh = createTelescopicPlanetMesh(pm);
+    skyPlanetsGroup.add(mesh);
+    skyPlanetMeshes[pm.id] = mesh;
+  });
+
+  // 360° Touch & Mouse Look-Around + Pinch Zoom
+  let drag = false, lx = 0, ly = 0, pDist = 0;
+  canvas.addEventListener('pointerdown', e => {
+    drag = true; lx = e.clientX; ly = e.clientY;
+    if (skyCtrl.gyroOn) { skyCtrl.gyroOn = false; document.getElementById('btnSkyGyro')?.classList.remove('active'); }
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const sens = (skyCtrl.fov / 60) * 0.28;
+    skyCtrl.targetAzDeg  = norm360(skyCtrl.targetAzDeg - (e.clientX - lx) * sens);
+    skyCtrl.targetAltDeg = Math.max(-82, Math.min(86, skyCtrl.targetAltDeg + (e.clientY - ly) * sens));
+    lx = e.clientX; ly = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => { drag = false; });
+  canvas.addEventListener('pointercancel', () => { drag = false; });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    skyCtrl.targetFov = Math.max(6, Math.min(72, skyCtrl.targetFov + e.deltaY * 0.04));
+    syncSkyZoomSliderFromFov();
+  }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      drag = false;
+      pDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      skyCtrl.targetFov = Math.max(6, Math.min(72, skyCtrl.targetFov - (d - pDist) * 0.14));
+      pDist = d;
+      syncSkyZoomSliderFromFov();
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', onResizeRealSky);
+  updateRealSkySceneData();
+  focusRealSkyPlanet('shani', false);
+  animateRealSky();
+}
+
+function onResizeRealSky() {
+  if (!skyRenderer || !skyCamera) return;
+  const shell = document.getElementById('realSkyShell');
+  if (!shell || !shell.clientWidth) return;
+  skyCamera.aspect = shell.clientWidth / shell.clientHeight;
+  skyCamera.updateProjectionMatrix();
+  skyRenderer.setSize(shell.clientWidth, shell.clientHeight);
+}
+
+function updateRealSkySceneData() {
+  if (!state.transitChart || !state.natalChart) return;
+  const tc = state.transitChart;
+  const lat = state.transitLat || state.profile.lat || 14.9091;
+  const lon = state.transitLon || state.profile.lon || 78.0092;
+  const jd = tc.jd, ayan = tc.ayan;
+
+  const pInline = document.getElementById('skyPlaceInline');
+  if (pInline) pInline.textContent = `${state.profile.place} (${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E)`;
+
+  // Compute real Alt/Az for all 12 planets
+  skyLatestAltAz = {};
+  PLANET_META.forEach(pm => {
+    const sidLon = tc.lons[pm.id];
+    const tropLon = norm360(sidLon + ayan);
+    const aa = eclipticToAltAz(tropLon, 0, jd, lat, lon);
+    skyLatestAltAz[pm.id] = { ...aa, sidLon, signIdx: Math.floor(sidLon / 30), deg: sidLon % 30 };
+    if (realSkyReady && skyPlanetMeshes[pm.id]) {
+      const pos = altAzToVec3(aa.altDeg, aa.azDeg, SKY_R);
+      skyPlanetMeshes[pm.id].position.copy(pos);
+      skyPlanetMeshes[pm.id].lookAt(0, 0, 0);
+    }
+  });
+
+  // Update Sky Dome atmosphere color based on Sun altitude (unless Night Mode is forced ON)
+  if (realSkyReady && skyDomeMesh) {
+    const sunAlt = skyLatestAltAz.surya ? skyLatestAltAz.surya.altDeg : -20;
+    if (skyCtrl.nightMode || sunAlt < -10) {
+      skyDomeMesh.material.color.setHex(0x04091a);
+      if (skyStarsMesh) skyStarsMesh.material.opacity = 0.94;
+    } else if (sunAlt < 6) {
+      skyDomeMesh.material.color.setHex(0x1e294a);
+      if (skyStarsMesh) skyStarsMesh.material.opacity = 0.55;
+    } else {
+      skyDomeMesh.material.color.setHex(0x1d4ed8);
+      if (skyStarsMesh) skyStarsMesh.material.opacity = 0.16;
+    }
+  }
+
+  // Rebuild Ecliptic circle & 12 Zodiac Constellation lines at true LST
+  if (realSkyReady && skyEclipticGroup) {
+    while (skyEclipticGroup.children.length) skyEclipticGroup.remove(skyEclipticGroup.children[0]);
+    skyEclipticGroup.visible = skyCtrl.showEcliptic;
+    if (skyCtrl.showEcliptic) {
+      const ePts = [];
+      for (let sDeg = 0; sDeg <= 360; sDeg += 4) {
+        const aa = eclipticToAltAz(norm360(sDeg + ayan), 0, jd, lat, lon);
+        ePts.push(altAzToVec3(aa.altDeg, aa.azDeg, SKY_R + 3));
+      }
+      skyEclipticGroup.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(ePts),
+        new THREE.LineBasicMaterial({ color: 0xf5c542, transparent: true, opacity: 0.65 })
+      ));
+
+      // Subtle stylized constellation star-segments inside each of the 12 Zodiac Rasis
+      for (let i = 0; i < 12; i++) {
+        const baseL = i * 30;
+        const cPts = [
+          [baseL + 6,  3.5], [baseL + 12, -2.5], [baseL + 18, 4.2], [baseL + 24, -1.8]
+        ].map(([sl, bl]) => {
+          const aa = eclipticToAltAz(norm360(sl + ayan), bl, jd, lat, lon);
+          return altAzToVec3(aa.altDeg, aa.azDeg, SKY_R + 4);
+        });
+        skyEclipticGroup.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(cPts),
+          new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34 })
+        ));
+      }
+    }
+  }
+
+  // Populate 12-Planet Picker Strip
+  const strip = document.getElementById('skyPlanetPickerStrip');
+  if (strip) {
+    strip.innerHTML = PLANET_META.map(pm => {
+      const info = skyLatestAltAz[pm.id];
+      const isUp = info && info.altDeg >= 0;
+      const isAct = pm.id === skyCtrl.focusPid;
+      return `<button class="sky-p-btn ${isUp?'is-up':'is-down'} ${isAct?'active':''}" onclick="focusRealSkyPlanet('${pm.id}', true)">
+        <span class="color-dot" style="background:${pm.swatchBg};"></span>
+        <span>${pm.name}</span>
+        <span style="font-size:9px; color:${isUp?'#4ade80':'#94a3b8'};">${isUp ? '▲'+Math.round(info.altDeg)+'°' : '▼'}</span>
+      </button>`;
+    }).join('');
+  }
+
+  // Update HUD Clock & Telemetry Card
+  const hudC = document.getElementById('skyHudClock');
+  if (hudC) {
+    const clkS = state.isLiveTransit ? fmtNowClock12(new Date()) : fmtTime12(state.transitMinutes);
+    hudC.textContent = `🔭 ${state.isLiveTransit ? 'లైవ్ ఆకాశం' : state.transitDateStr} • ${clkS}`;
+  }
+  renderSkyTelemetryCard();
+}
+
+function renderSkyTelemetryCard() {
+  const card = document.getElementById('skyTelemetryCard');
+  const hudF = document.getElementById('skyHudFocus');
+  if (!card) return;
+  const pm = getPlanetMeta(skyCtrl.focusPid) || PLANET_META[6];
+  const info = skyLatestAltAz[pm.id];
+  if (!info) return;
+
+  const isUp = info.altDeg >= 0;
+  const isM = isMitraVargam(pm.vargam);
+  const hNum = getHouseNum(info.signIdx);
+  const pSer = Math.floor(info.sidLon / (360 / 108)) + 1;
+  const nName = NAKSHATRAS[Math.floor((pSer - 1) / 4)], p4 = ((pSer - 1) % 4) + 1;
+  const dirTe = azDegToTeluguDir(info.azDeg);
+  const isNode = ['rahu','ketu','bhumi','mitra','chitra'].includes(pm.id);
+
+  if (hudF) hudF.textContent = `🎯 ${pm.name} • ${dirTe} • ఎత్తు ${info.altDeg.toFixed(1)}°`;
+
+  card.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+      <div style="font-size:13.5px; font-weight:800; color:#fde047; display:flex; align-items:center; gap:7px;">
+        <span class="color-dot" style="background:${pm.swatchBg}; width:14px; height:14px;"></span>
+        <span>${pm.name} — నిజ ఆకాశ స్థానం</span>
+      </div>
+      <span class="pill-status ${isUp ? 'ps-best' : 'ps-neutral'}">
+        ${isUp ? '✔ ఆకాశంలో ఉదయించింది (కనిపిస్తోంది)' : '🌙 ప్రస్తుతం భూమి క్రింద ఉంది (అస్తమించింది)'}
+      </span>
+    </div>
+    <div class="grid-3-eq" style="font-size:11px; color:#f1f5f9;">
+      <div class="step-box cyan" style="margin-bottom:0;">
+        <span class="step-num">🧭 ఆకాశంలో దిశ &amp; ఎత్తు</span>
+        • <b>దిక్కు:</b> ${dirTe} (${info.azDeg.toFixed(1)}°)<br>
+        • <b>భూమి నుండి ఎత్తు:</b> <b style="color:${isUp?'#4ade80':'#fca5a5'};">${info.altDeg.toFixed(1)}°</b> ${!isUp ? '(భూమి పారదర్శకం ఆన్ చేసి చూడండి)' : ''}
+      </div>
+      <div class="step-box mixed" style="margin-bottom:0;">
+        <span class="step-num">☸ కాలచక్ర రాశి &amp; నక్షత్ర పాదం</span>
+        • <b>రాశి:</b> ${LAGNAS[info.signIdx].name} ${fmtDM(info.deg)} (${hNum}వ స్థానం)<br>
+        • <b>నక్షత్రం:</b> ${nName} • ${p4}వ పాదం (#${pSer}/108)
+      </div>
+      <div class="step-box ${isM?'punya':'papa'}" style="margin-bottom:0;">
+        <span class="step-num">⚖️ త్రైత సిద్ధాంత వర్గం &amp; గమనిక</span>
+        • <b>వర్గం:</b> ${isM ? '✔ మిత్ర గ్రహం' : '⚠ శత్రు గ్రహం'} • రంగు: ${pm.colorName}<br>
+        • ${isNode ? 'ఇది ఖగోళ క్రాంతివృత్తంలోని సూక్ష్మ బిందువు — 3D ఆకాశంలో ప్రత్యేక వలయంతో చూపబడింది.' : 'టెలిస్కోప్ జూమ్ స్లైడర్ పెంచి ఈ గ్రహాన్ని దగ్గరగా పరిశీలించండి!'}
+      </div>
+    </div>
+  `;
+}
+
+function focusRealSkyPlanet(pid, notify = false) {
+  skyCtrl.focusPid = pid;
+  const info = skyLatestAltAz[pid];
+  if (info) {
+    skyCtrl.targetAzDeg = info.azDeg;
+    skyCtrl.targetAltDeg = info.altDeg;
+    // Automatically enable transparent ground if user selects a planet currently below the horizon!
+    if (info.altDeg < -1 && !skyCtrl.transparentGround) {
+      skyCtrl.transparentGround = true;
+      syncSkyGroundUI();
+    }
+  }
+  updateRealSkySceneData();
+  if (notify && info) {
+    const pm = getPlanetMeta(pid);
+    showToast(`🔭 ${pm.name}: ${azDegToTeluguDir(info.azDeg)} • ఎత్తు ${info.altDeg.toFixed(1)}° (${info.altDeg>=0?'ఆకాశంలో ఉంది':'భూమి క్రింద ఉంది'})`);
+  }
+}
+
+function toggleSkyNightMode() {
+  skyCtrl.nightMode = !skyCtrl.nightMode;
+  const b = document.getElementById('btnSkyAtmo');
+  if (b) {
+    b.classList.toggle('active', skyCtrl.nightMode);
+    b.textContent = skyCtrl.nightMode ? '🌃 రాత్రి ఆకాశం (స్పష్టమైన స్టార్స్)' : '☀ సహజ ఆకాశ వాతావరణం';
+  }
+  updateRealSkySceneData();
+}
+
+function syncSkyGroundUI() {
+  if (skyGroundMesh) {
+    skyGroundMesh.material.opacity = skyCtrl.transparentGround ? 0.16 : 0.92;
+  }
+  const b = document.getElementById('btnSkyGround');
+  if (b) {
+    b.classList.toggle('active', skyCtrl.transparentGround);
+    b.textContent = skyCtrl.transparentGround ? '🌍 భూమి పారదర్శకం: ఆన్' : '🌍 భూమి పారదర్శకం: ఆఫ్';
+  }
+}
+
+function toggleSkyGround() {
+  skyCtrl.transparentGround = !skyCtrl.transparentGround;
+  syncSkyGroundUI();
+}
+
+function toggleSkyEcliptic() {
+  skyCtrl.showEcliptic = !skyCtrl.showEcliptic;
+  document.getElementById('btnSkyEcliptic')?.classList.toggle('active', skyCtrl.showEcliptic);
+  if (skyEclipticGroup) skyEclipticGroup.visible = skyCtrl.showEcliptic;
+}
+
+function toggleSkyTimePlay() {
+  skyCtrl.playing = !skyCtrl.playing;
+  const b = document.getElementById('btnSkyPlay');
+  if (b) { b.textContent = skyCtrl.playing ? '⏸ ఆకాశ గమనం ఆపు' : '▶ ఆకాశ గమనం'; b.classList.toggle('active', skyCtrl.playing); }
+  if (skyCtrl.playing) state.isLiveTransit = false;
+}
+
+function onSkyZoomSlider(val) {
+  const v = parseFloat(val); // 10..120 -> 1.0x..12.0x
+  const zoomMult = v / 10;
+  skyCtrl.targetFov = Math.max(5.5, Math.min(72, 65 / zoomMult));
+  const zEl = document.getElementById('skyZoomVal');
+  if (zEl) zEl.textContent = `${zoomMult.toFixed(1)}× ${zoomMult >= 4 ? '(టెలిస్కోప్ జూమ్!)' : '(విశాల ఆకాశం)'}`;
+}
+
+function syncSkyZoomSliderFromFov() {
+  const mult = Math.max(1, Math.min(12, 65 / skyCtrl.targetFov));
+  const sl = document.getElementById('skyZoomSlider');
+  if (sl) sl.value = Math.round(mult * 10);
+  const zEl = document.getElementById('skyZoomVal');
+  if (zEl) zEl.textContent = `${mult.toFixed(1)}× ${mult >= 4 ? '(టెలిస్కోప్ జూమ్!)' : '(విశాల ఆకాశం)'}`;
+}
+
+function resetSkyToWide() {
+  skyCtrl.targetFov = 58;
+  skyCtrl.targetAltDeg = 28;
+  syncSkyZoomSliderFromFov();
+}
+
+function toggleSkyGyroSensor() {
+  const btn = document.getElementById('btnSkyGyro');
+  if (skyCtrl.gyroOn) {
+    skyCtrl.gyroOn = false;
+    if (skyCtrl.gyroHandler) {
+      window.removeEventListener('deviceorientationabsolute', skyCtrl.gyroHandler);
+      window.removeEventListener('deviceorientation', skyCtrl.gyroHandler);
+    }
+    if (btn) { btn.classList.remove('active'); btn.textContent = '📱 ఫోన్ సెన్సార్ (AR)'; }
+    showToast('📱 ఫోన్ సెన్సార్ ఆఫ్ — వేలితో 360° తిప్పుకొని చూడండి');
+    return;
+  }
+  const startListener = () => {
+    skyCtrl.gyroOn = true;
+    if (btn) { btn.classList.add('active'); btn.textContent = '📱 సెన్సార్ ఆన్ ✓'; }
+    let gotEvent = false;
+    skyCtrl.gyroHandler = e => {
+      if (e.beta == null && e.alpha == null) return;
+      gotEvent = true;
+      const heading = (typeof e.webkitCompassHeading === 'number') ? e.webkitCompassHeading : (e.alpha != null ? norm360(360 - e.alpha) : skyCtrl.targetAzDeg);
+      const pitch = Math.max(-75, Math.min(82, (e.beta || 90) - 90));
+      skyCtrl.targetAzDeg = heading;
+      skyCtrl.targetAltDeg = pitch;
+    };
+    window.addEventListener('deviceorientationabsolute', skyCtrl.gyroHandler);
+    window.addEventListener('deviceorientation', skyCtrl.gyroHandler);
+    showToast('📱 ఫోన్‌ను ఆకాశం వైపు ఎత్తి తిప్పండి! (HTTPS లింక్‌లో పూర్తిగా పనిచేస్తుంది)');
+    setTimeout(() => {
+      if (skyCtrl.gyroOn && !gotEvent) {
+        showToast('ℹ లోకల్ ఫైల్‌లో సెన్సార్ అనుమతి లేకపోవచ్చు — వేలితో 360° స్వేచ్ఛగా తిప్పండి!');
+      }
+    }, 2400);
+  };
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    DeviceOrientationEvent.requestPermission().then(res => {
+      if (res === 'granted') startListener();
+      else showToast('సెన్సార్ అనుమతి తిరస్కరించబడింది — వేలితో 360° తిప్పుకొని చూడండి.');
+    }).catch(() => showToast('సెన్సార్ అందుబాటులో లేదు — వేలితో 360° తిప్పుకొని చూడండి.'));
+  } else {
+    startListener();
+  }
+}
+
+function animateRealSky() {
+  requestAnimationFrame(animateRealSky);
+  if (!skyRenderer || !skyScene) return;
+  const isVis = document.getElementById('view-kala')?.classList.contains('active') && kalaSubMode === 'realsky';
+  if (!isVis) return;
+
+  if (skyCtrl.playing) {
+    state.transitMinutes = (state.transitMinutes + 1.4) % 1440;
+    recomputeTransit();
+    updateRealSkySceneData();
+    const info = skyLatestAltAz[skyCtrl.focusPid];
+    if (info) { skyCtrl.targetAzDeg = info.azDeg; skyCtrl.targetAltDeg = info.altDeg; }
+  }
+
+  // Smooth shortest-angle interpolation for Azimuth, Altitude, and Telescope FOV
+  let dAz = ((skyCtrl.targetAzDeg - skyCtrl.azDeg + 540) % 360) - 180;
+  skyCtrl.azDeg = norm360(skyCtrl.azDeg + dAz * 0.12);
+  skyCtrl.altDeg += (skyCtrl.targetAltDeg - skyCtrl.altDeg) * 0.12;
+  skyCtrl.fov += (skyCtrl.targetFov - skyCtrl.fov) * 0.12;
+  if (Math.abs(skyCamera.fov - skyCtrl.fov) > 0.05) {
+    skyCamera.fov = skyCtrl.fov;
+    skyCamera.updateProjectionMatrix();
+  }
+
+  const lookTarget = altAzToVec3(skyCtrl.altDeg, skyCtrl.azDeg, 40);
+  skyCamera.lookAt(lookTarget);
+
+  // Slowly spin planet globes for lifelike telescopic view
+  PLANET_META.forEach(pm => {
+    if (skyPlanetMeshes[pm.id]) skyPlanetMeshes[pm.id].rotation.z += 0.004;
+  });
+
+  skyRenderer.render(skyScene, skyCamera);
+
+  // Project crisp Telugu labels for 8 Compass points, 12 Planets & 12 Zodiac Rasis on the Sky Dome
+  const shell = document.getElementById('realSkyShell');
+  const layer = document.getElementById('skyLabelsLayer');
+  const retEl = document.getElementById('skyReticle');
+  if (!shell || !layer) return;
+  const W = shell.clientWidth, H = shell.clientHeight;
+  let lblHtml = '';
+
+  function projSky(vec3) {
+    const v = vec3.clone().project(skyCamera);
+    if (v.z >= 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1.05 || v.y > 1.05) return null;
+    return { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H };
+  }
+
+  // 8 Compass Direction Markers on Horizon
+  COMPASS_8_TE.forEach(c => {
+    const p = projSky(altAzToVec3(2.5, c.az, 68));
+    if (p) lblHtml += `<div class="sky-float-lbl sky-compass-lbl" style="left:${p.x.toFixed(1)}px; top:${p.y.toFixed(1)}px;">${c.lbl}</div>`;
+  });
+
+  // 12 Zodiac Rasi Constellation Names along Ecliptic
+  if (skyCtrl.showEcliptic && state.transitChart) {
+    const jd = state.transitChart.jd, ayan = state.transitChart.ayan;
+    const lat = state.transitLat || state.profile.lat || 14.9091, lon = state.transitLon || state.profile.lon || 78.0092;
+    for (let i = 0; i < 12; i++) {
+      const aa = eclipticToAltAz(norm360(i * 30 + 15 + ayan), 6.5, jd, lat, lon);
+      if (!skyCtrl.transparentGround && aa.altDeg < -2) continue;
+      const p = projSky(altAzToVec3(aa.altDeg, aa.azDeg, SKY_R + 4));
+      if (p) lblHtml += `<div class="sky-float-lbl sky-rasi-lbl" style="left:${p.x.toFixed(1)}px; top:${p.y.toFixed(1)}px;">✦ ${LAGNAS[i].name}</div>`;
+    }
+  }
+
+  // 12 Planet Labels & Focused Reticle
+  let retShown = false;
+  PLANET_META.forEach(pm => {
+    const info = skyLatestAltAz[pm.id];
+    if (!info) return;
+    if (!skyCtrl.transparentGround && info.altDeg < -2) return;
+    const p = projSky(altAzToVec3(info.altDeg, info.azDeg, SKY_R));
+    if (p) {
+      const isFoc = (pm.id === skyCtrl.focusPid);
+      const col = isFoc ? '#fde047' : '#ffffff';
+      lblHtml += `<div class="sky-float-lbl sky-planet-lbl" style="left:${p.x.toFixed(1)}px; top:${(p.y - 22).toFixed(1)}px; color:${col}; border-color:${isFoc?'#fde047':'rgba(255,255,255,0.35)'};">${pm.name} (${info.altDeg.toFixed(0)}°)</div>`;
+      if (isFoc && retEl) {
+        retEl.style.display = 'block';
+        retEl.style.left = p.x.toFixed(1) + 'px';
+        retEl.style.top  = p.y.toFixed(1) + 'px';
+        retShown = true;
+      }
+    }
+  });
+  if (retEl && !retShown) retEl.style.display = 'none';
+  layer.innerHTML = lblHtml;
+}
+
 // ==================== 15. INITIALIZATION ====================
 if (window.innerWidth <= 900) {
   document.getElementById('leftPanel').classList.add('hidden-panel');
@@ -6077,6 +9484,7 @@ if (typeof ResizeObserver !== 'undefined') {
   if (tbEl) new ResizeObserver(syncTopbarHeight).observe(tbEl);
 }
 update3DSymbolLabelsText();
+syncSpinButtonsUI();
 startLiveTicker();
 // Load external libs ONLY AFTER all handlers & window.onThreeReady are defined!
 loadOptionalAstronomyEngine();
