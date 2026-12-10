@@ -274,12 +274,9 @@
       '</div>' +
       '<div class="ht-tab-bar">' +
         '<a href="/thraitha_3d_chakras?tab=dob" class="ht-tab-btn">📋 జాఫతకము (DOB)</a>' +
-        '<a href="/thraitha_3d_chakras?tab=3d" class="ht-tab-btn">🌐 3D చక్రాలు</a>' +
         '<a href="/thraitha_3d_chakras?tab=mudra" class="ht-tab-btn">🔱 దేవుని ముద్ర &amp; చిహ్నం</a>' +
         '<a href="/thraitha_3d_chakras?tab=planner" class="ht-tab-btn">🕒 టైమ్‌టేబుల్ &amp; స్కానర్</a>' +
         '<a href="/thraitha_3d_chakras?tab=lab" class="ht-tab-btn">🧠 కర్మ ప్రయోగశాల</a>' +
-        '<a href="/thraitha_3d_chakras?tab=guide" class="ht-tab-btn">🧭 అనుకూల మార్గదర్శి</a>' +
-        '<a href="/thraitha_3d_chakras?tab=report" class="ht-tab-btn">📑 ఫలితాలు &amp; రోగాలు</a>' +
         '<a href="/thraitha_3d_chakras?tab=match" class="ht-tab-btn">🤝 పొంతన</a>' +
       '</div>' +
       '<div class="ht-quick-bar">' +
