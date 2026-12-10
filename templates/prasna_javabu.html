@@ -121,26 +121,14 @@
       gap: 8px;
     }
   </style>
+  <script src="/static/js/theme_toggle.js"></script>
 </head>
 <body>
-  <header class="ref-topbar">
-    <div class="ref-nav-group">
-      <a href="/" class="ref-btn-link">← హోమ్</a>
-      <a href="/thraitha_3d_chakras" class="ref-btn-link">🌐 3D చక్రాలు</a>
-      <a href="/dwadasa_grahamulu" class="ref-btn-link">🪐 ద్వాదశ గ్రహములు</a>
-      <a href="/rashulu" class="ref-btn-link">🧭 12 లగ్నాలు</a>
-      <a href="/nakshatrams" class="ref-btn-link">★ 27 నక్షత్రాలు</a>
-    </div>
-    <div>
-      <div class="ref-brand-title">❓ ప్రశ్న - జవాబులు (34 Q&amp;A &amp; ప్రాథమిక పాఠాలు)</div>
-      <div class="ref-brand-sub">త్రైత సిద్ధాంత జ్యోతిష్య శాస్త్ర సందేహాలు, సమాధానాలు &amp; మూల సూత్రాలు</div>
-    </div>
-    <div class="ref-nav-group">
-      <button type="button" class="ref-btn-link" onclick="toggleAllCards(true)">▾ అన్నీ తెరువు</button>
-      <button type="button" class="ref-btn-link" onclick="toggleAllCards(false)">▸ అన్నీ మూయి</button>
-      <button type="button" class="ref-btn-link" onclick="window.print()">🖨 PDF</button>
-    </div>
-  </header>
+  <div class="yug-extras-source" style="display:flex;justify-content:center;gap:6px;padding:6px;">
+    <button type="button" class="ref-btn-link yug-extra-btn" data-yug-page-extra="1" onclick="toggleAllCards(true)">▾ అన్నీ తెరువు</button>
+    <button type="button" class="ref-btn-link yug-extra-btn" data-yug-page-extra="1" onclick="toggleAllCards(false)">▸ అన్నీ మూయి</button>
+    <button type="button" class="ref-btn-link yug-extra-btn" data-yug-page-extra="1" onclick="window.print()">🖨 PDF</button>
+  </div>
 
   <main class="ref-container">
     <section class="ref-hero">

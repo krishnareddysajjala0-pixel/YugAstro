@@ -1,2308 +1,1120 @@
 <!DOCTYPE html>
-
 <html lang="{{ current_lang if current_lang else 'te' }}" class="notranslate">
-
 <head>
-
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Gidugu&family=Gurajada&family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Mallanna&family=Mandali&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&family=Noto+Serif+Kannada:wght@400;700&family=Noto+Serif+Malayalam:wght@400;700&family=Noto+Serif+Oriya:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Serif+Telugu:wght@400;700&family=Orbitron:wght@600;800&family=Outfit:wght@400;600;700&family=Peddana&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@400;600&family=Rajdhani:wght@500;700&family=Ramabhadra&family=Rozha+One&family=Sree+Krushnadevaraya&family=Suranna&family=Syne:wght@600;800&family=Teko:wght@500;700&family=Tenali+Ramakrishna&family=Tiro+Devanagari+Hindi&family=Tiro+Kannada&family=Tiro+Malayalam&family=Tiro+Tamil&family=Yatra+One&display=swap" media="print" onload="this.media='all'">
-
   <meta name="google" content="notranslate">
-
-  
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-    <title>{{ _('Thraitha Siddantha Jyothisyam - నెలవారీ క్యాలెండర్') }}</title>
-
-    <link rel="icon" type="image/png" href="/static/favicon.png">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-
-        * { margin: 0; padding: 0; box-sizing: border-box;  }
-
-        html { background-color: #0c0c0c; }
-
-        
-
-        body { 
-
-            background-color: #0c0c0c;
-
-            background: var(--bg-primary); 
-
-            color: var(--text-main); 
-
-            padding-bottom: 100px;
-
-            position: relative;
-
-            min-height: 100vh;
-
-        }
-
-
-
-        :root {
-
-            --bg-primary: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-
-            --text-main: #1e293b;
-
-            --card-bg: rgba(0, 0, 0, 0.05);
-
-            --header-bg-top: linear-gradient(135deg, #1e293b, #334155);
-
-        }
-
-
-
-        /* Cosmic Mode (Original Dark) */
-
-        [data-theme="cosmic"] {
-
-            --bg-primary: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-
-            --text-main: #ffffff;
-
-            --card-bg: rgba(25, 25, 35, 0.9);
-
-            --header-bg-top: linear-gradient(135deg, #0f172a, #020617);
-
-        }
-
-
-
-        [data-theme="light"] {
-
-            /* Redundant but kept for compatibility */
-
-        }        [data-theme="sunset"] {
-
-            --bg-primary: linear-gradient(to top, #450a0a 0%, #991b1b 50%, #f97316 100%);
-
-            --text-main: #ffffff;
-
-            --text-muted: #c7d2fe;
-
-            --card-bg: rgba(69, 10, 10, 0.9);
-
-            --header-bg-top: linear-gradient(135deg, #450a0a, #991b1b);
-
-        }
-
-    /* ✨ Obsidian Gold — Luxury midnight with rich gold */
-
-    [data-theme="luxury"] {
-
-      --bg-primary: radial-gradient(ellipse at 30% 20%, #2a1f00 0%, #0a0908 60%, #1a0f00 100%);
-
-      --text-main: #f5f5f4;
-
-      --text-muted: #d97706;
-
-      --card-bg: rgba(28, 25, 23, 0.96);
-
-      --card-border: rgba(217, 119, 6, 0.45);
-
-      --input-bg: rgba(12, 10, 9, 0.92);
-
-      --input-border: rgba(217, 119, 6, 0.35);
-
-      --input-focus-border: #fbbf24;
-
-      --input-focus-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
-
-      --btn-show-bg: linear-gradient(135deg, #b45309, #fbbf24);
-
-      --btn-show-text: #1c1917;
-
-      --shadow-color: rgba(0, 0, 0, 0.92);
-
-      --header-bg: linear-gradient(45deg, #f5f5f4, #fbbf24, #d97706);
-
-      --label-bg: rgba(12, 10, 9, 0.82);
-
-      --label-text: #fbbf24;
-
-      --house-no-bg: rgba(217, 119, 6, 0.18);
-
-      --house-no-text: #fbbf24;
-
-      --box-border: rgba(217, 119, 6, 0.42);
-
-      --box-border-hover: #fbbf24;
-
-      --color-pos: #10b981;
-
-      --color-neg: #f43f5e;
-
-    }
-
-    /* ⚡ Neo Cyber — Hot pink meets neon cyan on deep black */
-
-    [data-theme="cyberpunk"] {
-
-      --bg-primary: linear-gradient(170deg, #04080f 0%, #090d18 60%, #0a0512 100%);
-
-      --text-main: #f0fdfa;
-
-      --text-muted: #ff007f;
-
-      --card-bg: rgba(8, 12, 22, 0.97);
-
-      --card-border: rgba(255, 0, 127, 0.55);
-
-      --input-bg: rgba(4, 8, 15, 0.95);
-
-      --input-border: rgba(0, 255, 204, 0.5);
-
-      --input-focus-border: #ff007f;
-
-      --input-focus-shadow: 0 0 18px rgba(255, 0, 127, 0.75);
-
-      --btn-show-bg: linear-gradient(135deg, #ff007f, #00ffcc);
-
-      --btn-show-text: #04080f;
-
-      --shadow-color: rgba(0, 0, 0, 0.88);
-
-      --header-bg: linear-gradient(45deg, #00ffcc, #ff007f);
-
-      --label-bg: rgba(4, 8, 15, 0.85);
-
-      --label-text: #00ffcc;
-
-      --house-no-bg: rgba(255, 0, 127, 0.18);
-
-      --house-no-text: #ff007f;
-
-      --box-border: rgba(0, 255, 204, 0.42);
-
-      --box-border-hover: #ff007f;
-
-      --color-pos: #10b981;
-
-      --color-neg: #f43f5e;
-
-    }
-
-    /* ☀️ Solar Amber — Warm sunlit papyrus glow */
-
-    [data-theme="solar"] {
-
-      --bg-primary: linear-gradient(150deg, #fffbeb 0%, #fef3c7 45%, #fff7ed 100%);
-
-      --text-main: #451a03;
-
-      --text-muted: #92400e;
-
-      --card-bg: rgba(255, 255, 255, 0.92);
-
-      --card-border: rgba(217, 119, 6, 0.32);
-
-      --input-bg: #ffffff;
-
-      --input-border: rgba(217, 119, 6, 0.4);
-
-      --input-focus-border: #d97706;
-
-      --input-focus-shadow: 0 0 16px rgba(217, 119, 6, 0.28);
-
-      --btn-show-bg: linear-gradient(135deg, #b45309, #f59e0b);
-
-      --btn-show-text: #ffffff;
-
-      --shadow-color: rgba(120, 53, 15, 0.12);
-
-      --header-bg: linear-gradient(45deg, #451a03, #b45309);
-
-      --label-bg: rgba(254, 243, 199, 0.8);
-
-      --label-text: #78350f;
-
-      --house-no-bg: rgba(245, 158, 11, 0.22);
-
-      --house-no-text: #451a03;
-
-      --box-border: rgba(217, 119, 6, 0.28);
-
-      --box-border-hover: #b45309;
-
-      --color-pos: #059669;
-
-      --color-neg: #dc2626;
-
-    }
-
-    /* 🪔 Royal Mandala — Indian heritage: saffron, crimson & gold */
-
-    [data-theme="mandala"] {
-
-      --bg-primary: radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.22) 0%, transparent 55%),
-
-                    radial-gradient(circle at 20% 80%, rgba(217, 119, 6, 0.18) 0%, transparent 50%),
-
-                    linear-gradient(160deg, #1a0800 0%, #2d0f00 40%, #1a0005 100%);
-
-      --text-main: #fef3c7;
-
-      --text-muted: #fca5a5;
-
-      --card-bg: rgba(30, 10, 0, 0.92);
-
-      --card-border: rgba(220, 38, 38, 0.4);
-
-      --input-bg: rgba(20, 5, 0, 0.88);
-
-      --input-border: rgba(251, 191, 36, 0.35);
-
-      --input-focus-border: #fbbf24;
-
-      --input-focus-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
-
-      --btn-show-bg: linear-gradient(135deg, #dc2626, #fbbf24);
-
-      --btn-show-text: #1a0800;
-
-      --shadow-color: rgba(0, 0, 0, 0.9);
-
-      --header-bg: linear-gradient(45deg, #fef3c7, #f97316, #dc2626);
-
-      --label-bg: rgba(20, 5, 0, 0.8);
-
-      --label-text: #fbbf24;
-
-      --house-no-bg: rgba(220, 38, 38, 0.2);
-
-      --house-no-text: #fef3c7;
-
-      --box-border: rgba(251, 191, 36, 0.32);
-
-      --box-border-hover: #fbbf24;
-
-      --color-pos: #10b981;
-
-      --color-neg: #f43f5e;
-
-    }
-
-    /* 🌆 Twilight Fusion — Pastel dusk sky with deep violet cards */
-
-    [data-theme="twilight"] {
-
-      --bg-primary: linear-gradient(160deg, #fde68a 0%, #fca5a5 35%, #c4b5fd 70%, #a5b4fc 100%);
-
-      --text-main: #f0eeff;
-
-      --text-muted: #ddd6fe;
-
-      --card-bg: rgba(17, 12, 46, 0.93);
-
-      --card-border: rgba(196, 181, 253, 0.45);
-
-      --input-bg: rgba(10, 8, 30, 0.96);
-
-      --input-border: rgba(196, 181, 253, 0.5);
-
-      --input-focus-border: #c4b5fd;
-
-      --input-focus-shadow: 0 0 18px rgba(196, 181, 253, 0.55);
-
-      --btn-show-bg: linear-gradient(135deg, #7c3aed, #c4b5fd);
-
-      --btn-show-text: #ffffff;
-
-      --shadow-color: rgba(30, 27, 75, 0.25);
-
-      --header-bg: linear-gradient(45deg, #1e1b4b, #7c3aed, #c4b5fd);
-
-      --label-bg: rgba(10, 8, 30, 0.85);
-
-      --label-text: #ddd6fe;
-
-      --house-no-bg: rgba(196, 181, 253, 0.2);
-
-      --house-no-text: #f0eeff;
-
-      --box-border: rgba(196, 181, 253, 0.35);
-
-      --box-border-hover: #a78bfa;
-
-      --color-pos: #10b981;
-
-      --color-neg: #f43f5e;
-
-    }
-
-    /* 🌌 Divine Aurora — Spectacular animated aurora borealis on deep space */
-
-    [data-theme="aurora"] {
-
-      --bg-primary: linear-gradient(135deg, #020617 0%, #0f172a 100%);
-
-      --text-main: #f0fdf4;
-
-      --text-muted: #34d399;
-
-      --card-bg: rgba(2, 6, 23, 0.82);
-
-      --card-border: rgba(52, 211, 153, 0.35);
-
-      --input-bg: rgba(2, 6, 23, 0.9);
-
-      --input-border: rgba(52, 211, 153, 0.4);
-
-      --input-focus-border: #34d399;
-
-      --input-focus-shadow: 0 0 22px rgba(52, 211, 153, 0.55);
-
-      --btn-show-bg: linear-gradient(135deg, #059669, #34d399, #38bdf8);
-
-      --btn-show-text: #020617;
-
-      --shadow-color: rgba(0, 0, 0, 0.9);
-
-      --header-bg: linear-gradient(45deg, #34d399, #38bdf8, #818cf8);
-
-      --label-bg: rgba(2, 6, 23, 0.82);
-
-      --label-text: #34d399;
-
-      --house-no-bg: rgba(52, 211, 153, 0.14);
-
-      --house-no-text: #34d399;
-
-      --box-border: rgba(52, 211, 153, 0.3);
-
-      --box-border-hover: #34d399;
-
-      --color-pos: #10b981;
-
-      --color-neg: #f43f5e;
-
-    }
-
-    /* Aurora animated background for aurora theme */
-
-    @keyframes aurora-shift {
-
-      0%   { background-position: 0% 50%; }
-
-      50%  { background-position: 100% 50%; }
-
-      100% { background-position: 0% 50%; }
-
-    }
-
-    [data-theme="aurora"] body,
-
-    [data-theme="aurora"] {
-
-      background-size: 300% 300%;
-
-      animation: aurora-shift 12s ease infinite;
-
-    }
-
-    [data-theme="aurora"] body::before {
-
-      content: "";
-
-      position: fixed;
-
-      inset: 0;
-
-      background:
-
-        radial-gradient(ellipse at 20% 40%, rgba(52, 211, 153, 0.25) 0%, transparent 55%),
-
-        radial-gradient(ellipse at 80% 20%, rgba(56, 189, 248, 0.2) 0%, transparent 50%),
-
-        radial-gradient(ellipse at 50% 80%, rgba(129, 140, 248, 0.18) 0%, transparent 55%);
-
-      pointer-events: none;
-
-      z-index: 0;
-
-    }
-
-
-
-        /* Rainbow numbers background */
-
-        body::before {
-
-            content: '';
-
-            position: fixed;
-
-            top: 0; left: 0; right: 0; bottom: 0;
-
-            background: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cstyle%3Etext%7Bfont-family:'Segoe UI',sans-serif;font-size:14px;font-weight:bold;opacity:0.6%7D%3C/style%3E%3Ctext x='20' y='40' fill='%23FF0000'%3E9%3C/text%3E%3Ctext x='150' y='30' fill='%23FF7F00'%3E6%3C/text%3E%3Ctext x='80' y='160' fill='%23FFFF00'%3E3%3C/text%3E%3Ctext x='120' y='80' fill='%2300FF00'%3E9%3C/text%3E%3Ctext x='40' y='120' fill='%230000FF'%3E6%3C/text%3E%3Ctext x='170' y='140' fill='%238B00FF'%3E3%3C/text%3E%3Ctext x='90' y='20' fill='%23FF0000'%3E6%3C/text%3E%3Ctext x='10' y='180' fill='%23FF7F00'%3E3%3C/text%3E%3C/svg%3E");
-
-            background-size: 200px 200px;
-
-            z-index: -1;
-
-            animation: float-up 20s linear infinite, rainbow-scroll 10s linear infinite;
-
-        }
-
-
-
-        @keyframes float-up {
-
-            from { transform: translateY(0); }
-
-            to { transform: translateY(-200px); }
-
-        }
-
-
-
-        @keyframes rainbow-scroll {
-
-            from { filter: hue-rotate(0deg); }
-
-            to { filter: hue-rotate(360deg); }
-
-        }
-
-
-
-        .header-top {
-
-            background: var(--header-bg-top);
-
-            color: #ffd700;
-
-            text-align: center;
-
-            padding: 12px;
-
-            font-size: 15px;
-
-            font-weight: bold;
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 6px;
-
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-
-        }
-
-        
-
-        /* 6-second rainbow animation for header text */
-
-        @keyframes rainbow-text-6s {
-
-            0%   { color: #ff0000; text-shadow: 0 0 8px rgba(255,0,0,0.5); }
-
-            16%  { color: #ff8800; text-shadow: 0 0 8px rgba(255,136,0,0.5); }
-
-            33%  { color: #eeee00; text-shadow: 0 0 8px rgba(238,238,0,0.5); }
-
-            50%  { color: #00dd44; text-shadow: 0 0 8px rgba(0,221,68,0.5); }
-
-            66%  { color: #4488ff; text-shadow: 0 0 8px rgba(68,136,255,0.5); }
-
-            83%  { color: #cc44ff; text-shadow: 0 0 8px rgba(204,68,255,0.5); }
-
-            100% { color: #ff0000; text-shadow: 0 0 8px rgba(255,0,0,0.5); }
-
-        }
-
-
-
-        .header-branding { 
-
-            font-size: 14px; 
-
-            border-bottom: 1px solid rgba(255, 215, 0, 0.3); 
-
-            padding-bottom: 6px;
-
-            animation: rainbow-text-6s 6s linear infinite;
-
-        }
-
-        .header-masam { 
-
-            font-size: 20px; 
-
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-
-            animation: rainbow-text-6s 6s linear infinite;
-
-            animation-delay: -2s;
-
-        }
-
-        .header-pakshams { 
-
-            font-size: 13px; 
-
-            font-weight: normal; 
-
-            opacity: 0.95;
-
-            animation: rainbow-text-6s 6s linear infinite;
-
-            animation-delay: -4s;
-
-        }
-
-
-
-        .search-bar { background: rgba(0,0,0,0.3); backdrop-filter: blur(5px); padding: 15px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
-
-        .search-bar form { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
-
-        .search-bar input[type="date"] { 
-
-            padding: 8px 12px; 
-
-            border-radius: 8px; 
-
-            border: 1px solid rgba(255,255,255,0.2); 
-
-            background: rgba(0,0,0,0.5); 
-
-            color: white; 
-
-            font-size: 14px;
-
-            -webkit-appearance: none;
-
-            appearance: none;
-
-            min-width: 150px;
-
-        }
-
-        .search-bar button { padding: 8px 18px; background: linear-gradient(135deg, #facc15, #eab308); border: none; font-weight: bold; border-radius: 8px; cursor: pointer; color: #111; transition: transform 0.2s; }
-
-        .search-bar button:hover { transform: scale(1.05); }
-
-
-
-        .nav-month-btn {
-
-            padding: 8px 12px;
-
-            background: rgba(255, 255, 255, 0.1);
-
-            border: 1px solid rgba(255, 255, 255, 0.2);
-
-            border-radius: 8px;
-
-            color: white;
-
-            cursor: pointer;
-
-            font-size: 14px;
-
-            transition: all 0.2s;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-        }
-
-        .nav-month-btn:hover {
-
-            background: rgba(255, 255, 255, 0.2);
-
-            transform: scale(1.05);
-
-        }
-
-
-
-        .view-toggle-btn {
-
-            padding: 8px 18px;
-
-            border: none;
-
-            font-weight: bold;
-
-            border-radius: 8px;
-
-            cursor: pointer;
-
-            transition: transform 0.2s;
-
-        }
-
-        .view-toggle-btn:hover {
-
-            transform: scale(1.05);
-
-        }
-
-
-
-        .calendar-container {
-
-            display: grid;
-
-            grid-template-columns: repeat(7, 1fr);
-
-            width: 100%;
-
-            max-width: 1200px;
-
-            margin: 20px auto;
-
-            background: var(--card-bg);
-
-            gap: 2px;
-
-            border: 2px solid rgba(255, 255, 255, 0.1);
-
-            border-radius: 12px;
-
-            overflow: hidden;
-
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-
-        }
-
-
-
-        .day-header {
-
-            background: rgba(255, 255, 255, 0.05);
-
-            color: #ffd700;
-
-            text-align: center;
-
-            padding: 12px 2px;
-
-            font-weight: bold;
-
-            font-size: 14px;
-
-            text-transform: uppercase;
-
-            letter-spacing: 1px;
-
-            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
-
-        }
-
-        
-
-        .day-0 { color: #ff6b6b; } /* Sun */
-
-        .day-1 { color: #60a5fa; } /* Mon */
-
-        .day-2 { color: #fca5a5; } /* Tue */
-
-        .day-3 { color: #4ade80; } /* Wed */
-
-        .day-4 { color: #fbbf24; } /* Thu */
-
-        .day-5 { color: #f472b6; } /* Fri */
-
-        .day-6 { color: #94a3b8; } /* Sat */
-
-
-
-        .cal-cell {
-
-            min-height: 110px;
-
-            padding: 8px;
-
-            position: relative;
-
-            display: flex;
-
-            flex-direction: column;
-
-            justify-content: flex-start;
-
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-            cursor: pointer;
-
-        }
-
-        .cal-cell:hover {
-
-            z-index: 10;
-
-            transform: scale(1.03);
-
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
-
-        }
-
-
-
-        /* Paksham Based Colors */
-
-        .shukla-box { 
-
-            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important; 
-
-            color: #0f172a !important; 
-
-        }
-
-        .krishna-box { 
-
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important; 
-
-            color: #f1f5f9 !important; 
-
-        }
-
-
-
-        .date-number {
-
-            position: absolute;
-
-            top: 2px;
-
-            right: 6px;
-
-            font-size: 20px;
-
-            font-weight: 900;
-
-            z-index: 2;
-
-            opacity: 0.9;
-
-            display: flex;
-
-            flex-direction: column;
-
-            align-items: flex-end;
-
-            line-height: 1;
-
-        }
-
-        .date-number .eng-month {
-
-            font-size: 11px;
-
-            font-weight: 800;
-
-            opacity: 1;
-
-            letter-spacing: 0.5px;
-
-            text-transform: uppercase;
-
-            line-height: 1.1;
-
-        }
-
-        .shukla-box .date-number .eng-month { color: #1e3a5f; }
-
-        .krishna-box .date-number .eng-month { color: #93c5fd; }
-
-        .shukla-box .date-number { color: #2563eb; }
-
-        .krishna-box .date-number { color: #60a5fa; }
-
-        .date-number.sunday { color: #ef4444 !important; text-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
-
-
-
-        /* TODAY Rainbow highlight */
-
-        .today-cell {
-
-            animation: today-rainbow-border 1s linear infinite !important;
-
-            z-index: 5;
-
-        }
-
-        @keyframes today-rainbow-border {
-
-            0%   { box-shadow: 0 0 0 3px #ff0000, inset 0 0 12px rgba(255,0,0,0.15); }
-
-            14%  { box-shadow: 0 0 0 3px #ff7700, inset 0 0 12px rgba(255,119,0,0.15); }
-
-            28%  { box-shadow: 0 0 0 3px #ffff00, inset 0 0 12px rgba(255,255,0,0.15); }
-
-            42%  { box-shadow: 0 0 0 3px #00cc00, inset 0 0 12px rgba(0,204,0,0.15); }
-
-            57%  { box-shadow: 0 0 0 3px #0055ff, inset 0 0 12px rgba(0,85,255,0.15); }
-
-            71%  { box-shadow: 0 0 0 3px #8800ff, inset 0 0 12px rgba(136,0,255,0.15); }
-
-            85%  { box-shadow: 0 0 0 3px #ff00cc, inset 0 0 12px rgba(255,0,204,0.15); }
-
-            100% { box-shadow: 0 0 0 3px #ff0000, inset 0 0 12px rgba(255,0,0,0.15); }
-
-        }
-
-        .today-cell .date-number {
-
-            animation: today-num-rainbow 1s linear infinite;
-
-        }
-
-        @keyframes today-num-rainbow {
-
-            0%   { color: #ff0000; }
-
-            16%  { color: #ff7700; }
-
-            33%  { color: #cccc00; }
-
-            50%  { color: #00bb00; }
-
-            66%  { color: #0055ff; }
-
-            83%  { color: #8800ff; }
-
-            100% { color: #ff0000; }
-
-        }
-
-
-
-        /* Purnami / Amavasya styles */
-
-        .purnami-cell {
-
-            border: 3px solid #00cc44 !important;
-
-            box-shadow: 0 0 10px rgba(0,204,68,0.35);
-
-        }
-
-        .amavasya-cell {
-
-            border: 3px solid #00cc44 !important;
-
-            box-shadow: 0 0 10px rgba(0,204,68,0.35);
-
-        }
-
-        .pournami-name, .amavasya-name {
-
-            color: #ff2222 !important;
-
-            font-weight: 900 !important;
-
-        }
-
-
-
-        .tithi-text {
-
-            font-weight: 800;
-
-            font-size: 12px;
-
-            line-height: 1.2;
-
-            margin-bottom: 2px;
-
-            padding-right: 30px;
-
-        }
-
-        .shukla-box .tithi-text { color: #b91c1c; }
-
-        .krishna-box .tithi-text { color: #fca5a5; }
-
-
-
-        .tithi-time { font-size: 10px; font-weight: 500; margin-bottom: 4px; opacity: 0.8; }
-
-        .shukla-box .tithi-time { color: #1d4ed8; }
-
-        .krishna-box .tithi-time { color: #93c5fd; }
-
-
-
-        .nakshatra-text { font-size: 11px; font-weight: 700; margin-top: 2px; }
-
-        .shukla-box .nakshatra-text { color: #334155; }
-
-        .krishna-box .nakshatra-text { color: #cbd5e1; }
-
-
-
-        .nakshatra-time { font-size: 10px; opacity: 0.7; }
-
-
-
-        .sun-times {
-
-            font-size: 9px;
-
-            border-top: 1px solid rgba(0,0,0,0.1);
-
-            margin-top: auto;
-
-            padding-top: 4px;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            font-weight: 600;
-
-        }
-
-        .krishna-box .sun-times { border-top-color: rgba(255,255,255,0.1); color: #94a3b8; }
-
-
-
-        .festival-cell {
-
-            position: relative;
-
-            border: 1px solid #ffd700 !important;
-
-            box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.1);
-
-        }
-
-        .festival-cell::after {
-
-            content: '';
-
-            position: absolute;
-
-            top: 0; left: 0; right: 0; bottom: 0;
-
-            border: 1px solid rgba(255, 215, 0, 0.4);
-
-            pointer-events: none;
-
-        }
-
-
-
-        .festival-name-tag {
-
-            font-size: 10px;
-
-            font-weight: 900;
-
-            margin-top: 4px;
-
-            padding: 2px 4px;
-
-            background: rgba(0, 200, 80, 0.12);
-
-            border-radius: 4px;
-
-            color: #00cc44 !important;
-
-            text-shadow: 0 0 5px rgba(0,204,68,0.4);
-
-        }
-
-        .krishna-box .festival-name-tag { color: #00ee55 !important; background: rgba(0, 200, 80, 0.1); }
-
-
-
-        .mana-pandugalu-container {
-
-            grid-column: span 7;
-
-            background: rgba(15, 23, 42, 0.8);
-
-            backdrop-filter: blur(10px);
-
-            color: #fbbf24;
-
-            padding: 20px;
-
-            font-size: 14px;
-
-            border-top: 2px solid #ffd700;
-
-        }
-
-        .festival-item-list { display: inline-block; margin-right: 20px; font-size: 13px; padding: 4px 0; }
-
-
-
-        /* Bottom Navbar */
-
-
-
-        .nav-home i, .nav-kundali i, .nav-panch i, .nav-cal i, .nav-compare i, .theme-toggle-btn { animation: nav-rainbow 3s linear infinite !important; }
-
-
-
-        @keyframes nav-rainbow {
-
-            0%   { color: #ff4444; text-shadow: 0 0 8px rgba(255,68,68,0.6); }
-
-            20%  { color: #ff9900; text-shadow: 0 0 8px rgba(255,153,0,0.6); }
-
-            40%  { color: #ffff00; text-shadow: 0 0 8px rgba(255,255,0,0.6); }
-
-            60%  { color: #44ff44; text-shadow: 0 0 8px rgba(68,255,68,0.6); }
-
-            80%  { color: #4488ff; text-shadow: 0 0 8px rgba(68,136,255,0.6); }
-
-            100% { color: #ff4444; text-shadow: 0 0 8px rgba(255,68,68,0.6); }
-
-        }
-
-
-
-        @media (max-width: 768px) {
-
-            .header-branding { font-size: 11px; }
-
-            .header-masam { font-size: 16px; }
-
-            .header-pakshams { font-size: 10px; }
-
-            .calendar-container { gap: 1px; width: 100%; max-width: 100vw; border-radius: 0; border: none; margin: 10px 0; }
-
-            .cal-cell { min-height: 80px; padding: 2px; min-width: 0; word-break: break-word; overflow-wrap: break-word; }
-
-            .date-number { font-size: 14px; top: 1px; right: 2px; }
-
-            .date-number .eng-month { font-size: 8px; }
-
-            .day-header { font-size: 9px; padding: 6px 1px; min-width: 0; word-break: break-word; }
-
-            .tithi-text { font-size: 8.5px; padding-right: 15px; margin-bottom: 1px; }
-
-            .tithi-time { font-size: 8px; margin-bottom: 2px; }
-
-            .nakshatra-text { font-size: 8px; margin-top: 1px; }
-
-            .nakshatra-time { font-size: 7.5px; }
-
-            .sun-times { font-size: 7.5px; flex-direction: column; padding-top: 2px; }
-
-            .festival-name-tag { font-size: 8px; padding: 1px 2px; }
-
-        }
-
-        /* Loading Overlay */
-
-        #loading-overlay {
-
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-
-            background: rgba(10, 10, 30, 0.95);
-
-            display: none; flex-direction: column; align-items: center; justify-content: center;
-
-            z-index: 100000; color: #ffd700;
-
-        }
-
-        .loader-astro {
-
-            width: 60px; height: 60px;
-
-            border: 5px solid rgba(255,215,0,0.2);
-
-            border-top: 5px solid #ffd700;
-
-            border-radius: 50%;
-
-            animation: spin 1s linear infinite;
-
-            margin-bottom: 20px;
-
-        }
-
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-
-
-        /* Theme Switcher */
-
-        
-
-        
-
-        .theme-toggle-btn { background: transparent; border: none; color: gold; font-size: 20px; cursor: pointer; min-width: 30px; }
-
-        
-
-    </style>
-
-<style>
-
-    
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ _('త్రైతశకము-48 తెలుగు క్యాలెండర్ (2026-2027)') }}</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/static/css/theme-fonts.css">
+  <script src="/static/js/theme_toggle.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-<style>
-/* Position Floating Bottom Bar Downside Close to Bottom Edge */
-.fixed-bottom-bar {
-  bottom: 12px !important;
-}
-@media screen and (max-width: 768px) {
-  .fixed-bottom-bar {
-    bottom: 10px !important;
-  }
-}
-</style>
-<style>
-/* Language Switcher & Theme Switcher Dropdown Styles for Calendar View */
-.language-switcher, .theme-switcher {
-  position: relative !important;
-  display: inline-block !important;
-}
+    :root, [data-theme="dark"] {
+      --cal-page-bg: radial-gradient(ellipse 85% 45% at 50% -8%, rgba(251, 191, 36, 0.14) 0%, transparent 60%), linear-gradient(180deg, #040711 0%, #0b1226 55%, #03060f 100%);
+      --cal-text: #f8fafc;
+      --cal-surface: rgba(11, 18, 38, 0.92);
+      --cal-border: rgba(251, 191, 36, 0.32);
+      --cal-muted: #cbd5e1;
+    }
 
-.language-switcher .lang-options {
-  display: none !important;
-  position: absolute !important;
-  top: calc(100% + 6px) !important;
-  right: 0 !important;
-  left: auto !important;
-  background: var(--card-bg, #0f172a) !important;
-  border: 1.5px solid var(--card-border, #0d9488) !important;
-  border-radius: 12px !important;
-  padding: 6px !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
-  z-index: 10000 !important;
-  min-width: 130px !important;
-  flex-direction: column !important;
-  gap: 4px !important;
-}
+    [data-theme="bright"] {
+      --cal-page-bg: linear-gradient(160deg, #f8fafc 0%, #eef2ff 50%, #fef9c3 100%);
+      --cal-text: #0f172a;
+      --cal-surface: rgba(255, 255, 255, 0.96);
+      --cal-border: rgba(180, 83, 9, 0.28);
+      --cal-muted: #334155;
+    }
 
-.language-switcher.expanded .lang-options {
-  display: flex !important;
-}
+    body {
+      background: var(--cal-page-bg);
+      color: var(--cal-text);
+      min-height: 100vh;
+      padding: 10px 10px 96px 10px;
+      font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
 
-.language-switcher .lang-btn {
-  display: flex !important;
-  align-items: center !important;
-  padding: 8px 12px !important;
-  color: var(--text-color, #ffffff) !important;
-  text-decoration: none !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  border-radius: 8px !important;
-  transition: all 0.2s ease !important;
-  white-space: nowrap !important;
-}
+    .cal-page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
 
-.language-switcher .lang-btn:hover,
-.language-switcher .lang-btn.active {
-  background: rgba(255, 255, 255, 0.15) !important;
-  color: #ffd700 !important;
-}
+    /* ===== TOP BAR (HOME + BRIGHT/DARK TOGGLE) ===== */
+    .cal-top-utility {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--cal-surface);
+      border: 1px solid var(--cal-border);
+      border-radius: 14px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 100;
+    }
 
-.theme-switcher .theme-options {
-  display: none !important;
-  position: absolute !important;
-  top: calc(100% + 6px) !important;
-  left: 0 !important;
-  right: auto !important;
-  background: var(--card-bg, #0f172a) !important;
-  border: 1.5px solid var(--card-border, #4f46e5) !important;
-  border-radius: 12px !important;
-  padding: 6px !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
-  z-index: 10000 !important;
-  min-width: 160px !important;
-  flex-direction: column !important;
-  gap: 4px !important;
-}
+    .cal-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-.theme-switcher.expanded .theme-options {
-  display: flex !important;
-}
-</style>
+    .cal-back-btn,
+    .cal-cover-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
 
-<style>
-/* Guaranteed NO underline on language buttons and theme buttons across all states */
-.lang-options,
-.lang-options *,
-.lang-options a,
-.lang-options .lang-btn,
-.lang-options a.lang-btn,
-.lang-options a:link,
-.lang-options a:visited,
-.lang-options a:hover,
-.lang-options a:active,
-.lang-options a:focus,
-.lang-options span,
-.lang-btn,
-.lang-btn:link,
-.lang-btn:visited,
-.lang-btn:hover,
-.lang-btn:active,
-.lang-btn:focus,
-.lang-btn span,
-.theme-options,
-.theme-options *,
-.theme-options button,
-.theme-options .theme-btn,
-.theme-options span,
-.theme-btn,
-.top-control-bar a,
-.top-control-bar button {
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  -webkit-text-decoration-line: none !important;
-  border-bottom: none !important;
-  outline: none !important;
-}
-</style>
+    .cal-back-btn {
+      background: linear-gradient(135deg, #f5c542, #d97706);
+      color: #09090b;
+      border: 1px solid #fef08a;
+    }
 
-<style>
-/* ===== DISTINCT INDIVIDUAL COLORS FOR THEME LIST ITEMS ===== */
-.theme-options .theme-btn[data-theme-btn="default"],
-.theme-options .theme-btn[onclick*="'default'"] {
-  background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(254, 240, 138, 0.4) !important;
-}
-.theme-options .theme-btn[data-theme-btn="cosmic"],
-.theme-options .theme-btn[onclick*="'cosmic'"] {
-  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(199, 210, 254, 0.4) !important;
-}
-.theme-options .theme-btn[data-theme-btn="sunset"],
-.theme-options .theme-btn[onclick*="'sunset'"] {
-  background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(254, 205, 211, 0.4) !important;
-}
-.theme-options .theme-btn[data-theme-btn="luxury"],
-.theme-options .theme-btn[onclick*="'luxury'"] {
-  background: linear-gradient(135deg, #d97706 0%, #92400e 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(253, 230, 138, 0.4) !important;
-}
-.theme-options .theme-btn[data-theme-btn="cyberpunk"],
-.theme-options .theme-btn[onclick*="'cyberpunk'"] {
-  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(240, 230, 254, 0.4) !important;
-}
-.theme-options .theme-btn[data-theme-btn="solar"],
-.theme-options .theme-btn[onclick*="'solar'"] {
-  background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(253, 230, 138, 0.4) !important;
-}
-.theme-options .theme-btn[data-theme-btn="mandala"],
-.theme-options .theme-btn[onclick*="'mandala'"] {
-  background: linear-gradient(135deg, #ea580c 0%, #991b1b 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(254, 215, 170, 0.4) !important;
-}
-.theme-options .theme-btn[data-theme-btn="twilight"],
-.theme-options .theme-btn[onclick*="'twilight'"] {
-  background: linear-gradient(135deg, #a855f7 0%, #6b21a8 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(233, 213, 255, 0.4) !important;
-}
-.theme-options .theme-btn[data-theme-btn="aurora"],
-.theme-options .theme-btn[onclick*="'aurora'"] {
-  background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(153, 246, 228, 0.4) !important;
-}
+    .cal-cover-btn {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.5);
+    }
 
-/* ===== DISTINCT INDIVIDUAL COLORS FOR LANGUAGE LIST ITEMS ===== */
-.lang-options a.lang-btn[href*="/set_lang/te"],
-.lang-options .lang-btn[data-lang="te"],
-.lang-options .lang-btn[onclick*="'te'"] {
-  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(254, 202, 202, 0.4) !important;
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  -webkit-text-decoration-line: none !important;
-}
-.lang-options a.lang-btn[href*="/set_lang/en"],
-.lang-options .lang-btn[data-lang="en"],
-.lang-options .lang-btn[onclick*="'en'"] {
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(191, 219, 254, 0.4) !important;
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  -webkit-text-decoration-line: none !important;
-}
-.lang-options a.lang-btn[href*="/set_lang/kn"],
-.lang-options .lang-btn[data-lang="kn"],
-.lang-options .lang-btn[onclick*="'kn'"] {
-  background: linear-gradient(135deg, #d97706 0%, #92400e 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(253, 230, 138, 0.4) !important;
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  -webkit-text-decoration-line: none !important;
-}
-.lang-options a.lang-btn[href*="/set_lang/hi"],
-.lang-options .lang-btn[data-lang="hi"],
-.lang-options .lang-btn[onclick*="'hi'"] {
-  background: linear-gradient(135deg, #059669 0%, #065f46 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(167, 243, 208, 0.4) !important;
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  -webkit-text-decoration-line: none !important;
-}
-.lang-options a.lang-btn[href*="/set_lang/ta"],
-.lang-options .lang-btn[data-lang="ta"],
-.lang-options .lang-btn[onclick*="'ta'"] {
-  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(221, 214, 254, 0.4) !important;
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  -webkit-text-decoration-line: none !important;
-}
-.lang-options a.lang-btn[href*="/set_lang/ml"],
-.lang-options .lang-btn[data-lang="ml"],
-.lang-options .lang-btn[onclick*="'ml'"] {
-  background: linear-gradient(135deg, #0891b2 0%, #155e75 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(165, 243, 252, 0.4) !important;
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  -webkit-text-decoration-line: none !important;
-}
-.lang-options a.lang-btn[href*="/set_lang/or"],
-.lang-options .lang-btn[data-lang="or"],
-.lang-options .lang-btn[onclick*="'or'"] {
-  background: linear-gradient(135deg, #db2777 0%, #9d174d 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(251, 207, 232, 0.4) !important;
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  -webkit-text-decoration-line: none !important;
-}
-</style>
-<style>
-/* === iOS Safe Area and Device Cutout Accommodations === */
-:root {
-  --safe-top: max(env(safe-area-inset-top, 0px), 18px);
-  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 25px);
-}
-@supports (-webkit-touch-callout: none) or (padding-top: env(safe-area-inset-top)) {
-  body {
-    padding-top: max(env(safe-area-inset-top, 0px), 18px) !important;
-    padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 25px) + 85px) !important;
-  }
-}
-body {
-  padding-top: max(env(safe-area-inset-top, 0px), 18px);
-  padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 25px) + 85px);
-}
-.top-control-bar, .top-btn-row, .header-container {
-  margin-top: 2px !important;
-}
-/* bottom-nav padding handled centrally in theme-fonts.css */
-</style>
+    .cal-back-btn:hover, .cal-cover-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* ===== THRAITHA-48 PRINT CALENDAR SHEET ===== */
+    .t48-sheet {
+      background: #ffffff;
+      border: 3px solid #0b6636;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+      color: #0f172a;
+    }
+
+    /* Top Mango-Leaf Toranam Garland Strip */
+    .t48-toranam-strip {
+      height: 16px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #15803d 0px, #15803d 14px,
+          #fbbf24 14px, #fbbf24 18px,
+          #dc2626 18px, #dc2626 26px,
+          #16a34a 26px, #16a34a 38px,
+          #ffffff 38px, #ffffff 42px
+        );
+      border-bottom: 2px solid #f59e0b;
+    }
+
+    /* Blessing Ribbon */
+    .t48-blessing-bar {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+      text-align: center;
+      padding: 6px 12px;
+      font-size: clamp(11.5px, 1.45vw, 15.5px);
+      font-weight: 800;
+      color: #b91c1c;
+      border-bottom: 1.5px solid #f59e0b;
+      line-height: 1.35;
+    }
+
+    /* Royal Navy Banner matching PDF Top */
+    .t48-hero-banner {
+      background: linear-gradient(135deg, #070d33 0%, #0f1d66 52%, #080f38 100%);
+      padding: 12px 18px;
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr) 78px;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 3px solid #fbbf24;
+    }
+
+    .t48-guru-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      border: 2.5px solid #fbbf24;
+      object-fit: cover;
+      object-position: top center;
+      background: #1e293b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .t48-seal-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2.5px solid #fbbf24;
+      object-fit: cover;
+      object-position: center;
+      background: #ffffff;
+      padding: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .t48-hero-center {
+      text-align: center;
+    }
+
+    .t48-main-heading {
+      font-size: clamp(1.35rem, 3.1vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #84cc16 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .t48-sub-samvatsaram {
+      font-size: clamp(11px, 1.35vw, 14px);
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .t48-sub-tag {
+      color: #fde047;
+      font-weight: 800;
+    }
+
+    /* Monthly Spiritual Discourse Panel (Green-Navy Box matching PDF) */
+    .t48-discourse-panel {
+      background: linear-gradient(145deg, #063b29 0%, #032219 60%, #041d2e 100%);
+      padding: 14px 20px;
+      border-bottom: 3px solid #f59e0b;
+      position: relative;
+    }
+
+    .t48-discourse-inner {
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 12px;
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .t48-discourse-title {
+      text-align: center;
+      font-size: clamp(1.05rem, 2vw, 1.42rem);
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .t48-discourse-text {
+      color: #f8fafc;
+      font-size: clamp(12.5px, 1.2vw, 14.5px);
+      line-height: 1.68;
+      text-align: center;
+      max-width: 980px;
+      margin: 0 auto;
+      font-weight: 500;
+    }
+
+    /* Controls & 13-Month Quick Switcher */
+    .t48-controls-bar {
+      background: #0f172a;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      border-bottom: 2px solid #047857;
+    }
+
+    .t48-form-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .t48-form-row input[type="date"] {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      min-height: 36px;
+    }
+
+    .t48-ctrl-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .t48-ctrl-btn:hover { transform: translateY(-1px); background: #334155; }
+    .t48-ctrl-btn.gold { background: linear-gradient(135deg, #fde047, #f59e0b); color: #09090b; border-color: #fef08a; font-weight: 800; }
+    .t48-ctrl-btn.teal { background: linear-gradient(135deg, #059669, #047857); color: #ffffff; border-color: #34d399; }
+
+    .t48-month-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .t48-m-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .t48-m-pill:hover {
+      background: rgba(251, 191, 36, 0.25);
+      color: #fde68a;
+      border-color: #fbbf24;
+    }
+
+    .t48-m-pill.active {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #09090b;
+      border-color: #fef08a;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+    }
+
+    [data-theme="bright"] .t48-controls-bar {
+      background: #f8fafc;
+      border-bottom-color: #16a34a;
+    }
+    [data-theme="bright"] .t48-form-row input[type="date"] {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(180, 83, 9, 0.45);
+    }
+    [data-theme="bright"] .t48-ctrl-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.22);
+    }
+    [data-theme="bright"] .t48-ctrl-btn:hover {
+      background: #e2e8f0;
+    }
+    [data-theme="bright"] .t48-ctrl-btn.gold {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #09090b;
+      border-color: #d97706;
+    }
+    [data-theme="bright"] .t48-ctrl-btn.teal {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      border-color: #059669;
+    }
+    [data-theme="bright"] .t48-m-pill {
+      color: #1e293b;
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.2);
+    }
+    [data-theme="bright"] .t48-m-pill.active {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #09090b;
+      border-color: #d97706;
+    }
+
+    /* Emerald Green Month Title Band (Exact PDF match) */
+    .t48-month-band {
+      background: linear-gradient(90deg, #005c32 0%, #007843 50%, #005c32 100%);
+      color: #ffffff;
+      padding: 10px 18px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px solid #eab308;
+    }
+
+    .t48-band-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-right: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding-right: 14px;
+    }
+
+    .t48-band-year {
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      font-weight: 900;
+      color: #fde047;
+      line-height: 1;
+    }
+
+    .t48-band-range {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .t48-band-masam {
+      text-align: center;
+      font-size: clamp(1.25rem, 2.7vw, 1.95rem);
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .t48-band-right {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fef08a;
+      line-height: 1.35;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding-left: 14px;
+    }
+
+    /* ===== VERTICAL WALL-CALENDAR GRID ===== */
+    .t48-grid-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #cbd5e1;
+      padding: 3px;
+    }
+
+    .t48-wall-grid {
+      display: grid;
+      grid-template-rows: repeat(7, minmax(112px, auto));
+      gap: 3px;
+      min-width: 980px;
+      background: #94a3b8;
+    }
+
+    /* Column 1: Yellow Weekday Cards (Rows 1..7) */
+    .t48-wd-cell {
+      background: linear-gradient(180deg, #fffde7 0%, #fff59d 100%);
+      border: 1px solid #d97706;
+      padding: 6px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .t48-wd-creation {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+      line-height: 1.2;
+    }
+
+    .t48-wd-planet {
+      font-size: 15px;
+      font-weight: 900;
+      color: #dc2626;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .t48-wd-dayname {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #065f46;
+      margin-bottom: 3px;
+    }
+
+    .t48-wd-time {
+      font-size: 8.6px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    /* Date Cells (Crushed Paper White, Navy on Purnami/Amavasya) */
+    .t48-day-cell {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+    }
+
+    .t48-day-cell:hover {
+      z-index: 6;
+      box-shadow: 0 0 0 2px #f59e0b, 0 8px 18px rgba(0, 0, 0, 0.25);
+      transform: scale(1.015);
+    }
+
+    .t48-day-cell.sunday-cell {
+      background: #fffafa;
+    }
+
+    .t48-day-cell.moon-special {
+      background: linear-gradient(155deg, #1b3a82 0%, #0d2158 65%, #07143a 100%);
+      color: #ffffff;
+      border-color: #60a5fa;
+    }
+
+    .t48-day-cell.today-cell {
+      box-shadow: inset 0 0 0 3px #f59e0b, 0 0 16px rgba(245, 158, 11, 0.65);
+      z-index: 4;
+    }
+
+    .t48-cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+
+    .t48-tithi-ord {
+      font-size: 13px;
+      font-weight: 900;
+      color: #dc2626;
+      line-height: 1.1;
+    }
+
+    .t48-day-cell.moon-special .tithi-ord-white,
+    .t48-day-cell.moon-special .t48-tithi-ord {
+      color: #fde047;
+    }
+
+    .t48-te-digit {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .t48-day-cell.moon-special .t48-te-digit {
+      color: #ffffff;
+    }
+
+    .t48-moon-orb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1.5px solid #ffffff;
+    }
+    .t48-moon-orb.pournami { background: #ffffff; box-shadow: 0 0 6px #ffffff; }
+    .t48-moon-orb.amavasya { background: #020617; }
+
+    .t48-cell-mid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .t48-panch-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .t48-paksha-tithi {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .t48-sub-line {
+      font-size: 9.2px;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.22;
+    }
+
+    .t48-day-cell.moon-special .t48-paksha-tithi { color: #fde68a; }
+    .t48-day-cell.moon-special .t48-sub-line { color: #e2e8f0; }
+
+    .t48-eng-date-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+      padding-left: 3px;
+    }
+
+    .t48-eng-num {
+      font-size: 27px;
+      font-weight: 900;
+      color: #dc2626;
+      line-height: 0.95;
+      letter-spacing: -0.5px;
+    }
+
+    .t48-day-cell.moon-special .t48-eng-num { color: #ffffff; }
+
+    .t48-eng-month {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    .t48-day-cell.moon-special .t48-eng-month { color: #bae6fd; }
+
+    .t48-fest-pill {
+      margin-top: 3px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #991b1b;
+      border: 1px solid #f59e0b;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .t48-day-cell.moon-special .t48-fest-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef08a;
+      border-color: rgba(253, 224, 71, 0.55);
+    }
+
+    /* Empty Slots: Pandugalu Card + Quote Boxes inside Grid */
+    .t48-pandugalu-card {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border: 1.5px solid #16a34a;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .t48-pandu-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #b91c1c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #fde047;
+      padding-bottom: 3px;
+    }
+
+    .t48-pandu-group-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-top: 3px;
+    }
+
+    .t48-pandu-item {
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.32;
+    }
+
+    .t48-quote-card {
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      border: 1.5px solid #fbbf24;
+    }
+
+    .t48-quote-card.green { background: linear-gradient(145deg, #065f46, #064e3b); }
+    .t48-quote-card.red   { background: linear-gradient(145deg, #b91c1c, #7f1d1d); }
+    .t48-quote-card.navy  { background: linear-gradient(145deg, #1e3a8a, #0f172a); }
+
+    .t48-empty-blank {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    /* English Mode Standard 7-Column Responsive Fallback Grid */
+    .eng-fallback-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      background: #cbd5e1;
+      padding: 6px;
+    }
+    .eng-wk-head {
+      background: #1e3a8a;
+      color: #fde047;
+      text-align: center;
+      padding: 8px 4px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    /* Bottom Record Strip & Address Footer */
+    .t48-record-banner {
+      background: linear-gradient(90deg, #581c87 0%, #831843 50%, #581c87 100%);
+      color: #fde047;
+      text-align: center;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      border-top: 2px solid #fbbf24;
+    }
+
+    .t48-footer-bar {
+      background: linear-gradient(90deg, #991b1b 0%, #b45309 35%, #f59e0b 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .t48-footer-addr {
+      color: #09090b;
+      font-weight: 800;
+    }
+
+    /* Modals */
+    .t48-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .t48-modal-card {
+      background: #0f172a;
+      border: 2px solid #fbbf24;
+      border-radius: 18px;
+      padding: 22px 24px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      color: #f8fafc;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .t48-modal-close {
+      position: sticky;
+      top: 0;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ef4444;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 900;
+      cursor: pointer;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .t48-hero-banner { grid-template-columns: 52px minmax(0, 1fr) 52px; padding: 10px; gap: 8px; }
+      .t48-guru-thumb, .t48-seal-thumb { width: 50px; height: 50px; }
+      .t48-month-band { grid-template-columns: 1fr; text-align: center; gap: 6px; padding: 10px; }
+      .t48-band-left, .t48-band-right { border: none; padding: 0; justify-content: center; text-align: center; }
+    }
+  </style>
 </head>
 
 <body>
-<div class="container">
-
-
-
-
-
-
-  
-
-
-
-    <div id="loading-overlay">
-
-        <div class="loader-astro"></div>
-
-        <p id="typing-text" style="font-size: 20px; font-weight: bold; text-align: center; padding: 20px; color: #ffd700; max-width: 80%;"></p>
-
+  <div class="cal-page-shell">
+    <div class="yug-extras-source print-hide" style="display:flex;justify-content:center;margin-bottom:8px;">
+      <button type="button" class="cal-cover-btn yug-extra-btn" data-yug-page-extra="1" onclick="openCoverModal()"><i class="fas fa-book-open"></i> {{ _('ముఖచిత్రం & పరిచయం (2026-27)') }}</button>
     </div>
 
-    <div class="header-top">
+    <!-- Official Thraitha-48 Wall Calendar Sheet -->
+    <div class="t48-sheet">
+      <div class="t48-toranam-strip"></div>
+      <div class="t48-blessing-bar">
+        త్రిమత ఏకైక గురువు, త్రైత సిద్ధాంత ఆదికర్త <b>శ్రీశ్రీశ్రీ ఆచార్య ప్రబోధానంద యోగీశ్వరులు</b> వారి దివ్య ఆశీస్సులతో...
+      </div>
 
-        <div class="header-branding">
-
-            {{ year_name }} {{ _('నామ సంవత్సరం') }} ({{ year_index }}), {{ _('కలియోగ సంవత్సరం') }}-{{ kaliyoga_year or kaliyuga_year }}, {{ _('త్రైత శకము') }}-{{ thraitha_sakamu }}
-
+      <div class="t48-hero-banner">
+        <img src="/static/images/acharya_calendar_top.png" alt="Sri Sri Sri Acharya Prabhodhananda Yogishwarulu" class="t48-guru-thumb">
+        <div class="t48-hero-center">
+          <div class="t48-main-heading">త్రైతశకము-{{ thraitha_sakamu }} తెలుగు క్యాలెండర్</div>
+          <div class="t48-sub-samvatsaram">
+            <span>{{ year_name }} నామ సంవత్సరము ({{ year_index }}వ సం||),</span>
+            <span>కలియుగము - {{ kaliyuga_year }}వ సం||</span>
+            <span class="t48-sub-tag">(తెలుగు కాలసూచిక)</span>
+          </div>
         </div>
+        <img src="/static/images/prabodha_seal.png" alt="Prabodha Seva Samithi Seal" class="t48-seal-thumb">
+      </div>
 
-        <div class="header-masam">
-
-            {{ telugu_masam }} {{ _('మాసం') }} | {{ year }} {{ start_dt_str }} - {{ end_dt_str }}
-
+      <!-- Monthly Discourse Teaching Band -->
+      <div class="t48-discourse-panel">
+        <div class="t48-discourse-inner">
+          <div class="t48-discourse-title">{{ discourse_title }}</div>
+          <div class="t48-discourse-text">{{ discourse_text }}</div>
         </div>
+      </div>
 
-        <div class="header-pakshams">
-
-            {{ _('శుక్ల పక్షం') }}: {{ shukla_range }} | {{ _('కృష్ణ పక్షం') }}: {{ krishna_range }}
-
-        </div>
-
-    </div>
-
-
-
-    <div class="search-bar">
-
-        <form action="/calendar_view" method="POST" id="calForm">
-
-            <input type="hidden" name="view_type" id="view_type" value="{{ view_type }}">
-
-            <button type="button" class="nav-month-btn" onclick="changeMonth(-1)" title="{{ _('మునుపటి నెల') }}"><i class="fas fa-chevron-left"></i></button>
-
-            <input type="date" name="calendar_date" value="{{ input_date }}" required>
-
-            <button type="button" class="nav-month-btn" onclick="changeMonth(1)" title="{{ _('తదుపరి నెల') }}"><i class="fas fa-chevron-right"></i></button>
-
-            <button type="submit">{{ _('వీక్షించు') }}</button>
-
-            {% if view_type == "telugu" %}
-
-            <button type="button" class="view-toggle-btn btn-view-eng" onclick="toggleViewType('english')" title="{{ _('ఆంగ్ల నెల ప్రకారం చూడండి') }}">{{ _('ఆంగ్ల నెల') }}</button>
-
-            {% else %}
-
-            <button type="button" class="view-toggle-btn btn-view-tel" onclick="toggleViewType('telugu')" title="{{ _('తెలుగు నెల ప్రకారం చూడండి') }}">{{ _('తెలుగు నెల') }}</button>
-
-            {% endif %}
-
+      <!-- Interactive Month Navigation & Quick 13-Month Selector -->
+      <div class="t48-controls-bar print-hide">
+        <form action="/calendar_view" method="POST" id="calForm" class="t48-form-row">
+          <input type="hidden" name="view_type" id="view_type" value="{{ view_type }}">
+          <button type="button" class="t48-ctrl-btn" onclick="jumpToDate('{{ prev_date_str }}')" title="{{ _('మునుపటి నెల') }}"><i class="fas fa-chevron-left"></i></button>
+          <input type="date" name="calendar_date" value="{{ input_date }}" required>
+          <button type="button" class="t48-ctrl-btn" onclick="jumpToDate('{{ next_date_str }}')" title="{{ _('తదుపరి నెల') }}"><i class="fas fa-chevron-right"></i></button>
+          <button type="submit" class="t48-ctrl-btn gold">{{ _('వీక్షించు') }}</button>
+          {% if view_type == "telugu" %}
+            <button type="button" class="t48-ctrl-btn teal" onclick="toggleViewType('english')">{{ _('ఆంగ్ల నెల') }}</button>
+          {% else %}
+            <button type="button" class="t48-ctrl-btn teal" onclick="toggleViewType('telugu')">{{ _('తెలుగు నెల (త్రైత-48)') }}</button>
+          {% endif %}
         </form>
 
-    </div>
+        <div class="t48-month-pills" aria-label="13 Months of Thraitha-48 (2026-2027)">
+          {% for m_item in t48_months %}
+            <a href="/calendar_view?m={{ m_item.num }}" class="t48-m-pill {% if t48 and t48.num == m_item.num %}active{% endif %}">{{ m_item.short_label }}</a>
+          {% endfor %}
+        </div>
+      </div>
 
+      <!-- Emerald Green Month Title Band -->
+      <div class="t48-month-band">
+        <div class="t48-band-left">
+          <div class="t48-band-year">{{ year }}</div>
+          <div class="t48-band-range">{{ date_range_str }}</div>
+        </div>
+        <div class="t48-band-masam">{{ telugu_masam }}</div>
+        <div class="t48-band-right">
+          <div>{{ season_str }}</div>
+          <div>{{ ayanam_str }}</div>
+        </div>
+      </div>
 
+      {% if view_type == "telugu" %}
+      <!-- Vertical Column Wall Calendar Grid (Exact Match to PDF) -->
+      <div class="t48-grid-scroll-wrap">
+        <div class="t48-wall-grid" style="grid-template-columns: 205px repeat({{ week_cols }}, minmax(145px, 1fr));">
+          <!-- Column 1: 7 Vertical Weekday Header Rows -->
+          {% for wrow in weekday_rows %}
+            <div class="t48-wd-cell" style="grid-column: 1; grid-row: {{ loop.index }};">
+              <div class="t48-wd-creation">{{ wrow.creation_label }}</div>
+              <div class="t48-wd-planet">{{ wrow.planet_day }}</div>
+              <div class="t48-wd-dayname">{{ wrow.day_name }}</div>
+              <div class="t48-wd-time">{{ wrow.timings_line1 }}</div>
+              <div class="t48-wd-time">{{ wrow.timings_line2 }}</div>
+            </div>
+          {% endfor %}
 
-    <div class="calendar-container">
+          <!-- Embedded Pandugalu Box in Empty Week Span -->
+          {% if pandugalu_col >= 0 and pandugalu_span_len >= 2 %}
+            <div class="t48-pandugalu-card" style="grid-column: {{ pandugalu_col + 2 }}; grid-row: {{ pandugalu_span_start + 1 }} / span {{ pandugalu_span_len }};">
+              <div class="t48-pandu-title">
+                <span>పండుగలు (ముఖ్య దినములు)</span>
+                <span>🥭</span>
+              </div>
+              {% for grp in festival_groups %}
+                <div class="t48-pandu-group-lbl">{{ grp.month }}</div>
+                {% for fitem in grp['items'] %}
+                  <div class="t48-pandu-item">{{ fitem }}</div>
+                {% endfor %}
+              {% endfor %}
+            </div>
+          {% endif %}
 
-        <!-- Weekday Headers -->
-
-        {% set days_names = [ _("ఆది."), _("సోమ."), _("మంగళ."), _("బుధ."), _("గురు."), _("శుక్ర."), _("శని.") ] %}
-
-        {% for wd in range(7) %}
-
-        <div class="day-header day-{{ wd }}">{{ days_names[wd] }}</div>
-
-        {% endfor %}
-
-
-
-        <!-- Calendar Cells -->
-
-        {% for week_idx in range(6) %}
-
+          <!-- Columns 2..week_cols+1: Days of Week Top-to-Bottom -->
+          {% for week_idx in range(week_cols) %}
             {% for wd in range(7) %}
-
-                {% set day_data = days_data[wd][week_idx] %}
-
-                {% if day_data %}
-
-                <div class="cal-cell {% if day_data.is_shukla %}shukla-box{% else %}krishna-box{% endif %} {% if day_data.is_festival %}festival-cell{% endif %} {% if day_data.is_pournami %}purnami-cell{% elif day_data.is_amavasya %}amavasya-cell{% endif %} {% if day_data.is_today %}today-cell{% endif %}">
-
-                    <div class="date-number {% if wd == 0 %}sunday{% endif %}">
-
-                        {{ day_data.date }}
-
-                        <span class="eng-month">{{ day_data.month_en }}</span>
-
+              {% set d = days_data[wd][week_idx] %}
+              {% if d %}
+                <div class="t48-day-cell {% if wd == 0 %}sunday-cell{% endif %} {% if d.is_pournami or d.is_amavasya %}moon-special{% endif %} {% if d.is_today %}today-cell{% endif %}"
+                     style="grid-column: {{ week_idx + 2 }}; grid-row: {{ wd + 1 }};"
+                     onclick='openDayModal({{ d | tojson | safe }})'>
+                  <div class="t48-cell-top">
+                    <span class="t48-tithi-ord">{{ d.tithi_ord }}</span>
+                    <span class="t48-te-digit">
+                      {% if d.is_pournami %}<span class="t48-moon-orb pournami"></span>{% elif d.is_amavasya %}<span class="t48-moon-orb amavasya"></span>{% endif %}
+                      {{ d.date_te }}
+                    </span>
+                  </div>
+                  <div class="t48-cell-mid">
+                    <div class="t48-panch-col">
+                      <div class="t48-paksha-tithi">{{ d.paksha_tithi }}</div>
+                      <div class="t48-sub-line">{{ d.calendar_tithi_end }}</div>
+                      <div class="t48-sub-line">{{ d.nakshatra }} {{ d.calendar_nak_end }}</div>
+                      <div class="t48-sub-line">{{ d.sunrise }}, {{ d.sunset }}</div>
                     </div>
-
-                    
-
-                    <div class="tithi-text {% if day_data.is_pournami or day_data.is_amavasya %}pournami-name{% endif %}">
-
-                        {{ day_data.tithi_full }}
-
-                        {% if day_data.is_pournami %} 🌕 {% elif day_data.is_amavasya %} 🌑 {% endif %}
-
+                    <div class="t48-eng-date-col">
+                      <span class="t48-eng-num">{{ d.date }}</span>
+                      <span class="t48-eng-month">{{ d.month_te }}</span>
                     </div>
-
-                    <div class="tithi-time">{{ day_data.calendar_tithi_end }}</div>
-
-                    
-
-                    <div class="nakshatra-text">{{ day_data.nakshatra }}</div>
-
-                    <div class="nakshatra-time">{{ day_data.calendar_nak_end }}</div>
-
-                    
-
-                    <div class="sun-times">
-
-                        <span>{{ day_data.sunrise }}</span>
-
-                        <span>{{ day_data.sunset }}</span>
-
-                    </div>
-
-                    
-
-                    {% if day_data.is_festival %}
-
-                    <div class="festival-name-tag">{{ day_data.fest_name }}</div>
-
-                    {% endif %}
-
+                  </div>
+                  {% if d.is_festival %}
+                    <div class="t48-fest-pill" title="{{ d.fest_name }}">{{ d.fest_name }}</div>
+                  {% endif %}
                 </div>
-
+              {% elif not (week_idx == pandugalu_col and pandugalu_span_start <= wd < pandugalu_span_start + pandugalu_span_len) %}
+                {% set q_slot = quote_slots.get((wd, week_idx)) %}
+                {% if q_slot %}
+                  <div class="t48-quote-card {{ q_slot.color }}" style="grid-column: {{ week_idx + 2 }}; grid-row: {{ wd + 1 }};">
+                    {{ q_slot.text }}
+                  </div>
                 {% else %}
-
-                <div class="cal-cell empty-cell" style="background: rgba(0,0,0,0.05);"></div>
-
+                  <div class="t48-empty-blank" style="grid-column: {{ week_idx + 2 }}; grid-row: {{ wd + 1 }};">ॐ</div>
                 {% endif %}
-
+              {% endif %}
             {% endfor %}
-
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <!-- English Month Standard 7-Column View -->
+      <div class="eng-fallback-grid">
+        {% set days_names = ["ఆదివారం", "సోమవారం", "మంగళవారం", "బుధవారం", "గురువారం", "శుక్రవారం", "శనివారం"] %}
+        {% for dn in days_names %}
+          <div class="eng-wk-head">{{ dn }}</div>
         {% endfor %}
+        {% for week_idx in range(week_cols) %}
+          {% for wd in range(7) %}
+            {% set d = days_data[wd][week_idx] %}
+            {% if d %}
+              <div class="t48-day-cell {% if d.is_pournami or d.is_amavasya %}moon-special{% endif %} {% if d.is_today %}today-cell{% endif %}" onclick='openDayModal({{ d | tojson | safe }})'>
+                <div class="t48-cell-top">
+                  <span class="t48-tithi-ord">{{ d.tithi_ord }}</span>
+                  <span class="t48-te-digit">{{ d.date_te }}</span>
+                </div>
+                <div class="t48-cell-mid">
+                  <div class="t48-panch-col">
+                    <div class="t48-paksha-tithi">{{ d.paksha_tithi }}</div>
+                    <div class="t48-sub-line">{{ d.calendar_tithi_end }}</div>
+                    <div class="t48-sub-line">{{ d.nakshatra }} {{ d.calendar_nak_end }}</div>
+                    <div class="t48-sub-line">{{ d.sunrise }}, {{ d.sunset }}</div>
+                  </div>
+                  <div class="t48-eng-date-col">
+                    <span class="t48-eng-num">{{ d.date }}</span>
+                    <span class="t48-eng-month">{{ d.month_te }}</span>
+                  </div>
+                </div>
+                {% if d.is_festival %}<div class="t48-fest-pill">{{ d.fest_name }}</div>{% endif %}
+              </div>
+            {% else %}
+              <div class="t48-empty-blank"></div>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+      {% endif %}
 
-
-
-        <!-- Festivals Footer -->
-
-        <div class="mana-pandugalu-container">
-
-            <div style="font-weight: bold; margin-bottom: 5px; text-decoration: underline;">{{ _('ముఖ్యమైన పండుగలు:') }}</div>
-
-            {% for f in festivals %}
-
-            <div class="festival-item-list"><b>{{ f.day }} {% if f.month_en %}{{ f.month_en }}{% else %}{{ f.month }}{% endif %}</b>: {{ f.name }}</div>
-
-            {% endfor %}
-
+      {% if view_type != "telugu" or pandugalu_col < 0 or leftover_quotes %}
+      <div style="background:#0f172a; color:#f8fafc; padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; border-top:2px solid #fbbf24;">
+        {% if view_type != "telugu" or pandugalu_col < 0 %}
+        <div style="flex:1 1 320px;">
+          <div style="font-weight:800; color:#fde047; margin-bottom:4px;">🥭 పండుగలు (ముఖ్య దినములు):</div>
+          {% for grp in festival_groups %}
+            <div style="font-size:12px; color:#93c5fd; font-weight:700;">{{ grp.month }}</div>
+            <div style="font-size:12px; color:#e2e8f0; margin-bottom:4px;">{{ grp['items'] | join(' • ') }}</div>
+          {% endfor %}
         </div>
+        {% endif %}
+        {% for lq in leftover_quotes %}
+          <div class="t48-quote-card {{ lq.color }}" style="flex:1 1 240px;">{{ lq.text }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
 
+      <div class="t48-record-banner">
+        “తెలుగు బుక్ ఆఫ్ రికార్డ్స్” వారి ధృవీకరణ: ఆధ్యాత్మిక రంగములో “త్రైత సిద్ధాంతము” ఆధారముగా వంద (100) గ్రంథములు రచించి, ప్రచురించిన ఏకైక రచయిత “శ్రీశ్రీశ్రీ ఆచార్య ప్రబోధానంద యోగీశ్వరులు”
+      </div>
+
+      <div class="t48-footer-bar">
+        <span>www.thraithashakam.org</span>
+        <span class="t48-footer-addr">శ్రీకృష్ణ మందిరము (ప్రబోధాశ్రమము) - చిన్నపాడమల, తాడిపత్రి, అనంతపురం (జిల్లా), A.P, India.</span>
+      </div>
     </div>
+  </div>
 
-
-
-    
-
-
-
-    <div class="fixed-bottom-bar-nav">
-
-        <a href="/" class="nav-item nav-home">
-
-            <i class="fas fa-home"></i>
-
-            <span>{{ _('హోమ్') }}</span>
-
-        </a>
-
-        <a href="/birth_form" class="nav-item nav-kundali">
-            <i class="fas fa-dharmachakra"></i>
-            <span>{{ _('కుండలి') }}</span>
-        </a>
-
-        <a href="/compare_kundali" class="nav-item nav-compare">
-            <i class="fas fa-balance-scale"></i>
-            <span>{{ _('పొంతన') }}</span>
-        </a>
-
-        <a href="/daily_panchangam" class="nav-item nav-panch">
-            <i class="fas fa-om"></i>
-            <span>{{ _('పంచాంగం') }}</span>
-        </a>
-
-        <!-- 3D Chakras / Karma Lab -->
-        <a href="/thraitha_3d_chakras" class="nav-item nav-3d-chakras" title="{{ _('3D చక్రాలు & కర్మ ప్రయోగశాల') }}">
-            <i class="fas fa-cubes"></i>
-            <span>{{ _('3D చక్రాలు') }}</span>
-        </a>
-
-        <!-- 5. Theme Switcher -->
-        <div class="theme-switcher" id="theme-switcher-container">
-          <button class="nav-item nav-theme" type="button" onclick="toggleThemeMenu(event)" title="Change Theme">
-            <i class="fas fa-palette"></i>
-            <span>{{ _('థీమ్') }}</span>
-          </button>
-          <div class="theme-options" id="theme-options-dropdown">
-            <button type="button" class="theme-btn" data-theme-btn="default" onclick="setTheme('default')" title="Bright Mode (Default)"><i class="fas fa-sun"></i> <span>Bright Mode</span></button>
-            <button type="button" class="theme-btn" data-theme-btn="cyberpunk" onclick="setTheme('cyberpunk')" title="Neo Cyber"><i class="fas fa-bolt"></i> <span>Neo Cyber</span></button>
-            <button type="button" class="theme-btn" data-theme-btn="aurora" onclick="setTheme('aurora')" title="Divine Aurora"><i class="fas fa-magic"></i> <span>Divine Aurora</span></button>
-            <button type="button" class="theme-btn" data-theme-btn="twilight" onclick="setTheme('twilight')" title="Twilight Fusion"><i class="fas fa-adjust"></i> <span>Twilight Fusion</span></button>
-            <button type="button" class="theme-btn" data-theme-btn="mandala" onclick="setTheme('mandala')" title="Royal Mandala"><i class="fas fa-dharmachakra"></i> <span>Royal Mandala</span></button>
-            <button type="button" class="theme-btn" data-theme-btn="luxury" onclick="setTheme('luxury')" title="Obsidian Gold"><i class="fas fa-gem"></i> <span>Obsidian Gold</span></button>
-            <button type="button" class="theme-btn" data-theme-btn="solar" onclick="setTheme('solar')" title="Solar Amber"><i class="fas fa-fire-alt"></i> <span>Solar Amber</span></button>
-            <button type="button" class="theme-btn" data-theme-btn="sunset" onclick="setTheme('sunset')" title="Sunset"><i class="fas fa-cloud-sun"></i> <span>Sunset</span></button>
-            <button type="button" class="theme-btn" data-theme-btn="cosmic" onclick="setTheme('cosmic')" title="Cosmic Mode"><i class="fas fa-moon"></i> <span>Cosmic Mode</span></button>
-          </div>
-        </div>
-
-        <!-- 6. Language Switcher -->
-        <div class="language-switcher">
-          <button class="nav-item nav-lang" type="button" onclick="toggleLangMenu(event)" title="Change Language">
-            <i class="fas fa-language"></i>
-            <span>{{ _('భాష') }}</span>
-          </button>
-          <div class="lang-options">
-            <a href="/set_lang/te" class="lang-btn {% if current_lang == 'te' or not current_lang %}active{% endif %}">తెలుగు</a>
-            <a href="/set_lang/en" class="lang-btn {% if current_lang == 'en' %}active{% endif %}">English</a>
-            <a href="/set_lang/kn" class="lang-btn {% if current_lang == 'kn' %}active{% endif %}">ಕನ್ನಡ</a>
-            <a href="/set_lang/hi" class="lang-btn {% if current_lang == 'hi' %}active{% endif %}">హిందీ</a>
-            <a href="/set_lang/ta" class="lang-btn {% if current_lang == 'ta' %}active{% endif %}">తమిళ్</a>
-            <a href="/set_lang/ml" class="lang-btn {% if current_lang == 'ml' %}active{% endif %}">మలయాళం</a>
-            <a href="/set_lang/or" class="lang-btn {% if current_lang == 'or' %}active{% endif %}">ఒడియా</a>
-          </div>
-        </div>
+  <!-- Day Panchangam Detail Modal -->
+  <div id="dayDetailModal" class="t48-modal-backdrop" onclick="if(event.target===this)closeCalModals()">
+    <div class="t48-modal-card">
+      <button type="button" class="t48-modal-close" aria-label="Close modal" data-close-modal="dayDetailModal" onclick="closeCalModals()">×</button>
+      <h3 id="dmTitle" style="color:#fde047; font-size:1.25rem; margin-bottom:10px;"></h3>
+      <div id="dmBody" style="line-height:1.7; font-size:14px;"></div>
     </div>
-
-    <script>
-
-        function changeMonth(offset) {
-
-            const dateInput = document.querySelector('input[name="calendar_date"]');
-
-            if (!dateInput || !dateInput.value) return;
-
-            
-
-            const parts = dateInput.value.split('-');
-
-            if (parts.length !== 3) return;
-
-            
-
-            let year = parseInt(parts[0], 10);
-
-            let month = parseInt(parts[1], 10) - 1;
-
-            let day = parseInt(parts[2], 10);
-
-            
-
-            const d = new Date(year, month, day);
-
-            d.setMonth(d.getMonth() + offset);
-
-            
-
-            const newYear = d.getFullYear();
-
-            const newMonth = String(d.getMonth() + 1).padStart(2, '0');
-
-            const newDay = String(d.getDate()).padStart(2, '0');
-
-            
-
-            dateInput.value = `${newYear}-${newMonth}-${newDay}`;
-
-            
-
-            showLoader();
-
-            dateInput.form.submit();
-
-        }
-
-
-
-        function toggleViewType(newType) {
-
-            document.getElementById('view_type').value = newType;
-
-            showLoader();
-
-            document.getElementById('calForm').submit();
-
-        }
-
-
-
-        function setTheme(theme) {
-
-            if (theme === 'default') {
-
-                document.documentElement.removeAttribute('data-theme');
-
-                document.body.removeAttribute('data-theme');
-
-            } else {
-
-                document.documentElement.setAttribute('data-theme', theme);
-
-                document.body.setAttribute('data-theme', theme);
-
-            }
-
-            localStorage.setItem('preferred-theme', theme);
-
-
-
-            document.querySelectorAll('.theme-btn').forEach(btn => {
-
-                btn.classList.remove('active');
-
-                if (btn.getAttribute('data-theme-btn') === theme) {
-
-                    btn.classList.add('active');
-
-                }
-
-            });
-
-        }
-
-
-
-        function playLoadingSound() {
-
-            try {
-
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-                let time = audioCtx.currentTime;
-
-                for(let i = 0; i < 6; i++) {
-
-                    const osc = audioCtx.createOscillator();
-
-                    const gain = audioCtx.createGain();
-
-                    osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-
-                    osc.frequency.setValueAtTime(440 + (i * 80), time);
-
-                    gain.gain.setValueAtTime(0, time);
-
-                    gain.gain.linearRampToValueAtTime(0.04, time + 0.05);
-
-                    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.3);
-
-                    osc.connect(gain);
-
-                    gain.connect(audioCtx.destination);
-
-                    osc.start(time);
-
-                    osc.stop(time + 0.4);
-
-                    time += 0.25;
-
-                }
-
-            } catch (e) {}
-
-        }
-
-
-
-        function startTyping() {
-
-            const element = document.getElementById("typing-text");
-
-            if (!element) return;
-
-            element.innerHTML = '{{ _('గణన చేస్తోంది') }}';
-
-        }
-
-
-
-        function showLoader() {
-
-            playLoadingSound();
-
-            const overlay = document.getElementById('loading-overlay');
-
-            if (overlay) overlay.style.display = 'flex';
-
-            startTyping();
-
-        }
-
-        
-
-        // Navigation auto-loader
-
-        document.querySelectorAll('.nav-item').forEach(item => {
-
-            item.addEventListener('click', function(e) {
-
-                if(!this.href.includes('#')) showLoader();
-
-            });
-
-        });
-
-
-
-        // Form submission loader
-
-        const showForm = document.querySelector('form');
-
-        if(showForm) {
-
-            showForm.addEventListener('submit', function() {
-
-                showLoader();
-
-            });
-
-        }
-
-
-
-        // Initialize theme
-
-        (function () {
-
-            const savedTheme = localStorage.getItem('preferred-theme') || 'default';
-
-            if (savedTheme !== 'default') {
-
-                document.documentElement.setAttribute('data-theme', savedTheme);
-
-            }
-
-            
-
-            
-
-        })();
-
-    </script>
-
-
-
-    <!-- Universal Loading Interceptor -->
-
-    <script>
-
-    (function() {
-
-        function playLoadingSound() {
-
-            try {
-
-                var audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-                var notes = [523, 659, 784, 1047];
-
-                notes.forEach(function(freq, i) {
-
-                    var osc = audioCtx.createOscillator();
-
-                    var gain = audioCtx.createGain();
-
-                    var t = audioCtx.currentTime + i * 0.12;
-
-                    osc.type = 'sine';
-
-                    osc.frequency.setValueAtTime(freq, t);
-
-                    gain.gain.setValueAtTime(0, t);
-
-                    gain.gain.linearRampToValueAtTime(0.06, t + 0.04);
-
-                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
-
-                    osc.connect(gain);
-
-                    gain.connect(audioCtx.destination);
-
-                    osc.start(t);
-
-                    osc.stop(t + 0.3);
-
-                });
-
-            } catch(e) {}
-
-        }
-
-
-
-        function showGananaLoader() {
-
-            var overlay = document.getElementById('loading-overlay');
-
-            if (!overlay) return;
-
-            playLoadingSound();
-
-            overlay.style.display = 'flex';
-
-            var textEl = overlay.querySelector('p, #typing-text, #typing-text-overlay, div[style*="color:#ffd700"], div[style*="color: #ffd700"]');
-
-            if (textEl) textEl.textContent = '{{ _('గణన చేస్తోంది') }}';
-
-        }
-
-
-
-        // Attach ONLY to navigation float-btn buttons (skip print)
-
-        document.addEventListener('DOMContentLoaded', function() {
-
-            document.querySelectorAll('.float-btn').forEach(function(btn) {
-
-                var oc = btn.getAttribute('onclick') || '';
-
-                if (oc.indexOf('print()') !== -1) return;
-
-                if (oc.indexOf('fetch') !== -1) return;
-
-                btn.addEventListener('click', function() {
-
-                    showGananaLoader();
-
-                });
-
-            });
-
-
-
-            // Attach to nav-item <a> links
-
-            document.querySelectorAll('a.nav-item').forEach(function(link) {
-
-                var href = link.getAttribute('href') || '';
-
-                if (!href || href === '#') return;
-
-                link.addEventListener('click', function() {
-
-                    showGananaLoader();
-
-                });
-
-            });
-
-
-
-            // Attach to main form submit
-
-            document.querySelectorAll('form:not([id="dasaForm"])').forEach(function(form) {
-
-                form.addEventListener('submit', function() {
-
-                    showGananaLoader();
-
-                });
-
-            });
-
-        });
-
-
-
-        // Hide loader on back/forward cache
-
-        window.addEventListener('pageshow', function() {
-
-            var overlay = document.getElementById('loading-overlay');
-
-            if (overlay) overlay.style.display = 'none';
-
-        });
-
-    })();
-
-    </script>
-
-</div>
-
-<script>
-  let themeTimeout = null;
-
-  function toggleThemeMenu(e) {
-    if (e) e.stopPropagation();
-    const switcher = document.getElementById('theme-switcher-container') || document.querySelector('.theme-switcher');
-    if (!switcher) return;
-    const isExpanded = switcher.classList.toggle('expanded');
-
-    if (themeTimeout) {
-      clearTimeout(themeTimeout);
-      themeTimeout = null;
+  </div>
+
+  <!-- Cover Intro & Spiritual Bio Modal (PDF Page 1) -->
+  <div id="coverIntroModal" class="t48-modal-backdrop" onclick="if(event.target===this)closeCalModals()">
+    <div class="t48-modal-card">
+      <button type="button" class="t48-modal-close" aria-label="Close modal" data-close-modal="coverIntroModal" onclick="closeCalModals()">×</button>
+      <div style="text-align:center; margin-bottom:14px;">
+        <div style="color:#fde68a; font-size:0.85rem; font-weight:800;">{{ cover_intro.saka_label }}</div>
+        <h3 style="color:#fde047; font-size:1.45rem; font-weight:900; margin:4px 0;">{{ cover_intro.title }} {{ cover_intro.subtitle }}</h3>
+        <div style="color:#cbd5e1; font-size:0.88rem; margin-bottom:10px;">{{ cover_intro.samvatsaram }}</div>
+        <img src="/static/images/acharya_prabodhananda_meditation.png" alt="{{ cover_intro.acharya_name }}" style="width:170px; height:auto; border-radius:12px; border:2px solid #fbbf24; margin:6px auto 10px auto; display:block; box-shadow:0 6px 18px rgba(0,0,0,0.45);">
+        <div style="color:#fbbf24; font-weight:800; font-size:1.1rem;">{{ cover_intro.acharya_name }}</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; line-height:1.68; color:#e2e8f0;">
+        {% for para in cover_intro.paragraphs %}
+          <p style="background:rgba(255,255,255,0.04); padding:10px 12px; border-radius:10px; border-left:3px solid #fbbf24;">{{ para }}</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Bar (No Theme Switcher Button — Theme Switcher Moved to Top) -->
+  <div class="fixed-bottom-bar-nav print-hide">
+    <a href="/" class="nav-item nav-home"><i class="fas fa-home"></i><span>{{ _('హోమ్') }}</span></a>
+    <a href="/birth_form" class="nav-item nav-kundali"><i class="fas fa-dharmachakra"></i><span>{{ _('కుండలి') }}</span></a>
+    <a href="/compare_kundali" class="nav-item nav-compare"><i class="fas fa-balance-scale"></i><span>{{ _('పొంతన') }}</span></a>
+    <a href="/daily_panchangam" class="nav-item nav-panch"><i class="fas fa-om"></i><span>{{ _('పంచాంగం') }}</span></a>
+    <a href="/thraitha_3d_chakras" class="nav-item nav-3d-chakras"><i class="fas fa-cubes"></i><span>{{ _('3D చక్రాలు') }}</span></a>
+    <div class="language-switcher">
+      <button class="nav-item nav-lang" type="button" onclick="toggleLangMenu(event)" title="Change Language">
+        <i class="fas fa-language"></i><span>{{ _('భాష') }}</span>
+      </button>
+      <div class="lang-options">
+        <a href="/set_lang/te" class="lang-btn {% if current_lang == 'te' or not current_lang %}active{% endif %}">తెలుగు</a>
+        <a href="/set_lang/en" class="lang-btn {% if current_lang == 'en' %}active{% endif %}">English</a>
+        <a href="/set_lang/kn" class="lang-btn {% if current_lang == 'kn' %}active{% endif %}">ಕನ್ನಡ</a>
+        <a href="/set_lang/hi" class="lang-btn {% if current_lang == 'hi' %}active{% endif %}">హిందీ</a>
+        <a href="/set_lang/ta" class="lang-btn {% if current_lang == 'ta' %}active{% endif %}">తమిళ్</a>
+        <a href="/set_lang/ml" class="lang-btn {% if current_lang == 'ml' %}active{% endif %}">మలయాళం</a>
+        <a href="/set_lang/or" class="lang-btn {% if current_lang == 'or' %}active{% endif %}">ఒడియా</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function closeCalModals() {
+      var m1 = document.getElementById('dayDetailModal');
+      var m2 = document.getElementById('coverIntroModal');
+      if (m1) m1.style.display = 'none';
+      if (m2) m2.style.display = 'none';
     }
 
-    if (isExpanded) {
-      themeTimeout = setTimeout(function () {
-        collapseThemeMenu();
-      }, 5000);
+    function jumpToDate(dateStr) {
+      const inp = document.querySelector('input[name="calendar_date"]');
+      if (!inp) return;
+      inp.value = dateStr;
+      document.getElementById('calForm').submit();
     }
-  }
 
-  function collapseThemeMenu() {
-    const switcher = document.getElementById('theme-switcher-container') || document.querySelector('.theme-switcher');
-    if (switcher) {
-      switcher.classList.remove('expanded');
+    function toggleViewType(newType) {
+      document.getElementById('view_type').value = newType;
+      document.getElementById('calForm').submit();
     }
-    if (themeTimeout) {
-      clearTimeout(themeTimeout);
-      themeTimeout = null;
-    }
-  }
 
-  function setTheme(themeName) {
-    if (themeName === 'default') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', themeName);
+    function openCoverModal() {
+      document.getElementById('coverIntroModal').style.display = 'flex';
     }
-    localStorage.setItem('preferred-theme', themeName);
 
-    document.querySelectorAll('.theme-btn').forEach(btn => {
-      btn.classList.remove('active');
-      if (btn.getAttribute('data-theme-btn') === themeName) {
-        btn.classList.add('active');
+    function openDayModal(d) {
+      const title = `${d.date} ${d.month_te} (${d.date_te}) — ${d.tithi_ord} (${d.paksha_tithi})`;
+      const festBlock = d.fest_name
+        ? `<div style="margin-top:10px; padding:10px; border-radius:10px; background:rgba(251,191,36,0.16); border:1px solid #fbbf24; color:#fde047; font-weight:800;">🎉 పండుగలు / విశేషాలు: ${d.fest_name}</div>`
+        : '';
+      document.getElementById('dmTitle').textContent = title;
+      document.getElementById('dmBody').innerHTML = `
+        <div><b>తిథి:</b> ${d.paksha_tithi} (${d.tithi_ord}) • ముగింపు: ${d.tithi_end || d.calendar_tithi_end}</div>
+        <div><b>నక్షత్రం:</b> ${d.nakshatra} • ముగింపు: ${d.nak_end || d.calendar_nak_end}</div>
+        <div><b>యోగం:</b> ${d.yoga || '-'}</div>
+        <div><b>సూర్యోదయం / సూర్యాస్తమయం:</b> ${d.sunrise} / ${d.sunset}</div>
+        ${festBlock}
+      `;
+      document.getElementById('dayDetailModal').style.display = 'flex';
+    }
+
+    function toggleLangMenu(e) {
+      if (e) e.stopPropagation();
+      const ls = document.querySelector('.language-switcher');
+      if (ls) ls.classList.toggle('expanded');
+    }
+
+    document.addEventListener('click', function(e) {
+      var closeBtn = e.target && e.target.closest ? e.target.closest('.t48-modal-close') : null;
+      if (closeBtn) {
+        e.preventDefault();
+        closeCalModals();
+        return;
+      }
+      if (!e.target.closest('.language-switcher')) {
+        document.querySelector('.language-switcher')?.classList.remove('expanded');
       }
     });
 
-    collapseThemeMenu();
-  }
-
-  let langMenuTimer = null;
-  function toggleLangMenu(e) {
-    if (e) e.stopPropagation();
-    const ls = document.querySelector('.language-switcher');
-    if (ls) {
-      const isExpanded = ls.classList.toggle('expanded');
-      if (langMenuTimer) {
-        clearTimeout(langMenuTimer);
-        langMenuTimer = null;
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeCalModals();
       }
-      if (isExpanded) {
-        langMenuTimer = setTimeout(() => {
-          ls.classList.remove('expanded');
-        }, 5000);
-      }
-    }
-  }
-
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.theme-switcher')) {
-      collapseThemeMenu();
-    }
-    if (!e.target.closest('.language-switcher')) {
-      const ls = document.querySelector('.language-switcher');
-      if (ls) {
-        ls.classList.remove('expanded');
-        if (langMenuTimer) {
-          clearTimeout(langMenuTimer);
-          langMenuTimer = null;
-        }
-      }
-    }
-  });
-
-  const savedTheme = localStorage.getItem('preferred-theme') || 'default';
-  setTheme(savedTheme);
-</script>
-
-
-<script>
-  /* Custom Astro Dialog System (Centered On-Top Modal Overlay) */
-  (function() {
-    function ensureDialogUI() {
-      let overlay = document.getElementById('custom-astro-dialog-overlay');
-      if (!overlay) {
-        overlay = document.createElement('div');
-        overlay.id = 'custom-astro-dialog-overlay';
-        overlay.style.cssText = 'display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:2147483647; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;';
-
-        overlay.innerHTML = `
-          <div style="background:linear-gradient(135deg,#1e1b4b 0%,#0f172a 100%); border:2px solid #ffd700; border-radius:18px; padding:24px 28px; max-width:420px; width:92%; box-shadow:0 12px 40px rgba(0,0,0,0.85); text-align:center; color:#ffffff; font-family:inherit; box-sizing:border-box;">
-            <div id="custom-astro-dialog-msg" style="font-size:16px; font-weight:700; line-height:1.5; margin-bottom:22px; color:#ffffff; word-break:break-word;"></div>
-            <div style="display:flex; gap:12px; justify-content:center; align-items:center;">
-              <button id="custom-astro-dialog-cancel" style="display:none; padding:10px 22px; border-radius:10px; font-size:14.5px; font-weight:700; border:none; cursor:pointer; min-width:90px; background:linear-gradient(135deg,#475569 0%,#334155 100%); color:#ffffff; box-shadow:0 4px 12px rgba(0,0,0,0.3);">రద్దు</button>
-              <button id="custom-astro-dialog-ok" style="padding:10px 22px; border-radius:10px; font-size:14.5px; font-weight:700; border:none; cursor:pointer; min-width:90px; background:linear-gradient(135deg,#059669 0%,#047857 100%); color:#ffffff; box-shadow:0 4px 12px rgba(5,150,105,0.4);">OK</button>
-            </div>
-          </div>
-        `;
-        document.body.appendChild(overlay);
-      }
-    }
-
-    window.showCustomAlert = function(msg, callback) {
-      ensureDialogUI();
-      const overlay = document.getElementById('custom-astro-dialog-overlay');
-      const msgEl = document.getElementById('custom-astro-dialog-msg');
-      const okBtn = document.getElementById('custom-astro-dialog-ok');
-      const cancelBtn = document.getElementById('custom-astro-dialog-cancel');
-      if (!overlay || !msgEl || !okBtn) return;
-
-      msgEl.innerHTML = String(msg).replace(/\n/g, '<br>');
-      if (cancelBtn) cancelBtn.style.display = 'none';
-      okBtn.textContent = 'OK';
-      overlay.style.display = 'flex';
-
-      function handleOk() {
-        overlay.style.display = 'none';
-        okBtn.removeEventListener('click', handleOk);
-        if (typeof callback === 'function') callback();
-      }
-      okBtn.addEventListener('click', handleOk);
-    };
-
-    window.showCustomConfirm = function(msg, onConfirm, onCancel) {
-      ensureDialogUI();
-      const overlay = document.getElementById('custom-astro-dialog-overlay');
-      const msgEl = document.getElementById('custom-astro-dialog-msg');
-      const okBtn = document.getElementById('custom-astro-dialog-ok');
-      const cancelBtn = document.getElementById('custom-astro-dialog-cancel');
-      if (!overlay || !msgEl || !okBtn || !cancelBtn) return;
-
-      msgEl.innerHTML = String(msg).replace(/\n/g, '<br>');
-      cancelBtn.style.display = 'inline-block';
-      cancelBtn.textContent = 'రద్దు';
-      okBtn.textContent = 'OK';
-      overlay.style.display = 'flex';
-
-      function handleOk() {
-        overlay.style.display = 'none';
-        cleanup();
-        if (typeof onConfirm === 'function') onConfirm();
-      }
-
-      function handleCancel() {
-        overlay.style.display = 'none';
-        cleanup();
-        if (typeof onCancel === 'function') onCancel();
-      }
-
-      function cleanup() {
-        okBtn.removeEventListener('click', handleOk);
-        cancelBtn.removeEventListener('click', handleCancel);
-      }
-
-      okBtn.addEventListener('click', handleOk);
-      cancelBtn.addEventListener('click', handleCancel);
-    };
-
-    window.alert = function(msg) {
-      window.showCustomAlert(msg);
-    };
-  })();
-</script>
-
-<script>
-function triggerUniversalPrint() {
-  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativePrint) {
-    window.webkit.messageHandlers.nativePrint.postMessage('print');
-  } else if (window.AndroidPrint && typeof window.AndroidPrint.printPage === 'function') {
-    window.AndroidPrint.printPage();
-  } else {
-    window.print();
-  }
-}
-if (typeof handleMobilePrintClick === 'undefined') { function handleMobilePrintClick() { triggerUniversalPrint(); } }
-if (typeof handleChart3Print === 'undefined') { function handleChart3Print() { triggerUniversalPrint(); } }
-if (typeof handleCompareDashaPrint === 'undefined') { function handleCompareDashaPrint() { triggerUniversalPrint(); } }
-if (typeof handleComparePrint === 'undefined') { function handleComparePrint() { triggerUniversalPrint(); } }
-if (typeof doSharePDF === 'undefined') { function doSharePDF() { triggerUniversalPrint(); } }
-</script>
-
-
-<script>
-// Mobile Web Audio API Unlocker & Resilient Tone Player
-(function() {
-    window._astroAudioCtx = null;
-
-    function getAstroAudioContext() {
-        if (!window._astroAudioCtx) {
-            var AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) {
-                window._astroAudioCtx = new AudioCtx();
-            }
-        }
-        if (window._astroAudioCtx && window._astroAudioCtx.state === 'suspended') {
-            window._astroAudioCtx.resume().catch(function() {});
-        }
-        return window._astroAudioCtx;
-    }
-
-    // Proactively unlock on first user touch or click gesture
-    function unlockAudio() {
-        var ctx = getAstroAudioContext();
-        if (ctx) {
-            if (ctx.state === 'suspended') {
-                ctx.resume().catch(function() {});
-            }
-            // Play an inaudible buffer to fully wake hardware audio pipeline on iOS / Android
-            try {
-                var buffer = ctx.createBuffer(1, 1, 22050);
-                var source = ctx.createBufferSource();
-                source.buffer = buffer;
-                source.connect(ctx.destination);
-                source.start(0);
-            } catch(e) {}
-        }
-        document.removeEventListener('touchstart', unlockAudio, true);
-        document.removeEventListener('touchend', unlockAudio, true);
-        document.removeEventListener('click', unlockAudio, true);
-    }
-
-    document.addEventListener('touchstart', unlockAudio, { once: true, passive: true, capture: true });
-    document.addEventListener('touchend', unlockAudio, { once: true, passive: true, capture: true });
-    document.addEventListener('click', unlockAudio, { once: true, passive: true, capture: true });
-
-    // Robust Global Sound Player
-    window.playLoadingSound = function() {
-        try {
-            var ctx = getAstroAudioContext();
-            if (!ctx) return;
-            if (ctx.state === 'suspended') {
-                ctx.resume().catch(function() {});
-            }
-
-            var notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6 pleasant chime
-            var now = ctx.currentTime;
-
-            notes.forEach(function(freq, i) {
-                var osc = ctx.createOscillator();
-                var gain = ctx.createGain();
-                var startTime = now + (i * 0.11);
-
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, startTime);
-
-                gain.gain.setValueAtTime(0, startTime);
-                gain.gain.linearRampToValueAtTime(0.08, startTime + 0.03);
-                gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.28);
-
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-
-                osc.start(startTime);
-                osc.stop(startTime + 0.30);
-            });
-        } catch(e) {
-            console.warn('Audio play error:', e);
-        }
-    };
-})();
-</script>
-
+    });
+  </script>
 </body>
-
 </html>
-

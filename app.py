@@ -29,6 +29,13 @@ import re
 
 from results_engine import evaluate_kundali_results
 from thraitha_jathaka_engine import generate_thraitha_jathaka_report
+from thraitha_calendar_data import (
+    COVER_INTRO,
+    THRAITHA_48_MONTHS,
+    WEEKDAY_ROWS,
+    get_thraitha48_month,
+    to_telugu_digits,
+)
 from astral import LocationInfo
 from astral.sun import sun
 try:
@@ -5867,26 +5874,26 @@ def daily_panchangam():
 
 @app.route('/about')
 def about_page():
-    return render_template('about.html', page_title='మా గురించి | RAVAN ASTRO', meta_description='రావణ ఆస్ట్రో (RAVAN ASTRO) సనాతన త్రైత జ్యోతిష్య శాస్త్ర సూత్రాలు, మా లభ్యత మరియు డిజిటల్ జ్యోతిష్య సేవలు.', canonical_url='https://ravanastro.vercel.app/about')
+    return render_template('about.html', page_title='మా గురించి | త్రైత సిద్ధాంత జ్యోతిష్యం', meta_description='త్రైత సిద్ధాంత జ్యోతిష్యం (Thraitha Siddhantha Jyothisyam) సనాతన త్రైత జ్యోతిష్య శాస్త్ర సూత్రాలు, మా లభ్యత మరియు డిజిటల్ జ్యోతిష్య సేవలు.', canonical_url='https://ravanastro.vercel.app/about')
 
 @app.route('/contact', methods=['GET', 'POST'])
 def contact_page():
     message_sent = False
     if request.method == 'POST':
         message_sent = True
-    return render_template('contact.html', page_title='సంప్రదించండి | RAVAN ASTRO', meta_description='రావణ ఆస్ట్రో బృందాన్ని సంప్రదించడానికి చిరునామా, ఇమెయిల్ మరియు సహాయక సేవలు.', canonical_url='https://ravanastro.vercel.app/contact', message_sent=message_sent)
+    return render_template('contact.html', page_title='సంప్రదించండి | త్రైత సిద్ధాంత జ్యోతిష్యం', meta_description='త్రైత సిద్ధాంత జ్యోతిష్యం బృందాన్ని సంప్రదించడానికి చిరునామా, ఇమెయిల్ మరియు సహాయక సేవలు.', canonical_url='https://ravanastro.vercel.app/contact', message_sent=message_sent)
 
 @app.route('/privacy-policy')
 def privacy_policy_page():
-    return render_template('privacy_policy.html', page_title='గోప్యతా విధానం | RAVAN ASTRO', meta_description='రావణ ఆస్ట్రో వినియోగదారుల వ్యక్తిగత డేటా రక్షణ మరియు గోప్యతా నియమాలు.', canonical_url='https://ravanastro.vercel.app/privacy-policy')
+    return render_template('privacy_policy.html', page_title='గోప్యతా విధానం | త్రైత సిద్ధాంత జ్యోతిష్యం', meta_description='త్రైత సిద్ధాంత జ్యోతిష్యం వినియోగదారుల వ్యక్తిగత డేటా రక్షణ మరియు గోప్యతా నియమాలు.', canonical_url='https://ravanastro.vercel.app/privacy-policy')
 
 @app.route('/terms')
 def terms_page():
-    return render_template('terms.html', page_title='నిబంధనలు | RAVAN ASTRO', meta_description='రావణ ఆస్ట్రో జ్యోతిష్య సేవలు మరియు వెబ్‌సైట్ వినియోగ నిబంధనలు.', canonical_url='https://ravanastro.vercel.app/terms')
+    return render_template('terms.html', page_title='నిబంధనలు | త్రైత సిద్ధాంత జ్యోతిష్యం', meta_description='త్రైత సిద్ధాంత జ్యోతిష్యం సేవలు మరియు వెబ్‌సైట్ వినియోగ నిబంధనలు.', canonical_url='https://ravanastro.vercel.app/terms')
 
 @app.route('/disclaimer')
 def disclaimer_page():
-    return render_template('disclaimer.html', page_title='నిరాకరణ | RAVAN ASTRO', meta_description='రావణ ఆస్ట్రో జ్యోతిష్య ఫలితాలు, సూచనలు మరియు బాధ్యతా నిరాకరణ.', canonical_url='https://ravanastro.vercel.app/disclaimer')
+    return render_template('disclaimer.html', page_title='నిరాకరణ | త్రైత సిద్ధాంత జ్యోతిష్యం', meta_description='త్రైత సిద్ధాంత జ్యోతిష్యం ఫలితాలు, సూచనలు మరియు బాధ్యతా నిరాకరణ.', canonical_url='https://ravanastro.vercel.app/disclaimer')
 
 def _format_deg_dm(deg):
     """Format decimal degrees cleanly as DD°MM′."""
@@ -6014,7 +6021,7 @@ def nakshatra_detail(slug):
     data = astrology_data.get_nakshatra_data(slug)
     if not data:
         return "Nakshatra not found", 404
-    return render_template('nakshatra_detail.html', data=data, page_title=f"{data['name_te']} - వివరాలు & 4 పాదాలు | RAVAN ASTRO", meta_description=data['intro'], canonical_url=f"https://ravanastro.vercel.app/nakshatram/{slug}")
+    return render_template('nakshatra_detail.html', data=data, page_title=f"{data['name_te']} - వివరాలు & 4 పాదాలు | త్రైత సిద్ధాంత జ్యోతిష్యం", meta_description=data['intro'], canonical_url=f"https://ravanastro.vercel.app/nakshatram/{slug}")
 
 
 @app.route('/rashulu')
@@ -6032,7 +6039,7 @@ def rashi_detail(slug):
     data = astrology_data.get_rashi_data(slug)
     if not data:
         return "Rashi not found", 404
-    return render_template('rashi_detail.html', data=data, page_title=f"{data['name_te']} - స్వభావం & ఫలితాలు | RAVAN ASTRO", meta_description=data['intro'], canonical_url=f"https://ravanastro.vercel.app/rashi/{slug}")
+    return render_template('rashi_detail.html', data=data, page_title=f"{data['name_te']} - స్వభావం & ఫలితాలు | త్రైత సిద్ధాంత జ్యోతిష్యం", meta_description=data['intro'], canonical_url=f"https://ravanastro.vercel.app/rashi/{slug}")
 
 def get_calculated_dvadasha_transits(target_date_str=None):
     if not target_date_str:
@@ -6051,7 +6058,7 @@ def get_calculated_dvadasha_transits(target_date_str=None):
 def gocharalu_hub():
     today_str = datetime.datetime.now().strftime("%Y-%m-%d")
     dvadasha_list, current_date = get_calculated_dvadasha_transits(today_str)
-    return render_template('gocharalu_hub.html', transits=astrology_data.GOCHARALU_DATA, dvadasha_transits=dvadasha_list, current_date=current_date, page_title='గ్రహ గోచారాలు 2026 | RAVAN ASTRO', meta_description='2026 శని, గురు, రాహు-కేతు మరియు ద్వాదశ గ్రహముల లగ్న సంచారముల వివరాలు తెలుగులో.', canonical_url='https://ravanastro.vercel.app/gocharalu')
+    return render_template('gocharalu_hub.html', transits=astrology_data.GOCHARALU_DATA, dvadasha_transits=dvadasha_list, current_date=current_date, page_title='గ్రహ గోచారాలు 2026 | త్రైత సిద్ధాంత జ్యోతిష్యం', meta_description='2026 శని, గురు, రాహు-కేతు మరియు ద్వాదశ గ్రహముల లగ్న సంచారముల వివరాలు తెలుగులో.', canonical_url='https://ravanastro.vercel.app/gocharalu')
 
 def _md_inline_to_html(text):
     """Convert minimal Markdown bold emphasis into safe HTML strong tags."""
@@ -6324,25 +6331,35 @@ def dwadasa_grahamulu_page():
 
 @app.route("/calendar_view", methods=["GET", "POST"])
 def calendar_view():
-    input_date = request.form.get("calendar_date")
-    view_type = request.form.get("view_type", "telugu")
+    req_m = request.args.get("m") or request.form.get("m")
+    input_date = request.form.get("calendar_date") or request.args.get("date")
+    view_type = request.form.get("view_type") or request.args.get("view", "telugu")
+    if view_type not in ("telugu", "english"):
+        view_type = "telugu"
+
+    if req_m and str(req_m).isdigit():
+        m_idx = int(req_m)
+        if 1 <= m_idx <= len(THRAITHA_48_MONTHS):
+            input_date = THRAITHA_48_MONTHS[m_idx - 1]["start"].strftime("%Y-%m-%d")
+            view_type = "telugu"
+
     if not input_date:
         input_date = datetime.datetime.now().strftime("%Y-%m-%d")
-        
+
     lat = 14.9100
     lon = 78.0100
     local_tz = pytz.timezone("Asia/Kolkata")
-    
+
     try:
         date_obj = datetime.datetime.strptime(input_date, "%Y-%m-%d")
     except Exception:
         date_obj = datetime.datetime.now()
         input_date = date_obj.strftime("%Y-%m-%d")
-        
+
     local_calc = local_tz.localize(date_obj.replace(hour=12))
     utc_calc = local_calc.astimezone(pytz.utc)
     jd_input = swe.julday(utc_calc.year, utc_calc.month, utc_calc.day, utc_calc.hour + utc_calc.minute/60.0)
-    
+
     def find_amavasya(jd_guess):
         jd_val = jd_guess
         for _ in range(10):
@@ -6354,28 +6371,36 @@ def calendar_view():
             if abs(df) < 0.0001:
                 break
         return jd_val
-        
+
     sun_lon = swe.calc_ut(jd_input, swe.SUN, PLANET_FLAGS)[0][0]
     moon_lon = swe.calc_ut(jd_input, swe.MOON, PLANET_FLAGS)[0][0]
     diff = (moon_lon - sun_lon) % 360
     days_since = diff / 12.190749
     jd_start = find_amavasya(jd_input - days_since)
     jd_end = find_amavasya(jd_input + (360 - diff)/12.190749)
-    
+
     y, m_dt, d, h = swe.revjul(jd_start)
     start_dt = datetime.datetime(y, m_dt, d).date() + datetime.timedelta(days=1)
-    
+
     y2, m2_dt, d2, h2 = swe.revjul(jd_end)
     end_dt = datetime.datetime(y2, m2_dt, d2).date()
-    
+
+    t48 = get_thraitha48_month(date_obj.date()) if view_type == "telugu" else None
+    if t48 is not None:
+        start_dt = t48["start"]
+        end_dt = t48["end"]
+        # Align jd_start around start_dt noon so Purnima calc aligns cleanly
+        st_local = local_tz.localize(datetime.datetime.combine(start_dt, datetime.time(6, 0))).astimezone(pytz.utc)
+        jd_start = swe.julday(st_local.year, st_local.month, st_local.day, st_local.hour) - 0.5
+
     if view_type == "english":
         import calendar as py_calendar
         start_dt = datetime.date(date_obj.year, date_obj.month, 1)
         last_day = py_calendar.monthrange(date_obj.year, date_obj.month)[1]
         end_dt = datetime.date(date_obj.year, date_obj.month, last_day)
-    
-    # Branding Calculations (Year, Kaliyogamu, Thraitha Sakamu)
-    adj_year = date_obj.year
+
+    # Branding Calculations (Year, Kaliyugam, Thraitha Sakamu)
+    adj_year = 2026 if t48 is not None else (date_obj.year - 1 if (date_obj.month <= 3 and date_obj.date() < datetime.date(date_obj.year, 3, 20)) else date_obj.year)
     year_index = (adj_year - 1987) % 60
     year_name = tr(TELUGU_YEARS[year_index])
     cycles_since_1987 = (adj_year - 1987) // 60
@@ -6398,7 +6423,7 @@ def calendar_view():
     jd_purnima = find_tithi_jd(jd_start + 14.5, 180)
     y3, m3, d3, h3 = swe.revjul(jd_purnima)
     purnima_dt = datetime.date(int(y3), int(m3), int(d3))
-    
+
     EN_MONTHS_TELUGU = ["జనవరి", "ఫిబ్రవరి", "మార్చి", "ఏప్రిల్", "మే", "జూన్", "జూలై", "ఆగస్టు", "సెప్టెంబర్", "అక్టోబర్", "నవంబర్", "డిసెంబర్"]
     def tr_month(te_month):
         return tr(te_month)
@@ -6413,79 +6438,180 @@ def calendar_view():
     masam_index = (lagna_idx + 1) % 12
     telugu_masam_name = TELUGU_MASALU[masam_index]
     translated_masam_name = tr(telugu_masam_name)
-    
-    # Calculate Month Festivals using Kaala Vyapti engine
+
+    # Calculate Month Festivals using Kaala Vyapti engine + Thraitha-48 PDF curated entries
     month_festivals = compute_range_festivals(start_dt, end_dt, lat, lon, local_tz)
     festivals_list = []
-    
+
     total_days = (end_dt - start_dt).days + 1
-    
-    # We organize by 6 possible weeks for each of 7 days
-    days_data = {i: [None]*6 for i in range(7)}
-    
-    first_wd = (start_dt.weekday() + 1) % 7 # 0 = Sun
-    
+    first_wd = (start_dt.weekday() + 1) % 7  # 0 = Sun
+    week_cols = ((total_days - 1 + first_wd) // 7) + 1
+    days_data = {i: [None] * week_cols for i in range(7)}
+
+    def _pdf_time_dot(raw_s, prefix_mode=False):
+        s = (raw_s or "").replace("ఉ: ", "ఉ.").replace("సా: ", "సా.").replace(":", ".").strip()
+        if prefix_mode and s.startswith("ఉ."):
+            return "సూ.ఉ." + s[2:]
+        if prefix_mode and s.startswith("సా."):
+            return "సూ.అ." + s[3:]
+        return s
+
+    season_val = t48["season"] if t48 else tr(TELUGU_RUTUVULU[int((sun_lon % 360) / 60)])
+    ayanam_val = t48["ayanam"] if t48 else tr("ఉత్తరాయణం" if (sun_lon >= 270 or sun_lon < 90) else "దక్షిణాయణం")
+
     for offset in range(total_days):
         current_dt = start_dt + datetime.timedelta(days=offset)
         wd = (current_dt.weekday() + 1) % 7
         week_idx = (offset + first_wd) // 7
-        
+
         calc_dt = datetime.datetime.combine(current_dt, datetime.time(6, 0))
         local_calc = local_tz.localize(calc_dt)
         utc_calc = local_calc.astimezone(pytz.utc)
         jd = swe.julday(utc_calc.year, utc_calc.month, utc_calc.day, utc_calc.hour + utc_calc.minute/60.0)
-        
+
         panch = get_daily_panchangam_basic(jd, lat, lon, local_tz, calc_dt, calc_end_times=True)
-        
-        # Retrieve festivals for current day from Kaala Vyapti calculation
-        day_fests = month_festivals.get(current_dt, [])
-        for fn in day_fests:
+
+        iso_str = current_dt.strftime("%Y-%m-%d")
+        pdf_fests = list(t48["day_festivals"].get(iso_str, [])) if t48 else []
+        calc_fests = [tr(fn) for fn in month_festivals.get(current_dt, [])]
+        merged_fests = list(pdf_fests)
+        for cf in calc_fests:
+            cf_base = cf.split("(")[0].strip()
+            if not any(cf_base in pf or pf.split("(")[0].strip() in cf for pf in merged_fests):
+                merged_fests.append(cf)
+
+        for fn in merged_fests:
             festivals_list.append({
                 "day": current_dt.day,
                 "month": EN_MONTHS_TELUGU[current_dt.month - 1],
                 "month_en": current_dt.strftime("%b"),
-                "name": tr(fn)
+                "name": fn,
             })
-            
-        fest_display = ", ".join([tr(fn) for fn in day_fests]) if day_fests else ""
-            
+
+        fest_display = ", ".join(merged_fests) if merged_fests else ""
+        is_shukla = "శుక్ల" in panch["paksha"]
+        paksha_prefix = "తెల్లని" if is_shukla else "నల్లని"
+        tithi_ord = panch.get("tithi_num", "")
+
         days_data[wd][week_idx] = {
+            "iso": iso_str,
             "date": current_dt.day,
+            "date_te": to_telugu_digits(current_dt.day),
             "month_en": current_dt.strftime("%b"),
-            "month_te": EN_MONTHS_TELUGU[current_dt.month - 1],
+            "month_te": tr(EN_MONTHS_TELUGU[current_dt.month - 1]),
+            "tithi_ord": tithi_ord,
             "tithi_full": panch["tithi_full"],
+            "paksha_tithi": f"{paksha_prefix} {panch['tithi_full']}",
             "tithi_end": panch["tithi_end"],
-            "calendar_tithi_end": panch.get("calendar_tithi_end", ""),
+            "calendar_tithi_end": _pdf_time_dot(panch.get("calendar_tithi_end", "")),
             "nakshatra": panch["nakshatra"],
             "nak_end": panch["nak_end"],
-            "calendar_nak_end": panch.get("calendar_nak_end", ""),
-            "sunrise": panch["sunrise"],
-            "sunset": panch["sunset"],
-            "is_festival": bool(day_fests),
+            "calendar_nak_end": _pdf_time_dot(panch.get("calendar_nak_end", "")),
+            "sunrise": _pdf_time_dot(panch["sunrise"], prefix_mode=True),
+            "sunset": _pdf_time_dot(panch["sunset"], prefix_mode=True),
+            "sunrise_raw": panch["sunrise"],
+            "sunset_raw": panch["sunset"],
+            "yoga": panch.get("yoga", ""),
+            "is_festival": bool(merged_fests),
             "fest_name": fest_display,
-            "is_shukla": "శుక్ల" in panch["paksha"],
+            "is_shukla": is_shukla,
             "is_pournami": "పౌర్ణమి" in panch["tithi_full"],
             "is_amavasya": "అమావాస్య" in panch["tithi_full"],
-            "is_today": current_dt == datetime.datetime.now().date()
+            "is_today": current_dt == datetime.datetime.now().date(),
         }
-        
+
+    # Build grid slot map (wd, week_idx) to embed Pandugalu & Thraitha Quotes directly inside empty slots!
+    last_wd = (total_days - 1 + first_wd) % 7
+    trailing_empty = 6 - last_wd
+    # Place Pandugalu in leading column if first_wd >= 3 or first_wd >= trailing_empty and first_wd >= 2, else trailing column
+    pandugalu_col = 0 if (first_wd >= 3 or (first_wd >= 2 and first_wd >= trailing_empty)) else (week_cols - 1)
+    if pandugalu_col == 0 and first_wd >= 2:
+        pandugalu_span_start = 0
+        pandugalu_span_len = min(first_wd, 3) if first_wd >= 3 else first_wd
+    elif trailing_empty >= 2:
+        pandugalu_col = week_cols - 1
+        pandugalu_span_start = last_wd + 1
+        pandugalu_span_len = min(trailing_empty, 3) if trailing_empty >= 3 else trailing_empty
+    else:
+        pandugalu_col = -1
+        pandugalu_span_start = -1
+        pandugalu_span_len = 0
+
+    quotes_pool = list(t48["quotes"]) if t48 else [
+        {"color": "green", "text": "త్రైత సిద్ధాంతము అనగా పరమాత్మ, ఆత్మ, జీవాత్మ అనే మూడు ఆత్మల శాస్త్రము."},
+        {"color": "navy", "text": "శరీరములో ఆత్మ జ్ఞానము ద్వారా కర్మలను దహించి మోక్షమును పొందవచ్చును."},
+    ]
+    quote_slots = {}
+    q_idx = 0
+    for c_i in (0, week_cols - 1):
+        r_range = range(first_wd) if c_i == 0 else range(last_wd + 1, 7)
+        for r_i in r_range:
+            if days_data[r_i][c_i] is not None:
+                continue
+            if c_i == pandugalu_col and pandugalu_span_start <= r_i < pandugalu_span_start + pandugalu_span_len:
+                continue
+            if q_idx < len(quotes_pool):
+                quote_slots[(r_i, c_i)] = quotes_pool[q_idx]
+                q_idx += 1
+
+    leftover_quotes = quotes_pool[q_idx:]
+
+    # Build fallback festival_groups for non-2026/27 years or English view
+    if t48:
+        festival_groups = t48["festival_groups"]
+    else:
+        grouped = {}
+        for f in festivals_list:
+            m_lbl = f"{tr(f['month'])} నెల :"
+            grouped.setdefault(m_lbl, []).append(f"{f['day']:02d}. {f['name']}")
+        festival_groups = [{"month": k, "items": v} for k, v in grouped.items()]
+
+    # Compute previous/next navigation dates cleanly
+    prev_anchor = start_dt - datetime.timedelta(days=15)
+    next_anchor = end_dt + datetime.timedelta(days=15)
+    if t48 is not None:
+        m_num = t48["num"]
+        prev_date_str = THRAITHA_48_MONTHS[m_num - 2]["start"].strftime("%Y-%m-%d") if m_num > 1 else prev_anchor.strftime("%Y-%m-%d")
+        next_date_str = THRAITHA_48_MONTHS[m_num]["start"].strftime("%Y-%m-%d") if m_num < len(THRAITHA_48_MONTHS) else next_anchor.strftime("%Y-%m-%d")
+    else:
+        prev_date_str = prev_anchor.strftime("%Y-%m-%d")
+        next_date_str = next_anchor.strftime("%Y-%m-%d")
+
     return render_template(
         "calendar_view.html",
         input_date=input_date,
         view_type=view_type,
         festivals=festivals_list,
+        festival_groups=festival_groups,
         days_data=days_data,
-        year=date_obj.year,
+        week_cols=week_cols,
+        weekday_rows=WEEKDAY_ROWS,
+        t48=t48,
+        t48_months=THRAITHA_48_MONTHS,
+        cover_intro=COVER_INTRO,
+        pandugalu_col=pandugalu_col,
+        pandugalu_span_start=pandugalu_span_start,
+        pandugalu_span_len=pandugalu_span_len,
+        quote_slots=quote_slots,
+        leftover_quotes=leftover_quotes,
+        year=t48["year_badge"] if t48 else date_obj.year,
         year_name=year_name,
         year_index=year_index + 1,
         kaliyoga_year=kaliyuga_year,
         kaliyuga_year=kaliyuga_year,
         thraitha_sakamu=thraitha_sakamu,
-        telugu_masam=translated_masam_name if view_type == "telugu" else f"{tr(EN_MONTHS_TELUGU[date_obj.month - 1])} ({translated_masam_name})",
+        telugu_masam=t48["masam_title"] if t48 else (translated_masam_name + " మాసము" if view_type == "telugu" else f"{tr(EN_MONTHS_TELUGU[date_obj.month - 1])} ({translated_masam_name})"),
+        date_range_str=t48["date_range_str"] if t48 else f"{start_dt.day} {tr(EN_MONTHS_TELUGU[start_dt.month - 1])} నుండి {end_dt.day} {tr(EN_MONTHS_TELUGU[end_dt.month - 1])} వరకు",
+        season_str=season_val,
+        ayanam_str=ayanam_val,
+        discourse_title=t48["discourse_title"] if t48 else f"{translated_masam_name} మాసము — త్రైత సిద్ధాంత కాలసూచిక",
+        discourse_text=t48["discourse_text"] if t48 else "త్రైత సిద్ధాంతము అనగా పరమాత్మ, ఆత్మ, జీవాత్మ అనే మూడు ఆత్మల శాస్త్రము. యుగాది నుండి ప్రకృతిలోనూ, గ్రహముల ప్రభావములోనూ, మనిషి కర్మపత్రములోనూ నూతన మార్పులు కలుగుతాయి.",
         shukla_range=shukla_range,
         krishna_range=krishna_range,
         start_dt_str=f"{start_dt.day} {tr(EN_MONTHS_TELUGU[start_dt.month - 1])}",
-        end_dt_str=f"{end_dt.day} {tr(EN_MONTHS_TELUGU[end_dt.month - 1])}"
+        end_dt_str=f"{end_dt.day} {tr(EN_MONTHS_TELUGU[end_dt.month - 1])}",
+        prev_date_str=prev_date_str,
+        next_date_str=next_date_str,
     )
 
 # --- Phase 1 & 2 SEO Content System Routes ---
@@ -6541,11 +6667,11 @@ def ads_txt():
 
 @app.route('/reports')
 def public_reports_offer_page():
-    return render_template('reports_public.html', page_title='సంపూర్ణ జాతక నివేదిక (₹99 PDF Report) | RAVAN ASTRO', meta_description='త్రైత సిద్ధాంత లగ్నం, 12 భావ ఫలాలు, నక్షత్ర పాదం, దశా విశ్లేషణ మరియు 2026 గోచార నివేదిక. ₹99 లో పిడిఎఫ్ నివేదిక పొందండి.', canonical_url='https://ravanastro.vercel.app/reports', noindex=False)
+    return render_template('reports_public.html', page_title='సంపూర్ణ జాతక నివేదిక (₹99 PDF Report) | త్రైత సిద్ధాంత జ్యోతిష్యం', meta_description='త్రైత సిద్ధాంత లగ్నం, 12 భావ ఫలాలు, నక్షత్ర పాదం, దశా విశ్లేషణ మరియు 2026 గోచార నివేదిక. ₹99 లో పిడిఎఫ్ నివేదిక పొందండి.', canonical_url='https://ravanastro.vercel.app/reports', noindex=False)
 
 @app.route('/report/<order_id>')
 def report_details_page(order_id):
-    return render_template('report_details.html', order_id=order_id, page_title='వ్యక్తిగత జాతక నివేదిక | RAVAN ASTRO', canonical_url=f'https://ravanastro.vercel.app/report/{order_id}', noindex=True)
+    return render_template('report_details.html', order_id=order_id, page_title='వ్యక్తిగత జాతక నివేదిక | త్రైత సిద్ధాంత జ్యోతిష్యం', canonical_url=f'https://ravanastro.vercel.app/report/{order_id}', noindex=True)
 
 @app.route('/api/create_report_draft', methods=['GET', 'POST'])
 def create_report_draft():

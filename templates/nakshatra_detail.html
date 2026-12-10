@@ -34,11 +34,11 @@
       "description": {{ data.intro|tojson }},
       "author": {
         "@type": "Organization",
-        "name": "RAVAN ASTRO Research Team"
+        "name": "త్రైత సిద్ధాంత జ్యోతిష్యం (Thraitha Siddhantha Jyothisyam) Research Team"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "RAVAN ASTRO",
+        "name": "త్రైత సిద్ధాంత జ్యోతిష్యం (Thraitha Siddhantha Jyothisyam)",
         "logo": {
           "@type": "ImageObject",
           "url": "https://ravanastro.vercel.app/static/favicon.png"
@@ -82,7 +82,7 @@
 
   <div class="meta-bar">
     <span><i class="far fa-calendar-alt"></i> {{ _('చివరిసారి నవీకరించబడింది: 08 ఆగస్టు 2026') }}</span>
-    <span><i class="far fa-user"></i> {{ _('రావణ ఆస్ట్రో రీసెర్చ్ టీమ్') }}</span>
+    <span><i class="far fa-user"></i> {{ _('త్రైత సిద్ధాంత జ్యోతిష్యం రీసెర్చ్ టీమ్') }}</span>
   </div>
 
   <p style="font-size: 1.05rem; line-height: 1.6; color: var(--text-main); margin-bottom: 24px;">
@@ -145,8 +145,8 @@
     <h2>{{ _('తరచుగా అడిగే ప్రశ్నలు (FAQs)') }}</h2>
     {% for faq in data.faqs %}
     <div style="margin-bottom: 14px;">
-      <strong style="color: var(--accent-gold);">{{ _('ప్ర: {{ faq.q }}') }}</strong>
-      <p style="margin-top: 4px;">{{ _('జ: {{ faq.a }}') }}</p>
+      <strong style="color: var(--accent-gold);">{{ _('ప్ర:') }} {{ faq.q }}</strong>
+      <p style="margin-top: 4px;">{{ _('జ:') }} {{ faq.a }}</p>
     </div>
     {% endfor %}
     {% endif %}

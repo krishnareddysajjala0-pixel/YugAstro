@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="/static/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/static/js/theme_toggle.js"></script>
   <style>
     :root {
       --bg: #070c1a;
@@ -514,19 +515,9 @@
   </style>
 </head>
 <body>
-  <header class="dg-topbar">
-    <div class="dg-nav-group">
-      <a href="/" class="dg-btn-link">← హోమ్</a>
-      <a href="/thraitha_3d_chakras" class="dg-btn-link">🌐 3D చక్రాలు</a>
-    </div>
-    <div>
-      <div class="dg-brand-title">🪐 ద్వాదశ గ్రహములు — సంపూర్ణ లక్షణాలు &amp; ఫలితాలు</div>
-      <div class="dg-brand-sub">గురువర్గ మరియు శనివర్గ గ్రహాల సమగ్ర వివరాలు (/chart3 డేటా ఆధారితం)</div>
-    </div>
-    <div class="dg-nav-group">
-      <button type="button" class="dg-btn-link" onclick="window.print()">🖨 PDF / ప్రింట్</button>
-    </div>
-  </header>
+  <div class="yug-extras-source" style="display:flex;justify-content:center;padding:6px;">
+    <button type="button" class="dg-btn-link yug-extra-btn" data-yug-page-extra="1" onclick="window.print()">🖨 PDF / ప్రింట్</button>
+  </div>
 
   <main class="dg-container">
     <!-- Hero + Varga Summary + Bitter Enemies -->

@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="/static/js/theme_toggle.js"></script>
 <style>
   :root {
     --bg: #070c1a;
@@ -41,16 +42,19 @@
   }
   #toastBox.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* ==================== TOP HEADER ==================== */
+  /* ==================== TOP HEADER (UNIFORM 3-ROW THRAITHA TOPBAR) ==================== */
   .topbar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 45;
-    background: linear-gradient(180deg, rgba(7,12,26,0.98), rgba(11,18,38,0.95));
-    border-bottom: 1px solid var(--border);
-    padding: 5px 10px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: linear-gradient(165deg, rgba(13,20,42,0.97), rgba(5,8,19,0.98));
+    border-bottom: 1.5px solid var(--border);
+    padding: 7px 12px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   }
+  .topbar .ht-top-bd-row { margin-bottom: 0; }
+  .topbar-right-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .brand { display: flex; align-items: center; gap: 7px; }
   .brand-om {
     width: 28px; height: 28px; border-radius: 50%;
@@ -63,20 +67,22 @@
   .brand-sub { font-size: 9.5px; color: var(--muted); }
 
   .tab-bar {
-    display: flex; gap: 3px; background: rgba(255,255,255,0.06);
-    padding: 3px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
+    display: flex; gap: 5px; background: rgba(255,255,255,0.045);
+    padding: 4px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.09);
     overflow-x: auto; max-width: 100%; scrollbar-width: none;
+    justify-content: center; flex-wrap: wrap;
   }
   .tab-bar::-webkit-scrollbar { display: none; }
   .tab-btn {
-    border: none; background: transparent; color: var(--muted);
-    padding: 5px 9px; border-radius: 7px; cursor: pointer; white-space: nowrap;
-    font-family: inherit; font-size: 11px; font-weight: 700; transition: .18s;
+    border: 1px solid rgba(255,255,255,0.12); background: rgba(24,35,68,0.78); color: #e2e8f0;
+    padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    font-family: inherit; font-size: 11.5px; font-weight: 700; transition: .18s;
   }
-  .tab-btn.active {
+  .tab-btn.active, .tab-btn:hover {
     background: linear-gradient(135deg, #f5c542, #d97706); color: #0f172a;
-    box-shadow: 0 2px 8px rgba(245,197,66,0.35);
+    border-color: #fef08a; box-shadow: 0 2px 8px rgba(245,197,66,0.35);
   }
+  .topbar .ht-quick-bar { margin-top: 0; }
 
   .live-pill-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
   .pill {
@@ -561,7 +567,10 @@
   }
 
   @media (max-width: 900px) {
-    .topbar { padding: 4px 7px; }
+    html, body { max-width: 100vw; overflow-x: hidden; }
+    .topbar { padding: 5px 7px; gap: 4px; max-width: 100vw; overflow-x: hidden; }
+    .topbar .ht-tab-bar, .topbar .ht-quick-bar { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+    .topbar .ht-quick-bar::-webkit-scrollbar { display: none; }
     .brand-sub { display: none; }
     .view-section { top: 82px; }
     .side-panel { width: calc(100vw - 16px); max-width: 350px; bottom: 56px; top: 52px; }
@@ -1031,48 +1040,58 @@
 <!-- CUSTOM TOAST MESSAGE BOX -->
 <div id="toastBox" role="status" aria-live="polite"></div>
 
-<!-- ==================== TOP NAVIGATION (6 TABS) ==================== -->
-<header class="topbar">
-  <a href="/" class="btn-back-home" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(255,255,255,0.12);border:1px solid rgba(245,197,66,0.6);border-radius:8px;color:#f5c542;text-decoration:none;font-weight:700;font-size:12px;margin-right:10px;white-space:nowrap;transition:0.2s;" onmouseover="this.style.background='rgba(245,197,66,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">
-    <span style="font-size:14px;">←</span> హోమ్
-  </a>
-  <div class="brand">
-    <div class="brand-om">ॐ</div>
-    <div>
-      <div class="brand-title">త్రైత సిద్ధాంతం • 12 గ్రహాల సంపూర్ణ జ్యోతిష్యం</div>
-      <div class="brand-sub">జాఫతకము • 3D చక్రాలు • దేవుని ముద్ర &amp; చిహ్నం • టైమ్‌టేబుల్ • కర్మ ప్రయోగశాల • నివేదిక</div>
+<!-- ==================== TOP NAVIGATION (UNIFORM 3-ROW TOPBAR) ==================== -->
+<header class="topbar yug-3d-topbar print-hide">
+  <div class="ht-top-bd-row">
+    <div class="yug-row0-left">
+      <a href="/" class="yug-home-pill">🏠 హోమ్</a>
+      <div class="live-pill-bar">
+        <div class="pill" style="border-color:#22c55e;">
+          <span id="topProfileName">జాతకుడు</span>
+          <span class="badge-house" id="topBirthLagnaBadge">--</span>
+        </div>
+        <div class="pill" style="border-color:#ef4444; cursor:pointer;" onclick="jumpTo3DLive()" title="లైవ్ 3D చక్రాలకు వెళ్ళండి">
+          <span id="topRunningText">కుంభం • 00°00′</span>
+          <span class="badge-house" id="topHouseBadge">10వ</span>
+        </div>
+        <button class="btn-icon" onclick="saveSnapshot()">📸 PNG</button>
+        <button class="btn-icon" onclick="printCurrentView()">🖨 PDF</button>
+        <button class="btn-icon" id="topStopVoiceBtn" style="display:none; border-color:#f87171; color:#fca5a5;" onclick="stopTeluguSpeech()">⏹ ఆపు</button>
+      </div>
+    </div>
+    <div class="ht-center-brand">
+      <span class="ht-logo-badge"><img src="/static/images/brand_logo.png" alt="Logo" class="ht-center-logo"></span>
+      <span class="ht-center-title">త్రైత సిద్ధాంత జ్యోతిష్యం</span>
+      <span class="ht-logo-badge"><img src="/static/images/brand_logo.png" alt="Logo" class="ht-center-logo"></span>
+    </div>
+    <div class="yug-row0-right">
+      <div class="top-bd-toggle" role="group" aria-label="Theme Mode">
+        <button type="button" class="bd-btn" data-bd-theme="bright" onclick="setTheme('bright')">☀ Bright</button>
+        <button type="button" class="bd-btn" data-bd-theme="dark" onclick="setTheme('dark')">🌙 Dark</button>
+      </div>
     </div>
   </div>
 
-  <div class="tab-bar">
-    <button class="tab-btn active" data-tab="dob" onclick="switchTab('dob', this)">📋 జాఫతకము (DOB)</button>
-    <button class="tab-btn" data-tab="3d" onclick="switchTab('3d', this)">🌐 3D చక్రాలు</button>
-    <button class="tab-btn" data-tab="mudra" onclick="switchTab('mudra', this)">🔱 దేవుని ముద్ర &amp; చిహ్నం</button>
-    <button class="tab-btn" data-tab="planner" onclick="switchTab('planner', this)">🕒 టైమ్‌టేబుల్ &amp; స్కానర్</button>
-    <button class="tab-btn" data-tab="lab" onclick="switchTab('lab', this)">🧠 కర్మ ప్రయోగశాల</button>
-    <button class="tab-btn" data-tab="guide" onclick="switchTab('guide', this)">🧭 అనుకూల మార్గదర్శి</button>
-    <button class="tab-btn" data-tab="report" onclick="switchTab('report', this)">📑 ఫలితాలు &amp; రోగాలు</button>
-    <button class="tab-btn" data-tab="match" onclick="switchTab('match', this)">🤝 పొంతన</button>
+  <div class="tab-bar ht-tab-bar">
+    <button class="tab-btn ht-tab-btn active" data-tab="dob" onclick="switchTab('dob', this)">📋 జాఫతకము (DOB)</button>
+    <button class="tab-btn ht-tab-btn" data-tab="3d" onclick="switchTab('3d', this)">🌐 3D చక్రాలు</button>
+    <button class="tab-btn ht-tab-btn" data-tab="mudra" onclick="switchTab('mudra', this)">🔱 దేవుని ముద్ర &amp; చిహ్నం</button>
+    <button class="tab-btn ht-tab-btn" data-tab="planner" onclick="switchTab('planner', this)">🕒 టైమ్‌టేబుల్ &amp; స్కానర్</button>
+    <button class="tab-btn ht-tab-btn" data-tab="lab" onclick="switchTab('lab', this)">🧠 కర్మ ప్రయోగశాల</button>
+    <button class="tab-btn ht-tab-btn" data-tab="guide" onclick="switchTab('guide', this)">🧭 అనుకూల మార్గదర్శి</button>
+    <button class="tab-btn ht-tab-btn" data-tab="report" onclick="switchTab('report', this)">📑 ఫలితాలు &amp; రోగాలు</button>
+    <button class="tab-btn ht-tab-btn" data-tab="match" onclick="switchTab('match', this)">🤝 పొంతన</button>
   </div>
 
-  <div class="live-pill-bar">
-    <div class="pill" style="border-color:#22c55e;">
-      <span id="topProfileName">జాతకుడు</span>
-      <span class="badge-house" id="topBirthLagnaBadge">--</span>
-    </div>
-    <div class="pill" style="border-color:#ef4444; cursor:pointer;" onclick="jumpTo3DLive()" title="లైవ్ 3D చక్రాలకు వెళ్ళండి">
-      <span id="topRunningText">కుంభం • 00°00′</span>
-      <span class="badge-house" id="topHouseBadge">10వ</span>
-    </div>
-    <button class="btn-icon" onclick="saveSnapshot()">📸 PNG</button>
-    <button class="btn-icon" onclick="printCurrentView()">🖨 PDF</button>
-    <button class="btn-icon top-live-btn is-live" id="topLiveBtn" onclick="jumpTo3DLive()" title="కాలాన్ని నేనే (పరమాత్మ) — ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం &amp; 3D చక్రాలకు వెళ్ళండి"><span class="live-dot-pulse" id="topLiveDot"></span><span>LIVE</span></button>
-    <div class="quick-chakra-bar" aria-label="కాలచక్రం, కర్మచక్రం, గుణచక్రం తక్షణ బటన్లు">
-      <button class="qc-btn qc-kala" id="qcBtnKala" onclick="switchTabByName('kala')" title="కాలచక్రం — 3D ఖగోళం → భూమి ప్రత్యక్ష ప్రదర్శన &amp; గ్రంథ జ్ఞానం">☀ కాలచక్రం</button>
-      <button class="qc-btn qc-karma" id="qcBtnKarma" onclick="switchTabByName('karma')" title="కర్మచక్రం — సంపూర్ణ కర్మపత్రం &amp; వడపోత జ్ఞానం">☸ కర్మచక్రం</button>
-      <button class="qc-btn qc-guna" id="qcBtnGuna" onclick="switchTabByName('guna')" title="గుణచక్రం — 324 కర్మలు &amp; త్రిగుణ మాయాచక్రం">◎ గుణచక్రం</button>
-    </div>
-    <button class="btn-icon" id="topStopVoiceBtn" style="display:none; border-color:#f87171; color:#fca5a5;" onclick="stopTeluguSpeech()">⏹ ఆపు</button>
+  <div class="ht-quick-bar quick-chakra-bar" aria-label="కాలచక్రం, కర్మచక్రం, గుణచక్రం మరియు త్రైత గ్రంథ తక్షణ బటన్లు">
+    <button class="ht-live-btn top-live-btn is-live" id="topLiveBtn" onclick="jumpTo3DLive()" title="కాలాన్ని నేనే (పరమాత్మ) — ప్రస్తుత రియల్-టైమ్ లైవ్ గోచారం &amp; 3D చక్రాలు"><span class="live-dot-pulse ht-live-dot" id="topLiveDot"></span><span>LIVE</span></button>
+    <button class="ht-qc-btn ht-qc-kala qc-btn qc-kala" id="qcBtnKala" onclick="switchTabByName('kala')" title="కాలచక్రం — 3D ఖగోళం → భూమి ప్రత్యక్ష ప్రదర్శన &amp; గ్రంథ జ్ఞానం">☀ కాలచక్రం</button>
+    <button class="ht-qc-btn ht-qc-karma qc-btn qc-karma" id="qcBtnKarma" onclick="switchTabByName('karma')" title="కర్మచక్రం — సంపూర్ణ కర్మపత్రం &amp; వడపోత జ్ఞానం">☸ కర్మచక్రం</button>
+    <button class="ht-qc-btn ht-qc-guna qc-btn qc-guna" id="qcBtnGuna" onclick="switchTabByName('guna')" title="గుణచక్రం — 324 కర్మలు &amp; త్రిగుణ మాయాచక్రం">◎ గుణచక్రం</button>
+    <a href="/dwadasa_grahamulu" class="ht-qc-btn ht-qc-dwadasa" title="ద్వాదశ గ్రహముల సంపూర్ణ లక్షణాలు, వర్గ విభజన &amp; ఫలితాలు">🪐 ద్వాదశ గ్రహములు</a>
+    <a href="/rashulu" class="ht-qc-btn ht-qc-lagnalu" title="12 లగ్నాలు — లగ్నాధిపతులు, వర్గ విభజన &amp; 9 పాదాలు">🧭 12 లగ్నాలు</a>
+    <a href="/nakshatrams" class="ht-qc-btn ht-qc-nakshatralu" title="27 నక్షత్రాలు — అధిపతులు, నామాక్షరాలు &amp; 108 పాదాలు">★ 27 నక్షత్రాలు</a>
+    <a href="/prasna_javabu" class="ht-qc-btn ht-qc-prasna" title="జ్యోతిష్యములో 34 ప్రశ్నలు - జవాబులు &amp; ప్రాథమిక పాఠాలు">❓ ప్రశ్న - జవాబు</a>
   </div>
 </header>
 

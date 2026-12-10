@@ -12,7 +12,7 @@
   
   <script>
     (function () {
-      const savedTheme = localStorage.getItem('preferred-theme') || 'default';
+      const savedTheme = localStorage.getItem('preferred-theme') || 'dark';
       if (savedTheme !== 'default') {
         document.documentElement.setAttribute('data-theme', savedTheme);
       }
@@ -47,7 +47,7 @@
       --house-no-text: #fbbf24;
     }
 
-    [data-theme="cosmic"] {
+    [data-theme="dark"] {
       --bg-primary: radial-gradient(circle at 20% 30%, rgba(120, 119, 198, 0.3) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255, 119, 198, 0.2) 0%, transparent 50%), linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
       --text-main: #ffffff;
       --text-muted: #c7d2fe;
@@ -1609,5 +1609,6 @@
       }, { passive: true });
     })();
   </script>
+<script src="/static/js/theme_toggle.js"></script>
 </body>
 </html>

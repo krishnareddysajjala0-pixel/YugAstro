@@ -37,21 +37,7 @@
     </div>
 
     <script>
-        function setTheme(themeName) {
-            if (themeName === 'default') {
-                document.documentElement.removeAttribute('data-theme');
-            } else {
-                document.documentElement.setAttribute('data-theme', themeName);
-            }
-            localStorage.setItem('preferred-theme', themeName);
-
-            document.querySelectorAll('.theme-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('data-theme-btn') === themeName) {
-                    btn.classList.add('active');
-                }
-            });
-        }
+        // setTheme handled by /static/js/theme_toggle.js
 
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('preferred-theme') || 'light';

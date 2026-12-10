@@ -4814,6 +4814,181 @@
   </style>
 
   <link rel="stylesheet" href="/static/css/theme-fonts.css">
+  <style>
+    .ht-top-bd-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 2px 4px;
+    }
+    .yug-row0-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-self: start;
+      min-width: 0;
+    }
+    .ht-center-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      justify-self: center;
+      text-align: center;
+    }
+    .ht-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(251, 191, 36, 0.52);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.28);
+      flex-shrink: 0;
+    }
+    .ht-center-logo {
+      height: 28px;
+      width: 28px;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+    .ht-center-title {
+      font-size: clamp(1.08rem, 2.1vw, 1.48rem);
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fde047 52%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(251, 191, 36, 0.25));
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .yug-row0-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      justify-self: end;
+      flex-wrap: wrap;
+    }
+    [data-theme="bright"] .ht-center-title {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: none;
+    }
+    @media (max-width: 768px) {
+      .ht-top-bd-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 6px;
+      }
+      .yug-row0-left, .yug-row0-right { justify-self: center; justify-content: center; }
+      .ht-center-logo { height: 24px; }
+      .ht-center-title { font-size: 1.08rem; white-space: normal; }
+    }
+    [data-theme="bright"] body {
+      background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 52%, #fef9c3 100%) !important;
+      color: #0f172a !important;
+    }
+    [data-theme="bright"] body::before {
+      opacity: 0.12 !important;
+    }
+    [data-theme="bright"] .ht-brand-pill { color: #b45309; }
+    [data-theme="bright"] .home-thraitha-topbar {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(217, 119, 6, 0.4) !important;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1) !important;
+    }
+    [data-theme="bright"] .ht-tab-bar {
+      background: rgba(15, 23, 42, 0.04) !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    [data-theme="bright"] .ht-tab-btn {
+      color: #1e293b !important;
+      background: rgba(241, 245, 249, 0.95) !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+    }
+    [data-theme="bright"] .ht-tab-btn.ht-tab-highlight,
+    [data-theme="bright"] .ht-tab-btn:hover {
+      color: #09090b !important;
+    }
+    [data-theme="bright"] .ht-qc-btn.ht-qc-kala  { background: #e0f2fe !important; color: #0369a1 !important; border-color: #0284c7 !important; }
+    [data-theme="bright"] .ht-qc-btn.ht-qc-karma { background: #fef3c7 !important; color: #92400e !important; border-color: #d97706 !important; }
+    [data-theme="bright"] .ht-qc-btn.ht-qc-guna  { background: #dcfce7 !important; color: #15803d !important; border-color: #16a34a !important; }
+    [data-theme="bright"] .ht-qc-btn.ht-qc-dwadasa { background: #f3e8ff !important; color: #6b21a8 !important; border-color: #9333ea !important; }
+    [data-theme="bright"] .ht-qc-btn.ht-qc-lagnalu { background: #e0e7ff !important; color: #3730a3 !important; border-color: #4f46e5 !important; }
+    [data-theme="bright"] .ht-qc-btn.ht-qc-nakshatralu { background: #fce7f3 !important; color: #9d174d !important; border-color: #db2777 !important; }
+    [data-theme="bright"] .ht-qc-btn.ht-qc-prasna { background: #ffedd5 !important; color: #9a3412 !important; border-color: #ea580c !important; }
+    [data-theme="bright"] .ht-qc-btn:hover { background: linear-gradient(135deg, #f5c542, #d97706) !important; color: #09090b !important; border-color: #b45309 !important; }
+    [data-theme="bright"] .hero-sanctuary {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 195, 0.85) 100%) !important;
+      border-color: rgba(217, 119, 6, 0.38) !important;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08) !important;
+    }
+    [data-theme="bright"] .hero-gold-title {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: none;
+    }
+    [data-theme="bright"] .hero-subtitle-pill {
+      background: rgba(254, 243, 199, 0.88) !important;
+      border-color: rgba(217, 119, 6, 0.45) !important;
+      color: #78350f !important;
+    }
+    [data-theme="bright"] .strip-item {
+      background: #ffffff !important;
+      color: #92400e !important;
+      border-color: rgba(217, 119, 6, 0.45) !important;
+    }
+    [data-theme="bright"] .home-section-heading {
+      color: #0f172a !important;
+    }
+    [data-theme="bright"] .home-section-header p:not(.hero-subtitle-pill) {
+      color: #334155 !important;
+    }
+    [data-theme="bright"] .today-panchangam-card,
+    [data-theme="bright"] .premium-card:not(.moksha-card),
+    [data-theme="bright"] .ancient-planet-card,
+    [data-theme="bright"] .trust-card {
+      background: rgba(255, 255, 255, 0.97) !important;
+      color: #0f172a !important;
+      border-color: rgba(203, 213, 225, 0.9) !important;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08) !important;
+    }
+    [data-theme="bright"] .panch-tile {
+      background: #f8fafc !important;
+      border-color: rgba(203, 213, 225, 0.9) !important;
+    }
+    [data-theme="bright"] .panch-tile-val,
+    [data-theme="bright"] .card-title,
+    [data-theme="bright"] .trust-card h4 {
+      color: #0f172a !important;
+    }
+    [data-theme="bright"] .panch-tile-lbl,
+    [data-theme="bright"] .card-desc,
+    [data-theme="bright"] .planet-desc,
+    [data-theme="bright"] .trust-card p {
+      color: #475569 !important;
+    }
+    [data-theme="bright"] .ancient-planet-card h3 { color: #b45309 !important; }
+    [data-theme="bright"] .planet-role { color: #334155 !important; }
+    [data-theme="bright"] .compact-footer {
+      background: #0f172a !important;
+      color: #cbd5e1 !important;
+    }
+  </style>
 
 <style>
 /* Header & Navigation Bar */
@@ -5084,15 +5259,17 @@ body {
   z-index: 20;
 }
 .ht-tab-bar {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  background: rgba(255, 255, 255, 0.04);
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.045);
   padding: 5px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-sizing: border-box;
 }
 .ht-tab-btn,
 .ht-live-btn,
@@ -5102,19 +5279,24 @@ body {
   -webkit-text-decoration-line: none !important;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 5px;
   white-space: nowrap;
   font-weight: 700;
   transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
   cursor: pointer;
+  box-sizing: border-box;
 }
 .ht-tab-btn {
-  padding: 6px 11px;
+  flex: 1 0 auto;
+  min-height: 33px;
+  padding: 6px 8px;
   border-radius: 9px;
-  font-size: 12px;
+  font-size: 11.6px;
   color: #e2e8f0 !important;
-  background: rgba(24, 35, 68, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(24, 35, 68, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.13);
 }
 .ht-tab-btn:hover,
 .ht-tab-btn.ht-tab-highlight {
@@ -5125,17 +5307,25 @@ body {
   transform: translateY(-1px);
 }
 .ht-quick-bar {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
+  justify-content: space-between;
+  align-items: stretch;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 7px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
 }
 .ht-live-btn {
+  flex: 1 0 auto;
+  min-height: 32px;
   padding: 5px 11px;
-  border-radius: 8px;
-  font-size: 11.5px;
+  border-radius: 9px;
+  font-size: 11.8px;
   font-weight: 800;
   letter-spacing: 0.4px;
   background: linear-gradient(135deg, #fde047, #d97706);
@@ -5163,11 +5353,13 @@ body {
   animation: htLivePulse 1.4s infinite;
 }
 .ht-qc-btn {
+  flex: 1 0 auto;
+  min-height: 32px;
   border: 1.5px solid rgba(245, 197, 66, 0.52);
   background: rgba(18, 29, 60, 0.94);
-  border-radius: 8px;
+  border-radius: 9px;
   padding: 5px 10px;
-  font-size: 11.5px;
+  font-size: 11.8px;
   font-weight: 800;
 }
 .ht-qc-btn.ht-qc-kala  { border-color: rgba(56, 189, 248, 0.65); color: #bae6fd !important; }
@@ -5191,8 +5383,7 @@ body {
   .ht-live-btn, .ht-qc-btn { padding: 4.5px 8px; font-size: 10.5px; border-radius: 7px; }
 }
 </style>
-
-
+<script src="/static/js/theme_toggle.js"></script>
 </head>
 
 
@@ -5202,78 +5393,7 @@ body {
 
 
 <body>
-
-
-
-
-
-
-
   <script>
-
-
-
-    function setTheme(theme) {
-
-
-
-        if (theme === 'default') {
-
-
-
-            document.documentElement.removeAttribute('data-theme');
-
-
-
-        } else {
-
-
-
-            document.documentElement.setAttribute('data-theme', theme);
-
-
-
-        }
-
-
-
-        localStorage.setItem('preferred-theme', theme);
-
-
-
-
-
-
-
-        // Update UI buttons
-
-
-
-        document.querySelectorAll('.theme-btn').forEach(btn => {
-
-
-
-            btn.classList.remove('active');
-
-
-
-            if (btn.getAttribute('data-theme-btn') === theme) {
-
-
-
-                btn.classList.add('active');
-
-
-
-            }
-
-
-
-        });
-
-
-
-    }
 
 
 
@@ -5449,14 +5569,6 @@ body {
 
 
 
-        const savedTheme = localStorage.getItem('preferred-theme') || 'default';
-
-
-
-        setTheme(savedTheme);
-
-
-
         if (localStorage.getItem('hide-karma') === 'true') {
 
 
@@ -5550,7 +5662,21 @@ body {
 <!-- ===== YUGASTRO UNIQUE CONTENT SECTIONS ===== -->
   <div class="home-sections-container" style="max-width: 1200px; margin: 0 auto; padding: 0 16px; position: relative;">
     <!-- Top Chakra Navigation Buttons Bar (Synced with Thraitha 3D Chakras Topbar) -->
-    <nav class="home-thraitha-topbar" id="homeThraithaTopbar" aria-label="త్రైత సిద్ధాంతం 3D చక్రాల శీఘ్ర బటన్లు">
+    <nav class="home-thraitha-topbar yug-uniform-topbar print-hide" id="homeThraithaTopbar" aria-label="త్రైత సిద్ధాంతం 3D చక్రాల శీఘ్ర బటన్లు">
+      <div class="ht-top-bd-row">
+        <div class="yug-row0-left"></div>
+        <div class="ht-center-brand">
+          <span class="ht-logo-badge"><img src="/static/images/brand_logo.png" alt="Logo" class="ht-center-logo"></span>
+          <span class="ht-center-title">{{ _('త్రైత సిద్ధాంత జ్యోతిష్యం') }}</span>
+          <span class="ht-logo-badge"><img src="/static/images/brand_logo.png" alt="Logo" class="ht-center-logo"></span>
+        </div>
+        <div class="yug-row0-right">
+          <div class="top-bd-toggle" role="group" aria-label="Theme Mode">
+            <button type="button" class="bd-btn" data-bd-theme="bright" onclick="setTheme('bright')">☀ Bright</button>
+            <button type="button" class="bd-btn" data-bd-theme="dark" onclick="setTheme('dark')">🌙 Dark</button>
+          </div>
+        </div>
+      </div>
       <div class="ht-tab-bar">
         <a href="/thraitha_3d_chakras?tab=dob" class="ht-tab-btn ht-tab-highlight">📋 జాఫతకము (DOB)</a>
         <a href="/thraitha_3d_chakras?tab=3d" class="ht-tab-btn">🌐 3D చక్రాలు</a>
@@ -5573,32 +5699,12 @@ body {
       </div>
     </nav>
 
-    <!-- Section 1: Thraitha Siddhantha Jyothisyam Hero Sanctuary -->
-    <section class="hero-sanctuary">
-      <div class="home-section-header" style="margin: 0 auto !important;">
-        <span class="home-section-tag"><i class="fas fa-om"></i> త్రైత సిద్ధాంత జ్యోతిష్య వేదిక</span>
-        <h2 class="home-section-heading">
-          <img src="/static/images/brand_logo.png" alt="Logo" class="title-emblem-small hero-emblem-glow">
-          <span class="hero-gold-title">{{ _('త్రైత సిద్ధాంత జ్యోతిష్యం') }}</span>
-          <img src="/static/images/brand_logo.png" alt="Logo" class="title-emblem-small hero-emblem-glow">
-        </h2>
-        <p class="hero-subtitle-pill">{{ _('ద్వాదశ గ్రహములతో కూడిన త్రైత సిద్ధాంత జ్యోతిష్య శాస్త్రము ఆధారముగా మీ జాఫతకము నిర్ణయించబడుతుంది.') }}</p>
-
-        <!-- 2. Three-Item Telugu Visual Strip -->
-        <div class="thraitha-visual-strip">
-          <div class="strip-item"><i class="fas fa-globe-asia"></i> <span>{{ _('ద్వాదశ గ్రహాలు') }}</span></div>
-          <div class="strip-item"><i class="fas fa-compass"></i> <span>{{ _('12 లగ్నాలు') }}</span></div>
-          <div class="strip-item"><i class="fas fa-star"></i> <span>{{ _('27 నక్షత్రాలు') }}</span></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Dual Hero Split: Ravana Brahma Celestial Artwork + Acharya Tribute Plaque -->
     <div class="hero-showcase-split">
       <!-- Left: Bhagavan Ravana Brahma 12-Grahas Showcase Banner -->
       <div class="ravana-showcase-frame">
         <span class="ravana-showcase-badge">★ భగవాన్ రావణబ్రహ్మ • ద్వాదశ గ్రహ కుండలి</span>
-        <img src="/static/images/home_banner_8x4.jpg" alt="భగవాన్ రావణబ్రహ్మ ద్వాదశ గ్రహ కుండలి - RAVAN ASTRO" class="hero-showcase-img">
+        <img src="/static/images/home_banner_8x4.jpg" alt="భగవాన్ రావణబ్రహ్మ ద్వాదశ గ్రహ కుండలి - త్రైత సిద్ధాంత జ్యోతిష్యం" class="hero-showcase-img">
       </div>
 
       <!-- Right: Author & Grantham Dedication Showcase Card -->
@@ -5910,7 +6016,6 @@ body {
 
     <!-- 3 Ancient Planets (Bhumi, Chitra, Mitra) Highlight Banner -->
     <div class="home-section-header" style="margin-top: 50px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
-      <span class="home-section-tag" style="background: rgba(129, 140, 248, 0.15); color: #818cf8; border-color: rgba(129, 140, 248, 0.35); margin: 0 auto 12px auto;">సృష్టి ఆరంభ నిత్య గ్రహాలు</span>
       <h2 class="home-section-heading" style="text-align: center; display: flex; align-items: center; justify-content: center; width: 100%;">త్రైత సిద్ధాంత జ్యోతిష్యం ప్రత్యేకత: భూమి, చిత్ర, మిత్ర</h2>
       <p style="font-size: 1.05rem; color: #94a3b8; margin: 8px auto 0 auto; line-height: 1.5; max-width: 850px; text-align: center;">
         సృష్టి ఆరంభం నుండి ఉనికిలో ఉన్న నిత్య గ్రహాలైన <strong>భూమి, చిత్ర, మిత్ర</strong> లను ద్వాదశ గ్రహములలో చేర్చి గణించడం వల్ల త్రైత సిద్ధాంత జ్యోతిష్యం అత్యంత ఖచ్చితమైన ఫలితాలను అందిస్తుంది.
@@ -5994,8 +6099,7 @@ body {
 
     <!-- Trust Highlights (Symmetric 4 Column Row) -->
     <div class="home-section-header" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 45px auto 25px auto; width: 100%;">
-      <span class="home-section-tag" style="margin: 0 auto 12px auto;">రావణ ఆస్ట్రో నమ్మకం</span>
-      <h2 class="home-section-heading" style="text-align: center; display: flex; align-items: center; justify-content: center; width: 100%;">ఎందుకు రావణ ఆస్ట్రో?</h2>
+      <h2 class="home-section-heading" style="text-align: center; display: flex; align-items: center; justify-content: center; width: 100%;">ఎందుకు త్రైత సిద్ధాంత జ్యోతిష్యం?</h2>
     </div>
 
     <div class="trust-grid">
@@ -6092,7 +6196,7 @@ body {
   <footer class="compact-footer">
     <div class="compact-footer-container">
       <div class="compact-footer-brand">
-        <strong>RAVAN ASTRO</strong>
+        <strong>త్రైత సిద్ధాంత జ్యోతిష్యం</strong>
         <span class="compact-footer-divider">|</span>
         <span>ఖచ్చితమైన త్రైత జ్యోతిష్య పంచాంగం, జన్మ కుండలి గణనలు మరియు గుణ మేళన సమాచారం.</span>
       </div>
@@ -6117,7 +6221,7 @@ body {
       </div>
 
       <div class="compact-footer-bottom">
-        &copy; 2026 RAVAN ASTRO. All rights reserved. | ravanastro.vercel.app
+        &copy; 2026 త్రైత సిద్ధాంత జ్యోతిష్యం (Thraitha Siddhantha Jyothisyam). All rights reserved.
       </div>
     </div>
   </footer>
@@ -6802,95 +6906,7 @@ body {
 
 
 
-    function setTheme(themeName) {
-
-
-
-      if (themeName === 'default') {
-
-
-
-        document.documentElement.removeAttribute('data-theme');
-
-
-
-      } else {
-
-
-
-        document.documentElement.setAttribute('data-theme', themeName);
-
-
-
-      }
-
-
-
-      localStorage.setItem('preferred-theme', themeName);
-
-
-
-
-
-
-
-      // Update UI buttons
-
-
-
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-
-
-
-        btn.classList.remove('active');
-
-
-
-        if (btn.getAttribute('data-theme-btn') === themeName) {
-
-
-
-          btn.classList.add('active');
-
-
-
-        }
-
-
-
-      });
-
-
-
-
-
-
-
-      // Auto-collapse theme menu on selection
-
-
-
-      collapseThemeMenu();
-
-
-
-    }
-
-
-
-
-
-
-
-    // Load saved theme immediately to prevent flashing
-
-
-
-    const savedTheme = localStorage.getItem('preferred-theme') || 'default';
-
-
-
-    setTheme(savedTheme);
+    // Theme initialized via /static/js/theme_toggle.js
 
 
 
@@ -9331,25 +9347,6 @@ body {
           <i class="fas fa-cubes"></i>
           <span>{{ _('3D చక్రాలు') }}</span>
       </a>
-
-      <!-- 5. Theme Switcher -->
-      <div class="theme-switcher" id="theme-switcher-container">
-        <button class="nav-item nav-theme" type="button" onclick="toggleThemeMenu(event)" title="Change Theme">
-          <i class="fas fa-palette"></i>
-          <span>{{ _('థీమ్') }}</span>
-        </button>
-        <div class="theme-options" id="theme-options-dropdown">
-          <button type="button" class="theme-btn" data-theme-btn="default" onclick="setTheme('default')" title="Bright Mode (Default)"><i class="fas fa-sun"></i> <span>Bright Mode</span></button>
-          <button type="button" class="theme-btn" data-theme-btn="cyberpunk" onclick="setTheme('cyberpunk')" title="Neo Cyber"><i class="fas fa-bolt"></i> <span>Neo Cyber</span></button>
-          <button type="button" class="theme-btn" data-theme-btn="aurora" onclick="setTheme('aurora')" title="Divine Aurora"><i class="fas fa-magic"></i> <span>Divine Aurora</span></button>
-          <button type="button" class="theme-btn" data-theme-btn="twilight" onclick="setTheme('twilight')" title="Twilight Fusion"><i class="fas fa-adjust"></i> <span>Twilight Fusion</span></button>
-          <button type="button" class="theme-btn" data-theme-btn="mandala" onclick="setTheme('mandala')" title="Royal Mandala"><i class="fas fa-dharmachakra"></i> <span>Royal Mandala</span></button>
-          <button type="button" class="theme-btn" data-theme-btn="luxury" onclick="setTheme('luxury')" title="Obsidian Gold"><i class="fas fa-gem"></i> <span>Obsidian Gold</span></button>
-          <button type="button" class="theme-btn" data-theme-btn="solar" onclick="setTheme('solar')" title="Solar Amber"><i class="fas fa-fire-alt"></i> <span>Solar Amber</span></button>
-          <button type="button" class="theme-btn" data-theme-btn="sunset" onclick="setTheme('sunset')" title="Sunset"><i class="fas fa-cloud-sun"></i> <span>Sunset</span></button>
-          <button type="button" class="theme-btn" data-theme-btn="cosmic" onclick="setTheme('cosmic')" title="Cosmic Mode"><i class="fas fa-moon"></i> <span>Cosmic Mode</span></button>
-        </div>
-      </div>
 
       <!-- 6. Language Switcher -->
       <div class="language-switcher">

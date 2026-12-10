@@ -17,6 +17,7 @@
 
 
 <head>
+  <script src="/static/js/theme_toggle.js"></script>
 
 
 
@@ -95,7 +96,7 @@
 
 
 
-            const savedTheme = localStorage.getItem('preferred-theme') || 'default';
+            const savedTheme = localStorage.getItem('preferred-theme') || 'dark';
 
 
 
@@ -311,7 +312,7 @@
 
 
 
-    [data-theme="cosmic"] {
+    [data-theme="dark"] {
 
 
 
@@ -6049,15 +6050,15 @@ body {
 .top-btn-hands { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%) !important; color: #fff !important; }
 
 /* 1. Cosmic Mode */
-[data-theme="cosmic"] .top-btn-theme { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%) !important; color: #fff !important; }
-[data-theme="cosmic"] .top-btn-lang { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%) !important; color: #fff !important; }
-[data-theme="cosmic"] .top-btn-home, [data-theme="cosmic"] .nav-home { background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%) !important; color: #fff !important; }
-[data-theme="cosmic"] .top-btn-back, [data-theme="cosmic"] .nav-kundali { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important; color: #fff !important; }
-[data-theme="cosmic"] .top-btn-dasa, [data-theme="cosmic"] .nav-dasa { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important; color: #fff !important; }
-[data-theme="cosmic"] .top-btn-planets, [data-theme="cosmic"] .nav-planets { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%) !important; color: #fff !important; }
-[data-theme="cosmic"] .top-btn-print, [data-theme="cosmic"] .nav-print { background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%) !important; color: #fff !important; }
-[data-theme="cosmic"] .top-btn-karma { background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%) !important; color: #fff !important; }
-[data-theme="cosmic"] .top-btn-hands { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%) !important; color: #fff !important; }
+[data-theme="dark"] .top-btn-theme { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%) !important; color: #fff !important; }
+[data-theme="dark"] .top-btn-lang { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%) !important; color: #fff !important; }
+[data-theme="dark"] .top-btn-home, [data-theme="dark"] .nav-home { background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%) !important; color: #fff !important; }
+[data-theme="dark"] .top-btn-back, [data-theme="dark"] .nav-kundali { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important; color: #fff !important; }
+[data-theme="dark"] .top-btn-dasa, [data-theme="dark"] .nav-dasa { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important; color: #fff !important; }
+[data-theme="dark"] .top-btn-planets, [data-theme="dark"] .nav-planets { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%) !important; color: #fff !important; }
+[data-theme="dark"] .top-btn-print, [data-theme="dark"] .nav-print { background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%) !important; color: #fff !important; }
+[data-theme="dark"] .top-btn-karma { background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%) !important; color: #fff !important; }
+[data-theme="dark"] .top-btn-hands { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%) !important; color: #fff !important; }
 
 /* 2. Sunset Mode */
 [data-theme="sunset"] .top-btn-theme { background: linear-gradient(135deg, #f97316 0%, #c2410c 100%) !important; color: #fff !important; }
@@ -6310,40 +6311,13 @@ body {
 
 
     <div class="top-control-bar print-hide">
+      <div class="top-bd-toggle" role="group" aria-label="Theme Switcher"><button type="button" class="bd-btn" data-bd-theme="bright" onclick="setTheme('bright')">☀ Bright</button><button type="button" class="bd-btn" data-bd-theme="dark" onclick="setTheme('dark')">🌙 Dark</button></div>
 
 
       <!-- 1. Theme Switcher (FIRST / LEFT) -->
 
 
-      <div class="theme-switcher" id="theme-switcher-container">
-
-
-        <button class="top-btn-theme ctrl-btn" onclick="toggleThemeMenu(event)" title="Change Theme">
-
-
-          <i class="fas fa-palette"></i>
-
-
-          <span>{{ _('థీమ్') }}</span>
-
-
-        </button>
-
-
-        <div class="theme-options" id="theme-options-dropdown">
-          <button class="theme-btn" data-theme-btn="default" onclick="setTheme('default')" title="Bright Mode (Default)"><i class="fas fa-sun"></i> <span>Bright Mode</span></button>
-          <button class="theme-btn" data-theme-btn="cyberpunk" onclick="setTheme('cyberpunk')" title="Neo Cyber"><i class="fas fa-bolt"></i> <span>Neo Cyber</span></button>
-          <button class="theme-btn" data-theme-btn="aurora" onclick="setTheme('aurora')" title="Divine Aurora"><i class="fas fa-magic"></i> <span>Divine Aurora</span></button>
-          <button class="theme-btn" data-theme-btn="twilight" onclick="setTheme('twilight')" title="Twilight Fusion"><i class="fas fa-adjust"></i> <span>Twilight Fusion</span></button>
-          <button class="theme-btn" data-theme-btn="mandala" onclick="setTheme('mandala')" title="Royal Mandala"><i class="fas fa-dharmachakra"></i> <span>Royal Mandala</span></button>
-          <button class="theme-btn" data-theme-btn="luxury" onclick="setTheme('luxury')" title="Obsidian Gold"><i class="fas fa-gem"></i> <span>Obsidian Gold</span></button>
-          <button class="theme-btn" data-theme-btn="solar" onclick="setTheme('solar')" title="Solar Amber"><i class="fas fa-fire-alt"></i> <span>Solar Amber</span></button>
-          <button class="theme-btn" data-theme-btn="sunset" onclick="setTheme('sunset')" title="Sunset"><i class="fas fa-cloud-sun"></i> <span>Sunset</span></button>
-          <button class="theme-btn" data-theme-btn="cosmic" onclick="setTheme('cosmic')" title="Cosmic Mode"><i class="fas fa-moon"></i> <span>Cosmic Mode</span></button>
-        </div>
-
-
-      </div>
+      
 
 
 
@@ -7413,7 +7387,7 @@ body {
 
 
 
-        const savedThemeGlobal = localStorage.getItem('preferred-theme') || 'default';
+        const savedThemeGlobal = localStorage.getItem('preferred-theme') || 'dark';
 
 
 
@@ -8816,20 +8790,7 @@ body {
       }
     }
 
-    function setTheme(themeName) {
-      if (themeName === 'default') {
-        document.documentElement.removeAttribute('data-theme');
-      } else {
-        document.documentElement.setAttribute('data-theme', themeName);
-      }
-      localStorage.setItem('preferred-theme', themeName);
-
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === themeName);
-      });
-
-      collapseThemeMenu();
-    }
+    // setTheme handled by /static/js/theme_toggle.js
 
     (function() {
       const savedTheme = localStorage.getItem('preferred-theme');
