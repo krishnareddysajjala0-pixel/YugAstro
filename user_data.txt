@@ -909,3 +909,4 @@
 949. [10-Dec-2026 13:38:56] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-18, TOB: 06:40, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
 950. [10-Dec-2026 17:32:16] Name: Gupteshwar, Mobile: N/A, DOB: 2007-11-18, TOB: 06:40, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
 951. [10-Dec-2026 17:32:39] Name: Gupteshwar, Mobile: N/A, DOB: 2007-11-18, TOB: 06:40, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
+952. [11-Dec-2026 02:48:17] Name: ATMAN, Mobile: N/A, DOB: 2026-11-24, TOB: 03:45, Place: Dharmavaram, Andhra Pradesh, India
