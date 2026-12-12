@@ -959,3 +959,4 @@
 999. [12-Dec-2026 12:45:01] Name: Du, Mobile: N/A, DOB: 2006-01-01, TOB: 12:10, Place: Secunderabad, Telangana, India
 1000. [12-Dec-2026 12:47:28] Name: Du, Mobile: N/A, DOB: 2006-01-01, TOB: 15:10, Place: Secunderabad, Telangana, India
 1001. [12-Dec-2026 12:53:08] Name: Du, Mobile: N/A, DOB: 2006-01-01, TOB: 15:10, Place: Khilamunda padmapur Rayagada Orissa, India
+1002. [12-Dec-2026 12:56:02] Name: Bharati, Mobile: N/A, DOB: 2009-11-20, TOB: 05:10, Place: Kosali, Bhamini Mandal, Parvathipuram Manyam District, Andhra Pradesh, 532455, India
