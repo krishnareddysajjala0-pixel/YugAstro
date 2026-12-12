@@ -968,3 +968,4 @@
 1008. [12-Dec-2026 13:04:09] Name: Dilli, Mobile: N/A, DOB: 2009-04-05, TOB: 04:10, Place: Gunupur, Rayagada, Odisha, 765022, India
 1009. [12-Dec-2026 13:06:06] Name: Dilli, Mobile: N/A, DOB: 2009-04-05, TOB: 02:10, Place: Gunupur, Rayagada, Odisha, 765022, India
 1010. [12-Dec-2026 15:25:34] Name: Jagadeesh, Mobile: N/A, DOB: 2006-01-01, TOB: 15:10, Place: Khilamunda padmapur Rayagada odisa
+1011. [12-Dec-2026 15:43:13] Name: Pawan Kalyan, Mobile: N/A, DOB: 1971-09-02, TOB: 21:09, Place: Bapatla, Bapatla Mandal, Bapatla District, Andhra Pradesh, 522101, India
