@@ -934,3 +934,4 @@
 974. [12-Dec-2026 06:57:51] Name: Gupteshwar, Mobile: N/A, DOB: 2007-11-18, TOB: 06:40, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
 975. [12-Dec-2026 07:08:01] Name: Gupteshwar, Mobile: N/A, DOB: 2007-11-18, TOB: 06:40, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
 976. [12-Dec-2026 10:08:24] Name: Penna, Mobile: N/A, DOB: 1979-04-16, TOB: 12:20, Place: Hindupur, Andhra Pradesh, India
+977. [12-Dec-2026 12:17:02] Name: Ta, Mobile: N/A, DOB: 2007-11-10, TOB: 05:45, Place: Tekkali, Tekkali Mandal, Srikakulam  District, Andhra Pradesh, 532201, India
