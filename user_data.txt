@@ -1025,3 +1025,4 @@
 1065. [16-Dec-2026 14:02:02] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-22, TOB: 00:11, Place: Secunderabad, Telangana, India
 1066. [16-Dec-2026 14:02:14] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-22, TOB: 01:11, Place: Secunderabad, Telangana, India
 1067. [16-Dec-2026 14:02:43] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-22, TOB: 06:11, Place: Secunderabad, Telangana, India
+1068. [16-Dec-2026 14:03:16] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-22, TOB: 06:11, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
