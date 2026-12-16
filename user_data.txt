@@ -1028,3 +1028,4 @@
 1068. [16-Dec-2026 14:03:16] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-22, TOB: 06:11, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
 1069. [16-Dec-2026 14:03:30] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-22, TOB: 03:11, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
 1070. [16-Dec-2026 14:04:10] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-18, TOB: 06:11, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
+1071. [16-Dec-2026 16:56:24] Name: చరణ్ తేజ, Mobile: N/A, DOB: 2010-10-22, TOB: 13:15, Place: Kuppam, Kuppam Mandal, Chittoor District, Andhra Pradesh, 517425, India
