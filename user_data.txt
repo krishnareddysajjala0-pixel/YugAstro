@@ -1010,3 +1010,4 @@
 1050. [16-Dec-2026 13:46:28] Name: తిరుమలేష్, Mobile: N/A, DOB: 1998-07-15, TOB: 04:40, Place: Hyderabad, TG, IN
 1051. [16-Dec-2026 13:58:31] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-22, TOB: 06:11, Place: Kottag%C5%ABdem, TG, IN
 1052. [16-Dec-2026 13:58:55] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-22, TOB: 06:11, Place: Kottag%C5%ABdem, TG, IN
+1053. [16-Dec-2026 13:59:06] Name: Guptheswar, Mobile: N/A, DOB: 2007-11-22, TOB: 06:11, Place: Khilamunda, Padmapur, Rayagada, Odisha, India
