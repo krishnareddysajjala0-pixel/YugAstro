@@ -1050,3 +1050,4 @@
 1090. [24-Dec-2026 13:03:51] Name: Ghh, Mobile: N/A, DOB: 2026-12-24, TOB: 18:33, Place: Bengaluru (Bangalore), Karnataka, India
 1091. [24-Dec-2026 18:24:24] Name: తిరుమలేష్, Mobile: N/A, DOB: 1998-07-15, TOB: 04:40, Place: Hyderabad Telangana
 1092. [24-Dec-2026 18:40:13] Name: Bhairava, Mobile: N/A, DOB: 2025-06-12, TOB: 13:38, Place: Ahmedabad, Gujarat, India
+1093. [25-Dec-2026 07:55:06] Name: జాతకుడు, Mobile: N/A, DOB: 2026-12-25, TOB: 12:00, Place: తాడిపత్రి, ఆంధ్రప్రదేశ్, భారతదేశం
