@@ -323,6 +323,25 @@
     updateToggleUI(normalizeTheme(document.documentElement.getAttribute('data-theme')));
   }
 
+  function ensureLanguageFontsAsync() {
+    if (!document.head || document.getElementById('yugAsyncLangFonts')) return;
+    if (document.querySelector('link[href*="fonts.googleapis.com/css"]')) return;
+    var lang = (document.documentElement.getAttribute('lang') || 'te').toLowerCase().slice(0, 2);
+    var extraMap = {
+      hi: 'family=Noto+Sans+Devanagari:wght@400;600;700&',
+      kn: 'family=Noto+Sans+Kannada:wght@400;600;700&',
+      ta: 'family=Noto+Sans+Tamil:wght@400;600;700&',
+      ml: 'family=Noto+Sans+Malayalam:wght@400;600;700&',
+      or: 'family=Noto+Sans+Oriya:wght@400;600;700&'
+    };
+    var fam = (extraMap[lang] || '') + 'family=Noto+Sans+Telugu:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800';
+    var l = document.createElement('link');
+    l.id = 'yugAsyncLangFonts';
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?' + fam + '&display=swap';
+    document.head.appendChild(l);
+  }
+
   var initial = 'dark';
   try {
     initial = normalizeTheme(localStorage.getItem('preferred-theme'));
@@ -334,9 +353,11 @@
     document.addEventListener('DOMContentLoaded', function () {
       window.setTheme(initial);
       mountUniformTopbar();
+      ensureLanguageFontsAsync();
     });
   } else {
     window.setTheme(initial);
     mountUniformTopbar();
+    ensureLanguageFontsAsync();
   }
 })();

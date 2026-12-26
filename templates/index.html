@@ -54,7 +54,8 @@
 
 
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
 
 
@@ -5705,7 +5706,7 @@ body {
       <!-- Left: Bhagavan Ravana Brahma 12-Grahas Showcase Banner -->
       <div class="ravana-showcase-frame">
         <span class="ravana-showcase-badge">★ భగవాన్ రావణబ్రహ్మ • ద్వాదశ గ్రహ కుండలి</span>
-        <img src="/static/images/home_banner_8x4.jpg" alt="భగవాన్ రావణబ్రహ్మ ద్వాదశ గ్రహ కుండలి - త్రైత సిద్ధాంత జ్యోతిష్యం" class="hero-showcase-img">
+        <img src="/static/images/home_banner_8x4.jpg" alt="భగవాన్ రావణబ్రహ్మ ద్వాదశ గ్రహ కుండలి - త్రైత సిద్ధాంత జ్యోతిష్యం" width="1440" height="720" fetchpriority="high" decoding="async" class="hero-showcase-img">
       </div>
 
       <!-- Right: Author & Grantham Dedication Showcase Card -->
@@ -7546,44 +7547,64 @@ body {
           .catch(() => {});
       };
 
-      // 1. Fetch server/device location (immediate, non-blocking)
-      fetch('/api/device_location')
-        .then(r => r.json())
-        .then(data => {
-          if (data && data.available && data.latitude && data.longitude) {
-            applyLocationData(data.latitude, data.longitude, data.display_name);
-            if (!data.display_name) {
-              reverseGeocodeServer(data.latitude, data.longitude);
+      // 1. Check sessionStorage cache first, then defer server/device location fetch slightly so first paint stays instant
+      const runDeviceLocationFetch = () => {
+        try {
+          const cachedLoc = sessionStorage.getItem('yug_device_loc_v1');
+          if (cachedLoc) {
+            const parsed = JSON.parse(cachedLoc);
+            if (parsed && parsed.latitude && parsed.longitude) {
+              applyLocationData(parsed.latitude, parsed.longitude, parsed.display_name);
+              return;
             }
           }
-          // 2. Also refine via browser/device GPS if permission is granted
-          if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-              (pos) => {
-                const glat = pos.coords.latitude;
-                const glon = pos.coords.longitude;
-                applyLocationData(glat, glon, null);
-                reverseGeocodeServer(glat, glon);
-              },
-              (err) => {
-                console.log("Browser geolocation on load:", err.message);
-              },
-              { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
-            );
-          }
-        })
-        .catch(() => {
-          if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-              (pos) => {
-                applyLocationData(pos.coords.latitude, pos.coords.longitude, null);
-                reverseGeocodeServer(pos.coords.latitude, pos.coords.longitude);
-              },
-              (err) => {},
-              { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
-            );
-          }
-        });
+        } catch (e) {}
+
+        fetch('/api/device_location')
+          .then(r => r.json())
+          .then(data => {
+            if (data && data.available && data.latitude && data.longitude) {
+              try { sessionStorage.setItem('yug_device_loc_v1', JSON.stringify(data)); } catch (e) {}
+              applyLocationData(data.latitude, data.longitude, data.display_name);
+              if (!data.display_name) {
+                reverseGeocodeServer(data.latitude, data.longitude);
+              }
+            }
+            // 2. Also refine via browser/device GPS if permission is granted
+            if (navigator.geolocation) {
+              navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                  const glat = pos.coords.latitude;
+                  const glon = pos.coords.longitude;
+                  applyLocationData(glat, glon, null);
+                  reverseGeocodeServer(glat, glon);
+                },
+                (err) => {
+                  console.log("Browser geolocation on load:", err.message);
+                },
+                { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
+              );
+            }
+          })
+          .catch(() => {
+            if (navigator.geolocation) {
+              navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                  applyLocationData(pos.coords.latitude, pos.coords.longitude, null);
+                  reverseGeocodeServer(pos.coords.latitude, pos.coords.longitude);
+                },
+                (err) => {},
+                { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
+              );
+            }
+          });
+      };
+
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(runDeviceLocationFetch, { timeout: 600 });
+      } else {
+        setTimeout(runDeviceLocationFetch, 150);
+      }
     }
 
     function autoFillLocation() {

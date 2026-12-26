@@ -10,22 +10,43 @@ if sys.stderr and hasattr(sys.stderr, 'reconfigure'):
     except Exception:
         pass
 
-from flask import Flask, render_template as flask_render_template, request, redirect, url_for, session, jsonify, has_request_context, Response
+from flask import Flask, render_template as flask_render_template, request, redirect, url_for, session, jsonify, has_request_context, Response, send_from_directory
 import swisseph as swe
 import datetime
 import pytz
 import os
 import threading
 import subprocess
-import requests
 import base64
 import json
 import re
 import time
-import requests
-import base64
-import json
-import re
+
+_REQUESTS_MOD = None
+
+def _get_requests():
+    global _REQUESTS_MOD
+    if _REQUESTS_MOD is None:
+        import requests as _req
+        _REQUESTS_MOD = _req
+    return _REQUESTS_MOD
+
+_TZ_CACHE = {}
+
+def get_cached_timezone(tz_name):
+    tz = _TZ_CACHE.get(tz_name)
+    if tz is None:
+        tz = pytz.timezone(tz_name)
+        _TZ_CACHE[tz_name] = tz
+    return tz
+
+def get_request_lang():
+    if not has_request_context():
+        return 'te'
+    cookie_name = app.config.get('SESSION_COOKIE_NAME', 'session')
+    if cookie_name not in request.cookies:
+        return 'te'
+    return session.get('lang', 'te')
 
 from results_engine import evaluate_kundali_results
 from thraitha_jathaka_engine import generate_thraitha_jathaka_report
@@ -88,9 +109,7 @@ def tr(text, lang=None):
     if not text:
         return text
     if not lang:
-        lang = 'te'
-        if has_request_context():
-            lang = session.get('lang', 'te')
+        lang = get_request_lang()
     if lang == 'te':
         return text
         
@@ -152,9 +171,7 @@ def tr(text, lang=None):
 
 def translate_html_string(html_str, lang=None):
     if not lang:
-        lang = 'te'
-        if has_request_context():
-            lang = session.get('lang', 'te')
+        lang = get_request_lang()
     if lang == 'te':
         return html_str
         
@@ -186,9 +203,7 @@ def translate_data(val, lang):
     return val
 
 def render_template(template_name_or_list, **context):
-    lang = 'te'
-    if has_request_context():
-        lang = session.get('lang', 'te')
+    lang = get_request_lang()
     if lang != 'te':
         translated_context = {}
         for k, v in context.items():
@@ -209,9 +224,7 @@ def load_rules(filename):
             print(f"Error loading {filename}: {e}")
             return {}
 
-    lang = 'te'
-    if has_request_context():
-        lang = session.get('lang', 'te')
+    lang = get_request_lang()
     if lang != 'te':
         base, ext = os.path.splitext(filename)
         localized_filename = f"{base}_{lang}{ext}"
@@ -232,9 +245,7 @@ def load_rules(filename):
         return {}
 
 def load_localized_constants():
-    lang = 'te'
-    if has_request_context():
-        lang = session.get('lang', 'te')
+    lang = get_request_lang()
     filename = 'astro_constants.json'
     if lang != 'te':
         base, ext = os.path.splitext(filename)
@@ -281,12 +292,46 @@ GIT_PATH = r'C:\Users\gnana\AppData\Local\GitHubDesktop\app-3.5.8\resources\app\
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "astrology-secret-key-2024")  # Required for session
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 604800
+
+_STATIC_PUBLIC_CACHE_PATHS = {
+    '/thraitha_3d_chakras', '/3d_chakras', '/thraitha-3d-chakras',
+    '/dwadasa_grahamulu', '/dwadasa-grahamulu',
+    '/rashulu', '/nakshatrams', '/prasna_javabu', '/prasna-javabu',
+    '/jyotishyam-basics', '/gocharalu',
+    '/kaala_chakramu', '/kala-chakramu',
+    '/karma_chakramu', '/karma-chakramu',
+    '/about', '/contact', '/privacy-policy', '/terms', '/disclaimer',
+    '/reports', '/robots.txt', '/sitemap.xml', '/ads.txt',
+}
+
+@app.route('/favicon.ico')
+def favicon_ico():
+    return send_from_directory(os.path.join(app.root_path, 'static'), 'favicon.png', mimetype='image/png', max_age=604800)
+
+@app.after_request
+def _apply_perf_cache_headers(resp):
+    try:
+        path = request.path or ''
+        if path.startswith('/static/') or path == '/favicon.ico':
+            resp.headers['Cache-Control'] = 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400'
+            return resp
+        if request.method == 'GET' and resp.status_code == 200:
+            cookie_name = app.config.get('SESSION_COOKIE_NAME', 'session')
+            if cookie_name not in request.cookies and 'Vary' not in resp.headers:
+                if path in _STATIC_PUBLIC_CACHE_PATHS or path.startswith('/rashi/') or path.startswith('/nakshatram/'):
+                    resp.headers['Cache-Control'] = 'public, max-age=180, s-maxage=3600, stale-while-revalidate=86400'
+                elif path in ('/', '/daily_panchangam') and not request.args:
+                    resp.headers['Cache-Control'] = 'public, max-age=60, s-maxage=180, stale-while-revalidate=600'
+                elif path == '/calendar_view':
+                    resp.headers['Cache-Control'] = 'public, max-age=180, s-maxage=1800, stale-while-revalidate=86400'
+    except Exception:
+        pass
+    return resp
 
 @app.context_processor
 def inject_translation():
-    lang = 'te'
-    if has_request_context():
-        lang = session.get('lang', 'te')
+    lang = get_request_lang()
     
     def translate_text(text):
         if not text or lang == 'te':
@@ -861,7 +906,7 @@ def log_user_to_github(name, dob, tob, place, mobile=None, req_telegram="no"):
                     url = f"{url_base}?t={int(time.time() * 1000)}"
                     
                     # Get current file content and SHA
-                    res = requests.get(url, headers=headers)
+                    res = _get_requests().get(url, headers=headers)
                     if res.status_code == 200:
                         file_data = res.json()
                         current_content_b64 = file_data.get("content", "")
@@ -892,7 +937,7 @@ def log_user_to_github(name, dob, tob, place, mobile=None, req_telegram="no"):
                             "content": base64.b64encode(new_content.encode("utf-8")).decode("utf-8"),
                             "sha": sha
                         }
-                        put_res = requests.put(url_base, headers=headers, data=json.dumps(update_data))
+                        put_res = _get_requests().put(url_base, headers=headers, data=json.dumps(update_data))
                         if put_res.status_code in [200, 201]:
                             print(f"Successfully stored {entry_name} to GitHub via API.")
                             break
@@ -982,7 +1027,7 @@ def send_telegram_notification(name, dob, tob, place, mobile=None, req_telegram=
         }
         
         try:
-            res = requests.post(url, json=payload, timeout=10)
+            res = _get_requests().post(url, json=payload, timeout=10)
             if res.status_code == 200:
                 print("Telegram notification sent successfully!")
             else:
@@ -1118,7 +1163,7 @@ def get_server_ip_location():
         return IP_LOCATION_CACHE["data"]
     try:
         url = "https://ipapi.co/json/"
-        resp = requests.get(url, headers={"User-Agent": "RavanAstroApp/1.0"}, timeout=0.8)
+        resp = _get_requests().get(url, headers={"User-Agent": "RavanAstroApp/1.0"}, timeout=0.8)
         if resp.status_code == 200:
             d = resp.json()
             city = d.get("city") or ""
@@ -1291,7 +1336,7 @@ def api_reverse_geocode():
     try:
         url = f"https://nominatim.openstreetmap.org/reverse?format=json&lat={lat_f}&lon={lon_f}&zoom=10&addressdetails=1"
         headers = {"User-Agent": "RavanAstroApp/1.0 (info@ravanastro.com)"}
-        resp = requests.get(url, headers=headers, timeout=0.8)
+        resp = _get_requests().get(url, headers=headers, timeout=0.8)
         if resp.status_code == 200:
             data = resp.json()
             addr = data.get("address", {})
@@ -1392,7 +1437,12 @@ def api_search_place():
 def get_sun_lon_sidereal(jd_val):
     return swe.calc_ut(jd_val, swe.SUN, swe.FLG_SWIEPH | swe.FLG_SIDEREAL)[0][0]
 
+_SOLAR_CROSSING_CACHE = {}
+
 def find_solar_crossing(target_deg, start_jd):
+    cache_key = (round(float(target_deg), 2), int(start_jd))
+    if cache_key in _SOLAR_CROSSING_CACHE:
+        return _SOLAR_CROSSING_CACHE[cache_key]
     for d in range(0, 420):
         j1 = start_jd + d
         j2 = j1 + 1.0
@@ -1407,12 +1457,13 @@ def find_solar_crossing(target_deg, start_jd):
                     low = mid
                 else:
                     high = mid
+            _SOLAR_CROSSING_CACHE[cache_key] = mid
             return mid
     return None
 
 def compute_moksha_data(dt_now, lat=14.9100, lon=78.0100, local_tz=None):
     if local_tz is None:
-        local_tz = pytz.timezone("Asia/Kolkata")
+        local_tz = get_cached_timezone("Asia/Kolkata")
     
     swe.set_sid_mode(swe.SIDM_LAHIRI)
     utc_dt = dt_now.astimezone(pytz.utc)
@@ -1495,7 +1546,7 @@ HOMEPAGE_PANCHANGAM_CACHE = {"key": None, "data": None, "moksha": None}
 @app.route("/")
 def index():
     try:
-        local_tz = pytz.timezone("Asia/Kolkata")
+        local_tz = get_cached_timezone("Asia/Kolkata")
         today_dt = datetime.datetime.now(local_tz)
         cache_key = (today_dt.year, today_dt.month, today_dt.day, today_dt.hour, today_dt.minute // 5)
         if HOMEPAGE_PANCHANGAM_CACHE["key"] == cache_key and HOMEPAGE_PANCHANGAM_CACHE["data"] and HOMEPAGE_PANCHANGAM_CACHE.get("moksha"):
@@ -5580,9 +5631,12 @@ def compute_range_festivals(start_dt, end_dt, lat=14.9100, lon=78.0100, local_tz
                 
     return {d: assigned_festivals[d] for d in dates if start_dt <= d <= end_dt}
 
+_DAILY_PANCHANGAM_PAGE_CACHE = {}
+
 @app.route("/daily_panchangam", methods=["GET", "POST"])
 def daily_panchangam():
-    today = datetime.datetime.now()
+    ist_tz = get_cached_timezone("Asia/Kolkata")
+    today = datetime.datetime.now(ist_tz)
     dob = today.strftime("%Y-%m-%d")
     tob = today.strftime("%H:%M")
     place = "తాడిపత్రి, ఆంధ్రప్రదేశ్, భారతదేశం"
@@ -5613,10 +5667,20 @@ def daily_panchangam():
                 lon = float(lon_str)
             except ValueError:
                 pass
-    
+
+    req_lang = get_request_lang()
+    is_default_get = (request.method == "GET" and not request.args)
+    if is_default_get:
+        dp_cache_key = ("default", dob, today.hour, today.minute // 5, req_lang)
+    else:
+        dp_cache_key = ("custom", dob, tob, place, round(lat, 4), round(lon, 4), req_lang)
+    cached_html = _DAILY_PANCHANGAM_PAGE_CACHE.get(dp_cache_key)
+    if cached_html is not None:
+        return cached_html
+
     timezone_str = get_timezone_for_coords(lat, lon)
         
-    local_tz = pytz.timezone(timezone_str)
+    local_tz = get_cached_timezone(timezone_str)
     try:
         local_dt = local_tz.localize(datetime.datetime.strptime(dob+" "+tob,"%Y-%m-%d %H:%M"))
     except Exception:
@@ -5865,12 +5929,16 @@ def daily_panchangam():
         print("Error computing kundali for daily panchangam:", e)
         kundali_data = None
 
-    return render_template(
+    rendered_dp = render_template(
         "daily_panchangam.html",
         dob=dob, tob=tob, place=place, lat=lat, lon=lon,
         panch=panch_data,
         kundali=kundali_data
     )
+    if len(_DAILY_PANCHANGAM_PAGE_CACHE) > 24:
+        _DAILY_PANCHANGAM_PAGE_CACHE.clear()
+    _DAILY_PANCHANGAM_PAGE_CACHE[dp_cache_key] = rendered_dp
+    return rendered_dp
 
 @app.route('/about')
 def about_page():
@@ -6183,15 +6251,28 @@ def kaala_chakramu_page():
 def karma_chakramu_page():
     return render_template('karma_chakramu.html', page_title='కర్మ చక్రము - త్రైత సిద్ధాంత జ్యోతిష్యం | YUGASTRO', meta_description='త్రైత సిద్ధాంత జ్యోతిష్య శాస్త్రంలో పుణ్య, పాప, మిశ్రమ కర్మల చక్రము మరియు ద్వాదశ భావముల కర్మ ప్రభావం.', canonical_url='https://skrastro.vercel.app/karma_chakramu')
 
+_CHAKRAS_HTML_CACHE = {}
+
 @app.route('/thraitha_3d_chakras')
 @app.route('/3d_chakras')
 @app.route('/thraitha-3d-chakras')
 def thraitha_3d_chakras_page():
-    return render_template('thraitha_3d_chakras.html', page_title='త్రైత సిద్ధాంతం — 3D చక్రాలు • కర్మ ప్రయోగశాల | YUGASTRO', meta_description='త్రైత సిద్ధాంతం సంపూర్ణ ప్రాక్టికల్ 3D చక్రాలు, కర్మ ప్రయోగశాల మరియు టైమ్‌టేబుల్ స్కానర్.', canonical_url='https://skrastro.vercel.app/thraitha_3d_chakras')
+    req_lang = get_request_lang()
+    cached = _CHAKRAS_HTML_CACHE.get(req_lang)
+    if cached is not None:
+        return cached
+    html = render_template('thraitha_3d_chakras.html', page_title='త్రైత సిద్ధాంతం — 3D చక్రాలు • కర్మ ప్రయోగశాల | YUGASTRO', meta_description='త్రైత సిద్ధాంతం సంపూర్ణ ప్రాక్టికల్ 3D చక్రాలు, కర్మ ప్రయోగశాల మరియు టైమ్‌టేబుల్ స్కానర్.', canonical_url='https://skrastro.vercel.app/thraitha_3d_chakras')
+    _CHAKRAS_HTML_CACHE[req_lang] = html
+    return html
 
+_DWADASA_PLANETS_CACHE = None
 
 def _build_dwadasa_planets_data():
     """Return all 12 planets with chart3 characteristics enriched from astro_constants rules."""
+    global _DWADASA_PLANETS_CACHE
+    req_lang = get_request_lang()
+    if req_lang == 'te' and _DWADASA_PLANETS_CACHE is not None:
+        return _DWADASA_PLANETS_CACHE
     ac = load_rules('astro_constants.json')
     loc = load_localized_constants()
     own_houses = ac.get('OWN_HOUSE_RULES', {})
@@ -6312,6 +6393,8 @@ def _build_dwadasa_planets_data():
             row['direction'], row['day'], row['gender'], row['karakatva'], row['caste'],
             ' '.join(row['diseases']), row['rulership']
         ])
+    if req_lang == 'te':
+        _DWADASA_PLANETS_CACHE = base_rows
     return base_rows
 
 
@@ -6329,6 +6412,8 @@ def dwadasa_grahamulu_page():
     )
 
 
+_CALENDAR_VIEW_CACHE = {}
+
 @app.route("/calendar_view", methods=["GET", "POST"])
 def calendar_view():
     req_m = request.args.get("m") or request.form.get("m")
@@ -6343,12 +6428,18 @@ def calendar_view():
             input_date = THRAITHA_48_MONTHS[m_idx - 1]["start"].strftime("%Y-%m-%d")
             view_type = "telugu"
 
+    local_tz = get_cached_timezone("Asia/Kolkata")
     if not input_date:
-        input_date = datetime.datetime.now().strftime("%Y-%m-%d")
+        input_date = datetime.datetime.now(local_tz).strftime("%Y-%m-%d")
+
+    req_lang = get_request_lang()
+    cal_cache_key = (input_date, view_type, str(req_m or ""), req_lang)
+    cached_cal = _CALENDAR_VIEW_CACHE.get(cal_cache_key)
+    if cached_cal is not None:
+        return cached_cal
 
     lat = 14.9100
     lon = 78.0100
-    local_tz = pytz.timezone("Asia/Kolkata")
 
     try:
         date_obj = datetime.datetime.strptime(input_date, "%Y-%m-%d")
@@ -6577,7 +6668,7 @@ def calendar_view():
         prev_date_str = prev_anchor.strftime("%Y-%m-%d")
         next_date_str = next_anchor.strftime("%Y-%m-%d")
 
-    return render_template(
+    rendered_cal = render_template(
         "calendar_view.html",
         input_date=input_date,
         view_type=view_type,
@@ -6613,6 +6704,10 @@ def calendar_view():
         prev_date_str=prev_date_str,
         next_date_str=next_date_str,
     )
+    if len(_CALENDAR_VIEW_CACHE) > 24:
+        _CALENDAR_VIEW_CACHE.clear()
+    _CALENDAR_VIEW_CACHE[cal_cache_key] = rendered_cal
+    return rendered_cal
 
 # --- Phase 1 & 2 SEO Content System Routes ---
 import astrology_data

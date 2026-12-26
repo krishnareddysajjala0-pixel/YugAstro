@@ -1,5 +1,4 @@
-/* Google Fonts Import — Comfortable, High-Readability Telugu & Multi-Language Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* Typography Stacks — Fonts loaded non-blocking via theme_toggle.js so first paint is never delayed */
 
 :root, [data-theme="bright"], [data-theme="dark"], html[data-theme], body[data-theme] {
   --font-te: 'Noto Sans Telugu', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
