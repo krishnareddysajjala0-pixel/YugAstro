@@ -141,23 +141,43 @@
   .top-live-btn.sync-flash { animation: syncFlash .75s ease-out; }
   .top-live-btn .live-dot-pulse, .top-live-btn .live-dot-idle { width: 9px; height: 9px; }
 
-  /* Running Live Clock (Dark Green HH:MM:SS) at top-center of 3D Stage */
-  #live3dTimeDisplay {
-    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-    z-index: 35; cursor: pointer; user-select: none;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Telugu', monospace;
-    font-size: 20px; font-weight: 900; letter-spacing: 1.4px;
-    font-variant-numeric: tabular-nums;
-    color: #15803d;
-    background: rgba(7, 12, 26, 0.62);
-    border: 1px solid rgba(21, 128, 61, 0.48);
-    border-radius: 10px; padding: 3px 14px;
-    text-shadow: 0 0 10px rgba(21, 128, 61, 0.35), 0 1px 2px rgba(0,0,0,0.95);
-    white-space: nowrap;
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    transition: transform .18s ease;
+  @keyframes liveGlowDot {
+    0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 8px #4ade80, 0 0 14px #22c55e; }
+    50%      { transform: scale(1.22); opacity: 0.78; box-shadow: 0 0 14px #86efac, 0 0 22px #4ade80; }
   }
-  #live3dTimeDisplay:hover { transform: translateX(-50%) scale(1.03); }
+
+  /* Top-Center Header Stack for 3D Chakras (Luminous Live Clock) */
+  #stage3dTopBar {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    z-index: 35; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    pointer-events: none; max-width: calc(100vw - 24px);
+  }
+  /* Bright Luminous Live Clock (Vibrant Emerald Glow HH:MM:SS) */
+  #live3dTimeDisplay {
+    pointer-events: auto; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Telugu', monospace;
+    font-size: 20px; font-weight: 900; letter-spacing: 1.5px;
+    font-variant-numeric: tabular-nums;
+    color: #86efac;
+    background: linear-gradient(135deg, rgba(6, 38, 28, 0.92), rgba(10, 24, 52, 0.94));
+    border: 1.5px solid #4ade80;
+    border-radius: 999px; padding: 3px 16px;
+    text-shadow: 0 0 8px rgba(74, 222, 128, 0.95), 0 0 18px rgba(34, 197, 94, 0.68), 0 1px 2px rgba(0, 0, 0, 0.95);
+    box-shadow: 0 0 18px rgba(74, 222, 128, 0.44), 0 4px 16px rgba(0, 0, 0, 0.65), inset 0 0 12px rgba(74, 222, 128, 0.18);
+    white-space: nowrap;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  #live3dTimeDisplay::before {
+    content: ''; width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+    background: #4ade80;
+    animation: liveGlowDot 1.4s ease-in-out infinite;
+  }
+  #live3dTimeDisplay:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 26px rgba(74, 222, 128, 0.68), 0 4px 18px rgba(0, 0, 0, 0.72), inset 0 0 14px rgba(134, 239, 172, 0.24);
+  }
   #live3dTimeDisplay.sync-flash { animation: syncFlash .75s ease-out; }
   .live-dot-pulse {
     width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
@@ -584,7 +604,9 @@
     .kp-hand-pill, .kp-occ.hand { font-size: 8.5px; padding: 1.5px 5px; }
     .kp-center { padding: 6px; }
     .kp-info-table { font-size: 9.5px; }
-    #live3dTimeDisplay { font-size: 17px; padding: 2px 12px; top: 6px; }
+    #stage3dTopBar { top: 6px; gap: 0; }
+    #live3dTimeDisplay { font-size: 16.5px; padding: 2px 12px; gap: 5px; }
+    #stage3d > .panel-edge-btn { top: 44px; }
   }
 
   /* ==================== PHASE 1 NEW: PLANNER, SCANNER & 6-STAGE KARMA LAB ==================== */
@@ -1033,12 +1055,742 @@
     .chakra3d-solo-shell { height: 410px; }
     .guna-scale9-grid { grid-template-columns: repeat(3, 1fr); }
   }
+
+  /* ==================== TRI-YOGA + LIVE PUNYA-PAPA BALANCE METER CSS ==================== */
+  .triyoga-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    background: rgba(9, 15, 34, 0.9); border: 1.5px solid rgba(245, 197, 66, 0.36);
+    border-radius: 12px; padding: 6px; margin-bottom: 7px;
+  }
+  .ty-btn {
+    border: 1.5px solid rgba(255,255,255,0.15); background: rgba(15, 24, 52, 0.92);
+    color: #cbd5e1; border-radius: 9px; padding: 7px 6px; font-family: inherit;
+    font-size: 10.8px; font-weight: 800; cursor: pointer; transition: .18s; text-align: center;
+    line-height: 1.3;
+  }
+  .ty-btn:hover { border-color: #fde047; color: #fef08a; }
+  .ty-btn.ty-none.active {
+    background: rgba(51, 65, 85, 0.92); border-color: #cbd5e1; color: #ffffff;
+  }
+  .ty-btn.ty-karma.active {
+    background: linear-gradient(135deg, rgba(6,182,212,0.42), rgba(16,185,129,0.48));
+    border-color: #34d399; color: #ecfdf5; box-shadow: 0 0 14px rgba(16,185,129,0.38);
+  }
+  .ty-btn.ty-brahma.active {
+    background: linear-gradient(135deg, rgba(234,88,12,0.55), rgba(245,158,11,0.50));
+    border-color: #fde047; color: #fef9c3; box-shadow: 0 0 14px rgba(245,158,11,0.45);
+  }
+  .ty-btn.ty-bhakti.active {
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    border-color: #ffffff; color: #1e1b4b; box-shadow: 0 0 18px rgba(253,224,71,0.58);
+  }
+  .karma-tank-layer.shielded {
+    background: linear-gradient(90deg, rgba(6,182,212,0.34), rgba(16,185,129,0.28)) !important;
+    border-color: #34d399 !important;
+  }
+  .karma-tank-layer.grace-cleared {
+    background: linear-gradient(90deg, rgba(253,224,71,0.28), rgba(255,255,255,0.16)) !important;
+    border-color: #fef08a !important;
+  }
+
+  .karma-scale-card {
+    background: radial-gradient(circle at top, rgba(22, 34, 68, 0.95), rgba(9, 14, 30, 0.96));
+    border: 1.5px solid rgba(245, 197, 66, 0.48); border-radius: 14px;
+    padding: 12px; margin-top: 9px;
+  }
+  .karma-scale-grid {
+    display: grid; grid-template-columns: 270px 1fr; gap: 12px; align-items: center; margin-bottom: 10px;
+  }
+  .scale-svg-box {
+    background: rgba(6, 10, 24, 0.72); border: 1px solid rgba(245,197,66,0.28);
+    border-radius: 12px; padding: 8px 6px 4px; text-align: center;
+  }
+  .pp-meter-track {
+    width: 100%; height: 26px; border-radius: 999px; overflow: hidden; display: flex;
+    border: 1.5px solid rgba(255,255,255,0.28); background: #0f172a; margin: 7px 0;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+  }
+  .pp-meter-punya {
+    background: linear-gradient(90deg, #15803d, #84cc16); color: #052e16;
+    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    white-space: nowrap; transition: width .45s ease; overflow: hidden;
+  }
+  .pp-meter-papa {
+    background: linear-gradient(90deg, #ef4444, #991b1b); color: #fef2f2;
+    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    white-space: nowrap; transition: width .45s ease; overflow: hidden;
+  }
+  .pp-meter-grace {
+    width: 100%; background: linear-gradient(90deg, #fde047, #fef9c3, #f59e0b); color: #1e1b4b;
+    font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+  .scale-beam-group {
+    transform-origin: 130px 44px;
+    transition: transform 0.55s cubic-bezier(.34,1.56,.64,1);
+  }
+  .karma-scripture-card {
+    background: rgba(11, 18, 40, 0.92); border-radius: 11px; padding: 9px 10px;
+    border-top: 3px solid var(--gold); font-size: 11px; line-height: 1.48;
+  }
+
+  /* ==================== SIMPLE 12-HOUSE NATAL PUNYA-PAPA GRAPH ==================== */
+  .natal-karma-graph-card {
+    background: linear-gradient(180deg, rgba(13, 22, 48, 0.96), rgba(7, 12, 28, 0.96));
+    border: 1.5px solid rgba(245, 197, 66, 0.45); border-radius: 13px;
+    padding: 9px 10px 8px; margin: 7px 0 8px;
+  }
+  .nkg-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; margin-bottom: 7px;
+  }
+  .nkg-title { font-size: 12px; font-weight: 800; color: #fde047; }
+  .nkg-legend {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 10px; font-weight: 800;
+  }
+  .nkg-grid {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px;
+    align-items: end; padding-top: 2px;
+  }
+  .nkg-col {
+    display: flex; flex-direction: column; align-items: center; cursor: pointer;
+    border-radius: 8px; padding: 4px 2px 3px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(15, 23, 48, 0.65); transition: .16s;
+  }
+  .nkg-col:hover { border-color: rgba(253, 224, 71, 0.65); background: rgba(30, 41, 78, 0.8); }
+  .nkg-col.active {
+    border-color: #fde047; background: rgba(245, 197, 66, 0.18);
+    box-shadow: 0 0 12px rgba(245, 197, 66, 0.28);
+  }
+  .nkg-bars-stage {
+    width: 100%; height: 74px; display: flex; align-items: flex-end; justify-content: center;
+    gap: 3px; border-bottom: 1.5px solid rgba(255,255,255,0.20); padding-bottom: 2px;
+  }
+  .nkg-bar-wrap {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    height: 100%; width: 42%; max-width: 14px;
+  }
+  .nkg-val {
+    font-size: 9px; font-weight: 800; line-height: 1; margin-bottom: 2px;
+  }
+  .nkg-val.punya { color: #86efac; }
+  .nkg-val.papa  { color: #fca5a5; }
+  .nkg-bar {
+    width: 100%; border-radius: 3px 3px 0 0; min-height: 3px; transition: height .35s ease;
+  }
+  .nkg-bar.punya { background: linear-gradient(180deg, #a3e635, #16a34a); box-shadow: 0 0 6px rgba(74,222,128,0.35); }
+  .nkg-bar.papa  { background: linear-gradient(180deg, #f87171, #b91c1c); box-shadow: 0 0 6px rgba(248,113,113,0.35); }
+  .nkg-bar.zero  { height: 2px !important; background: rgba(148,163,184,0.28); box-shadow: none; }
+  .nkg-house-lbl {
+    font-size: 9.5px; font-weight: 800; color: #f1f5f9; margin-top: 3px; line-height: 1.1; text-align: center;
+  }
+  .nkg-col.active .nkg-house-lbl { color: #fef08a; }
+  .nkg-short-lbl {
+    font-size: 8px; color: #94a3b8; line-height: 1.1; margin-top: 1px; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+
+  /* ==================== SIDE-EDGE TOGGLE BUTTONS (3D & FULL-SCREEN CHAKRAS) ==================== */
+  .panel-edge-btn {
+    position: absolute; top: 56px; z-index: 36;
+    border: 1.5px solid rgba(245, 197, 66, 0.78);
+    background: linear-gradient(135deg, rgba(15, 24, 52, 0.96), rgba(30, 41, 78, 0.95));
+    color: #fef08a; font-family: inherit; font-size: 11px; font-weight: 800;
+    padding: 7px 10px; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: left .25s ease, right .25s ease, background .18s ease, transform .15s ease;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .panel-edge-btn:hover {
+    background: linear-gradient(135deg, #f5c542, #d97706);
+    color: #0f172a; border-color: #fef9c3;
+  }
+  .panel-edge-btn.edge-left {
+    left: 308px; border-radius: 0 10px 10px 0; border-left: none;
+  }
+  .panel-edge-btn.edge-left.collapsed {
+    left: 0; border-left: 1.5px solid rgba(245, 197, 66, 0.78);
+    border-radius: 0 12px 12px 0;
+  }
+  .panel-edge-btn.edge-right {
+    right: 332px; border-radius: 10px 0 0 10px; border-right: none;
+  }
+  .panel-edge-btn.edge-right.collapsed {
+    right: 0; border-right: 1.5px solid rgba(245, 197, 66, 0.78);
+    border-radius: 12px 0 0 12px;
+  }
+
+  /* ==================== FULL-SCREEN CHAKRA WORKSPACE (KALA • KARMA • GUNA) ==================== */
+  .fs-chakra-layout {
+    width: 100%; height: calc(100vh - 150px); min-height: 580px;
+    display: flex; flex-direction: column;
+    background: radial-gradient(circle at center, #0e1936, #040814 75%);
+    overflow: hidden;
+  }
+  .fs-top-matter {
+    flex: 0 0 auto; z-index: 38;
+    background: linear-gradient(180deg, rgba(10, 17, 38, 0.98), rgba(13, 21, 44, 0.95));
+    border-bottom: 1.5px solid var(--border);
+    padding: 6px 12px 7px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.48);
+  }
+  .fs-top-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; margin-bottom: 3px;
+  }
+  .fs-top-title {
+    font-size: 13.5px; font-weight: 800; color: var(--gold); line-height: 1.25;
+  }
+  .fs-top-desc {
+    font-size: 11px; color: #cbd5e1; line-height: 1.42; margin: 0;
+  }
+  .fs-top-matter .kala-mode-bar {
+    margin: 5px 0 4px; padding: 3px; gap: 5px;
+  }
+  .fs-top-matter .kala-mode-btn {
+    padding: 5px 8px; font-size: 11px; min-width: 130px;
+  }
+  .fs-stage-wrap {
+    flex: 1 1 auto; position: relative; width: 100%; min-height: 0; overflow: hidden;
+  }
+  .fs-stage-wrap .kala-subpane {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: none;
+  }
+  .fs-stage-wrap .kala-subpane.active {
+    display: block;
+  }
+  .fs-stage-wrap .wheel108-3d-shell,
+  .fs-stage-wrap .realsky-shell,
+  .fs-stage-wrap .kala3d-shell,
+  .fs-stage-wrap .chakra3d-solo-shell {
+    position: absolute; inset: 0; width: 100%; height: 100% !important;
+    margin: 0 !important; border: none !important; border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .fs-stage-wrap .wheel108-stage {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    margin: 0; border: none; border-radius: 0;
+  }
+  .fs-stage-wrap .w108-hud-top,
+  .fs-stage-wrap .sky-hud-top,
+  .fs-stage-wrap .kala3d-hud-top {
+    top: 8px; left: 50%; right: auto; transform: translateX(-50%);
+    justify-content: center; max-width: calc(100% - 24px);
+  }
+  .fs-side-panel {
+    top: 10px !important; bottom: 10px !important; z-index: 30;
+    background: rgba(11, 18, 39, 0.92);
+  }
+  .fs-side-panel.side-left { width: 296px; left: 8px; }
+  .fs-side-panel.side-right { width: 356px; right: 8px; }
+  .fs-stage-wrap .panel-edge-btn { top: 14px; }
+  .fs-stage-wrap .panel-edge-btn.edge-left { left: 306px; }
+  .fs-stage-wrap .panel-edge-btn.edge-left.collapsed { left: 0; }
+  .fs-stage-wrap .panel-edge-btn.edge-right { right: 366px; }
+  .fs-stage-wrap .panel-edge-btn.edge-right.collapsed { right: 0; }
+
+  .fs-side-panel .grid-2d,
+  .fs-side-panel .grid-2-eq,
+  .fs-side-panel .grid-3-eq,
+  .fs-side-panel .karma-scale-grid { grid-template-columns: 1fr !important; gap: 8px; }
+  .fs-side-panel .w108-tele-grid { grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 0; }
+  .fs-side-panel .w108-rasi-strip { grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 5px 0; }
+  .fs-side-panel .triyoga-bar { grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+  .fs-side-panel .btn-grid-4 { grid-template-columns: 1fr 1fr; gap: 4px; }
+  .fs-side-panel .guna-scale9-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .fs-side-panel .nkg-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .fs-side-panel .nkg-bars-stage { height: 60px; }
+  .fs-side-panel .panel-2d {
+    padding: 9px 10px; margin-bottom: 8px; border-radius: 12px;
+    background: rgba(16, 26, 54, 0.88);
+  }
+  .fs-side-panel .section-h { font-size: 12.5px; margin-bottom: 5px; }
+  .fs-side-panel .section-p { font-size: 10.8px; margin-bottom: 6px; }
+  .fs-side-panel .kala3d-ctrl-bar { gap: 4px; margin-bottom: 5px; justify-content: flex-start !important; }
+  .fs-side-panel .ctrl-btn { padding: 5px 6px; font-size: 10px; }
+  .fs-side-panel .karma-scale-card { padding: 9px; margin-top: 6px; }
+  .fs-side-panel .natal-karma-graph-card { padding: 8px; margin: 0 0 7px; }
+  .fs-sub-block { display: none; }
+  .fs-sub-block.active { display: block; }
+
+  @media print {
+    .fs-chakra-layout { height: auto !important; min-height: 0 !important; overflow: visible !important; display: block !important; }
+    .fs-stage-wrap { position: static !important; height: auto !important; overflow: visible !important; }
+    .fs-stage-wrap .wheel108-3d-shell,
+    .fs-stage-wrap .realsky-shell,
+    .fs-stage-wrap .kala3d-shell,
+    .fs-stage-wrap .chakra3d-solo-shell { position: relative !important; height: 360px !important; }
+    .fs-side-panel {
+      position: static !important; transform: none !important; width: 100% !important;
+      height: auto !important; overflow: visible !important; margin-top: 10px;
+    }
+    .panel-edge-btn { display: none !important; }
+  }
+
+  @media (max-width: 900px) {
+    .triyoga-bar { grid-template-columns: 1fr 1fr; }
+    .karma-scale-grid { grid-template-columns: 1fr; }
+    .natal-karma-graph-card { padding: 8px 6px 7px; }
+    .nkg-grid { gap: 2px; }
+    .nkg-col { padding: 3px 1px 2px; border-radius: 6px; }
+    .nkg-bars-stage { height: 64px; gap: 1.5px; }
+    .nkg-val { font-size: 8px; }
+    .nkg-house-lbl { font-size: 8.5px; }
+    .nkg-short-lbl { font-size: 7px; }
+
+    .fs-chakra-layout {
+      height: calc(100vh - 96px);
+      height: calc(100dvh - 96px);
+      min-height: 480px;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+    .fs-stage-wrap {
+      flex: 0 0 auto;
+      height: calc(100vh - 108px);
+      height: calc(100dvh - 108px);
+      min-height: 460px;
+    }
+    .fs-top-matter { padding: 5px 8px; }
+    .fs-top-title { font-size: 11.2px; }
+    .fs-top-desc { font-size: 10px; max-height: 52px; overflow-y: auto; }
+    .fs-top-matter .jf-mini-btn { padding: 4px 7px; font-size: 10px; }
+    .fs-top-matter .kala-mode-bar {
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px;
+    }
+    .fs-top-matter .kala-mode-bar::-webkit-scrollbar { display: none; }
+    .fs-top-matter .kala-mode-btn {
+      flex: 0 0 auto; min-width: auto; white-space: nowrap; font-size: 10px; padding: 5px 8px;
+    }
+    .fs-top-matter.mob-collapsed .fs-top-desc,
+    .fs-top-matter.mob-collapsed .kala-mode-bar,
+    .fs-top-matter.mob-collapsed .fs-extra-btns {
+      display: none !important;
+    }
+    .fs-stage-wrap .w108-hud-top,
+    .fs-stage-wrap .sky-hud-top,
+    .fs-stage-wrap .kala3d-hud-top {
+      top: 46px; gap: 4px;
+    }
+    .fs-stage-wrap .w108-hud-chip,
+    .fs-stage-wrap .sky-hud-chip,
+    .fs-stage-wrap .kala3d-hud-chip {
+      font-size: 9.5px; padding: 2.5px 7px;
+    }
+    .side-panel { padding-top: 44px; }
+    .fs-side-panel.side-left,
+    .fs-side-panel.side-right {
+      width: calc(100vw - 16px) !important; max-width: 360px !important;
+      top: 8px !important; bottom: 8px !important;
+      padding-top: 44px;
+    }
+    .panel-edge-btn {
+      top: 56px; padding: 6px 10px; font-size: 10.5px; z-index: 40;
+    }
+    .panel-edge-btn.edge-left {
+      left: 14px; right: auto; border-radius: 999px; border: 1.5px solid #f87171;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.96), rgba(185, 28, 28, 0.96));
+      color: #fef2f2;
+    }
+    .panel-edge-btn.edge-left.collapsed {
+      left: 0; border-radius: 0 12px 12px 0; border-left: none;
+      border-color: rgba(245, 197, 66, 0.78);
+      background: linear-gradient(135deg, rgba(15, 24, 52, 0.96), rgba(30, 41, 78, 0.95));
+      color: #fef08a;
+    }
+    .panel-edge-btn.edge-right {
+      right: 14px; left: auto; border-radius: 999px; border: 1.5px solid #f87171;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.96), rgba(185, 28, 28, 0.96));
+      color: #fef2f2;
+    }
+    .panel-edge-btn.edge-right.collapsed {
+      right: 0; border-radius: 12px 0 0 12px; border-right: none;
+      border-color: rgba(245, 197, 66, 0.78);
+      background: linear-gradient(135deg, rgba(15, 24, 52, 0.96), rgba(30, 41, 78, 0.95));
+      color: #fef08a;
+    }
+    .fs-stage-wrap .panel-edge-btn { top: 13px; }
+    .fs-stage-wrap .panel-edge-btn.edge-left { left: 14px; }
+    .fs-stage-wrap .panel-edge-btn.edge-right { right: 14px; }
+    .fs-stage-wrap .panel-edge-btn.edge-left.collapsed { left: 0; }
+    .fs-stage-wrap .panel-edge-btn.edge-right.collapsed { right: 0; }
+    .panel-edge-btn.edge-mob-hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+    .fs-side-panel .w108-tele-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ==================== CENTER / IMMERSIVE FULL-SCREEN MODE (MOBILE + DESKTOP) ==================== */
+  .stage-center-btn {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 37;
+    border: 1.5px solid #fde047;
+    background: linear-gradient(135deg, rgba(180, 83, 9, 0.94), rgba(217, 119, 6, 0.94));
+    color: #fef9c3; font-family: inherit; font-size: 10.5px; font-weight: 800;
+    padding: 5px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: background .18s ease, transform .15s ease;
+  }
+  .stage-center-btn:hover { filter: brightness(1.1); }
+  .stage-center-btn.is-active {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border-color: #86efac; color: #ffffff;
+  }
+  #immersiveFsBar {
+    position: fixed; top: 6px; left: 50%; transform: translateX(-50%);
+    z-index: 65; display: none; align-items: center; gap: 5px;
+    max-width: calc(100vw - 12px); overflow-x: auto; scrollbar-width: none;
+    padding: 4px 7px; border-radius: 999px;
+    background: rgba(7, 13, 30, 0.92);
+    border: 1.5px solid rgba(250, 204, 21, 0.52);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.78), 0 0 16px rgba(74, 222, 128, 0.22);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    white-space: nowrap;
+  }
+  #immersiveFsBar::-webkit-scrollbar { display: none; }
+  body.chakra-immersive-fs #immersiveFsBar { display: flex; }
+
+  #immFsClockDisplay {
+    cursor: pointer; user-select: none; flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Telugu', monospace;
+    font-size: 14.5px; font-weight: 900; letter-spacing: 0.9px;
+    font-variant-numeric: tabular-nums;
+    color: #86efac;
+    background: linear-gradient(135deg, rgba(6, 42, 30, 0.95), rgba(10, 24, 52, 0.95));
+    border: 1.5px solid #4ade80; border-radius: 999px; padding: 3px 11px;
+    text-shadow: 0 0 8px rgba(74, 222, 128, 0.92), 0 0 16px rgba(34, 197, 94, 0.58);
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.36);
+  }
+  #immFsClockDisplay::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    background: #4ade80;
+    animation: liveGlowDot 1.4s ease-in-out infinite;
+  }
+  #immFsClockDisplay.sync-flash { animation: syncFlash .75s ease-out; }
+
+  .imm-tab-btn {
+    border: 1.5px solid rgba(245, 197, 66, 0.52);
+    background: rgba(18, 29, 60, 0.94); color: #fef9c3;
+    border-radius: 999px; padding: 4px 10px; flex-shrink: 0;
+    font-family: inherit; font-size: 11px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; transition: .16s;
+  }
+  .imm-tab-btn:hover { background: rgba(245, 197, 66, 0.24); border-color: #fde047; }
+  .imm-tab-btn.it-3d    { border-color: rgba(250, 204, 21, 0.78); color: #fef9c3; }
+  .imm-tab-btn.it-kala  { border-color: rgba(56, 189, 248, 0.72); color: #bae6fd; }
+  .imm-tab-btn.it-karma { border-color: rgba(245, 197, 66, 0.72); color: #fde68a; }
+  .imm-tab-btn.it-guna  { border-color: rgba(52, 211, 153, 0.72); color: #a7f3d0; }
+  .imm-tab-btn.active {
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #09090b; border-color: #fef9c3;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+  }
+  .imm-exit-btn {
+    border: 1.5px solid #4ade80; flex-shrink: 0;
+    background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff;
+    border-radius: 999px; padding: 4px 10px;
+    font-family: inherit; font-size: 10.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; transition: .15s;
+  }
+  .imm-exit-btn:hover { filter: brightness(1.1); }
+
+  body.chakra-immersive-fs .topbar { display: none !important; }
+  body.chakra-immersive-fs .view-section.active {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    z-index: 60 !important; height: 100vh !important; overflow: hidden !important;
+  }
+  body.chakra-immersive-fs #stage3d { height: 100% !important; }
+  body.chakra-immersive-fs .fs-top-matter { display: none !important; }
+  body.chakra-immersive-fs .fs-chakra-layout {
+    overflow: hidden !important; height: 100% !important; min-height: 0 !important;
+  }
+  body.chakra-immersive-fs .fs-stage-wrap {
+    flex: 1 1 auto !important; height: 100% !important; min-height: 0 !important;
+  }
+  body.chakra-immersive-fs #stage3dTopBar { display: none !important; }
+  body.chakra-immersive-fs .stage-center-btn { display: none !important; }
+  body.chakra-immersive-fs .panel-edge-btn { top: 52px !important; }
+  body.chakra-immersive-fs .fs-stage-wrap .w108-hud-top,
+  body.chakra-immersive-fs .fs-stage-wrap .sky-hud-top,
+  body.chakra-immersive-fs .fs-stage-wrap .kala3d-hud-top { top: 52px; }
+  @media (max-width: 900px) {
+    #immersiveFsBar { top: 5px; gap: 4px; padding: 3.5px 6px; }
+    #immFsClockDisplay { font-size: 12.5px; padding: 2.5px 9px; gap: 4px; letter-spacing: 0.4px; }
+    .imm-tab-btn { font-size: 10px; padding: 3.5px 8px; }
+    .imm-exit-btn { font-size: 10px; padding: 3.5px 8px; }
+    body.chakra-immersive-fs .panel-edge-btn { top: 48px !important; }
+    body.chakra-immersive-fs .fs-stage-wrap .w108-hud-top,
+    body.chakra-immersive-fs .fs-stage-wrap .sky-hud-top,
+    body.chakra-immersive-fs .fs-stage-wrap .kala3d-hud-top { top: 84px; }
+  }
+  @media (min-width: 901px) {
+    .mob-only-btn { display: none !important; }
+    .stage-center-btn { display: none; }
+  }
+  @media print {
+    #immersiveFsBar { display: none !important; }
+  }
+
+  /* ==================== LIVE-BEAM GRAPH INDICATOR ==================== */
+  .nkg-col.live-beam {
+    box-shadow: 0 0 0 1.5px rgba(250, 204, 21, 0.72), 0 0 14px rgba(250, 204, 21, 0.34);
+    position: relative;
+  }
+  .nkg-beam-dot {
+    position: absolute; top: -6px; right: -4px;
+    background: #f59e0b; color: #0f172a; font-size: 8.5px; font-weight: 900;
+    padding: 0 3px; border-radius: 999px; border: 1px solid #fef08a;
+    line-height: 1.3; box-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
+    pointer-events: none;
+  }
+  .nkg-live-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+    border: 1px solid #fde047; background: rgba(217, 119, 6, 0.32); color: #fef08a;
+    cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .nkg-live-pill:hover { background: #f59e0b; color: #0f172a; }
+
+  /* ==================== SIDE-PANEL MAGNIFYING GLASS (భూతద్దం) & TEXT ZOOM ==================== */
+  .mag-top-btn {
+    border-color: rgba(56, 189, 248, 0.72) !important;
+    color: #bae6fd !important;
+  }
+  .mag-top-btn.active {
+    background: linear-gradient(135deg, #fde047, #f59e0b) !important;
+    color: #0f172a !important; border-color: #ffffff !important;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.65);
+  }
+  body.panel-mag-active .side-panel {
+    cursor: zoom-in;
+  }
+  body.panel-text-lg .side-panel,
+  body.panel-text-lg .fs-side-panel { font-size: 14px; }
+  body.panel-text-lg .side-panel .section-h,
+  body.panel-text-lg .side-panel .card-title { font-size: 13.5px !important; }
+  body.panel-text-lg .side-panel .section-p,
+  body.panel-text-lg .side-panel .step-box,
+  body.panel-text-lg .side-panel .karma-scripture-card,
+  body.panel-text-lg .side-panel .verdict-banner,
+  body.panel-text-lg .side-panel .nkg-title { font-size: 12.8px !important; line-height: 1.55 !important; }
+  body.panel-text-lg .side-panel .ctrl-btn,
+  body.panel-text-lg .side-panel .ty-btn { font-size: 11.8px !important; }
+  body.panel-text-lg .side-panel .nkg-val,
+  body.panel-text-lg .side-panel .nkg-house-lbl { font-size: 11px !important; }
+  body.panel-text-lg .side-panel .nkg-short-lbl { font-size: 9.5px !important; }
+  body.panel-text-lg .side-panel .karma-grid-table { font-size: 11.8px !important; }
+  body.panel-text-lg .fs-side-panel.side-right { width: 410px; }
+  body.panel-text-lg .fs-stage-wrap .panel-edge-btn.edge-right:not(.collapsed) { right: 420px; }
+
+  body.panel-text-xl .side-panel,
+  body.panel-text-xl .fs-side-panel { font-size: 15.5px; }
+  body.panel-text-xl .side-panel .section-h,
+  body.panel-text-xl .side-panel .card-title { font-size: 15px !important; }
+  body.panel-text-xl .side-panel .section-p,
+  body.panel-text-xl .side-panel .step-box,
+  body.panel-text-xl .side-panel .karma-scripture-card,
+  body.panel-text-xl .side-panel .verdict-banner,
+  body.panel-text-xl .side-panel .nkg-title { font-size: 14.4px !important; line-height: 1.58 !important; }
+  body.panel-text-xl .side-panel .ctrl-btn,
+  body.panel-text-xl .side-panel .ty-btn { font-size: 13px !important; }
+  body.panel-text-xl .side-panel .nkg-val,
+  body.panel-text-xl .side-panel .nkg-house-lbl { font-size: 12.5px !important; }
+  body.panel-text-xl .side-panel .nkg-short-lbl { font-size: 10.5px !important; }
+  body.panel-text-xl .side-panel .karma-grid-table { font-size: 13px !important; }
+  body.panel-text-xl .fs-side-panel.side-right { width: 455px; }
+  body.panel-text-xl .fs-stage-wrap .panel-edge-btn.edge-right:not(.collapsed) { right: 465px; }
+
+  #panelMagnifierLens {
+    position: fixed; z-index: 120; pointer-events: none; display: none;
+    overflow: hidden;
+    background: var(--bg, #091126);
+    border: 3.5px solid #fde047;
+    box-shadow:
+      0 0 0 2px rgba(15, 23, 42, 0.92),
+      0 14px 44px rgba(0, 0, 0, 0.88),
+      0 0 28px rgba(245, 197, 66, 0.45),
+      inset 0 0 22px rgba(254, 240, 138, 0.14);
+    border-radius: 26px;
+  }
+  #panelMagnifierLens.round-lens { border-radius: 50%; }
+  #panelMagnifierLens::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0) 36%, rgba(56,189,248,0.05) 100%);
+  }
+  #magLensContent {
+    position: absolute; top: 0; left: 0;
+    transform-origin: 0 0; will-change: transform; pointer-events: none;
+  }
+  .mag-cloned-panel {
+    position: static !important; transform: none !important;
+    top: auto !important; bottom: auto !important; left: auto !important; right: auto !important;
+    height: auto !important; max-height: none !important; overflow: visible !important;
+    transition: none !important; box-shadow: none !important; border: none !important;
+    background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    opacity: 1 !important;
+  }
+  #magLensBadge {
+    position: absolute; bottom: 6px; right: 10px; z-index: 5;
+    background: rgba(7, 12, 26, 0.88); border: 1px solid #fde047; color: #fef08a;
+    font-size: 9.5px; font-weight: 800; padding: 1.5px 7px; border-radius: 999px;
+    pointer-events: none;
+  }
+  #panelMagnifierLens.round-lens #magLensBadge { right: 50%; transform: translateX(50%); bottom: 8px; }
+  #magLensCrosshair {
+    position: absolute; top: 50%; left: 50%; width: 10px; height: 10px;
+    margin: -5px 0 0 -5px; border-radius: 50%; z-index: 5; pointer-events: none;
+    border: 1.5px solid rgba(253, 224, 71, 0.72);
+    background: rgba(253, 224, 71, 0.18);
+  }
+  #magControlDock {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 115; display: none; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 5px; padding: 6px 10px; border-radius: 999px; max-width: 96vw;
+    background: rgba(8, 14, 32, 0.96); border: 1.5px solid #fde047;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  #magControlDock.open { display: flex; }
+  .mag-dock-btn {
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(20, 32, 66, 0.95);
+    color: #e2e8f0; border-radius: 999px; padding: 4px 8px;
+    font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    white-space: nowrap; transition: .15s;
+  }
+  .mag-dock-btn:hover { border-color: #fde047; color: #fef08a; }
+  .mag-dock-btn.active {
+    background: linear-gradient(135deg, #fde047, #d97706);
+    color: #0f172a; border-color: #fef9c3;
+  }
+  .mag-dock-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.18); }
+
+  /* Bright theme harmony for new full-screen top matter & Karma graph/scale cards */
+  [data-theme="bright"] .fs-top-matter {
+    background: rgba(255,255,255,0.97) !important; border-bottom-color: rgba(217,119,6,0.38) !important;
+  }
+  [data-theme="bright"] .fs-top-title { color: #92400e !important; }
+  [data-theme="bright"] .fs-top-desc { color: #334155 !important; }
+  [data-theme="bright"] .fs-top-desc b[style*="#86efac"],
+  [data-theme="bright"] .fs-top-desc b[style*="86efac"] { color: #15803d !important; }
+  [data-theme="bright"] .fs-top-desc b[style*="#fca5a5"],
+  [data-theme="bright"] .fs-top-desc b[style*="fca5a5"] { color: #b91c1c !important; }
+  [data-theme="bright"] .fs-side-panel { background: rgba(248, 250, 252, 0.96) !important; }
+  [data-theme="bright"] .fs-side-panel .panel-2d { background: #ffffff !important; }
+  [data-theme="bright"] .natal-karma-graph-card,
+  [data-theme="bright"] .karma-scale-card,
+  [data-theme="bright"] .karma-scripture-card { background: #ffffff !important; color: #0f172a !important; }
+  [data-theme="bright"] .nkg-title { color: #92400e !important; }
+  [data-theme="bright"] .nkg-col { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+  [data-theme="bright"] .nkg-house-lbl { color: #0f172a !important; }
+  [data-theme="bright"] .nkg-val.punya,
+  [data-theme="bright"] .nkg-legend span[style*="#86efac"] { color: #15803d !important; }
+  [data-theme="bright"] .nkg-val.papa,
+  [data-theme="bright"] .nkg-legend span[style*="#fca5a5"] { color: #b91c1c !important; }
+  [data-theme="bright"] .nkg-live-pill { background: #fef3c7 !important; color: #92400e !important; border-color: #d97706 !important; }
+  [data-theme="bright"] #panelMagnifierLens { background: #ffffff !important; }
+  [data-theme="bright"] .ctrl-btn {
+    background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important;
+  }
+  [data-theme="bright"] .ctrl-btn:hover { background: #fef3c7 !important; border-color: #d97706 !important; }
+  [data-theme="bright"] .ctrl-btn.accent-red { background: #fee2e2 !important; color: #991b1b !important; border-color: #f87171 !important; }
+  [data-theme="bright"] .ctrl-btn.accent-green { background: #dcfce7 !important; color: #166534 !important; border-color: #4ade80 !important; }
+  [data-theme="bright"] .ctrl-btn.accent-gold { background: #fef3c7 !important; color: #92400e !important; border-color: #f59e0b !important; }
+  [data-theme="bright"] .ctrl-btn.accent-cyan { background: #e0f2fe !important; color: #075985 !important; border-color: #38bdf8 !important; }
+  [data-theme="bright"] .ctrl-btn.active {
+    background: linear-gradient(135deg, #fde047, #f59e0b) !important;
+    color: #09090b !important; border-color: #b45309 !important;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
+  }
+  [data-theme="bright"] .triyoga-bar { background: #f8fafc !important; border-color: rgba(217,119,6,0.4) !important; }
+  [data-theme="bright"] .ty-btn { background: #ffffff !important; color: #1e293b !important; border-color: #cbd5e1 !important; }
+  [data-theme="bright"] .ty-btn.ty-none.active { background: #1e293b !important; color: #ffffff !important; border-color: #0f172a !important; }
+  [data-theme="bright"] .ty-btn.ty-karma.active { background: #d1fae5 !important; color: #065f46 !important; border-color: #10b981 !important; }
+  [data-theme="bright"] .ty-btn.ty-brahma.active { background: #ffedd5 !important; color: #9a3412 !important; border-color: #f97316 !important; }
+  [data-theme="bright"] .step-box { background: #f8fafc !important; color: #0f172a !important; }
+  [data-theme="bright"] .step-num { color: #b45309 !important; }
+  [data-theme="bright"] .step-box [style*="#86efac"],
+  [data-theme="bright"] .step-box [style*="86efac"],
+  [data-theme="bright"] .karma-scale-card [style*="#86efac"],
+  [data-theme="bright"] .karma-scale-card [style*="86efac"],
+  [data-theme="bright"] .step-box [style*="#a3e635"],
+  [data-theme="bright"] .step-box [style*="#6ee7b7"] { color: #15803d !important; }
+  [data-theme="bright"] .step-box [style*="#fca5a5"],
+  [data-theme="bright"] .step-box [style*="fca5a5"],
+  [data-theme="bright"] .karma-scale-card [style*="#fca5a5"],
+  [data-theme="bright"] .karma-scale-card [style*="fca5a5"] { color: #b91c1c !important; }
+  [data-theme="bright"] .step-box [style*="#fef08a"],
+  [data-theme="bright"] .step-box [style*="#fde047"],
+  [data-theme="bright"] .step-box [style*="#fdba74"],
+  [data-theme="bright"] .karma-scale-card div[style*="#fde047"],
+  [data-theme="bright"] .karma-scale-card b[style*="#fef08a"],
+  [data-theme="bright"] .karma-scale-card b[style*="#fdba74"] { color: #b45309 !important; }
+  [data-theme="bright"] .natal-karma-graph-card div[style*="#cbd5e1"],
+  [data-theme="bright"] .karma-scale-card > div [style*="#cbd5e1"] { color: #475569 !important; }
+  [data-theme="bright"] .karma-scale-card .scale-svg-box [style*="#cbd5e1"] { color: #cbd5e1 !important; }
+  [data-theme="bright"] .ps-best { background: #dcfce7 !important; color: #166534 !important; border-color: #22c55e !important; }
+  [data-theme="bright"] .ps-good { background: #d1fae5 !important; color: #065f46 !important; border-color: #10b981 !important; }
+  [data-theme="bright"] .ps-warn { background: #fef3c7 !important; color: #92400e !important; border-color: #f59e0b !important; }
+  [data-theme="bright"] .ps-danger { background: #fee2e2 !important; color: #991b1b !important; border-color: #ef4444 !important; }
+  [data-theme="bright"] .ps-neutral { background: #e2e8f0 !important; color: #1e293b !important; border-color: #94a3b8 !important; }
+  [data-theme="bright"] .w108-rasi-pill { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+  [data-theme="bright"] .w108-rasi-pill.active { background: linear-gradient(135deg, #dc2626, #b91c1c) !important; color: #ffffff !important; border-color: #991b1b !important; }
+  [data-theme="bright"] .w108-tele-card { background: #ffffff !important; color: #0f172a !important; border-color: rgba(217,119,6,0.45) !important; }
+
+  @media (max-width: 900px) {
+    #magControlDock { bottom: 56px; border-radius: 14px; padding: 6px 8px; }
+    body.panel-text-lg .fs-side-panel.side-right,
+    body.panel-text-xl .fs-side-panel.side-right {
+      width: calc(100vw - 16px) !important;
+    }
+    body.panel-text-lg .fs-stage-wrap .panel-edge-btn.edge-right:not(.collapsed),
+    body.panel-text-xl .fs-stage-wrap .panel-edge-btn.edge-right:not(.collapsed) {
+      right: 14px;
+    }
+  }
+  @media print {
+    #panelMagnifierLens, #magControlDock { display: none !important; }
+  }
 </style>
 </head>
 <body>
 
 <!-- CUSTOM TOAST MESSAGE BOX -->
 <div id="toastBox" role="status" aria-live="polite"></div>
+
+<!-- UNIFIED FULL-SCREEN BAR (LIVE TIME + QUICK 3D CHAKRA TABS) -->
+<div id="immersiveFsBar" class="no-print" role="toolbar" aria-label="పూర్తి స్క్రీన్ చక్రాల నావిగేషన్">
+  <div id="immFsClockDisplay" onclick="onFloatingLiveClick()" title="ప్రస్తుత లైవ్ సమయం (క్లిక్ చేసి లైవ్ సింక్ చేయండి)">00:00:00 AM</div>
+  <button class="imm-tab-btn it-3d active" id="immBtn3d" onclick="open3DChakraluTab()" title="4-చక్రాల 3D ప్రత్యక్ష ప్రదర్శన">🌐 3D</button>
+  <button class="imm-tab-btn it-kala" id="immBtnKala" onclick="switchTabByName('kala')" title="కాలచక్రం 3D">☀ కాలచక్రం</button>
+  <button class="imm-tab-btn it-karma" id="immBtnKarma" onclick="switchTabByName('karma')" title="కర్మచక్రం 3D">☸ కర్మచక్రం</button>
+  <button class="imm-tab-btn it-guna" id="immBtnGuna" onclick="switchTabByName('guna')" title="గుణచక్రం 3D">◎ గుణచక్రం</button>
+  <button class="imm-exit-btn" id="immBtnExit" onclick="exitImmersiveFullScreen()" title="సాధారణ స్క్రీన్‌కు తిరిగి వెళ్ళండి">⬇ సాధారణం</button>
+</div>
+
+<!-- INTERACTIVE SIDE-PANEL MAGNIFYING GLASS (భూతద్దం) -->
+<div id="panelMagnifierLens" aria-hidden="true">
+  <div id="magLensContent"></div>
+  <div id="magLensCrosshair"></div>
+  <div id="magLensBadge">🔍 1.85×</div>
+</div>
+<div id="magControlDock" class="no-print" role="toolbar" aria-label="భూతద్దం కంట్రోల్స్">
+  <span style="font-size:10.5px; font-weight:800; color:#fde047;">🔍 భూతద్దం:</span>
+  <button class="mag-dock-btn" id="magZoom15" onclick="setMagnifierZoom(1.5)">1.5×</button>
+  <button class="mag-dock-btn active" id="magZoom185" onclick="setMagnifierZoom(1.85)">1.85×</button>
+  <button class="mag-dock-btn" id="magZoom225" onclick="setMagnifierZoom(2.25)">2.25×</button>
+  <span class="mag-dock-sep"></span>
+  <button class="mag-dock-btn active" id="magShapeWide" onclick="setMagnifierShape('wide')">▭ వెడల్పు</button>
+  <button class="mag-dock-btn" id="magShapeRound" onclick="setMagnifierShape('round')">⭕ వృత్తం</button>
+  <span class="mag-dock-sep"></span>
+  <span style="font-size:10px; color:#bae6fd; font-weight:800;">అక్షరాలు:</span>
+  <button class="mag-dock-btn" onclick="stepPanelTextSize(-1)" title="ప్యానెల్ అక్షరాలు చిన్నవి">A−</button>
+  <span id="magPanelTextLbl" style="font-size:10px; font-weight:800; color:#86efac; min-width:34px; text-align:center;">100%</span>
+  <button class="mag-dock-btn" onclick="stepPanelTextSize(1)" title="ప్యానెల్ అక్షరాలు పెద్దవి">A+</button>
+  <button class="mag-dock-btn" style="background:#991b1b; border-color:#f87171; color:#fff;" onclick="togglePanelMagnifier(false)">✕ ఆపు</button>
+</div>
 
 <!-- ==================== TOP NAVIGATION (UNIFORM 3-ROW TOPBAR) ==================== -->
 <header class="topbar yug-3d-topbar print-hide">
@@ -1054,6 +1806,7 @@
           <span id="topRunningText">కుంభం • 00°00′</span>
           <span class="badge-house" id="topHouseBadge">10వ</span>
         </div>
+        <button class="btn-icon mag-top-btn" id="btnTopMagnifier" onclick="togglePanelMagnifier()" title="సైడ్ ప్యానెల్ భూతద్దం — అక్షరాలు, గ్రాఫ్‌లు పెద్దగా చూడండి">🔍 భూతద్దం</button>
         <button class="btn-icon" onclick="saveSnapshot()">📸 PNG</button>
         <button class="btn-icon" onclick="printCurrentView()">🖨 PDF</button>
         <button class="btn-icon" id="topStopVoiceBtn" style="display:none; border-color:#f87171; color:#fca5a5;" onclick="stopTeluguSpeech()">⏹ ఆపు</button>
@@ -1074,7 +1827,7 @@
 
   <div class="tab-bar ht-tab-bar">
     <button class="tab-btn ht-tab-btn active" data-tab="dob" onclick="switchTab('dob', this)">📋 జాఫతకము (DOB)</button>
-    <button class="tab-btn ht-tab-btn" data-tab="3d" onclick="switchTab('3d', this)">🌐 3D చక్రాలు</button>
+    <button class="tab-btn ht-tab-btn" data-tab="3d" onclick="open3DChakraluTab()">🌐 3D చక్రాలు</button>
     <button class="tab-btn ht-tab-btn" data-tab="mudra" onclick="switchTab('mudra', this)">🔱 దేవుని ముద్ర &amp; చిహ్నం</button>
     <button class="tab-btn ht-tab-btn" data-tab="planner" onclick="switchTab('planner', this)">🕒 టైమ్‌టేబుల్ &amp; స్కానర్</button>
     <button class="tab-btn ht-tab-btn" data-tab="lab" onclick="switchTab('lab', this)">🧠 కర్మ ప్రయోగశాల</button>
@@ -1222,8 +1975,10 @@
   <div id="stage3d">
     <canvas id="canvas3d"></canvas>
 
-    <!-- RUNNING LIVE TIME (DARK GREEN HH:MM:SS) RIGHT BELOW TOPBAR -->
-    <div id="live3dTimeDisplay" onclick="onFloatingLiveClick()" title="ప్రస్తుత లైవ్ సమయం (క్లిక్ చేసి లైవ్ సింక్ చేయండి)">00:00:00 AM</div>
+    <!-- TOP-CENTER BRIGHT LUMINOUS LIVE CLOCK -->
+    <div id="stage3dTopBar">
+      <div id="live3dTimeDisplay" onclick="onFloatingLiveClick()" title="ప్రస్తుత లైవ్ సమయం (క్లిక్ చేసి లైవ్ సింక్ చేయండి)">00:00:00 AM</div>
+    </div>
 
     <div id="sleepBanner" class="sleep-banner">
       🌙 గాఢ నిద్ర (త్రి + రా = రాత్రి) — సూర్యుని ఆజ్ఞతో 12 గ్రహాల కిరణాలూ కాంతిహీనం! కర్మ అనుభవం విరామం.
@@ -1380,6 +2135,10 @@
       </div>
     </aside>
 
+    <!-- SIDE-EDGE PANEL TOGGLE BUTTONS RIGHT BESIDE LEFT & RIGHT PANELS -->
+    <button class="panel-edge-btn edge-left" id="edgeBtn3dLeft" onclick="toggleSidePanel('left')" title="కంట్రోల్స్ ప్యానెల్ దాచు / చూపు">◀</button>
+    <button class="panel-edge-btn edge-right" id="edgeBtn3dRight" onclick="toggleSidePanel('right')" title="తీర్పు ప్యానెల్ దాచు / చూపు">▶</button>
+
     <!-- MOBILE BOTTOM BAR -->
     <div class="mobile-bar">
       <button class="mob-btn" onclick="toggleSidePanel('left')">⚙ కంట్రోల్స్</button>
@@ -1388,6 +2147,7 @@
       <button class="mob-btn" id="mobMudraBtn" onclick="toggle3DSymbolViewQuick()">🔱 ముద్ర</button>
       <button class="mob-btn active" id="mobSpinBtn" onclick="toggle3DChakraSpin()">⏸ ఆపు</button>
       <button class="mob-btn" id="mobRayModeBtn" onclick="toggleRayViewQuick()">🎯 ఫోకస్</button>
+      <button class="mob-btn" id="mobFs3dBtn" onclick="toggleImmersiveCenterMode('3d')">⬆ మధ్యలోకి</button>
       <button class="mob-btn" onclick="toggleSidePanel('right')">⚖️ తీర్పు</button>
     </div>
   </div>
@@ -2007,351 +2767,386 @@
 
 <!-- ==================== NEW TAB: ☀ కాలచక్రం (3D ఖగోళం → భూమి ప్రత్యక్ష ప్రదర్శన & సంపూర్ణ గ్రంథ జ్ఞానం) ==================== -->
 <section id="view-kala" class="view-section">
-  <div class="view-scroll">
-    <div class="container">
-
-      <!-- SECTION 1: UNIFIED 3-MODE KALACHAKRAM (108-PADA LIVE WHEEL • STELLARIUM REAL SKY • 3D KHAGOLA) -->
-      <div class="panel-2d" style="border-color:#38bdf8;">
-        <div class="section-h">
-          <span>☀ త్రైత సిద్ధాంత కాలచక్రం — 108 పాదాలు • 🔭 నిజ గ్రహం వీక్షణ • 🌍 3D ఖగోళం</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+  <div class="fs-chakra-layout">
+    <!-- TOP IMPORTANT MATTER (ALWAYS VISIBLE ABOVE FULL-SCREEN 3D) -->
+    <div class="fs-top-matter">
+      <div class="fs-top-row">
+        <div class="fs-top-title">☀ త్రైత సిద్ధాంత కాలచక్రం — 108 పాదాలు • 🔭 నిజ గ్రహం వీక్షణ • 🌍 3D ఖగోళం</div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;" class="no-print">
+          <button class="jf-mini-btn amber mob-only-btn" id="btnTopMatterKala" onclick="toggleTopMatterCollapse('kala')">▲ వివరాలు దాచు</button>
+          <button class="jf-mini-btn dark" id="btnFsKala" onclick="toggleChakraFullscreen('kala')">⛶ పూర్తి స్క్రీన్</button>
+          <button class="jf-mini-btn blue" id="btnMagQuick_kala" onclick="togglePanelMagnifier()" title="సైడ్ ప్యానెల్ అక్షరాలు భూతద్దంలో పెద్దగా చూడండి">🔍 భూతద్దం</button>
+          <span class="fs-extra-btns" style="display:inline-flex; gap:5px; flex-wrap:wrap;">
             <button class="jf-mini-btn blue" onclick="speakKalaChakramGuide()">🔊 కాలచక్రం వినండి</button>
-            <button class="jf-mini-btn red" onclick="switchTabByName('3d'); setCameraView('kala');">🌐 4-చక్రాల 3D జూమ్</button>
+            <button class="jf-mini-btn red" onclick="switchTabByName('3d'); setCameraView('kala');">🌐 4-చక్రాల 3D</button>
             <button class="jf-mini-btn green" onclick="printCurrentView()">🖨 A4 PDF</button>
+          </span>
+        </div>
+      </div>
+      <!-- 3-MODE SWITCHER BAR -->
+      <div class="kala-mode-bar no-print">
+        <button class="kala-mode-btn active" id="kalaModeBtnWheel" onclick="setKalaSubMode('wheel108')">⏱ లైవ్ 108 పాదాల కాలచక్రం</button>
+        <button class="kala-mode-btn" id="kalaModeBtnSky" onclick="setKalaSubMode('realsky')">🔭 నిజ గ్రహం వీక్షణ (ఆకాశం)</button>
+        <button class="kala-mode-btn" id="kalaModeBtnCosmos" onclick="setKalaSubMode('cosmos3d')">🌍 3D ఖగోళం → భూమి</button>
+      </div>
+      <p class="fs-top-desc fs-sub-block active" id="kalaTopIntro-wheel108">
+        <b>3D ఇంటరాక్టివ్ 108 పాదాల కాలచక్రం:</b> వేలితో / మౌస్‌తో <b>360° తిప్పుకొని, ఏటవాలుగా వంచి, జూమ్ చేసి</b> చూడండి! 12 గ్రహాలూ తమ <b>ఒరిజినల్ 3D బంతుల (గోళాల) రూపంలో</b> (శని వలయాలు, భూమి, చిత్ర ఇంద్రధనుస్సు, మిత్ర వక్కపేడు వలయంతో) ఖచ్చితమైన రాశి–పాదంపై కూర్చుని, తమ స్వంత రంగు కిరణాలను (శని = నలుపు!) ప్రసరిస్తాయి. ఏ 3D గ్రహాన్ని ట్యాప్ చేసినా వివరాలు కనిపిస్తాయి!
+      </p>
+      <p class="fs-top-desc fs-sub-block" id="kalaTopIntro-realsky">
+        <b>స్టెల్లారియం (Stellarium) తరహా నిజ ఆకాశ దర్శిని:</b> మీరు ఉన్న స్థలం (<b id="skyPlaceInline">Tadipatri</b>) నుండి ఈ క్షణం ఆకాశంలో ఏ దిక్కున, భూమి నుండి ఎంత ఎత్తులో ఏ గ్రహం ఉందో 360° లో ప్రత్యక్షంగా చూడండి! ఎడమ ప్యానెల్‌లో ఏ గ్రహాన్ని ట్యాప్ చేసినా కెమెరా ఆ గ్రహం వైపు తిరిగి జూమ్ అవుతుంది.
+      </p>
+      <p class="fs-top-desc fs-sub-block" id="kalaTopIntro-cosmos3d">
+        ఖగోళంలో 360° వ్యాపించి ఉన్న <b>12 లగ్నాలు (108 నక్షత్ర పాదాలు)</b> మధ్యలో ఉన్న <b>భూమి</b>పైకి <b>12 గ్రహాల 30 హస్తాల కిరణాలు</b> నేరుగా ఎలా ప్రసరిస్తాయో, మరియు <b>భూమి 24 గంటల్లో ఒకసారి తిరగడం (భూభ్రమణం)</b> వల్ల తూర్పు క్షితిజంపై ప్రతి <b>~2 గంటలకు నడుస్తున్న లగ్నం</b> ఎలా మారుతుందో 3D ఖగోళంలో ప్రత్యక్షంగా తిప్పుకొని చూడండి!
+      </p>
+    </div>
+
+    <!-- FULL-SCREEN 3D STAGE WITH FLOATING COLLAPSIBLE SIDE PANELS -->
+    <div class="fs-stage-wrap">
+      <button class="stage-center-btn no-print" id="centerBtnKala" onclick="toggleImmersiveCenterMode('kala')" title="3D చక్రాన్ని స్క్రీన్ మధ్యలోకి పూర్తి స్క్రీన్‌లో చూడండి">⬆ మధ్యలోకి</button>
+      <!-- SUB-MODE 1: 3D 108-PADA WHEEL CANVAS -->
+      <div id="kalaPane-wheel108" class="kala-subpane active">
+        <div class="wheel108-3d-shell" id="wheel108Stage3d">
+          <canvas id="canvasWheel1083d"></canvas>
+          <div class="w108-hud-top">
+            <div class="w108-hud-chip" id="w108HudLagna">☀ లగ్నం: --</div>
+            <div class="w108-hud-chip" style="border-color:#38bdf8; color:#bae6fd;" id="w108HudClock">⏱ --:--:--</div>
+          </div>
+          <div class="w108-hint-bot">👆 1 వేలితో 3D తిప్పండి • 2 వేళ్ళతో జూమ్ చేయండి • గ్రహం బంతిపై ట్యాప్ చేస్తే పూర్తి వివరాలు</div>
+        </div>
+        <div class="wheel108-stage" id="wheel108FallbackWrap" style="display:none;">
+          <canvas id="canvasWheel108"></canvas>
+        </div>
+      </div>
+
+      <!-- SUB-MODE 2: STELLARIUM 3D REAL SKY CANVAS -->
+      <div id="kalaPane-realsky" class="kala-subpane">
+        <div class="realsky-shell" id="realSkyShell">
+          <canvas id="canvasRealSky"></canvas>
+          <div class="sky-hud-top">
+            <div class="sky-hud-chip" id="skyHudClock">🔭 లైవ్ ఆకాశం • --</div>
+            <div class="sky-hud-chip" style="border-color:#f5c542; color:#fef08a;" id="skyHudFocus">🎯 ఫోకస్: శని</div>
+          </div>
+          <div id="skyReticle" class="sky-reticle"></div>
+          <div id="skyLabelsLayer" style="position:absolute; inset:0; pointer-events:none; overflow:hidden;"></div>
+        </div>
+      </div>
+
+      <!-- SUB-MODE 3: 3D KHAGOLA (COSMOS -> EARTH) CANVAS -->
+      <div id="kalaPane-cosmos3d" class="kala-subpane">
+        <div class="kala3d-shell" id="kala3dShell">
+          <canvas id="canvasKala3d"></canvas>
+          <div class="kala3d-hud-top">
+            <div class="kala3d-hud-chip" id="kala3dHudLagna">☀ తూర్పు క్షితిజ లగ్నం: --</div>
+            <div class="kala3d-hud-chip" style="border-color:#38bdf8; color:#bae6fd;" id="kala3dHudEarth">🌍 భూమి: Tadipatri • 24గం. భ్రమణం</div>
+          </div>
+          <div id="kalaLblEarth" class="kala3d-float-lbl" style="display:none; border-color:#38bdf8; color:#bae6fd;">🌍 భూమి (మనిషి స్థానం)</div>
+          <div id="kalaLblHorizon" class="kala3d-float-lbl" style="display:none; background:rgba(185,28,28,0.94); border-color:#fde047; color:#fef08a;">☀ తూర్పు క్షితిజం (2గం. లగ్న కిరణం)</div>
+          <div id="kalaLblBelt" class="kala3d-float-lbl" style="display:none; border-color:#4ade80; color:#bbf7d0;">ఖగోళ కాలచక్రం (360° • 12 రాశులు • 108 పాదాలు)</div>
+        </div>
+      </div>
+
+      <!-- LEFT SIDE PANEL: KALACHAKRAM CONTROLS -->
+      <aside id="kalaLeftPanel" class="side-panel side-left fs-side-panel">
+        <!-- Controls for wheel108 -->
+        <div id="kalaCtrl-wheel108" class="fs-sub-block active">
+          <div class="card">
+            <div class="card-title"><span>① 108 పాదాల కాలచక్ర కంట్రోల్స్</span></div>
+            <div class="btn-grid" style="margin-bottom:5px;">
+              <button class="ctrl-btn accent-gold active" id="btnW108Live" onclick="onW108LiveClick()">⚫ లైవ్ సమయం</button>
+              <button class="ctrl-btn accent-cyan" id="btnW108Play" onclick="toggleW108Play()">▶ 24గం. తిప్పు</button>
+            </div>
+            <div class="btn-grid-3" style="margin-bottom:5px;">
+              <button class="ctrl-btn active" id="btnW108Spd1" onclick="setW108Speed(1)">1×</button>
+              <button class="ctrl-btn" id="btnW108Spd2" onclick="setW108Speed(6)">6×</button>
+              <button class="ctrl-btn" id="btnW108Spd3" onclick="setW108Speed(22)">22×</button>
+            </div>
+            <div class="btn-grid" style="margin-bottom:5px;">
+              <button class="ctrl-btn active accent-green" id="btnW108Rays" onclick="toggleW108Rays()">✨ 30 హస్తాల కిరణాలు</button>
+              <button class="ctrl-btn accent-cyan" id="btnW108Orbit" onclick="toggleW108OrbitDemo()">🪐 గ్రహ గమనం (8↻ 4↺)</button>
+              <button class="ctrl-btn" id="btnW108Spin" onclick="toggleW108AutoSpin()">▶ చక్రం తిప్పు</button>
+              <button class="ctrl-btn accent-gold" onclick="speakW108Moment()">🔊 ఈ క్షణం వినండి</button>
+            </div>
+            <div style="display:flex; gap:4px; margin-bottom:5px;">
+              <input type="date" id="w108DateInput" onchange="onW108DateChange()"
+                style="flex:1; padding:5px 7px; border-radius:8px; background:#0f172a; color:#fde047; border:1px solid var(--border); font-family:inherit; font-size:10.5px; font-weight:700;">
+              <button class="ctrl-btn accent-green" onclick="openRealSkyFocusedOnLagna()">🔭 ఆకాశం</button>
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>🕒 24గం. సమయ పరీక్ష</span>
+                <span id="w108SliderTxt" style="color:#fde047; font-weight:800;">--:-- --</span>
+              </div>
+              <input type="range" id="w108TimeSlider" min="0" max="1439" value="720" oninput="onW108Slider(this.value)">
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>② 3D కెమెరా కోణాలు</span></div>
+            <div class="btn-grid-3">
+              <button class="ctrl-btn active" id="btnW108CamIso" onclick="setW108Camera('iso')">🌐 3D ఏటవాలు</button>
+              <button class="ctrl-btn" id="btnW108CamTop" onclick="setW108Camera('top')">⬇ పైనుండి</button>
+              <button class="ctrl-btn" id="btnW108CamClose" onclick="setW108Camera('close')">🔍 జూమ్</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>③ 12 రాశుల తక్షణ ఎంపిక</span></div>
+            <div class="w108-rasi-strip no-print" id="w108RasiQuickStrip"></div>
           </div>
         </div>
 
-        <!-- 3-MODE SWITCHER BAR -->
-        <div class="kala-mode-bar no-print">
-          <button class="kala-mode-btn active" id="kalaModeBtnWheel" onclick="setKalaSubMode('wheel108')">⏱ లైవ్ 108 పాదాల కాలచక్రం</button>
-          <button class="kala-mode-btn" id="kalaModeBtnSky" onclick="setKalaSubMode('realsky')">🔭 నిజ గ్రహం వీక్షణ (ఆకాశం)</button>
-          <button class="kala-mode-btn" id="kalaModeBtnCosmos" onclick="setKalaSubMode('cosmos3d')">🌍 3D ఖగోళం → భూమి</button>
+        <!-- Controls for realsky -->
+        <div id="kalaCtrl-realsky" class="fs-sub-block">
+          <div class="card">
+            <div class="card-title"><span>🔭 12 గ్రహాల ఫోకస్ ఎంపిక</span></div>
+            <div class="sky-planet-strip no-print" id="skyPlanetPickerStrip"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>🌌 స్టెల్లారియం ఆకాశ కంట్రోల్స్</span></div>
+            <div class="btn-grid" style="margin-bottom:5px;">
+              <button class="ctrl-btn accent-gold active" id="btnSkyAtmo" onclick="toggleSkyNightMode()">🌃 రాత్రి ఆకాశం</button>
+              <button class="ctrl-btn accent-green" id="btnSkyGround" onclick="toggleSkyGround()">🌍 భూమి: ఆఫ్</button>
+              <button class="ctrl-btn active accent-cyan" id="btnSkyEcliptic" onclick="toggleSkyEcliptic()">✨ క్రాంతివృత్తం</button>
+              <button class="ctrl-btn" id="btnSkyPlay" onclick="toggleSkyTimePlay()">▶ ఆకాశ గమనం</button>
+              <button class="ctrl-btn accent-red" id="btnSkyGyro" onclick="toggleSkyGyroSensor()">📱 ఫోన్ సెన్సార్ (AR)</button>
+              <button class="ctrl-btn" onclick="resetSkyToWide()">🌌 పూర్తి ఆకాశం</button>
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>🔍 టెలిస్కోప్ జూమ్</span>
+                <span id="skyZoomVal" style="color:#38bdf8; font-weight:800;">1.0× (విశాల ఆకాశం)</span>
+              </div>
+              <input type="range" id="skyZoomSlider" min="10" max="120" value="18" oninput="onSkyZoomSlider(this.value)">
+            </div>
+          </div>
         </div>
 
-        <!-- ==================== SUB-MODE 1: ⏱ 3D LIVE 108-PADA KALACHAKRAM ==================== -->
-        <div id="kalaPane-wheel108" class="kala-subpane active">
-          <div class="section-p" style="margin-bottom:8px;">
-            <b>3D ఇంటరాక్టివ్ 108 పాదాల కాలచక్రం:</b> వేలితో / మౌస్‌తో <b>360° తిప్పుకొని, ఏటవాలుగా వంచి, జూమ్ చేసి</b> చూడండి! 12 గ్రహాలూ తమ <b>ఒరిజినల్ 3D బంతుల (గోళాల) రూపంలో</b> (శని వలయాలు, భూమి, చిత్ర ఇంద్రధనుస్సు, మిత్ర వక్కపేడు వలయంతో) ఖచ్చితమైన రాశి–పాదంపై కూర్చుని, తమ స్వంత రంగు కిరణాలను (శని = నలుపు!) ప్రసరిస్తాయి. ఏ 3D గ్రహాన్ని ట్యాప్ చేసినా వివరాలు కనిపిస్తాయి!
-          </div>
-
-          <!-- 3D 108-PADA STAGE (WITH AUTOMATIC 2D OFFLINE FALLBACK) -->
-          <div class="wheel108-3d-shell" id="wheel108Stage3d">
-            <canvas id="canvasWheel1083d"></canvas>
-            <div class="w108-hud-top">
-              <div class="w108-hud-chip" id="w108HudLagna">☀ లగ్నం: --</div>
-              <div class="w108-hud-chip" style="border-color:#38bdf8; color:#bae6fd;" id="w108HudClock">⏱ --:--:--</div>
+        <!-- Controls for cosmos3d -->
+        <div id="kalaCtrl-cosmos3d" class="fs-sub-block">
+          <div class="card">
+            <div class="card-title"><span>🌍 3D ఖగోళం → భూమి కంట్రోల్స్</span></div>
+            <div class="btn-grid" style="margin-bottom:5px;">
+              <button class="ctrl-btn accent-gold" id="btnKalaEarthSpin" onclick="toggleKalaEarthSpin()">▶ 24గం. భూభ్రమణం</button>
+              <button class="ctrl-btn accent-cyan" id="btnKalaOrbitDemo" onclick="toggleKalaOrbitDemo()">🪐 గ్రహ గమనం (8↻ 4↺)</button>
+              <button class="ctrl-btn active accent-green" id="btnKalaRayAll" onclick="toggleKalaRayMode()">🌈 12 గ్రహాల కిరణాలు</button>
+              <button class="ctrl-btn active" id="btnKalaPause" onclick="toggleKala3DPause()">⏸ ఆపు</button>
             </div>
-            <div class="w108-hint-bot">👆 1 వేలితో 3D తిప్పండి • 2 వేళ్ళతో జూమ్ చేయండి • గ్రహం బంతిపై ట్యాప్ చేస్తే పూర్తి వివరాలు</div>
-          </div>
-
-          <!-- Hidden / Offline-Only 2D Fallback Canvas -->
-          <div class="wheel108-stage" id="wheel108FallbackWrap" style="display:none;">
-            <canvas id="canvasWheel108"></canvas>
-          </div>
-
-          <!-- ROW 1: 3D CAMERA & MOTION CONTROLS -->
-          <div class="kala3d-ctrl-bar no-print" style="justify-content:center; margin-bottom:6px;">
-            <button class="ctrl-btn accent-gold active" id="btnW108Live" onclick="onW108LiveClick()">⚫ లైవ్ సమయం</button>
-            <button class="ctrl-btn accent-cyan" id="btnW108Play" onclick="toggleW108Play()">▶ 24గం. తిప్పు</button>
-            <button class="ctrl-btn active" id="btnW108Spd1" onclick="setW108Speed(1)">1×</button>
-            <button class="ctrl-btn" id="btnW108Spd2" onclick="setW108Speed(6)">6×</button>
-            <button class="ctrl-btn" id="btnW108Spd3" onclick="setW108Speed(22)">22×</button>
-            <button class="ctrl-btn active accent-green" id="btnW108Rays" onclick="toggleW108Rays()">✨ 30 హస్తాల కిరణాలు</button>
-            <button class="ctrl-btn accent-cyan" id="btnW108Orbit" onclick="toggleW108OrbitDemo()">🪐 గ్రహ గమనం (8↻ 4↺)</button>
-            <button class="ctrl-btn" id="btnW108Spin" onclick="toggleW108AutoSpin()">▶ చక్రం తిప్పు</button>
-          </div>
-
-          <!-- ROW 2: 3D VIEW ANGLES + DATE PICKER + VOICE + REAL SKY -->
-          <div class="kala3d-ctrl-bar no-print" style="justify-content:center; margin-bottom:6px;">
-            <button class="ctrl-btn active" id="btnW108CamIso" onclick="setW108Camera('iso')">🌐 3D ఏటవాలు</button>
-            <button class="ctrl-btn" id="btnW108CamTop" onclick="setW108Camera('top')">⬇ పైనుండి (2D లా)</button>
-            <button class="ctrl-btn" id="btnW108CamClose" onclick="setW108Camera('close')">🔍 గ్రహాల జూమ్</button>
-            <input type="date" id="w108DateInput" onchange="onW108DateChange()"
-              style="padding:5px 8px; border-radius:8px; background:#0f172a; color:#fde047; border:1px solid var(--border); font-family:inherit; font-size:11px; font-weight:700;">
-            <button class="ctrl-btn accent-green" onclick="openRealSkyFocusedOnLagna()">🔭 నిజ ఆకాశంలో చూడు</button>
-            <button class="ctrl-btn accent-gold" onclick="speakW108Moment()">🔊 ఈ క్షణం వినండి</button>
-          </div>
-
-          <!-- ROW 3: 24-HOUR TIME SCRUBBER -->
-          <div class="slider-row no-print" style="margin-bottom:6px;">
-            <div class="slider-label">
-              <span>🕒 24 గంటల కాలచక్ర సమయ పరీక్ష (108 పాదాలు &amp; 12 లగ్నాలు)</span>
-              <span id="w108SliderTxt" style="color:#fde047; font-weight:800;">--:-- --</span>
+            <div class="btn-grid-3">
+              <button class="ctrl-btn" onclick="setKalaCam('cosmos')">🌌 ఖగోళం</button>
+              <button class="ctrl-btn" onclick="setKalaCam('earth')">🌍 భూమి</button>
+              <button class="ctrl-btn" onclick="setKalaCam('top')">⬆ పైనుండి</button>
             </div>
-            <input type="range" id="w108TimeSlider" min="0" max="1439" value="720" oninput="onW108Slider(this.value)">
           </div>
-
-          <!-- ROW 4: 12 QUICK-JUMP RASI PILLS -->
-          <div class="w108-rasi-strip no-print" id="w108RasiQuickStrip"></div>
-
-          <!-- ROW 5: 4-CARD ESSENTIAL LIVE PANCHANG & 30-HANDS TELEMETRY -->
-          <div class="w108-tele-grid" id="w108TelemetryGrid"></div>
-
-          <div id="w108LiveSummaryBox" class="step-box mixed" style="margin-top:8px; margin-bottom:0;"></div>
-        </div>
-
-        <!-- ==================== SUB-MODE 2: 🔭 నిజ గ్రహం వీక్షణ (STELLARIUM 3D REAL SKY) ==================== -->
-        <div id="kalaPane-realsky" class="kala-subpane">
-          <div class="section-p" style="margin-bottom:8px;">
-            <b>స్టెల్లారియం (Stellarium) తరహా నిజ ఆకాశ దర్శిని:</b> మీరు ఉన్న స్థలం (<b id="skyPlaceInline">Tadipatri</b>) నుండి ఈ క్షణం ఆకాశంలో ఏ దిక్కున, భూమి నుండి ఎంత ఎత్తులో ఏ గ్రహం ఉందో 360° లో ప్రత్యక్షంగా చూడండి! క్రింది ఏ గ్రహాన్ని ట్యాప్ చేసినా కెమెరా ఆ గ్రహం వైపు తిరిగి జూమ్ అవుతుంది.
-          </div>
-
-          <!-- 12-PLANET QUICK SLEW STRIP -->
-          <div class="sky-planet-strip no-print" id="skyPlanetPickerStrip"></div>
-
-          <!-- 3D STELLARIUM REAL SKY DOME -->
-          <div class="realsky-shell" id="realSkyShell">
-            <canvas id="canvasRealSky"></canvas>
-            <div class="sky-hud-top">
-              <div class="sky-hud-chip" id="skyHudClock">🔭 లైవ్ ఆకాశం • --</div>
-              <div class="sky-hud-chip" style="border-color:#f5c542; color:#fef08a;" id="skyHudFocus">🎯 ఫోకస్: శని</div>
-            </div>
-            <div id="skyReticle" class="sky-reticle"></div>
-            <div id="skyLabelsLayer" style="position:absolute; inset:0; pointer-events:none; overflow:hidden;"></div>
-          </div>
-
-          <!-- STELLARIUM CONTROLS -->
-          <div class="kala3d-ctrl-bar no-print">
-            <button class="ctrl-btn accent-gold active" id="btnSkyAtmo" onclick="toggleSkyNightMode()">🌃 రాత్రి ఆకాశం (స్పష్టమైన స్టార్స్)</button>
-            <button class="ctrl-btn accent-green" id="btnSkyGround" onclick="toggleSkyGround()">🌍 భూమి పారదర్శకం: ఆఫ్</button>
-            <button class="ctrl-btn active accent-cyan" id="btnSkyEcliptic" onclick="toggleSkyEcliptic()">✨ క్రాంతివృత్తం &amp; 12 రాశులు</button>
-            <button class="ctrl-btn" id="btnSkyPlay" onclick="toggleSkyTimePlay()">▶ ఆకాశ గమనం</button>
-            <button class="ctrl-btn accent-red" id="btnSkyGyro" onclick="toggleSkyGyroSensor()">📱 ఫోన్ సెన్సార్ (AR)</button>
-            <button class="ctrl-btn" onclick="resetSkyToWide()">🌌 పూర్తి ఆకాశం</button>
-          </div>
-
-          <div class="slider-row no-print" style="margin-bottom:6px;">
-            <div class="slider-label">
-              <span>🔍 టెలిస్కోప్ జూమ్ (గ్రహం ఉపరితలం &amp; వలయాలు దగ్గరగా చూడటానికి)</span>
-              <span id="skyZoomVal" style="color:#38bdf8; font-weight:800;">1.0× (విశాల ఆకాశం)</span>
-            </div>
-            <input type="range" id="skyZoomSlider" min="10" max="120" value="18" oninput="onSkyZoomSlider(this.value)">
-          </div>
-
-          <!-- SELECTED PLANET REAL-SKY TELEMETRY CARD -->
-          <div id="skyTelemetryCard" class="sky-telemetry-card"></div>
-        </div>
-
-        <!-- ==================== SUB-MODE 3: 🌍 3D ఖగోళం → భూమి (PRESERVED!) ==================== -->
-        <div id="kalaPane-cosmos3d" class="kala-subpane">
-          <div class="section-p">
-            ఖగోళంలో 360° వ్యాపించి ఉన్న <b>12 లగ్నాలు (108 నక్షత్ర పాదాలు)</b> మధ్యలో ఉన్న <b>భూమి</b>పైకి <b>12 గ్రహాల 30 హస్తాల కిరణాలు</b> నేరుగా ఎలా ప్రసరిస్తాయో, మరియు <b>భూమి 24 గంటల్లో ఒకసారి తిరగడం (భూభ్రమణం)</b> వల్ల తూర్పు క్షితిజంపై ప్రతి <b>~2 గంటలకు నడుస్తున్న లగ్నం</b> ఎలా మారుతుందో క్రింది 3D ఖగోళంలో ప్రత్యక్షంగా తిప్పుకొని చూడండి!
-          </div>
-
-          <!-- 3D KHAGOLA CANVAS -->
-          <div class="kala3d-shell" id="kala3dShell">
-            <canvas id="canvasKala3d"></canvas>
-            <div class="kala3d-hud-top">
-              <div class="kala3d-hud-chip" id="kala3dHudLagna">☀ తూర్పు క్షితిజ లగ్నం: --</div>
-              <div class="kala3d-hud-chip" style="border-color:#38bdf8; color:#bae6fd;" id="kala3dHudEarth">🌍 భూమి: Tadipatri • 24గం. భ్రమణం</div>
-            </div>
-            <div id="kalaLblEarth" class="kala3d-float-lbl" style="display:none; border-color:#38bdf8; color:#bae6fd;">🌍 భూమి (మనిషి స్థానం)</div>
-            <div id="kalaLblHorizon" class="kala3d-float-lbl" style="display:none; background:rgba(185,28,28,0.94); border-color:#fde047; color:#fef08a;">☀ తూర్పు క్షితిజం (2గం. లగ్న కిరణం)</div>
-            <div id="kalaLblBelt" class="kala3d-float-lbl" style="display:none; border-color:#4ade80; color:#bbf7d0;">ఖగోళ కాలచక్రం (360° • 12 రాశులు • 108 పాదాలు)</div>
-          </div>
-
-          <!-- 3D KHAGOLA CONTROLS -->
-          <div class="kala3d-ctrl-bar no-print">
-            <button class="ctrl-btn accent-gold" id="btnKalaEarthSpin" onclick="toggleKalaEarthSpin()">▶ 24గం. భూభ్రమణం (లగ్న మార్పు)</button>
-            <button class="ctrl-btn accent-cyan" id="btnKalaOrbitDemo" onclick="toggleKalaOrbitDemo()">🪐 గ్రహ గమనం (8↻ 4↺)</button>
-            <button class="ctrl-btn active accent-green" id="btnKalaRayAll" onclick="toggleKalaRayMode()">🌈 12 గ్రహాల కిరణాలు → భూమి</button>
-            <button class="ctrl-btn active" id="btnKalaPause" onclick="toggleKala3DPause()">⏸ ఆపు</button>
-            <button class="ctrl-btn" onclick="setKalaCam('cosmos')">🌌 ఖగోళ పూర్తి</button>
-            <button class="ctrl-btn" onclick="setKalaCam('earth')">🌍 భూమి దగ్గర</button>
-            <button class="ctrl-btn" onclick="setKalaCam('top')">⬆ పైనుండి 360°</button>
-          </div>
-
           <div id="kala3dLiveExplanation" class="step-box cyan" style="margin-bottom:0;"></div>
         </div>
-      </div>
+      </aside>
+      <button class="panel-edge-btn edge-left" id="edgeBtnKalaLeft" onclick="toggleChakraPanel('kala','left')" title="కాలచక్ర కంట్రోల్స్ దాచు / చూపు">◀</button>
 
-      <!-- SECTION 2: BOOK-BASED COMPLETE KALACHAKRAM ARCHITECTURE -->
-      <div class="panel-2d" style="border-color:#f5c542;">
-        <div class="section-h"><span>📖 గ్రంథ ఆధారిత కాలచక్ర సంపూర్ణ జ్ఞానం (360° • 108 పాదాలు • 30 హస్తాలు • 2:1 వర్గాలు)</span></div>
-        <div class="grid-2-eq" style="margin-bottom:10px;">
-          <div class="step-box punya" style="margin-bottom:0;">
-            <span class="step-num">① ఖగోళ గణితం &amp; 2 గంటల లగ్న రహస్యం (పుట 62, 141)</span>
-            • <b>మొత్తం కాలచక్రం:</b> 360° = <b>12 లగ్నాలు × 30°</b> = <b>27 నక్షత్రాలు × 4 పాదాలు = 108 పాదాలు</b>.<br>
-            • <b>1 లగ్నం:</b> 30° = <b>9 నక్షత్ర పాదాలు</b> = సుమారు <b>2 గంటలు (5 ఘడియలు)</b>.<br>
-            • <b>1 నక్షత్ర పాదం:</b> 3° 20′ = సుమారు <b>13 నిమిషాల 20 సెకన్లు</b>.<br>
-            • <b>ప్రాక్టికల్ సత్యం:</b> భూమి తన అక్షంపై 24 గంటల్లో 360° తిరగడం వల్ల, భూమిపై ఉన్న మనిషికి తూర్పు దిక్కున ప్రతి 2 గంటలకు ఒక కొత్త రాశి ఎదురుగా వస్తుంది — అదే ఆ సమయపు <b>గోచార లగ్న సూర్యుడు</b>!
+      <!-- RIGHT SIDE PANEL: ALL BELOW MATTER (TELEMETRY, BOOK KNOWLEDGE, LIVE 12 PLANETS TABLE) -->
+      <aside id="kalaRightPanel" class="side-panel side-right fs-side-panel">
+        <!-- Mode-specific live readout -->
+        <div id="kalaInfo-wheel108" class="fs-sub-block active">
+          <div class="card" style="border-color:rgba(245,197,66,0.45);">
+            <div class="card-title"><span>⏱ లైవ్ 108 పాదాల స్థితి &amp; 30 హస్తాలు</span></div>
+            <div class="w108-tele-grid" id="w108TelemetryGrid"></div>
+            <div id="w108LiveSummaryBox" class="step-box mixed" style="margin-top:6px; margin-bottom:0;"></div>
           </div>
-          <div class="step-box mixed" style="margin-bottom:0;">
-            <span class="step-num">② సూర్య కిరణ ఆజ్ఞ, సవ్య–అపసవ్య గమనం &amp; 30 హస్తాలు</span>
-            • <b>30 హస్తాలు (12 గ్రహాల చూపులు):</b> <b>గురువు</b> (1,5,7,9 = 4), <b>కుజుడు</b> (1,4,7,8 = 4), <b>శని</b> (1,3,7,10 = 4), మిగతా <b>9 గ్రహాలు</b> (1,7 = 18) → <b>మొత్తం 30 హస్తాలు</b> భూమి మీదికి కిరణాలు ప్రసరిస్తాయి.<br>
-            • <b>దిశ (పుట 170, 262):</b> 8 గ్రహాలు <b>సవ్య దిశ (↻)</b> లో, <b>రాహువు, కేతువు, మిత్ర, చిత్ర</b> 4 గ్రహాలు <b>అపసవ్య దిశ (↺)</b> లో సంచరిస్తాయి.<br>
-            • <b>జంట బంధాలు:</b> సూర్య–భూమి (180°), రాహు–కేతు (180°), చిత్ర (రాహు+1 పాదం), మిత్ర (కేతు+1 పాదం).<br>
-            • <b>నిద్ర నియమం (పుట 126–128):</b> పగలు/మెలుకువలో సూర్య ఆజ్ఞతో కిరణాలు పనిచేస్తాయి; గాఢ నిద్ర (త్రి+రా = రాత్రి) లో అన్ని గ్రహ కిరణాలూ కాంతిహీనమై విరామం తీసుకుంటాయి.
+        </div>
+        <div id="kalaInfo-realsky" class="fs-sub-block">
+          <div id="skyTelemetryCard" class="sky-telemetry-card" style="margin-top:0; margin-bottom:8px;"></div>
+        </div>
+        <div id="kalaInfo-cosmos3d" class="fs-sub-block"></div>
+
+        <!-- SECTION 2: BOOK-BASED COMPLETE KALACHAKRAM ARCHITECTURE -->
+        <div class="panel-2d" style="border-color:#f5c542;">
+          <div class="section-h"><span>📖 గ్రంథ ఆధారిత కాలచక్ర సంపూర్ణ జ్ఞానం (360° • 108 పాదాలు • 30 హస్తాలు)</span></div>
+          <div class="grid-2-eq" style="margin-bottom:8px;">
+            <div class="step-box punya" style="margin-bottom:0;">
+              <span class="step-num">① ఖగోళ గణితం &amp; 2 గంటల లగ్న రహస్యం (పుట 62, 141)</span>
+              • <b>మొత్తం కాలచక్రం:</b> 360° = <b>12 లగ్నాలు × 30°</b> = <b>27 నక్షత్రాలు × 4 పాదాలు = 108 పాదాలు</b>.<br>
+              • <b>1 లగ్నం:</b> 30° = <b>9 నక్షత్ర పాదాలు</b> = సుమారు <b>2 గంటలు (5 ఘడియలు)</b>.<br>
+              • <b>1 నక్షత్ర పాదం:</b> 3° 20′ = సుమారు <b>13 నిమిషాల 20 సెకన్లు</b>.<br>
+              • <b>ప్రాక్టికల్ సత్యం:</b> భూమి తన అక్షంపై 24 గంటల్లో 360° తిరగడం వల్ల, భూమిపై ఉన్న మనిషికి తూర్పు దిక్కున ప్రతి 2 గంటలకు ఒక కొత్త రాశి ఎదురుగా వస్తుంది — అదే ఆ సమయపు <b>గోచార లగ్న సూర్యుడు</b>!
+            </div>
+            <div class="step-box mixed" style="margin-bottom:0;">
+              <span class="step-num">② సూర్య కిరణ ఆజ్ఞ, సవ్య–అపసవ్య గమనం &amp; 30 హస్తాలు</span>
+              • <b>30 హస్తాలు (12 గ్రహాల చూపులు):</b> <b>గురువు</b> (1,5,7,9 = 4), <b>కుజుడు</b> (1,4,7,8 = 4), <b>శని</b> (1,3,7,10 = 4), మిగతా <b>9 గ్రహాలు</b> (1,7 = 18) → <b>మొత్తం 30 హస్తాలు</b> భూమి మీదికి కిరణాలు ప్రసరిస్తాయి.<br>
+              • <b>దిశ (పుట 170, 262):</b> 8 గ్రహాలు <b>సవ్య దిశ (↻)</b> లో, <b>రాహువు, కేతువు, మిత్ర, చిత్ర</b> 4 గ్రహాలు <b>అపసవ్య దిశ (↺)</b> లో సంచరిస్తాయి.<br>
+              • <b>జంట బంధాలు:</b> సూర్య–భూమి (180°), రాహు–కేతు (180°), చిత్ర (రాహు+1 పాదం), మిత్ర (కేతు+1 పాదం).<br>
+              • <b>నిద్ర నియమం (పుట 126–128):</b> పగలు/మెలుకువలో సూర్య ఆజ్ఞతో కిరణాలు పనిచేస్తాయి; గాఢ నిద్ర (త్రి+రా = రాత్రి) లో అన్ని గ్రహ కిరణాలూ కాంతిహీనమై విరామం తీసుకుంటాయి.
+            </div>
+          </div>
+          <div class="grid-2-eq">
+            <div class="step-box cyan" style="margin-bottom:0;">
+              <span class="step-num">☀ గురు పార్టీ (బేసి లగ్న వర్గం — 6 గ్రహాలు • 6 స్వంత ఇళ్ళు)</span>
+              మేషం (<b>కుజుడు</b>) • కర్కాటకం (<b>చంద్రుడు</b>) • సింహం (<b>సూర్యుడు</b>) • వృశ్చికం (<b>భూమి</b>) • ధనస్సు (<b>కేతువు</b>) • మీనం (<b>గురువు</b>).
+            </div>
+            <div class="step-box punya" style="margin-bottom:0;">
+              <span class="step-num">⚫ శని పార్టీ (సరి లగ్న వర్గం — 6 గ్రహాలు • 6 స్వంత ఇళ్ళు)</span>
+              వృషభం (<b>మిత్ర</b>) • మిథునం (<b>చిత్ర</b>) • కన్య (<b>బుధుడు</b>) • తుల (<b>శుక్రుడు</b>) • మకరం (<b>రాహువు</b>) • కుంభం (<b>శని</b>).
+            </div>
           </div>
         </div>
 
-        <!-- 2:1 Party Comparison -->
-        <div class="grid-2-eq">
-          <div class="step-box cyan" style="margin-bottom:0;">
-            <span class="step-num">☀ గురు పార్టీ (బేసి లగ్న వర్గం — 6 గ్రహాలు • 6 స్వంత ఇళ్ళు)</span>
-            మేషం (<b>కుజుడు</b>) • కర్కాటకం (<b>చంద్రుడు</b>) • సింహం (<b>సూర్యుడు</b>) • వృశ్చికం (<b>భూమి</b>) • ధనస్సు (<b>కేతువు</b>) • మీనం (<b>గురువు</b>).
+        <!-- SECTION 3: LIVE COSMIC POSITION OF ALL 12 PLANETS RIGHT NOW -->
+        <div class="panel-2d" style="border-color:#4ade80;">
+          <div class="section-h">
+            <span>🪐 ఈ క్షణం ఖగోళంలో 12 గ్రహాల ప్రత్యక్ష స్థితి</span>
+            <span style="font-size:10px; color:#86efac;" id="kalaLiveTableSubtitle">లైవ్ గోచారం</span>
           </div>
-          <div class="step-box punya" style="margin-bottom:0;">
-            <span class="step-num">⚫ శని పార్టీ (సరి లగ్న వర్గం — 6 గ్రహాలు • 6 స్వంత ఇళ్ళు)</span>
-            వృషభం (<b>మిత్ర</b>) • మిథునం (<b>చిత్ర</b>) • కన్య (<b>బుధుడు</b>) • తుల (<b>శుక్రుడు</b>) • మకరం (<b>రాహువు</b>) • కుంభం (<b>శని</b>).
+          <div style="overflow-x:auto;">
+            <table class="karma-grid-table" style="margin-top:0; font-size:10px;">
+              <thead>
+                <tr>
+                  <th>గ్రహం</th>
+                  <th>గమనం</th>
+                  <th>రాశి &amp; డిగ్రీ</th>
+                  <th>నక్షత్రం</th>
+                  <th>స్థానం</th>
+                  <th>హస్తాలు</th>
+                  <th>వర్గం</th>
+                  <th class="no-print">ఆకాశం</th>
+                </tr>
+              </thead>
+              <tbody id="kalaLivePlanetsTable"></tbody>
+            </table>
           </div>
         </div>
-      </div>
-
-      <!-- SECTION 3: LIVE COSMIC POSITION OF ALL 12 PLANETS RIGHT NOW -->
-      <div class="panel-2d" style="border-color:#4ade80;">
-        <div class="section-h">
-          <span>🪐 ఈ క్షణం ఖగోళంలో 12 గ్రహాల ప్రత్యక్ష స్థితి &amp; భూమిపై కిరణ ప్రభావం</span>
-          <span style="font-size:10.5px; color:#86efac;" id="kalaLiveTableSubtitle">లైవ్ గోచారం</span>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="karma-grid-table" style="margin-top:0;">
-            <thead>
-              <tr>
-                <th>గ్రహం &amp; స్వంత రంగు</th>
-                <th>గమనం</th>
-                <th>ప్రస్తుత ఖగోళ రాశి &amp; డిగ్రీ</th>
-                <th>నక్షత్రం – పాదం</th>
-                <th>మీ లగ్నం నుండి</th>
-                <th>హస్తాలు (భూమిపై)</th>
-                <th>వర్గ స్థితి</th>
-                <th class="no-print">ఆకాశం</th>
-              </tr>
-            </thead>
-            <tbody id="kalaLivePlanetsTable"></tbody>
-          </table>
-        </div>
-      </div>
-
+      </aside>
+      <button class="panel-edge-btn edge-right" id="edgeBtnKalaRight" onclick="toggleChakraPanel('kala','right')" title="కాలచక్ర వివరాలు దాచు / చూపు">▶</button>
     </div>
   </div>
 </section>
 
 <!-- ==================== TAB 6: ☸ కర్మచక్రం (2D) ==================== -->
 <section id="view-karma" class="view-section">
-  <div class="view-scroll">
-    <div class="container">
-      <!-- ==================== NEW: 3D KARMACHAKRAM WITH RAISED 3D PUNYA/PAPA HEAPS (రాశి = కుప్ప) ==================== -->
-      <div class="panel-2d" style="border-color:#f5c542;">
-        <div class="section-h">
-          <span>☸ 3D కర్మచక్రము — 12 రాశులలో పుణ్య–పాప కుప్పలు (రాశి = కుప్పగా పోయబడినది)</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
-            <button class="jf-mini-btn red" id="btnKarma3dFire" onclick="toggleKarmaJnanaAgni()">🔥 జ్ఞానాగ్ని (3D)</button>
+  <div class="fs-chakra-layout">
+    <!-- TOP IMPORTANT MATTER (ALWAYS VISIBLE ABOVE FULL-SCREEN 3D) -->
+    <div class="fs-top-matter">
+      <div class="fs-top-row">
+        <div class="fs-top-title">☸ 3D కర్మచక్రము — 12 రాశులలో పుణ్య–పాప కుప్పలు (రాశి = కుప్పగా పోయబడినది)</div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;" class="no-print">
+          <button class="jf-mini-btn amber mob-only-btn" id="btnTopMatterKarma" onclick="toggleTopMatterCollapse('karma')">▲ వివరాలు దాచు</button>
+          <button class="jf-mini-btn dark" id="btnFsKarma" onclick="toggleChakraFullscreen('karma')">⛶ పూర్తి స్క్రీన్</button>
+          <button class="jf-mini-btn blue" id="btnMagQuick_karma" onclick="togglePanelMagnifier()" title="సైడ్ ప్యానెల్ అక్షరాలు భూతద్దంలో పెద్దగా చూడండి">🔍 భూతద్దం</button>
+          <span class="fs-extra-btns" style="display:inline-flex; gap:5px; flex-wrap:wrap;">
+            <button class="jf-mini-btn purple" onclick="speakTriYogaExplain()">🔊 త్రియోగ వివరణ</button>
             <button class="jf-mini-btn blue" onclick="speakKarmaChakramFull()">🔊 కర్మచక్రం వినండి</button>
             <button class="jf-mini-btn amber" onclick="switchTabByName('3d'); setCameraView('karma');">🌐 4-చక్రాల 3D</button>
-          </div>
-        </div>
-        <div class="section-p" style="margin-bottom:8px;">
-          <b>రాశి అంటే కుప్ప (ధాన్యం కుప్పలా పోయబడినది):</b> కర్మచక్రంలోని 12 రాశులలో మీ పాపపుణ్యాలు <b>మృదువైన 3D పర్వత కుప్పలుగా</b> ఉంటాయి! <b style="color:#a3e635;">1, 5, 9 (పుణ్య కోణం)</b> లో శుద్ధ <b>పుణ్య కుప్పలు</b>, <b style="color:#f87171;">3, 7, 11 (పాప కోణం)</b> లో <b>పాప కుప్పలు</b>, మరియు <b style="color:#fde047;">సరి రాశులలో (2,4,6,8,10,12)</b> <b>పాప–పుణ్య జంట కుప్పలు</b> ఒదిగి ఉంటాయి. మధ్యలో ఎటువంటి కిరణాలు లేకుండా శుద్ధంగా వేలితో 360° తిప్పుకొని చూడండి!
-        </div>
-
-        <div class="chakra3d-solo-shell" id="karma3dStage">
-          <canvas id="canvasKarma3d"></canvas>
-          <div class="w108-hud-top">
-            <div class="w108-hud-chip" id="karma3dHudRasi">☸ రాశి #10 • సూక్ష్మ ఆస్తి (కేంద్రం)</div>
-            <div class="w108-hud-chip" style="border-color:#4ade80; color:#bbf7d0;" id="karma3dHudMode">👤 నా జాతక కుప్పల ఎత్తు</div>
-          </div>
-          <div class="w108-hint-bot">👆 1 వేలితో 3D తిప్పండి • 2 వేళ్ళతో జూమ్ • ఏ పుణ్య/పాప కుప్పపై ట్యాప్ చేసినా ఆ రాశి పూర్తి వివరాలు కనిపిస్తాయి</div>
-        </div>
-
-        <!-- 3D KARMACHAKRAM CONTROLS -->
-        <div class="kala3d-ctrl-bar no-print" style="justify-content:center; margin-bottom:6px;">
-          <button class="ctrl-btn active accent-green" id="btnK3dPersonal" onclick="toggleKarma3dPersonalHeights()">👤 నా జాతక కుప్పల ఎత్తు</button>
-          <button class="ctrl-btn active accent-gold" id="btnK3dBeam" onclick="toggleKarma3dSpotlight()">☀ లైవ్ ఫోకస్ (47వ)</button>
-          <button class="ctrl-btn" id="btnK3dSpin" onclick="toggleKarma3dSpin()">▶ చక్రం తిప్పు</button>
-          <button class="ctrl-btn active" id="btnK3dCamIso" onclick="setKarma3dCam('iso')">🌐 3D ఏటవాలు</button>
-          <button class="ctrl-btn" id="btnK3dCamLow" onclick="setKarma3dCam('low')">⛰ కుప్పల ఎత్తు (పక్కనుండి)</button>
-          <button class="ctrl-btn" id="btnK3dCamTop" onclick="setKarma3dCam('top')">⬇ పైనుండి</button>
-        </div>
-
-        <!-- 12 RASI HEAP QUICK-SELECT STRIP -->
-        <div class="w108-rasi-strip no-print" id="karma3dRasiStrip"></div>
-
-        <!-- SELECTED 3D RASI HEAP LIVE EXPLANATION -->
-        <div id="karma3dSelectedBox" class="step-box mixed" style="margin-top:6px; margin-bottom:0;"></div>
-      </div>
-
-      <!-- BOOK-AUTHENTIC ADDITION: LAGNALU vs RASULU (WHY RASI = HEAP) + 2 KENDRAS -->
-      <div class="panel-2d" style="border-color:#38bdf8;">
-        <div class="section-h"><span>📖 గ్రంథ రహస్యం — “లగ్నాలు (కాలచక్రం) × రాశులు (కర్మచక్రం)” &amp; 2 కేంద్రాలు</span></div>
-        <div class="grid-3-eq">
-          <div class="step-box punya" style="margin-bottom:0;">
-            <span class="step-num">⛰ రాశి అంటే ఏమిటి? (కుప్ప)</span>
-            కళ్ళంలో ధాన్యాన్ని కుప్పగా పోసినట్లే, మనిషి గత జన్మలలో చేసిన పాపపుణ్యాలను <b>12 కుప్పలుగా</b> (రాశులుగా) కర్మచక్రంలో నిల్వ చేస్తారు. అందుకే <b>కాలచక్రంలోని 12 భాగాలను “లగ్నాలు”</b> అని, <b>కర్మచక్రంలోని 12 భాగాలను “రాశులు (కుప్పలు)”</b> అని త్రైత సిద్ధాంతం స్పష్టంగా వేరు చేస్తుంది!
-          </div>
-          <div class="step-box mixed" style="margin-bottom:0;">
-            <span class="step-num">★ కేంద్రాలు 4 కాదు — కేవలం 2 మాత్రమే!</span>
-            సంప్రదాయ జ్యోతిష్యంలో 1, 4, 7, 10 లను కేంద్రాలు అంటారు. కానీ త్రైత సిద్ధాంతం ప్రకారం <b>1 (పుణ్య కోణం), 7 (పాప కోణం)</b> కాబట్టి కేంద్రాలు కావు — <b>అంగీ (1–6) కి మధ్యలో 4వ రాశి</b> మరియు <b>అర్ధాంగీ (7–12) కి మధ్యలో 10వ రాశి</b> మాత్రమే నిజమైన <b>2 కేంద్రాలు</b> (పుట 88–93)!
-          </div>
-          <div class="step-box cyan" style="margin-bottom:0;">
-            <span class="step-num">✦ 9వ &amp; 11వ రాశులు — కర్మాతీత చిహ్నాలు</span>
-            1–6 రాశులు <b>అంగీ (శరీర–ప్రాపంచిక భాగం)</b>, 7–12 రాశులు <b>అర్ధాంగీ (భార్య–పరమాత్మ భాగం)</b>. ఇందులో <b>9వ రాశి (పరమాత్మ ధనం / భాగ్యం)</b> మరియు <b>11వ రాశి (పరమాత్మ జ్ఞానం / గ్రాహితశక్తి)</b> మోక్ష సాధనకు అత్యంత కీలకమైనవి (పుట 104–108).
-          </div>
+          </span>
         </div>
       </div>
+      <p class="fs-top-desc">
+        <b>రాశి అంటే కుప్ప (ధాన్యం కుప్పలా పోయబడినది):</b> కర్మచక్రంలోని 12 రాశులలో మీ పాపపుణ్యాలు <b>సహజమైన 3D కుప్పలుగా</b> ఉంటాయి! <b style="color:#a3e635;">1, 5, 9 (పుణ్య కోణం)</b> లో శుద్ధ <b>పుణ్య కుప్పలు</b>, <b style="color:#f87171;">3, 7, 11 (పాప కోణం)</b> లో <b>పాప కుప్పలు</b>, మరియు <b style="color:#fde047;">సరి రాశులలో (2,4,6,8,10,12)</b> <b>పాప–పుణ్య జంట కుప్పలు</b> ఉంటాయి. ఎడమ ప్యానెల్‌లో <b>త్రియోగ (కర్మ • బ్రహ్మ • భక్తి)</b> &amp; కుడి ప్యానెల్‌లో <b>జన్మ పుణ్య–పాప గ్రాఫ్ + త్రాసు</b> చూడండి!
+      </p>
+    </div>
 
-
-      <div class="grid-2d">
-        <div class="panel-2d">
-          <div class="section-h">☸ త్రైత సిద్ధాంత కర్మచక్రము (కర్మపత్రము)</div>
-          <div class="section-p">పుటలు 30–31, 85–109: <b>1, 5, 9 పుణ్య కోణం</b> (ఆకుపచ్చ), <b>3, 7, 11 పాప కోణం</b> (ఎరుపు), <b>సరి స్థానాలు (2,4,6,8,10,12) పుణ్య–పాప మిశ్రమం</b>. కేంద్రాలు కేవలం <b>2 (4వ, 10వ స్థానాలు)</b>.</div>
-          <div class="svg-wrap" id="karmaSvgWrap"></div>
+    <!-- FULL-SCREEN 3D KARMACHAKRAM STAGE WITH FLOATING COLLAPSIBLE SIDE PANELS -->
+    <div class="fs-stage-wrap">
+      <button class="stage-center-btn no-print" id="centerBtnKarma" onclick="toggleImmersiveCenterMode('karma')" title="3D కర్మచక్రాన్ని స్క్రీన్ మధ్యలోకి పూర్తి స్క్రీన్‌లో చూడండి">⬆ మధ్యలోకి</button>
+      <div class="chakra3d-solo-shell" id="karma3dStage">
+        <canvas id="canvasKarma3d"></canvas>
+        <div class="w108-hud-top">
+          <div class="w108-hud-chip" id="karma3dHudRasi">☸ రాశి #10 • సూక్ష్మ ఆస్తి (కేంద్రం)</div>
+          <div class="w108-hud-chip" style="border-color:#4ade80; color:#bbf7d0;" id="karma3dHudMode">👤 నా జాతక కుప్పల ఎత్తు</div>
         </div>
-        <div class="panel-2d">
-          <div class="section-h">▣ చతురస్ర కర్మపత్రము (46వ పటము)</div>
-          <div class="karma-sq" id="karmaSquareGrid"></div>
-          <div id="karmaDetailBox" class="step-box" style="margin-top:8px;"></div>
-        </div>
-      </div>
-      <div class="panel-2d">
-        <div class="section-h">📋 12 కర్మ స్థానాల సమగ్ర పట్టిక</div>
-        <div style="overflow-x:auto;">
-          <table class="karma-grid-table">
-            <thead><tr><th>స్థానం</th><th>భాగం</th><th>కర్మ స్వభావం</th><th>ముఖ్య అంశాలు</th><th>1×7 వ్యతిరేకం</th></tr></thead>
-            <tbody id="karmaFullTableBody"></tbody>
-          </table>
-        </div>
+        <div class="w108-hint-bot">👆 1 వేలితో 3D తిప్పండి • 2 వేళ్ళతో జూమ్ • ఏ పుణ్య/పాప కుప్పపై ట్యాప్ చేసినా కుడి ప్యానెల్‌లో గ్రాఫ్, త్రాసు &amp; 3 గ్రంథాల సాక్ష్యం మారుతుంది</div>
       </div>
 
-      <!-- COMPLETE BOOK-BASED KARMACHAKRAM MODULES -->
-      <div class="panel-2d" style="border-color:#f5c542;">
-        <div class="section-h">
-          <span>📚 కర్మచక్రం సంపూర్ణ గ్రంథ విజ్ఞానం — 3 కర్మ పొరలు (ప్రారబ్ధ • సంచిత • ఆగామి) &amp; జ్ఞానాగ్ని</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
-            <button class="jf-mini-btn red" id="btnKarmaJnanaAgni" onclick="toggleKarmaJnanaAgni()">🔥 జ్ఞానాగ్ని పరీక్ష (గీత 4:37)</button>
-            <button class="jf-mini-btn blue" onclick="speakKarmaChakramFull()">🔊 కర్మచక్రం వినండి</button>
-            <button class="jf-mini-btn amber" onclick="switchTabByName('3d'); setCameraView('karma');">🌐 3D కర్మచక్రం జూమ్</button>
+      <!-- LEFT SIDE PANEL: TRI-YOGA + 3D CAMERA + 1-12 RASI QUICK PICKER -->
+      <aside id="karmaLeftPanel" class="side-panel side-left fs-side-panel">
+        <div class="card" style="border-color:rgba(245,197,66,0.5);">
+          <div class="card-title"><span>🕉 భగవద్గీత త్రియోగ 3D ప్రదర్శన</span></div>
+          <div class="triyoga-bar no-print" role="group" aria-label="త్రియోగ 3D ప్రదర్శన">
+            <button class="ty-btn ty-none active" id="btnTriYogaNone" onclick="setKarmaYogaMode('none')">↺ సాధారణ స్థితి<br><span style="font-size:9px; opacity:.82;">3 కర్మ పొరలు</span></button>
+            <button class="ty-btn ty-karma" id="btnTriYogaKarma" onclick="setKarmaYogaMode('karma_yoga')">🛡 కర్మ యోగము<br><span style="font-size:9px; opacity:.88;">ఆగామి నిరోధం</span></button>
+            <button class="ty-btn ty-brahma" id="btnTriYogaBrahma" onclick="setKarmaYogaMode('brahma_yoga')">🔥 బ్రహ్మ యోగము<br><span style="font-size:9px; opacity:.88;">సంచిత దహనం</span></button>
+            <button class="ty-btn ty-bhakti" id="btnTriYogaBhakti" onclick="setKarmaYogaMode('bhakti_yoga')">✨ భక్తి యోగము<br><span style="font-size:9px; opacity:.9;">సర్వకర్మ శూన్యం</span></button>
+          </div>
+          <div id="karmaTriYogaBanner" class="step-box mixed" style="margin-bottom:0; font-size:10.5px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>⚙ 3D కర్మచక్ర కంట్రోల్స్ &amp; కెమెరా</span></div>
+          <div class="btn-grid" style="margin-bottom:5px;">
+            <button class="ctrl-btn active accent-green" id="btnK3dPersonal" onclick="toggleKarma3dPersonalHeights()">👤 నా జాతక కుప్పల ఎత్తు</button>
+            <button class="ctrl-btn active accent-gold" id="btnK3dBeam" onclick="toggleKarma3dSpotlight()">☀ లైవ్ ఫోకస్ (47వ)</button>
+          </div>
+          <div class="btn-grid-4" style="grid-template-columns:1fr 1fr; gap:4px;">
+            <button class="ctrl-btn" id="btnK3dSpin" onclick="toggleKarma3dSpin()">▶ చక్రం తిప్పు</button>
+            <button class="ctrl-btn active" id="btnK3dCamIso" onclick="setKarma3dCam('iso')">🌐 3D ఏటవాలు</button>
+            <button class="ctrl-btn" id="btnK3dCamLow" onclick="setKarma3dCam('low')">⛰ కుప్పల ఎత్తు</button>
+            <button class="ctrl-btn" id="btnK3dCamTop" onclick="setKarma3dCam('top')">⬇ పైనుండి</button>
           </div>
         </div>
-        <div class="section-p">
-          మనిషి తలలోని 7వ ఆకాశంలో <b>కాలచక్రానికి క్రింద, గుణచక్రానికి పైన</b> కర్మచక్రం (కర్మపత్రం) ఉంటుంది. ఖగోళంలోని గ్రహ కిరణం ఫోకస్ లైట్‌లా పడినప్పుడు, కర్మచక్రం <b>రంగు పేపర్‌లా</b> పనిచేసి ఆ కర్మ ఫలాన్ని క్రింది గుణచక్రంపైకి పంపుతుంది (47వ పటం, పుట 95, 124).
+
+        <div class="card">
+          <div class="card-title"><span>⛰ 12 రాశి కుప్పల తక్షణ ఎంపిక</span></div>
+          <div class="w108-rasi-strip no-print" id="karma3dRasiStrip"></div>
+          <div id="karma3dSelectedBox" class="step-box mixed" style="margin-top:5px; margin-bottom:0; font-size:10.5px;"></div>
+        </div>
+      </aside>
+      <button class="panel-edge-btn edge-left" id="edgeBtnKarmaLeft" onclick="toggleChakraPanel('karma','left')" title="కర్మచక్ర కంట్రోల్స్ దాచు / చూపు">◀</button>
+
+      <!-- RIGHT SIDE PANEL: NATAL GRAPH + BALANCE SCALE + 3 SCRIPTURES + ALL BELOW BOOK MATTER -->
+      <aside id="karmaRightPanel" class="side-panel side-right fs-side-panel">
+        <!-- SIMPLE 12-HOUSE NATAL PUNYA-PAPA BAR GRAPH (6+6 ANGI & ARDHANGI) -->
+        <div id="karmaNatalGraphCard" class="natal-karma-graph-card"></div>
+
+        <!-- ⚖️ LIVE PUNYA + PAPA BALANCE METER & 3 SCRIPTURES TESTIMONY -->
+        <div id="karmaBalanceScaleCard" class="karma-scale-card" style="margin-top:0; margin-bottom:8px;"></div>
+
+        <!-- BOOK-AUTHENTIC ADDITION: LAGNALU vs RASULU + 2 KENDRAS -->
+        <div class="panel-2d" style="border-color:#38bdf8;">
+          <div class="section-h"><span>📖 గ్రంథ రహస్యం — “లగ్నాలు × రాశులు” &amp; 2 కేంద్రాలు</span></div>
+          <div class="grid-3-eq">
+            <div class="step-box punya" style="margin-bottom:0;">
+              <span class="step-num">⛰ రాశి అంటే ఏమిటి? (కుప్ప)</span>
+              కళ్ళంలో ధాన్యాన్ని కుప్పగా పోసినట్లే, మనిషి గత జన్మలలో చేసిన పాపపుణ్యాలను <b>12 కుప్పలుగా</b> (రాశులుగా) కర్మచక్రంలో నిల్వ చేస్తారు. అందుకే <b>కాలచక్రంలోని 12 భాగాలను “లగ్నాలు”</b> అని, <b>కర్మచక్రంలోని 12 భాగాలను “రాశులు (కుప్పలు)”</b> అని త్రైత సిద్ధాంతం స్పష్టంగా వేరు చేస్తుంది!
+            </div>
+            <div class="step-box mixed" style="margin-bottom:0;">
+              <span class="step-num">★ కేంద్రాలు 4 కాదు — కేవలం 2 మాత్రమే!</span>
+              సంప్రదాయ జ్యోతిష్యంలో 1, 4, 7, 10 లను కేంద్రాలు అంటారు. కానీ త్రైత సిద్ధాంతం ప్రకారం <b>1 (పుణ్య కోణం), 7 (పాప కోణం)</b> కాబట్టి కేంద్రాలు కావు — <b>అంగీ (1–6) కి మధ్యలో 4వ రాశి</b> మరియు <b>అర్ధాంగీ (7–12) కి మధ్యలో 10వ రాశి</b> మాత్రమే నిజమైన <b>2 కేంద్రాలు</b> (పుట 88–93)!
+            </div>
+            <div class="step-box cyan" style="margin-bottom:0;">
+              <span class="step-num">✦ 9వ &amp; 11వ రాశులు — కర్మాతీత చిహ్నాలు</span>
+              1–6 రాశులు <b>అంగీ (శరీర–ప్రాపంచిక భాగం)</b>, 7–12 రాశులు <b>అర్ధాంగీ (భార్య–పరమాత్మ భాగం)</b>. ఇందులో <b>9వ రాశి (పరమాత్మ ధనం / భాగ్యం)</b> మరియు <b>11వ రాశి (పరమాత్మ జ్ఞానం / గ్రాహితశక్తి)</b> మోక్ష సాధనకు అత్యంత కీలకమైనవి (పుట 104–108).
+            </div>
+          </div>
         </div>
 
-        <div class="grid-2-eq">
-          <!-- Interactive 3-Layer Karma Tank -->
-          <div class="karma-tank-box">
-            <div class="karma-tank-layer" style="background:rgba(20,83,45,0.28);">
-              <div style="font-weight:800; color:#86efac; font-size:12px;">① పై పొర (తేలుతూ ఉండేది) — ప్రారబ్ధ కర్మ (ఈ జన్మ ఫలం)</div>
-              <div style="font-size:11px; color:#e2e8f0; margin-top:3px; line-height:1.48;">
-                పుట్టినప్పుడే 12 స్థానాలలో (జాఫతకము) నిర్ణయించబడిన కర్మ. కాలచక్రంలోని గ్రహ కిరణాలు పడినప్పుడు మాత్రమే <b>అనుభవించి ఖర్చవుతుంది</b> — దీనిని జ్ఞాని కూడా అనుభవించవలసిందే (గీత 4:37).
+        <!-- 3-LAYER KARMA TANK + TRI-YOGA + FILTER RULES -->
+        <div class="panel-2d" style="border-color:#f5c542;">
+          <div class="section-h">
+            <span>📚 3 కర్మ పొరలు &amp; భగవద్గీత త్రియోగ మార్గాలు</span>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;" class="no-print">
+              <button class="jf-mini-btn dark" style="padding:4px 7px; font-size:10px;" id="btnTankYogaNone" onclick="setKarmaYogaMode('none')">↺</button>
+              <button class="jf-mini-btn green" style="padding:4px 7px; font-size:10px;" id="btnTankYogaKarma" onclick="setKarmaYogaMode('karma_yoga')">🛡 కర్మ</button>
+              <button class="jf-mini-btn red" style="padding:4px 7px; font-size:10px;" id="btnTankYogaBrahma" onclick="setKarmaYogaMode('brahma_yoga')">🔥 బ్రహ్మ</button>
+              <button class="jf-mini-btn amber" style="padding:4px 7px; font-size:10px;" id="btnTankYogaBhakti" onclick="setKarmaYogaMode('bhakti_yoga')">✨ భక్తి</button>
+            </div>
+          </div>
+          <div class="karma-tank-box" style="margin-bottom:7px;">
+            <div class="karma-tank-layer" id="karmaLayerPrarabdha" style="background:rgba(20,83,45,0.28);">
+              <div style="font-weight:800; color:#86efac; font-size:11.5px;">① పై పొర (తేలుతూ ఉండేది) — ప్రారబ్ధ కర్మ (ఈ జన్మ ఫలం)</div>
+              <div style="font-size:10.5px; color:#e2e8f0; margin-top:3px; line-height:1.45;" id="karmaPrarabdhaTxt">
+                పుట్టినప్పుడే 12 స్థానాలలో (జాఫతకము) నిర్ణయించబడిన కర్మ. కాలచక్రంలోని గ్రహ కిరణాలు పడినప్పుడు మాత్రమే <b>అనుభవించి ఖర్చవుతుంది</b> — అయితే <b>భక్తి యోగం</b> ద్వారా దేవునికి ఇష్టుడైతే దేవుడు ఏ కర్మనైనా లేకుండా చేయగలడు!
               </div>
             </div>
             <div class="karma-tank-layer" id="karmaLayerSanchita" style="background:rgba(30,58,138,0.28);">
-              <div style="font-weight:800; color:#7dd3fc; font-size:12px;">② మధ్య/క్రింది పొర (అణిగి ఉండేది) — సంచిత కర్మ (గత జన్మల నిల్వ)</div>
-              <div style="font-size:11px; color:#e2e8f0; margin-top:3px; line-height:1.48;" id="karmaSanchitaTxt">
+              <div style="font-weight:800; color:#7dd3fc; font-size:11.5px;">② మధ్య/క్రింది పొర (అణిగి ఉండేది) — సంచిత కర్మ (గత జన్మల నిల్వ)</div>
+              <div style="font-size:10.5px; color:#e2e8f0; margin-top:3px; line-height:1.45;" id="karmaSanchitaTxt">
                 అనేక జన్మలుగా కూడబెట్టుకున్న పాపపుణ్యాల పెద్ద నిల్వ. ఇందులో నుండే ప్రతి కొత్త జన్మకు కొంత భాగం ప్రారబ్ధంగా బయటకు వస్తుంది.
               </div>
             </div>
             <div class="karma-tank-layer" id="karmaLayerAgami" style="background:rgba(127,29,29,0.26);">
-              <div style="font-weight:800; color:#fca5a5; font-size:12px;">③ అడుగు పొర (కొత్తగా జమయ్యేది) — ఆగామి కర్మ (ప్రతి 69 సం. 5 నె. 10 ది.)</div>
-              <div style="font-size:11px; color:#e2e8f0; margin-top:3px; line-height:1.48;" id="karmaAgamiTxt">
+              <div style="font-weight:800; color:#fca5a5; font-size:11.5px;">③ అడుగు పొర (కొత్తగా జమయ్యేది) — ఆగామి కర్మ (ప్రతి 69 సం. 5 నె. 10 ది.)</div>
+              <div style="font-size:10.5px; color:#e2e8f0; margin-top:3px; line-height:1.45;" id="karmaAgamiTxt">
                 అజ్ఞానంతో మనిషి చేసే కొత్త పాపపుణ్యాలు గ్రహ కిరణాల ద్వారా తిరిగి పైకి ఎక్కి ఇక్కడ జమ అవుతాయి; <b>69 సంవత్సరాల 5 నెలల 10 దినాలకు</b> ఇవి సంచితంగా మారుతాయి.
               </div>
             </div>
           </div>
-
-          <!-- 4 Filter Rules -->
-          <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
             <div class="step-box punya" style="margin-bottom:0;">
               <span class="step-num">✔ వడపోత సూత్రం 1 — పుణ్య కోణం (1, 5, 9 స్థానాలు)</span>
               మిత్ర గ్రహం ఉంటే సంపూర్ణ పుణ్య ఫలం లభిస్తుంది; శత్రు గ్రహం (లేదా హస్తం) పడితే ఆ పుణ్యాన్ని అడ్డుకుని ఇబ్బంది కలిగిస్తుంది (పుట 214, 261).
@@ -2366,119 +3161,149 @@
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- PERSONALIZED 1x7 OPPOSITE AXES (ANGI 1-6 vs ARDHANGI 7-12) -->
-      <div class="panel-2d" style="border-color:#38bdf8;">
-        <div class="section-h"><span>⚖️ అంగీ (1–6) × అర్ధాంగీ (7–12) — 6 వ్యతిరేక (1×7) జతలపై మీ వ్యక్తిగత కర్మ బలం</span></div>
-        <div class="section-p">కర్మచక్రంలోని ప్రతి స్థానానికి సరిగ్గా ఎదురుగా (7వ స్థానం) దాని వ్యతిరేక/పూరక జత ఉంటుంది (పుట 100–110). మీ జన్మ 30 + నేటి గోచారం 30 ఆధారంగా 6 జతల స్థితి:</div>
-        <div id="karmaAxesGrid" class="grid-2-eq"></div>
-      </div>
+        <!-- 46TH SQUARE KARMA PATRAM -->
+        <div class="panel-2d">
+          <div class="section-h">▣ చతురస్ర కర్మపత్రము (46వ)</div>
+          <div class="karma-sq" id="karmaSquareGrid" style="margin-top:6px;"></div>
+          <div id="karmaDetailBox" class="step-box" style="margin-top:6px;"></div>
+        </div>
+
+        <!-- 12 HOUSES TABLE -->
+        <div class="panel-2d">
+          <div class="section-h">📋 12 కర్మ స్థానాల సమగ్ర పట్టిక</div>
+          <div style="overflow-x:auto;">
+            <table class="karma-grid-table" style="font-size:10px;">
+              <thead><tr><th>స్థానం</th><th>భాగం</th><th>స్వభావం</th><th>ముఖ్య అంశాలు</th><th>1×7</th></tr></thead>
+              <tbody id="karmaFullTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PERSONALIZED 1x7 OPPOSITE AXES -->
+        <div class="panel-2d" style="border-color:#38bdf8;">
+          <div class="section-h"><span>⚖️ అంగీ (1–6) × అర్ధాంగీ (7–12) — 6 వ్యతిరేక (1×7) జతలు</span></div>
+          <div id="karmaAxesGrid" class="grid-2-eq"></div>
+        </div>
+      </aside>
+      <button class="panel-edge-btn edge-right" id="edgeBtnKarmaRight" onclick="toggleChakraPanel('karma','right')" title="కర్మచక్ర గ్రాఫ్ &amp; వివరాలు దాచు / చూపు">▶</button>
     </div>
   </div>
 </section>
 
 <!-- ==================== TAB 6: ◎ గుణచక్రం (2D — PURE 3 CONCENTRIC RINGS) ==================== -->
 <section id="view-guna" class="view-section">
-  <div class="view-scroll">
-    <div class="container">
-      <!-- ==================== NEW: 3D GUNACHAKRAM (PURE 3 CONCENTRIC RINGS — ZERO 12 LINES!) ==================== -->
-      <div class="panel-2d" style="border-color:#34d399;">
-        <div class="section-h">
-          <span>◎ 3D గుణచక్రము (మాయాచక్రము) — 3 ఏకకేంద్ర వలయాలు &amp; 4వ గుణరహిత ఆత్మ స్థానం</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+  <div class="fs-chakra-layout">
+    <!-- TOP IMPORTANT MATTER (ALWAYS VISIBLE ABOVE FULL-SCREEN 3D) -->
+    <div class="fs-top-matter">
+      <div class="fs-top-row">
+        <div class="fs-top-title">◎ 3D గుణచక్రము (మాయాచక్రము) — 3 ఏకకేంద్ర వలయాలు &amp; 4వ గుణరహిత ఆత్మ స్థానం</div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;" class="no-print">
+          <button class="jf-mini-btn amber mob-only-btn" id="btnTopMatterGuna" onclick="toggleTopMatterCollapse('guna')">▲ వివరాలు దాచు</button>
+          <button class="jf-mini-btn dark" id="btnFsGuna" onclick="toggleChakraFullscreen('guna')">⛶ పూర్తి స్క్రీన్</button>
+          <button class="jf-mini-btn blue" id="btnMagQuick_guna" onclick="togglePanelMagnifier()" title="సైడ్ ప్యానెల్ అక్షరాలు భూతద్దంలో పెద్దగా చూడండి">🔍 భూతద్దం</button>
+          <span class="fs-extra-btns" style="display:inline-flex; gap:5px; flex-wrap:wrap;">
             <button class="jf-mini-btn blue" onclick="speakGunaChakramFull()">🔊 గుణచక్రం వినండి</button>
             <button class="jf-mini-btn amber" onclick="switchTabByName('3d'); setCameraView('guna');">🌐 4-చక్రాల 3D</button>
-          </div>
-        </div>
-        <div class="section-p" style="margin-bottom:8px;">
-          <b>పుటలు 34–43, 76–83 (పటాలు 29–32):</b> గుణచక్రానికి <b>12 నిలువు గీతలు ఎప్పటికీ ఉండవు!</b> బయట <b>తామస వలయం (× • 108)</b>, మధ్యలో <b>రాజస సుడి వలయం (◎ • 108)</b>, లోపల <b>సాత్త్విక తరంగ వలయం (〜 • 108)</b> = మొత్తం <b>324 కర్మలు</b>. వీటి మధ్యలో <b>4వ గుణరహిత ఆత్మ కేంద్రం</b> ఉంది. 3D లో తిప్పుకొని <b>3-పొరల జీవుడు (బుద్ధి • చిత్తం • అహం)</b> 4 స్థితులలో ఎలా ఉంటాడో ప్రత్యక్షంగా చూడండి!
-        </div>
-
-        <div class="chakra3d-solo-shell" id="guna3dStage" style="border-color:rgba(52,211,153,0.6);">
-          <canvas id="canvasGuna3d"></canvas>
-          <div class="w108-hud-top">
-            <div class="w108-hud-chip" style="border-color:#34d399; color:#a7f3d0;" id="guna3dHudState">◎ తామసుడు (29వ పటం)</div>
-            <div class="w108-hud-chip" style="border-color:#f5c542; color:#fef08a;" id="guna3dHudSize">📏 గుణ పరిమాణం: #3 (1–9 స్కేల్)</div>
-          </div>
-          <div class="w108-hint-bot">👆 1 వేలితో 3D తిప్పండి • 2 వేళ్ళతో జూమ్ • బ్రహ్మయోగి (32) నొక్కితే ఆత్మ రక్షణ కవచం కనిపిస్తుంది!</div>
-        </div>
-
-        <!-- 4 BOOK DIAGRAM STATES + 3D CAMERA & SLEEP CONTROLS -->
-        <div class="btn-grid-4 no-print" style="margin-bottom:6px;">
-          <button class="ctrl-btn active accent-red" id="g3dBtnTamasa" onclick="setGunaJeevaState('tamasa')">❌ తామసుడు (29)</button>
-          <button class="ctrl-btn accent-gold" id="g3dBtnRajasa" onclick="setGunaJeevaState('rajasa')">◎ రాజసుడు (30)</button>
-          <button class="ctrl-btn accent-green" id="g3dBtnSattvika" onclick="setGunaJeevaState('sattvika')">〜 సాత్త్వికుడు (31)</button>
-          <button class="ctrl-btn accent-cyan" id="g3dBtnYoga" onclick="setGunaJeevaState('yoga')">ॐ బ్రహ్మయోగి (32)</button>
-        </div>
-
-        <div class="kala3d-ctrl-bar no-print" style="justify-content:center; margin-bottom:6px;">
-          <button class="ctrl-btn active" id="btnG3dSpin" onclick="toggleGuna3dSpin()">⏸ వలయాలు ఆపు</button>
-          <button class="ctrl-btn accent-cyan" id="btnG3dSleep" onclick="toggleGuna3dSleep()">☀ మెలుకువ (కర్మ నీడ ఆన్)</button>
-          <button class="ctrl-btn active" id="btnG3dCamIso" onclick="setGuna3dCam('iso')">🌐 3D ఏటవాలు</button>
-          <button class="ctrl-btn" id="btnG3dCamTop" onclick="setGuna3dCam('top')">⬇ పైనుండి</button>
-          <button class="ctrl-btn" id="btnG3dCamJeeva" onclick="setGuna3dCam('jeeva')">🔍 జీవుని జూమ్</button>
-        </div>
-
-        <!-- 1 TO 9 GUNA SIZE INTENSITY SLIDER (BOOK p.39) -->
-        <div class="slider-row no-print" style="margin-bottom:6px;">
-          <div class="slider-label">
-            <span>📏 ప్రతి గుణంలోని 9 పరిమాణాలు (1 = అతి పెద్దది/బలమైనది → 9 = అతి చిన్నది/క్షణికం • పుట 39)</span>
-            <span id="guna3dSizeTxt" style="color:#fde047; font-weight:800;">పరిమాణం #3</span>
-          </div>
-          <input type="range" id="guna3dSizeSlider" min="1" max="9" value="3" oninput="onGuna3dSizeSlider(this.value)">
-        </div>
-
-        <div id="guna3dLiveBox" class="step-box papa" style="margin-bottom:0;"></div>
-      </div>
-
-      <!-- BOOK-AUTHENTIC ADDITION: 9-SIZE SCALE & 29-32 DIAGRAMS COMPARISON -->
-      <div class="panel-2d" style="border-color:#a855f7;">
-        <div class="section-h"><span>📐 ప్రతి గుణంలోని 1–9 పరిమాణాల స్థాయిలు &amp; 324 కర్మల లెక్క (పుట 38–42)</span></div>
-        <div class="section-p" style="margin-bottom:6px;">ఒక్కో గుణం (ఉదా: క్రోధం లేదా దయ) లో <b>1 నుండి 9</b> వరకు 9 పరిమాణాలు ఉంటాయి. <b>1వ సంఖ్య</b> అతి పెద్దది (దీర్ఘకాలం బలంగా ఉండి పెద్ద కార్యాన్ని చేయిస్తుంది), <b>9వ సంఖ్య</b> అతి చిన్నది (క్షణంలో వచ్చి పోతుంది). ఏ సంఖ్యనైనా ట్యాప్ చేసి 3D లో తేడా చూడండి:</div>
-        <div class="guna-scale9-grid no-print" id="gunaScale9Grid"></div>
-        <div style="overflow-x:auto; margin-top:8px;">
-          <table class="karma-grid-table" style="margin-top:0;">
-            <thead>
-              <tr><th>పటం</th><th>జీవుని స్థితి</th><th>వలయం &amp; గుర్తు</th><th>మాయ బలం</th><th>ఆధ్యాత్మిక ఫలితం</th></tr>
-            </thead>
-            <tbody>
-              <tr onclick="setGunaJeevaState('tamasa')" style="cursor:pointer;">
-                <td style="font-weight:800; color:#fca5a5;">29వ పటం</td><td><b>తామసుడు</b></td><td>బయటి తామస వలయం (<b>×</b>) • 108</td><td>అత్యధిక అజ్ఞాన బంధం</td><td>సోమరితనం, అతి కోపం, ఆగామి పాప జమ</td>
-              </tr>
-              <tr onclick="setGunaJeevaState('rajasa')" style="cursor:pointer;">
-                <td style="font-weight:800; color:#fde047;">30వ పటం</td><td><b>రాజసుడు</b></td><td>మధ్య రాజస వలయం (<b>◎ సుడి</b>) • 108</td><td>చంచల సుడిగుండం</td><td>కోరికలు, పరుగులు, సుఖదుఃఖాల ఊయల</td>
-              </tr>
-              <tr onclick="setGunaJeevaState('sattvika')" style="cursor:pointer;">
-                <td style="font-weight:800; color:#86efac;">31వ పటం</td><td><b>సాత్త్వికుడు</b></td><td>లోపలి సాత్త్విక వలయం (<b>〜</b>) • 108</td><td>తక్కువ (పుణ్య బంధం)</td><td>శాంతం, దయ, వినయం, జ్ఞాన అన్వేషణ</td>
-              </tr>
-              <tr onclick="setGunaJeevaState('yoga')" style="cursor:pointer;">
-                <td style="font-weight:800; color:#7dd3fc;">32వ పటం</td><td><b>బ్రహ్మయోగి</b></td><td>4వ <b>గుణరహిత ఆత్మ కేంద్రం</b></td><td><b>0% (మాయ లేదు!)</b></td><td>కర్మాతీత స్థితి — కొత్త ఆగామి అంటదు → మోక్షం!</td>
-              </tr>
-            </tbody>
-          </table>
+          </span>
         </div>
       </div>
+      <p class="fs-top-desc">
+        <b>పుటలు 34–43, 76–83 (పటాలు 29–32):</b> గుణచక్రానికి <b>12 నిలువు గీతలు ఎప్పటికీ ఉండవు!</b> బయట <b>తామస వలయం (× • 108)</b>, మధ్యలో <b>రాజస సుడి వలయం (◎ • 108)</b>, లోపల <b>సాత్త్విక తరంగ వలయం (〜 • 108)</b> = మొత్తం <b>324 కర్మలు</b>. వీటి మధ్యలో <b>4వ గుణరహిత ఆత్మ కేంద్రం</b> ఉంది. 3D లో తిప్పుకొని <b>3-పొరల జీవుడు (బుద్ధి • చిత్తం • అహం)</b> 4 స్థితులలో ఎలా ఉంటాడో ప్రత్యక్షంగా చూడండి!
+      </p>
+    </div>
 
+    <!-- FULL-SCREEN 3D GUNACHAKRAM STAGE WITH FLOATING COLLAPSIBLE SIDE PANELS -->
+    <div class="fs-stage-wrap">
+      <button class="stage-center-btn no-print" id="centerBtnGuna" onclick="toggleImmersiveCenterMode('guna')" title="3D గుణచక్రాన్ని స్క్రీన్ మధ్యలోకి పూర్తి స్క్రీన్‌లో చూడండి">⬆ మధ్యలోకి</button>
+      <div class="chakra3d-solo-shell" id="guna3dStage" style="border-color:rgba(52,211,153,0.6);">
+        <canvas id="canvasGuna3d"></canvas>
+        <div class="w108-hud-top">
+          <div class="w108-hud-chip" style="border-color:#34d399; color:#a7f3d0;" id="guna3dHudState">◎ తామసుడు (29వ పటం)</div>
+          <div class="w108-hud-chip" style="border-color:#f5c542; color:#fef08a;" id="guna3dHudSize">📏 గుణ పరిమాణం: #3 (1–9 స్కేల్)</div>
+        </div>
+        <div class="w108-hint-bot">👆 1 వేలితో 3D తిప్పండి • 2 వేళ్ళతో జూమ్ • బ్రహ్మయోగి (32) నొక్కితే ఆత్మ రక్షణ కవచం కనిపిస్తుంది!</div>
+      </div>
 
-      <div class="grid-2d">
+      <!-- LEFT SIDE PANEL: 4 JEEVA STATES + 3D CONTROLS + 1-9 SCALE -->
+      <aside id="gunaLeftPanel" class="side-panel side-left fs-side-panel">
+        <div class="card" style="border-color:rgba(52,211,153,0.45);">
+          <div class="card-title"><span>① జీవుని 4 స్థితులు (పటాలు 29–32)</span></div>
+          <div class="btn-grid-4 no-print" style="margin-bottom:5px;">
+            <button class="ctrl-btn active accent-red" id="g3dBtnTamasa" onclick="setGunaJeevaState('tamasa')">❌ తామసుడు (29)</button>
+            <button class="ctrl-btn accent-gold" id="g3dBtnRajasa" onclick="setGunaJeevaState('rajasa')">◎ రాజసుడు (30)</button>
+            <button class="ctrl-btn accent-green" id="g3dBtnSattvika" onclick="setGunaJeevaState('sattvika')">〜 సాత్త్వికుడు (31)</button>
+            <button class="ctrl-btn accent-cyan" id="g3dBtnYoga" onclick="setGunaJeevaState('yoga')">ॐ బ్రహ్మయోగి (32)</button>
+          </div>
+          <div id="guna3dLiveBox" class="step-box papa" style="margin-bottom:0; font-size:10.5px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>② 3D గుణచక్ర కంట్రోల్స్ &amp; కెమెరా</span></div>
+          <div class="btn-grid" style="margin-bottom:5px;">
+            <button class="ctrl-btn active" id="btnG3dSpin" onclick="toggleGuna3dSpin()">⏸ వలయాలు ఆపు</button>
+            <button class="ctrl-btn accent-cyan" id="btnG3dSleep" onclick="toggleGuna3dSleep()">☀ మెలుకువ (నీడ ఆన్)</button>
+          </div>
+          <div class="btn-grid-3">
+            <button class="ctrl-btn active" id="btnG3dCamIso" onclick="setGuna3dCam('iso')">🌐 3D ఏటవాలు</button>
+            <button class="ctrl-btn" id="btnG3dCamTop" onclick="setGuna3dCam('top')">⬇ పైనుండి</button>
+            <button class="ctrl-btn" id="btnG3dCamJeeva" onclick="setGuna3dCam('jeeva')">🔍 జీవుని జూమ్</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>③ 1–9 గుణ పరిమాణాలు (పుట 39)</span></div>
+          <div class="slider-row" style="margin-top:0; margin-bottom:6px;">
+            <div class="slider-label">
+              <span>1 = అతి పెద్దది → 9 = అతి చిన్నది</span>
+              <span id="guna3dSizeTxt" style="color:#fde047; font-weight:800;">పరిమాణం #3</span>
+            </div>
+            <input type="range" id="guna3dSizeSlider" min="1" max="9" value="3" oninput="onGuna3dSizeSlider(this.value)">
+          </div>
+          <div class="guna-scale9-grid no-print" id="gunaScale9Grid"></div>
+        </div>
+      </aside>
+      <button class="panel-edge-btn edge-left" id="edgeBtnGunaLeft" onclick="toggleChakraPanel('guna','left')" title="గుణచక్ర కంట్రోల్స్ దాచు / చూపు">◀</button>
+
+      <!-- RIGHT SIDE PANEL: ALL BELOW MATTER (TABLES, 2D SVG, 324 KARMAS, 6x6 PAIRS) -->
+      <aside id="gunaRightPanel" class="side-panel side-right fs-side-panel">
+        <div class="panel-2d" style="border-color:#a855f7;">
+          <div class="section-h"><span>📐 29–32 పటాల జీవుని స్థితుల పట్టిక</span></div>
+          <div style="overflow-x:auto;">
+            <table class="karma-grid-table" style="margin-top:0; font-size:10px;">
+              <thead>
+                <tr><th>పటం</th><th>జీవుని స్థితి</th><th>వలయం &amp; గుర్తు</th><th>మాయ బలం</th><th>ఫలితం</th></tr>
+              </thead>
+              <tbody>
+                <tr onclick="setGunaJeevaState('tamasa')" style="cursor:pointer;">
+                  <td style="font-weight:800; color:#fca5a5;">29వ</td><td><b>తామసుడు</b></td><td>తామస (<b>×</b>) • 108</td><td>అత్యధికం</td><td>సోమరితనం, అతి కోపం, ఆగామి పాపం</td>
+                </tr>
+                <tr onclick="setGunaJeevaState('rajasa')" style="cursor:pointer;">
+                  <td style="font-weight:800; color:#fde047;">30వ</td><td><b>రాజసుడు</b></td><td>రాజస (<b>◎</b>) • 108</td><td>చంచల సుడి</td><td>కోరికలు, పరుగులు, సుఖదుఃఖాలు</td>
+                </tr>
+                <tr onclick="setGunaJeevaState('sattvika')" style="cursor:pointer;">
+                  <td style="font-weight:800; color:#86efac;">31వ</td><td><b>సాత్త్వికుడు</b></td><td>సాత్త్విక (<b>〜</b>) • 108</td><td>తక్కువ</td><td>శాంతం, దయ, వినయం, జ్ఞానం</td>
+                </tr>
+                <tr onclick="setGunaJeevaState('yoga')" style="cursor:pointer;">
+                  <td style="font-weight:800; color:#7dd3fc;">32వ</td><td><b>బ్రహ్మయోగి</b></td><td>4వ <b>ఆత్మ కేంద్రం</b></td><td><b>0%</b></td><td>కర్మాతీతం → మోక్షం!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="panel-2d">
-          <div class="section-h">◎ త్రైత సిద్ధాంత గుణచక్రము (మాయాచక్రము)</div>
-          <div class="section-p">పుటలు 34–43, 76–83: గుణచక్రానికి <b>12 నిలువు గీతలు ఉండవు!</b> కేవలం <b>3 ఏకకేంద్ర వలయాలు</b> (తామస <b>×</b>, రాజస <b>సుడి</b>, సాత్త్విక <b>〜</b>) + మధ్యలో <b>గుణరహిత ఆత్మ కేంద్రం</b>.</div>
-          <div class="btn-grid-4" style="margin-bottom:8px;">
+          <div class="section-h">◎ 2D గుణచక్రము &amp; ⚖️ 12 గుణాలు (324 కర్మలు)</div>
+          <div class="btn-grid-4" style="margin-bottom:6px;">
             <button class="ctrl-btn active" id="gStateTamasa" onclick="setGunaJeevaState('tamasa')">తామసుడు (29)</button>
             <button class="ctrl-btn" id="gStateRajasa" onclick="setGunaJeevaState('rajasa')">రాజసుడు (30)</button>
             <button class="ctrl-btn" id="gStateSattvika" onclick="setGunaJeevaState('sattvika')">సాత్త్వికుడు (31)</button>
             <button class="ctrl-btn accent-gold" id="gStateYoga" onclick="setGunaJeevaState('yoga')">బ్రహ్మయోగి (32)</button>
           </div>
           <div class="svg-wrap" id="gunaSvgWrap"></div>
-        </div>
-        <div class="panel-2d">
-          <div class="section-h">⚖️ 12 గుణాల (6 శత్రు × 6 మిత్ర) &amp; 324 కర్మల లెక్క</div>
-          <div class="section-p">ప్రతి వలయంలో <b>6 చెడు × 9 = 54 పాపం</b> + <b>6 మంచి × 9 = 54 పుణ్యం</b> (108 మాయ). మూడు వలయాలలో మొత్తం <b>324 కర్మలు</b>.</div>
           <div class="guna-pair-grid">
             <div>
-              <div style="color:#fca5a5; font-weight:800; font-size:11.5px; margin-bottom:4px;">❌ 6 చెడు గుణాలు (పాపం)</div>
+              <div style="color:#fca5a5; font-weight:800; font-size:11px; margin-bottom:3px;">❌ 6 చెడు (పాపం)</div>
               <div class="guna-row bg-papa"><span>1. కామము</span><span>9</span></div>
               <div class="guna-row bg-papa" style="margin-top:3px;"><span>2. క్రోధము</span><span>9</span></div>
               <div class="guna-row bg-papa" style="margin-top:3px;"><span>3. లోభము</span><span>9</span></div>
@@ -2487,7 +3312,7 @@
               <div class="guna-row bg-papa" style="margin-top:3px;"><span>6. మత్సరము</span><span>9</span></div>
             </div>
             <div>
-              <div style="color:#86efac; font-weight:800; font-size:11.5px; margin-bottom:4px;">✔ 6 మంచి గుణాలు (పుణ్యం)</div>
+              <div style="color:#86efac; font-weight:800; font-size:11px; margin-bottom:3px;">✔ 6 మంచి (పుణ్యం)</div>
               <div class="guna-row bg-punya"><span>1. దానము</span><span>9</span></div>
               <div class="guna-row bg-punya" style="margin-top:3px;"><span>2. దయ</span><span>9</span></div>
               <div class="guna-row bg-punya" style="margin-top:3px;"><span>3. ఔదార్యము</span><span>9</span></div>
@@ -2496,55 +3321,42 @@
               <div class="guna-row bg-punya" style="margin-top:3px;"><span>6. ప్రేమ</span><span>9</span></div>
             </div>
           </div>
-          <div id="gunaStateExplain" class="step-box papa" style="margin-top:8px;"></div>
-        </div>
-      </div>
-
-      <!-- COMPLETE BOOK-BASED GUNACHAKRAM MODULES -->
-      <div class="panel-2d" style="border-color:#34d399;">
-        <div class="section-h">
-          <span>📚 గుణచక్రం (మాయాచక్రం) సంపూర్ణ గ్రంథ జ్ఞానం — 3 వలయాలు × 108 = 324 కర్మలు</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
-            <button class="jf-mini-btn blue" onclick="speakGunaChakramFull()">🔊 గుణచక్రం వినండి</button>
-            <button class="jf-mini-btn amber" onclick="switchTabByName('3d'); setCameraView('guna');">🌐 3D గుణచక్రం జూమ్</button>
-          </div>
-        </div>
-        <div class="grid-3-eq" style="margin-bottom:10px;">
-          <div class="step-box papa" style="margin-bottom:0;">
-            <span class="step-num">① బయటి వలయం — తామస గుణం (×) • 108</span>
-            6 చెడు గుణాలు × 9 పరిమాణాలు = <b>54 పాపం</b> + 6 మంచి గుణాలు × 9 = <b>54 పుణ్యం</b>. అజ్ఞానం, మొండితనం, సోమరితనం, అతి నిద్ర, హింసా ప్రవృత్తి ఇక్కడ ప్రేరేపితమవుతాయి (29వ పటం).
-          </div>
-          <div class="step-box mixed" style="margin-bottom:0;">
-            <span class="step-num">② మధ్య వలయం — రాజస గుణం (సుడి ◎) • 108</span>
-            6 చెడు × 9 = <b>54 పాపం</b> + 6 మంచి × 9 = <b>54 పుణ్యం</b>. సుడిగుండంలా ప్రాపంచిక కోరికలు, పరుగులు, ఆశ–నిరాశలు, అధిక వ్యామోహాలు ఇక్కడ నడుస్తాయి (30వ పటం).
-          </div>
-          <div class="step-box punya" style="margin-bottom:0;">
-            <span class="step-num">③ లోపలి వలయం — సాత్త్విక (〜) • 108 &amp; 4వ ఆత్మ కేంద్రం</span>
-            శాంతం, దయ, వినయం, జ్ఞాన శ్రద్ధ (31వ పటం). వీటికి లోపల ఉండే <b>4వ గుణరహిత ఆత్మ స్థానంలో</b> మాయ లేదు — అక్కడికి చేరినవాడే <b>బ్రహ్మయోగి</b> (32వ పటం)!
-          </div>
+          <div id="gunaStateExplain" class="step-box papa" style="margin-top:7px; margin-bottom:0;"></div>
         </div>
 
-        <div class="grid-2-eq">
-          <div class="step-box cyan" style="margin-bottom:0;">
-            <span class="step-num">❓ గుణచక్రానికి 12 నిలువు గీతలు ఎందుకు ఉండవు? (పుట 36–41)</span>
-            కాలచక్రం (12 రాశులు), కర్మచక్రం (12 స్థానాలు) లకు 12 భాగాలు ఉంటాయి; కానీ <b>గుణచక్రం కేవలం 3 ఏకకేంద్ర వలయాలుగా మాత్రమే</b> ఉంటుంది. ఎందుకంటే ఏ రాశి నుండి వచ్చిన కర్మ నీడైనా మనిషిలోని తమో–రజో–సత్త్వ గుణాల ద్వారానే అనుభవానికి రావాలి! పైగా ప్రతి గుణంలో <b>1 (అతి పెద్దది) నుండి 9 (అతి చిన్నది)</b> వరకు 9 పరిమాణాలు ఉంటాయి.
-          </div>
-          <div class="step-box mixed" style="margin-bottom:0;">
-            <span class="step-num">🧠 జీవుని 3 పొరలు (12వ పటం) &amp; నిద్ర విరామం (పుట 126–128)</span>
-            గుణచక్రంలో గుణం మేల్కొనగానే జీవుని 3 పొరలు వరుసగా స్పందిస్తాయి: <b>① బుద్ధి</b> (ఆలోచన) → <b>② చిత్తం</b> (మనస్సు ఆచరణ) → <b>③ అహం</b> (“నేను చేస్తున్నాను” అనే భావం). <b>గాఢ నిద్ర (త్రి+రా = రాత్రి)</b> వేళ సూర్యుని ఆజ్ఞతో కిరణాలు కాంతిహీనమై గుణచక్రంపై కర్మ నీడ పడదు — అందుకే నిద్రలో దుఃఖ అనుభవం ఆగిపోతుంది!
+        <div class="panel-2d" style="border-color:#34d399;">
+          <div class="section-h"><span>📚 గుణచక్రం సంపూర్ణ గ్రంథ జ్ఞానం (3 × 108 = 324)</span></div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="step-box papa" style="margin-bottom:0;">
+              <span class="step-num">① బయటి వలయం — తామస గుణం (×) • 108</span>
+              6 చెడు × 9 = <b>54 పాపం</b> + 6 మంచి × 9 = <b>54 పుణ్యం</b>. అజ్ఞానం, మొండితనం, సోమరితనం, అతి నిద్ర, హింసా ప్రవృత్తి ఇక్కడ ప్రేరేపితమవుతాయి (29వ పటం).
+            </div>
+            <div class="step-box mixed" style="margin-bottom:0;">
+              <span class="step-num">② మధ్య వలయం — రాజస గుణం (సుడి ◎) • 108</span>
+              6 చెడు × 9 = <b>54 పాపం</b> + 6 మంచి × 9 = <b>54 పుణ్యం</b>. సుడిగుండంలా ప్రాపంచిక కోరికలు, పరుగులు, ఆశ–నిరాశలు ఇక్కడ నడుస్తాయి (30వ పటం).
+            </div>
+            <div class="step-box punya" style="margin-bottom:0;">
+              <span class="step-num">③ లోపలి వలయం — సాత్త్విక (〜) • 108 &amp; 4వ ఆత్మ కేంద్రం</span>
+              శాంతం, దయ, వినయం, జ్ఞాన శ్రద్ధ (31వ పటం). వీటికి లోపల ఉండే <b>4వ గుణరహిత ఆత్మ స్థానంలో</b> మాయ లేదు — అక్కడికి చేరినవాడే <b>బ్రహ్మయోగి</b> (32వ పటం)!
+            </div>
+            <div class="step-box cyan" style="margin-bottom:0;">
+              <span class="step-num">❓ గుణచక్రానికి 12 నిలువు గీతలు ఎందుకు ఉండవు? (పుట 36–41)</span>
+              కాలచక్రం, కర్మచక్రం లకు 12 భాగాలు ఉంటాయి; కానీ <b>గుణచక్రం కేవలం 3 ఏకకేంద్ర వలయాలుగా మాత్రమే</b> ఉంటుంది. ఏ రాశి నుండి వచ్చిన కర్మ నీడైనా తమో–రజో–సత్త్వ గుణాల ద్వారానే అనుభవానికి రావాలి!
+            </div>
+            <div class="step-box mixed" style="margin-bottom:0;">
+              <span class="step-num">🧠 జీవుని 3 పొరలు (12వ పటం) &amp; నిద్ర విరామం (పుట 126–128)</span>
+              <b>① బుద్ధి</b> → <b>② చిత్తం</b> → <b>③ అహం</b>. <b>గాఢ నిద్ర (త్రి+రా = రాత్రి)</b> వేళ సూర్యుని ఆజ్ఞతో కిరణాలు కాంతిహీనమై గుణచక్రంపై కర్మ నీడ పడదు!
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- INTERACTIVE 6 BAD x 6 GOOD OPPOSITE GUNA PAIR EXPLORER -->
-      <div class="panel-2d" style="border-color:#f5c542;">
-        <div class="section-h">
-          <span>⚖️ 6 చెడు × 6 మంచి వ్యతిరేక గుణ జతల ప్రాక్టికల్ పరీక్ష (అజ్ఞాన బంధం × జ్ఞాన విముక్తి)</span>
+        <div class="panel-2d" style="border-color:#f5c542;">
+          <div class="section-h"><span>⚖️ 6 చెడు × 6 మంచి వ్యతిరేక గుణ జతల పరీక్ష</span></div>
+          <div id="gunaPairButtonsWrap" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;"></div>
+          <div id="gunaPairDetailBox"></div>
         </div>
-        <div class="section-p">క్రింది 6 వ్యతిరేక గుణ జతలలో దేనినైనా క్లిక్ చేసి — ఆ గుణం ప్రేరేపితమైనప్పుడు అజ్ఞాని ఎలా బంధింపబడతాడు, జ్ఞాని విచక్షణతో ఎలా 4వ ఆత్మ స్థానంలో నిలబడతాడో చూడండి:</div>
-        <div id="gunaPairButtonsWrap" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
-        <div id="gunaPairDetailBox"></div>
-      </div>
+      </aside>
+      <button class="panel-edge-btn edge-right" id="edgeBtnGunaRight" onclick="toggleChakraPanel('guna','right')" title="గుణచక్ర వివరాలు దాచు / చూపు">▶</button>
     </div>
   </div>
 </section>
@@ -5581,7 +6393,14 @@ function printCurrentView() {
 
 // ==================== 11. TOP LIVE BUTTON, DARK GREEN LIVE CLOCK & DYNAMIC TOPBAR SYNC ====================
 function syncTopbarHeight() {
+  if (document.body.classList.contains('chakra-immersive-fs')) {
+    onResize3D();
+    resizeActiveFullScreenChakras();
+    return;
+  }
   onResize3D();
+  resizeActiveFullScreenChakras();
+  if (typeof syncAllEdgeButtons === 'function') syncAllEdgeButtons();
 }
 
 function fmtNowClock12(nowDate) {
@@ -5590,9 +6409,11 @@ function fmtNowClock12(nowDate) {
 }
 
 function updateLiveClockDisplay() {
+  const txt = fmtNowClock12(new Date());
   const clk = document.getElementById('live3dTimeDisplay');
-  if (!clk) return;
-  clk.textContent = fmtNowClock12(new Date());
+  if (clk) clk.textContent = txt;
+  const immClk = document.getElementById('immFsClockDisplay');
+  if (immClk) immClk.textContent = txt;
 }
 
 function updateFloatingLiveBtn() {
@@ -5611,7 +6432,7 @@ function updateFloatingLiveBtn() {
 
 function onFloatingLiveClick() {
   setLiveTransitNow(true);
-  ['topLiveBtn', 'live3dTimeDisplay'].forEach(id => {
+  ['topLiveBtn', 'live3dTimeDisplay', 'immFsClockDisplay'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.classList.remove('sync-flash');
@@ -5623,16 +6444,21 @@ function onFloatingLiveClick() {
 }
 
 function jumpTo3DLive() {
+  if (state.symbol3DMode === 'mudra') set3DSymbolView('chihnam', true);
   switchTabByName('3d');
   onFloatingLiveClick();
 }
 
+let liveTickCounter = 0;
 function startLiveTicker() {
   if (liveTickerId) clearInterval(liveTickerId);
+  liveTickCounter = 0;
   updateLiveClockDisplay();
   liveTickerId = setInterval(() => {
     updateLiveClockDisplay();
     if (!state.isLiveTransit) return;
+    liveTickCounter++;
+    if (liveTickCounter % 5 !== 0) return;
     const now = new Date();
     const prevSign = state.transitChart ? state.transitChart.lagnaSign : -1;
     state.transitDateStr = getLocalDateStr(now);
@@ -5642,6 +6468,11 @@ function startLiveTicker() {
     if (prevSign !== state.transitChart.lagnaSign) {
       rebuild3DVisuals();
       if (kala3dReady) rebuildKala3DVisuals();
+      if (typeof syncKarmaHouseToSpotlight === 'function') {
+        syncKarmaHouseToSpotlight(false);
+        if (karma3dReady) rebuildKarma3DVisuals();
+        else updateKarma3DUIOnly();
+      }
     }
     if (document.getElementById('view-kala')?.classList.contains('active')) {
       renderKalaInfoTables();
@@ -5656,7 +6487,6 @@ function update3DUI() {
   const lag = LAGNAS[runIdx], hNum = getHouseNum(runIdx);
   const serial = Math.floor(runLon / (360/108)) + 1;
   const nakName = NAKSHATRAS[Math.floor((serial-1)/4)], pada = ((serial-1)%4)+1;
-  const v = evaluate3LayerVerdict(runIdx);
 
   document.getElementById('topProfileName').textContent = state.profile.name.slice(0, 16);
   document.getElementById('topBirthLagnaBadge').textContent = LAGNAS[state.natalChart.lagnaSign].name;
@@ -5673,38 +6503,44 @@ function update3DUI() {
   document.getElementById('liveNakText').textContent = `${nakName} • ${pada}వ పాదం`;
   document.getElementById('livePadaText').textContent = `పాదం #${serial} / 108`;
 
-  const ban = document.getElementById('overallVerdictBanner');
-  if (state.symbol3DMode === 'mudra' && state.simMode !== 'moksha' && state.isAwake) {
-    ban.className = 'verdict-banner v-strong-good';
-    ban.innerHTML = `🔱 దేవుని ముద్ర (సృష్ట్యాది 4 భాగాలు • 7 ఆకాశాలు)<div style="font-size:10.5px; font-weight:600; margin-top:3px;">1. మాయ/ప్రకృతి (చర+అచర) • 2. పరమాత్మ/సాక్షి (12×30°) • 3. ఆత్మ/తోలేవాడు (12×30°) • 4. జీవాత్మ/తోలబడేవాడు (ఖుర్ఆన్ 50:21, 34:2).</div>`;
-  } else {
-    ban.className = `verdict-banner ${v.verdictClass}`;
-    ban.innerHTML = `${v.verdictTitle}<div style="font-size:10.5px; font-weight:600; margin-top:3px;">${v.verdictSub}</div>`;
+  const tSignsSig = PLANET_META.map(p => Math.floor(state.transitChart.lons[p.id] / 30)).join(',');
+  const u3dSig = `${state.natalChart.jd}|${runIdx}|${tSignsSig}|${state.symbol3DMode}|${state.simMode}|${state.isAwake}|${state.layers.natal}|${state.layers.transit}|${state.layers.surya2h}`;
+  if (update3DUI._lastSig !== u3dSig) {
+    update3DUI._lastSig = u3dSig;
+    const v = evaluate3LayerVerdict(runIdx);
+
+    const ban = document.getElementById('overallVerdictBanner');
+    if (state.symbol3DMode === 'mudra' && state.simMode !== 'moksha' && state.isAwake) {
+      ban.className = 'verdict-banner v-strong-good';
+      ban.innerHTML = `🔱 దేవుని ముద్ర (సృష్ట్యాది 4 భాగాలు • 7 ఆకాశాలు)<div style="font-size:10.5px; font-weight:600; margin-top:3px;">1. మాయ/ప్రకృతి (చర+అచర) • 2. పరమాత్మ/సాక్షి (12×30°) • 3. ఆత్మ/తోలేవాడు (12×30°) • 4. జీవాత్మ/తోలబడేవాడు (ఖుర్ఆన్ 50:21, 34:2).</div>`;
+    } else {
+      ban.className = `verdict-banner ${v.verdictClass}`;
+      ban.innerHTML = `${v.verdictTitle}<div style="font-size:10.5px; font-weight:600; margin-top:3px;">${v.verdictSub}</div>`;
+    }
+
+    document.getElementById('boxKarmaNature').className = `step-box ${v.karma.type}`;
+    document.getElementById('txtKarmaNature').innerHTML = `<b>${hNum}వ స్థానం (${v.karma.part})</b> — <span style="color:var(--gold);">${v.karma.typeLabel}</span><br>${v.karma.full}`;
+    document.getElementById('txtLayer1').innerHTML = formatPlanetTags(v.nCell);
+    document.getElementById('txtLayer2').innerHTML = formatPlanetTags(v.tCell);
+    document.getElementById('txtLayer3').innerHTML = `<span class="planet-tag tag-surya2h">☀ 2గం. సూర్యుడు (${v.suryaIsMitra?'మిత్ర':'శత్రు'}) → ${lag.name}(1) &amp; ${LAGNAS[(runIdx+6)%12].name}(7)</span><div style="margin-top:3px;">${v.filterNote}</div>`;
+
+    const spEl = document.getElementById('live3dSpecialAlerts');
+    if (spEl) {
+      const tSpec = detectOwnHousesAndBaddhaShatrus(state.transitChart, state.natalChart.lagnaSign);
+      const ownTxt = tSpec.ownHouseList.length
+        ? `<b>★ గోచార స్వంత ఇల్లు:</b> ${tSpec.ownHouseList.map(o => `${o.planet.name}(${LAGNAS[o.signIdx].name})`).join(', ')}`
+        : 'గోచారంలో స్వంత ఇంట ఏ గ్రహమూ లేదు.';
+      const clTxt = tSpec.clashes.length
+        ? `<div style="color:#fca5a5; margin-top:3px;"><b>⚔ గోచార 1×7 బద్ధశత్రు:</b> ${tSpec.clashes.slice(0, 3).map(c => `${c.pA.short}×${c.pB.short}`).join(', ')}</div>`
+        : '<div style="color:#86efac; margin-top:3px;">✔ గోచార 1×7 బద్ధశత్రు ఘర్షణలు లేవు</div>';
+      spEl.innerHTML = ownTxt + clTxt;
+    }
+
+    document.getElementById('lagnaChips').innerHTML = LAGNAS.map(l => {
+      const isM = isMitraVargam(l.vargam), hn = getHouseNum(l.id);
+      return `<button class="lagna-chip ${isM?'mitra':'shatru'} ${l.id===runIdx?'running':''}" onclick="jumpToLagna(${l.id})">${l.name}<br><span style="opacity:.85;">${hn}వ</span></button>`;
+    }).join('');
   }
-
-  document.getElementById('boxKarmaNature').className = `step-box ${v.karma.type}`;
-  document.getElementById('txtKarmaNature').innerHTML = `<b>${hNum}వ స్థానం (${v.karma.part})</b> — <span style="color:var(--gold);">${v.karma.typeLabel}</span><br>${v.karma.full}`;
-  document.getElementById('txtLayer1').innerHTML = formatPlanetTags(v.nCell);
-  document.getElementById('txtLayer2').innerHTML = formatPlanetTags(v.tCell);
-  document.getElementById('txtLayer3').innerHTML = `<span class="planet-tag tag-surya2h">☀ 2గం. సూర్యుడు (${v.suryaIsMitra?'మిత్ర':'శత్రు'}) → ${lag.name}(1) &amp; ${LAGNAS[(runIdx+6)%12].name}(7)</span><div style="margin-top:3px;">${v.filterNote}</div>`;
-
-  // Compact Own-House & 1x7 Baddha Shatru alerts on 3D Right Panel
-  const spEl = document.getElementById('live3dSpecialAlerts');
-  if (spEl) {
-    const tSpec = detectOwnHousesAndBaddhaShatrus(state.transitChart, state.natalChart.lagnaSign);
-    const ownTxt = tSpec.ownHouseList.length
-      ? `<b>★ గోచార స్వంత ఇల్లు:</b> ${tSpec.ownHouseList.map(o => `${o.planet.name}(${LAGNAS[o.signIdx].name})`).join(', ')}`
-      : 'గోచారంలో స్వంత ఇంట ఏ గ్రహమూ లేదు.';
-    const clTxt = tSpec.clashes.length
-      ? `<div style="color:#fca5a5; margin-top:3px;"><b>⚔ గోచార 1×7 బద్ధశత్రు:</b> ${tSpec.clashes.slice(0, 3).map(c => `${c.pA.short}×${c.pB.short}`).join(', ')}</div>`
-      : '<div style="color:#86efac; margin-top:3px;">✔ గోచార 1×7 బద్ధశత్రు ఘర్షణలు లేవు</div>';
-    spEl.innerHTML = ownTxt + clTxt;
-  }
-
-  document.getElementById('lagnaChips').innerHTML = LAGNAS.map(l => {
-    const isM = isMitraVargam(l.vargam), hn = getHouseNum(l.id);
-    return `<button class="lagna-chip ${isM?'mitra':'shatru'} ${l.id===runIdx?'running':''}" onclick="jumpToLagna(${l.id})">${l.name}<br><span style="opacity:.85;">${hn}వ</span></button>`;
-  }).join('');
 
   updateFloatingLiveBtn();
 }
@@ -5738,7 +6574,9 @@ function renderAllUI() {
   drawWheel108();
   if (kala3dReady) rebuildKala3DVisuals();
   if (realSkyReady) updateRealSkySceneData();
+  if (typeof syncKarmaHouseToSpotlight === 'function') syncKarmaHouseToSpotlight(false);
   if (karma3dReady) rebuildKarma3DVisuals();
+  else if (typeof updateKarma3DUIOnly === 'function') updateKarma3DUIOnly();
   if (guna3dReady) updateGuna3DStateVisuals();
 }
 
@@ -5769,6 +6607,7 @@ function onTimeSlider(val) {
   document.getElementById('btnLive').classList.remove('active');
   state.transitMinutes = parseFloat(val);
   recomputeTransit(); update3DUI(); rebuild3DVisuals();
+  if (typeof syncKarmaHouseToSpotlight === 'function') { syncKarmaHouseToSpotlight(false); if (karma3dReady) rebuildKarma3DVisuals(); }
 }
 
 function jumpToLagna(targetIdx) {
@@ -5786,6 +6625,7 @@ function jumpToLagna(targetIdx) {
   state.transitMinutes = bestM;
   document.getElementById('timeSlider').value = bestM;
   recomputeTransit(); update3DUI(); rebuild3DVisuals();
+  if (typeof syncKarmaHouseToSpotlight === 'function') { syncKarmaHouseToSpotlight(false); if (karma3dReady) rebuildKarma3DVisuals(); }
 }
 function jumpToKumbha10() { jumpToLagna(10); }
 
@@ -5838,7 +6678,7 @@ function update3DSymbolLabelsText() {
     : 'బ్రహ్మనాడి • 7 ఆకాశాలు<br><span style="font-size:9px;color:#fef08a;">7 నాడీకేంద్రాలు (శరీరము = భూమి)</span>';
 }
 
-function set3DSymbolView(mode) {
+function set3DSymbolView(mode, silent = false) {
   state.symbol3DMode = mode;
   document.getElementById('btnViewChihnam')?.classList.toggle('active', mode === 'chihnam');
   document.getElementById('btnViewMudra')?.classList.toggle('active', mode === 'mudra');
@@ -5849,7 +6689,23 @@ function set3DSymbolView(mode) {
   update3DSymbolLabelsText();
   update3DUI();
   rebuild3DVisuals();
-  showToast(mode === 'mudra' ? '🔱 దేవుని ముద్ర (ప్రకృతి • పరమాత్మ • ఆత్మ • జీవాత్మ) 3D వీక్షణ!' : '☸ దేవుని చిహ్నము (కాల • కర్మ • గుణ • 30 హస్తాలు) 3D వీక్షణ!');
+  if (!silent) {
+    showToast(mode === 'mudra' ? '🔱 దేవుని ముద్ర (ప్రకృతి • పరమాత్మ • ఆత్మ • జీవాత్మ) 3D వీక్షణ!' : '🌐 3D చక్రాలు — దేవుని చిహ్నము (కాల • కర్మ • గుణ • 30 హస్తాలు)!');
+  }
+}
+
+function open3DChakraluTab() {
+  const wasMudra = (state.symbol3DMode === 'mudra');
+  const already3d = document.getElementById('view-3d')?.classList.contains('active');
+  if (wasMudra) {
+    set3DSymbolView('chihnam', true);
+  }
+  switchTabByName('3d');
+  if (wasMudra) {
+    showToast('🌐 3D చక్రాలు (బ్రహ్మ • కాల • కర్మ • గుణ • 30 హస్తాలు) వీక్షణకు మారింది!');
+  } else if (!already3d) {
+    update3DSymbolLabelsText();
+  }
 }
 
 function toggle3DSymbolViewQuick() {
@@ -5870,18 +6726,199 @@ function setCameraView(p, btn) {
   const map = { iso:[-0.78,0.98,13.8,-0.12], top:[0,0.14,11.2,1.4], side:[-1.55,1.46,13.5,-0.1], kala:[-0.35,0.58,9.2,1.7], karma:[-0.55,0.62,9.0,-0.25], guna:[-0.55,0.65,9.0,-2.2] };
   [camOrbit.targetTheta, camOrbit.targetPhi, camOrbit.targetRadius, camOrbit.targetY] = map[p];
 }
+function sync3DEdgeButtons() {
+  const lp = document.getElementById('leftPanel'), rp = document.getElementById('rightPanel');
+  const bL = document.getElementById('edgeBtn3dLeft'), bR = document.getElementById('edgeBtn3dRight');
+  const isMob = window.innerWidth <= 900;
+  const lHid = lp ? lp.classList.contains('hidden-panel') : true;
+  const rHid = rp ? rp.classList.contains('hidden-panel') : true;
+  if (bL) {
+    bL.classList.toggle('collapsed', lHid);
+    bL.classList.toggle('edge-mob-hidden', isMob && !rHid && lHid);
+    bL.innerHTML = lHid ? '⚙ కంట్రోల్స్ ▶' : (isMob ? '✕ కంట్రోల్స్ మూయి' : '◀');
+  }
+  if (bR) {
+    bR.classList.toggle('collapsed', rHid);
+    bR.classList.toggle('edge-mob-hidden', isMob && !lHid && rHid);
+    bR.innerHTML = rHid ? '◀ ⚖️ తీర్పు' : (isMob ? '✕ తీర్పు మూయి' : '▶');
+  }
+}
+
 function toggleSidePanel(side) {
   const lp = document.getElementById('leftPanel'), rp = document.getElementById('rightPanel');
-  if (side === 'left') { lp.classList.toggle('hidden-panel'); if (window.innerWidth <= 900 && !lp.classList.contains('hidden-panel')) rp.classList.add('hidden-panel'); }
-  else { rp.classList.toggle('hidden-panel'); if (window.innerWidth <= 900 && !rp.classList.contains('hidden-panel')) lp.classList.add('hidden-panel'); }
+  if (side === 'left') {
+    lp.classList.toggle('hidden-panel');
+    if (window.innerWidth <= 900 && !lp.classList.contains('hidden-panel')) rp.classList.add('hidden-panel');
+  } else {
+    rp.classList.toggle('hidden-panel');
+    if (window.innerWidth <= 900 && !rp.classList.contains('hidden-panel')) lp.classList.add('hidden-panel');
+  }
+  sync3DEdgeButtons();
+}
+
+const CHAKRA_PANEL_MAP = {
+  kala:  { l:'kalaLeftPanel',  r:'kalaRightPanel',  bL:'edgeBtnKalaLeft',  bR:'edgeBtnKalaRight',  fs:'btnFsKala',  rLbl:'📖 వివరాలు',        rClose:'✕ వివరాలు మూయి' },
+  karma: { l:'karmaLeftPanel', r:'karmaRightPanel', bL:'edgeBtnKarmaLeft', bR:'edgeBtnKarmaRight', fs:'btnFsKarma', rLbl:'📊 గ్రాఫ్ & త్రాసు', rClose:'✕ గ్రాఫ్ మూయి' },
+  guna:  { l:'gunaLeftPanel',  r:'gunaRightPanel',  bL:'edgeBtnGunaLeft',  bR:'edgeBtnGunaRight',  fs:'btnFsGuna',  rLbl:'📖 వివరాలు',        rClose:'✕ వివరాలు మూయి' }
+};
+
+function syncChakraEdgeButtons(viewKey) {
+  const cfg = CHAKRA_PANEL_MAP[viewKey];
+  if (!cfg) return;
+  const lp = document.getElementById(cfg.l), rp = document.getElementById(cfg.r);
+  const bL = document.getElementById(cfg.bL), bR = document.getElementById(cfg.bR);
+  const fsBtn = document.getElementById(cfg.fs);
+  const isMob = window.innerWidth <= 900;
+  const lHid = lp ? lp.classList.contains('hidden-panel') : false;
+  const rHid = rp ? rp.classList.contains('hidden-panel') : false;
+  if (bL) {
+    bL.classList.toggle('collapsed', lHid);
+    bL.classList.toggle('edge-mob-hidden', isMob && !rHid && lHid);
+    bL.innerHTML = lHid ? '⚙ కంట్రోల్స్ ▶' : (isMob ? '✕ కంట్రోల్స్ మూయి' : '◀');
+  }
+  if (bR) {
+    bR.classList.toggle('collapsed', rHid);
+    bR.classList.toggle('edge-mob-hidden', isMob && !lHid && rHid);
+    bR.innerHTML = rHid ? `◀ ${cfg.rLbl}` : (isMob ? cfg.rClose : '▶');
+  }
+  if (fsBtn) {
+    const bothHid = lHid && rHid;
+    fsBtn.textContent = bothHid ? '◫ ప్యానెల్స్ చూపు' : '⛶ పూర్తి స్క్రీన్';
+  }
+}
+
+function syncAllEdgeButtons() {
+  sync3DEdgeButtons();
+  ['kala','karma','guna'].forEach(syncChakraEdgeButtons);
+}
+
+function toggleChakraPanel(viewKey, side) {
+  if (viewKey === '3d') { toggleSidePanel(side); return; }
+  const cfg = CHAKRA_PANEL_MAP[viewKey];
+  if (!cfg) return;
+  const lp = document.getElementById(cfg.l), rp = document.getElementById(cfg.r);
+  if (side === 'left' && lp) {
+    lp.classList.toggle('hidden-panel');
+    if (window.innerWidth <= 900 && !lp.classList.contains('hidden-panel') && rp) rp.classList.add('hidden-panel');
+  } else if (side === 'right' && rp) {
+    rp.classList.toggle('hidden-panel');
+    if (window.innerWidth <= 900 && !rp.classList.contains('hidden-panel') && lp) lp.classList.add('hidden-panel');
+  }
+  syncChakraEdgeButtons(viewKey);
+}
+
+function syncImmersiveCenterButtons() {
+  const isImm = document.body.classList.contains('chakra-immersive-fs');
+  ['centerBtnKala','centerBtnKarma','centerBtnGuna'].forEach(id => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.classList.toggle('is-active', isImm);
+    b.textContent = isImm ? '⬇ పై వివరాలు' : '⬆ మధ్యలోకి';
+  });
+  const m3d = document.getElementById('mobFs3dBtn');
+  if (m3d) {
+    m3d.classList.toggle('active', isImm);
+    m3d.textContent = isImm ? '⬇ సాధారణం' : '⬆ మధ్యలోకి';
+  }
+}
+
+function collapsePanelsForTab(tabKey) {
+  if (tabKey === '3d') {
+    document.getElementById('leftPanel')?.classList.add('hidden-panel');
+    document.getElementById('rightPanel')?.classList.add('hidden-panel');
+    sync3DEdgeButtons();
+  } else if (CHAKRA_PANEL_MAP[tabKey]) {
+    const cfg = CHAKRA_PANEL_MAP[tabKey];
+    document.getElementById(cfg.l)?.classList.add('hidden-panel');
+    document.getElementById(cfg.r)?.classList.add('hidden-panel');
+    syncChakraEdgeButtons(tabKey);
+  }
+}
+
+function exitImmersiveFullScreen() {
+  if (!document.body.classList.contains('chakra-immersive-fs')) return;
+  document.body.classList.remove('chakra-immersive-fs');
+  syncTopbarHeight();
+  syncImmersiveCenterButtons();
+  setTimeout(() => { onResize3D(); resizeActiveFullScreenChakras(); }, 45);
+  setTimeout(() => { onResize3D(); resizeActiveFullScreenChakras(); }, 220);
+}
+
+function toggleImmersiveCenterMode(viewKey) {
+  const isNowImm = document.body.classList.toggle('chakra-immersive-fs');
+  if (isNowImm) {
+    collapsePanelsForTab(viewKey);
+    updateLiveClockDisplay();
+    showToast('⬆ పూర్తి స్క్రీన్ — పైన టైం పక్కనే కాలచక్రం • కర్మచక్రం • గుణచక్రం మార్చుకోవచ్చు!');
+  } else {
+    syncTopbarHeight();
+  }
+  syncImmersiveCenterButtons();
+  setTimeout(() => { onResize3D(); resizeActiveFullScreenChakras(); }, 45);
+  setTimeout(() => { onResize3D(); resizeActiveFullScreenChakras(); }, 220);
+}
+
+function toggleTopMatterCollapse(viewKey) {
+  const sec = document.getElementById('view-' + viewKey);
+  if (!sec) return;
+  const tm = sec.querySelector('.fs-top-matter');
+  if (!tm) return;
+  const isCol = tm.classList.toggle('mob-collapsed');
+  const btnMap = { kala:'btnTopMatterKala', karma:'btnTopMatterKarma', guna:'btnTopMatterGuna' };
+  const b = document.getElementById(btnMap[viewKey]);
+  if (b) b.textContent = isCol ? '▼ వివరాలు చూపు' : '▲ వివరాలు దాచు';
+  if (isCol) {
+    const lay = sec.querySelector('.fs-chakra-layout');
+    if (lay) lay.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  setTimeout(resizeActiveFullScreenChakras, 60);
+}
+
+function toggleChakraFullscreen(viewKey) {
+  if (window.innerWidth <= 900) {
+    toggleImmersiveCenterMode(viewKey);
+    return;
+  }
+  const cfg = CHAKRA_PANEL_MAP[viewKey];
+  if (!cfg) return;
+  const lp = document.getElementById(cfg.l), rp = document.getElementById(cfg.r);
+  if (!lp || !rp) return;
+  const bothHid = lp.classList.contains('hidden-panel') && rp.classList.contains('hidden-panel');
+  if (bothHid) {
+    lp.classList.remove('hidden-panel');
+    rp.classList.remove('hidden-panel');
+  } else {
+    lp.classList.add('hidden-panel');
+    rp.classList.add('hidden-panel');
+  }
+  syncChakraEdgeButtons(viewKey);
+  setTimeout(resizeActiveFullScreenChakras, 40);
+}
+
+function resizeActiveFullScreenChakras() {
+  if (typeof onResizeWheel1083D === 'function') onResizeWheel1083D();
+  if (typeof onResizeRealSky === 'function') onResizeRealSky();
+  if (typeof onResizeKala3D === 'function') onResizeKala3D();
+  if (typeof onResizeKarma3D === 'function') onResizeKarma3D();
+  if (typeof onResizeGuna3D === 'function') onResizeGuna3D();
 }
 
 function switchTab(tab, btn) {
+  if (!['3d','kala','karma','guna'].includes(tab) && document.body.classList.contains('chakra-immersive-fs')) {
+    document.body.classList.remove('chakra-immersive-fs');
+    syncImmersiveCenterButtons();
+  }
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   ['qcBtnKala','qcBtnKarma','qcBtnGuna'].forEach(id => document.getElementById(id)?.classList.remove('active'));
   const qcMap = { kala:'qcBtnKala', karma:'qcBtnKarma', guna:'qcBtnGuna' };
   if (qcMap[tab]) document.getElementById(qcMap[tab])?.classList.add('active');
+  ['immBtn3d','immBtnKala','immBtnKarma','immBtnGuna'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  const immMap = { '3d':'immBtn3d', kala:'immBtnKala', karma:'immBtnKarma', guna:'immBtnGuna' };
+  if (immMap[tab]) document.getElementById(immMap[tab])?.classList.add('active');
+  if (document.body.classList.contains('chakra-immersive-fs') && ['3d','kala','karma','guna'].includes(tab)) {
+    collapsePanelsForTab(tab);
+  }
 
   document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
   const sec = document.getElementById('view-' + tab);
@@ -5904,12 +6941,15 @@ function switchTab(tab, btn) {
   if (tab === 'karma') {
     if (typeof karma3dCtrl !== 'undefined') {
       karma3dCtrl.showSpotlight = true;
+      karma3dCtrl.autoFollowSpotlight = true;
       document.getElementById('btnK3dBeam')?.classList.add('active');
+      if (typeof syncKarmaHouseToSpotlight === 'function') syncKarmaHouseToSpotlight(true);
     }
     renderKarmaPersonalAxes();
     setTimeout(() => {
       if (typeof THREE !== 'undefined' && !karma3dReady) initKarma3D();
       onResizeKarma3D();
+      if (typeof syncKarmaHouseToSpotlight === 'function') syncKarmaHouseToSpotlight(true);
       rebuildKarma3DVisuals();
     }, 55);
   }
@@ -5947,25 +6987,6 @@ function saveSnapshot() {
 
 // ==================== 13. 2D KARMA & GUNA CHAKRAM RENDERERS ====================
 function renderKarma2D() {
-  const cx = 270, cy = 270, R = 242, rIn = 60, rRim = 204;
-  let svg = `<svg viewBox="0 0 540 540" xmlns="http://www.w3.org/2000/svg"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#090f20" stroke="#f5c542" stroke-width="4"/>`;
-  KARMA_HOUSES.forEach((h, i) => {
-    const a0 = -Math.PI/2+i*(Math.PI/6), a1 = a0+Math.PI/6, am = (a0+a1)/2;
-    const p1=[cx+Math.cos(a0)*rIn,cy+Math.sin(a0)*rIn], p2=[cx+Math.cos(a0)*rRim,cy+Math.sin(a0)*rRim], p3=[cx+Math.cos(a1)*rRim,cy+Math.sin(a1)*rRim], p4=[cx+Math.cos(a1)*rIn,cy+Math.sin(a1)*rIn];
-    const fill = h.type==='punya'?'#0d9488':(h.type==='papa'?'#e11d48':'#4f46e5');
-    svg += `<path d="M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]} A${rRim} ${rRim} 0 0 1 ${p3[0]} ${p3[1]} L${p4[0]} ${p4[1]} A${rIn} ${rIn} 0 0 0 ${p1[0]} ${p1[1]} Z" fill="${fill}" stroke="#f5c542" stroke-width="1.5" style="cursor:pointer;" onclick="showKarmaDetail(${h.num})"/>`;
-    const nx=cx+Math.cos(am)*223, ny=cy+Math.sin(am)*223;
-    svg += `<circle cx="${nx}" cy="${ny}" r="14" fill="#0f172a" stroke="#fef08a" stroke-width="1.5" style="cursor:pointer;" onclick="showKarmaDetail(${h.num})"/>
-      <text x="${nx}" y="${ny+4}" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800" pointer-events="none">${h.num}</text>`;
-    const tx=cx+Math.cos(am)*140, ty=cy+Math.sin(am)*140; let deg=am*180/Math.PI+90; if(am>0&&am<Math.PI) deg+=180;
-    svg += `<g transform="translate(${tx},${ty}) rotate(${deg})" pointer-events="none"><text x="0" y="-4" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">${h.short}</text><text x="0" y="11" text-anchor="middle" fill="#fef08a" font-size="9" font-weight="700">${h.pill}</text></g>`;
-  });
-  const tp = nums => nums.map(n=>{const a=-Math.PI/2+(n-0.5)*(Math.PI/6); return `${(cx+Math.cos(a)*88).toFixed(1)},${(cy+Math.sin(a)*88).toFixed(1)}`;}).join(' ');
-  svg += `<polygon points="${tp([1,5,9])}" fill="none" stroke="#86efac" stroke-width="2.5" stroke-dasharray="5,3" pointer-events="none"/>`;
-  svg += `<polygon points="${tp([3,7,11])}" fill="none" stroke="#fda4af" stroke-width="2.5" stroke-dasharray="5,3" pointer-events="none"/>`;
-  svg += `<circle cx="${cx}" cy="${cy}" r="${rIn}" fill="#0f172a" stroke="#f5c542" stroke-width="3"/><text x="${cx}" y="${cy-5}" text-anchor="middle" fill="#fde047" font-size="15" font-weight="800">గు రు వు</text><text x="${cx}" y="${cy+13}" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">కర్మచక్రము</text></svg>`;
-  document.getElementById('karmaSvgWrap').innerHTML = svg;
-
   const sqOrder = [12, 1, 2, 3, 11, 'CENTER', 4, 10, 5, 9, 8, 7, 6];
   document.getElementById('karmaSquareGrid').innerHTML = sqOrder.map(it => {
     if (it === 'CENTER') return `<div class="sq-center"><div style="color:var(--gold); font-size:14px; font-weight:800;">కర్మపత్రము</div><div style="font-size:10px; color:#cbd5e1; margin-top:4px;">2 కేంద్రాలు (4, 10)<br>పుణ్యం (1,5,9) • పాపం (3,7,11)</div></div>`;
@@ -7903,28 +8924,264 @@ function speakKalaChakramGuide() {
   speakTelugu(`కాలచక్రం. ఖగోళంలో మూడు వందల అరవై డిగ్రీల పరిధిలో పన్నెండు లగ్నాలు, నూట ఎనిమిది నక్షత్ర పాదాలు ఉన్నాయి. భూమి తన అక్షంపై ఇరవై నాలుగు గంటల్లో ఒకసారి తిరగడం వల్ల తూర్పు దిక్కున ప్రతి రెండు గంటలకు ఒక లగ్నం మారుతుంది. ప్రస్తుతం మీకు ${LAGNAS[rIdx].name} లగ్నం, ${hNum}వ స్థానం నడుస్తోంది. ఎనిమిది గ్రహాలు సవ్య దిశలో, రాహు, కేతు, మిత్ర, చిత్ర నాలుగు గ్రహాలు అపసవ్య దిశలో తిరుగుతూ తమ స్వంత రంగు కిరణాలను భూమి మీదికి ప్రసరిస్తాయి.`);
 }
 
-// ==================== NEW: ☸ COMPLETE KARMACHAKRAM INTERACTIVE LOGIC ====================
+// ==================== NEW: ☸ COMPLETE KARMACHAKRAM TRI-YOGA & BALANCE SCALE LOGIC ====================
+let karmaYogaMode = 'none'; // 'none' | 'karma_yoga' | 'brahma_yoga' | 'bhakti_yoga'
 let karmaJnanaAgniOn = false;
-function toggleKarmaJnanaAgni() {
-  karmaJnanaAgniOn = !karmaJnanaAgniOn;
-  const btn = document.getElementById('btnKarmaJnanaAgni');
+
+const TRI_YOGA_META = {
+  none: {
+    hud: null,
+    cls: 'mixed',
+    title: '↺ సాధారణ అజ్ఞాన స్థితి — 3 కర్మ పొరలు (ప్రారబ్ధ • సంచిత • ఆగామి)',
+    desc: 'పైన <b>ప్రారబ్ధ కుప్పలు</b> అనుభవించబడతాయి, మధ్యలో <b>సంచితం</b> అణిగి ఉంటుంది, అడుగున కొత్త <b>ఆగామి కర్మ</b> జమ అవుతుంది. పై <b>కర్మ • బ్రహ్మ • భక్తి</b> యోగాలలో ఏదైనా నొక్కి 3D మార్పు చూడండి!',
+    toast: '↺ సాధారణ అజ్ఞాన స్థితి పునరుద్ధరించబడింది'
+  },
+  karma_yoga: {
+    hud: '🛡 కర్మ యోగం: ఆగామి కర్మ రాకుండా నిరోధం!',
+    cls: 'punya',
+    title: '🛡 కర్మ యోగము — ఆగామి కర్మను రాకుండా చేస్తుంది (భగవద్గీత)',
+    desc: 'అడుగున ఉన్న <b>ఆగామి పొర</b> చుట్టూ 3D <b>రక్షణ వలయం (Shield)</b> ఏర్పడింది! ఫలాపేక్ష లేకుండా కర్తవ్య కర్మ చేయడం వల్ల కొత్తగా <b>ఆగామి కర్మ జమ కాకుండా</b> పూర్తిగా ఆగిపోతుంది.',
+    toast: '🛡 కర్మ యోగము: అడుగు ఆగామి పొరపై రక్షణ వలయం — కొత్త ఆగామి కర్మ రాకుండా ఆగిపోయింది!'
+  },
+  brahma_yoga: {
+    hud: '🔥 బ్రహ్మ యోగం: జ్ఞానాగ్నిచే సంచిత కర్మ దహనం!',
+    cls: 'papa',
+    title: '🔥 బ్రహ్మ యోగము (జ్ఞానాగ్ని) — సంచిత కర్మను కాలుస్తుంది (గీత 4:37)',
+    desc: '<i>“జ్ఞానాగ్నిః సర్వకర్మాణి భస్మసాత్కురుతే” (గీత 4:37)</i> — మధ్య <b>సంచిత పొర</b> చుట్టూ 3D <b>జ్ఞానాగ్ని జ్వాలలు</b> మండి గత జన్మల సంచిత కర్మంతా భస్మమవుతోంది! పై ప్రారబ్ధ కుప్పలు అనుభవించి ఖర్చవుతాయి.',
+    toast: '🔥 బ్రహ్మ యోగము (గీత 4:37): 3D జ్ఞానాగ్ని జ్వాలలలో సంచిత కర్మ భస్మమవుతోంది!'
+  },
+  bhakti_yoga: {
+    hud: '✨ భక్తి యోగం: దైవ కృపచే ఏ కర్మైనా శూన్యం!',
+    cls: 'cyan',
+    title: '✨ భక్తి యోగము — దేవునికి ఇష్టుడైతే ఏ కర్మనైనా లేకుండా చేయగలడు!',
+    desc: 'అనన్య భక్తితో దేవునికి ప్రియుడైన భక్తునిపై <b>దివ్య కృపా కాంతి</b> ప్రసరించి — ఆగామి, సంచితాలతో పాటు పైన ఉన్న <b>12 రాశుల ప్రారబ్ధ కుప్పలు కూడా కరిగిపోయి</b> కర్మరహిత దివ్య స్థితి కలుగుతుంది!',
+    toast: '✨ భక్తి యోగము: దేవునికి ఇష్టుడైతే ప్రారబ్ధంతో సహా ఏ కర్మనైనా లేకుండా చేయగలడు!'
+  }
+};
+
+function setKarmaYogaMode(mode, silent = false) {
+  if (!TRI_YOGA_META[mode]) mode = 'none';
+  karmaYogaMode = mode;
+  karmaJnanaAgniOn = (mode === 'brahma_yoga');
+
+  const mapTop = { none:'btnTriYogaNone', karma_yoga:'btnTriYogaKarma', brahma_yoga:'btnTriYogaBrahma', bhakti_yoga:'btnTriYogaBhakti' };
+  Object.keys(mapTop).forEach(k => document.getElementById(mapTop[k])?.classList.toggle('active', k === mode));
+
+  const meta = TRI_YOGA_META[mode];
+  const banner = document.getElementById('karmaTriYogaBanner');
+  if (banner) {
+    banner.className = `step-box ${meta.cls}`;
+    banner.innerHTML = `<span class="step-num">${meta.title}</span>${meta.desc}`;
+  }
+
+  const lP = document.getElementById('karmaLayerPrarabdha');
   const lS = document.getElementById('karmaLayerSanchita');
   const lA = document.getElementById('karmaLayerAgami');
+  const tP = document.getElementById('karmaPrarabdhaTxt');
   const tS = document.getElementById('karmaSanchitaTxt');
   const tA = document.getElementById('karmaAgamiTxt');
-  if (btn) btn.textContent = karmaJnanaAgniOn ? '↺ సాధారణ అజ్ఞాన స్థితి' : '🔥 జ్ఞానాగ్ని పరీక్ష (గీత 4:37)';
-  if (lS) lS.classList.toggle('burned', karmaJnanaAgniOn);
-  if (lA) lA.classList.toggle('burned', karmaJnanaAgniOn);
-  if (tS) tS.innerHTML = karmaJnanaAgniOn
-    ? '<b style="color:#fef08a;">🔥 జ్ఞానాగ్నిలో భస్మమవుతోంది!</b> “జ్ఞానాగ్నిః సర్వకర్మాణి భస్మసాత్కురుతే” (గీత 4:37) ప్రకారం దైవజ్ఞాన సాధన ద్వారా అణిగి ఉన్న సంచిత కర్మంతా దహనమవుతుంది!'
-    : 'అనేక జన్మలుగా కూడబెట్టుకున్న పాపపుణ్యాల పెద్ద నిల్వ. ఇందులో నుండే ప్రతి కొత్త జన్మకు కొంత భాగం ప్రారబ్ధంగా బయటకు వస్తుంది.';
-  if (tA) tA.innerHTML = karmaJnanaAgniOn
-    ? '<b style="color:#86efac;">✨ కొత్త ఆగామి కర్మ అంటదు!</b> జ్ఞాని 4వ గుణరహిత ఆత్మ స్థానంలో నిలిచి కర్మాచరణ చేయడం వల్ల కొత్త బంధం జమ కాదు — చివరి మరణంలో మోక్షం సిద్ధించును.'
-    : 'అజ్ఞానంతో మనిషి చేసే కొత్త పాపపుణ్యాలు గ్రహ కిరణాల ద్వారా తిరిగి పైకి ఎక్కి ఇక్కడ జమ అవుతాయి; <b>69 సంవత్సరాల 5 నెలల 10 దినాలకు</b> ఇవి సంచితంగా మారుతాయి.';
-  const b3d = document.getElementById('btnKarma3dFire');
-  if (b3d) b3d.textContent = karmaJnanaAgniOn ? '↺ జ్ఞానాగ్ని ఆపు' : '🔥 జ్ఞానాగ్ని (3D)';
+
+  [lP, lS, lA].forEach(el => { if (el) el.classList.remove('burned', 'shielded', 'grace-cleared'); });
+
+  if (mode === 'karma_yoga') {
+    if (lA) lA.classList.add('shielded');
+    if (tP) tP.innerHTML = 'ఈ జన్మలో అనుభవించవలసిన 12 రాశుల <b>ప్రారబ్ధ కుప్పలు</b> యథావిధిగా అనుభవించి ఖర్చవుతున్నాయి.';
+    if (tS) tS.innerHTML = 'గత జన్మల <b>సంచిత నిల్వ</b> ఇంకా ఉంది (దీనిని <b>బ్రహ్మ యోగం</b> అనే జ్ఞానాగ్నితో కాల్చవచ్చు).';
+    if (tA) tA.innerHTML = '<b style="color:#6ee7b7;">🛡 కర్మ యోగ రక్షణ (ఆగామి ఆగిపోయింది!):</b> నిష్కామ కర్మ యోగం వల్ల కొత్తగా <b>ఆగామి కర్మ రాకుండా</b> పూర్తిగా నిరోధించబడింది!';
+  } else if (mode === 'brahma_yoga') {
+    if (lS) lS.classList.add('burned');
+    if (lA) lA.classList.add('shielded');
+    if (tP) tP.innerHTML = 'ఈ జన్మ <b>ప్రారబ్ధ కర్మ</b> మాత్రమే అనుభవించి ఖర్చు కావడానికి మిగిలి ఉంది (గీత 4:37).';
+    if (tS) tS.innerHTML = '<b style="color:#fef08a;">🔥 బ్రహ్మ యోగ జ్ఞానాగ్నిలో భస్మం!</b> “జ్ఞానాగ్నిః సర్వకర్మాణి భస్మసాత్కురుతే” (గీత 4:37) ప్రకారం గత జన్మల <b>సంచిత కర్మంతా కాలి భస్మమవుతోంది!</b>';
+    if (tA) tA.innerHTML = '<b style="color:#86efac;">✨ కొత్త ఆగామి కర్మ అంటదు!</b> జ్ఞాని 4వ ఆత్మ స్థానంలో నిలవడం వల్ల కొత్త ఆగామి జమ కాదు.';
+  } else if (mode === 'bhakti_yoga') {
+    if (lP) lP.classList.add('grace-cleared');
+    if (lS) lS.classList.add('grace-cleared');
+    if (lA) lA.classList.add('grace-cleared');
+    if (tP) tP.innerHTML = '<b style="color:#fef08a;">✨ భక్తి యోగ దైవ కృప:</b> దేవునికి ఇష్టుడైన భక్తుని యెడల <b>ప్రారబ్ధ కర్మనైనా</b> పరమాత్మ లేకుండా చేయగలడు!';
+    if (tS) tS.innerHTML = '<b style="color:#fef08a;">✨ సంచిత కర్మ పూర్తిగా తొలగిపోయింది!</b> దైవ కృప ముందు ఏ జన్మల కర్మ నిల్వ నిలబడదు.';
+    if (tA) tA.innerHTML = '<b style="color:#fef08a;">✨ ఆగామి కర్మ శూన్యం!</b> సర్వకర్మలు దైవార్పణం కావడం వల్ల ఎటువంటి బంధమూ ఉండదు.';
+  } else {
+    if (tP) tP.innerHTML = 'పుట్టినప్పుడే 12 స్థానాలలో (జాఫతకము) నిర్ణయించబడిన కర్మ. కాలచక్రంలోని గ్రహ కిరణాలు పడినప్పుడు మాత్రమే <b>అనుభవించి ఖర్చవుతుంది</b> — అయితే <b>భక్తి యోగం</b> ద్వారా దేవునికి ఇష్టుడైతే దేవుడు ఏ కర్మనైనా లేకుండా చేయగలడు!';
+    if (tS) tS.innerHTML = 'అనేక జన్మలుగా కూడబెట్టుకున్న పాపపుణ్యాల పెద్ద నిల్వ. ఇందులో నుండే ప్రతి కొత్త జన్మకు కొంత భాగం ప్రారబ్ధంగా బయటకు వస్తుంది.';
+    if (tA) tA.innerHTML = 'అజ్ఞానంతో మనిషి చేసే కొత్త పాపపుణ్యాలు గ్రహ కిరణాల ద్వారా తిరిగి పైకి ఎక్కి ఇక్కడ జమ అవుతాయి; <b>69 సంవత్సరాల 5 నెలల 10 దినాలకు</b> ఇవి సంచితంగా మారుతాయి.';
+  }
+
   if (karma3dReady) rebuildKarma3DVisuals();
-  showToast(karmaJnanaAgniOn ? '🔥 జ్ఞానాగ్ని (గీత 4:37): క్రింది సంచిత–ఆగామి కర్మలు భస్మమవుతున్నాయి! పై ప్రారబ్ధ కుప్పలు అనుభవించి ఖర్చవుతాయి.' : '↺ సాధారణ అజ్ఞాన స్థితి పునరుద్ధరించబడింది');
+  else updateKarma3DUIOnly();
+  if (!silent) showToast(meta.toast);
+}
+
+function toggleKarmaJnanaAgni() {
+  setKarmaYogaMode(karmaYogaMode === 'brahma_yoga' ? 'none' : 'brahma_yoga');
+}
+
+function speakTriYogaExplain() {
+  speakTelugu('భగవద్గీతలో చెప్పిన మూడు యోగాల కర్మ రహస్యం. మొదటిది కర్మ యోగము: ఇది కొత్తగా వచ్చే ఆగామి కర్మను రాకుండా అడ్డుకుంటుంది. రెండవది బ్రహ్మ యోగము: ఇది జ్ఞానాగ్ని ద్వారా గత జన్మల సంచిత కర్మనంతా కాల్చి భస్మం చేస్తుంది. మూడవది భక్తి యోగము: మనిషి దేవునికి ఇష్టుడైతే, దేవుడు ప్రారబ్ధంతో సహా ఏ కర్మనైనా లేకుండా చేయగలడు.');
+}
+
+function speakKarmaBalanceAndScriptures() {
+  if (!state.natalChart || !state.transitChart) return;
+  const selH = karma3dCtrl.selectedHouse;
+  const h = KARMA_HOUSES[selH - 1];
+  const birthSign = state.natalChart.lagnaSign;
+  const lIdx = (birthSign + selH - 1) % 12;
+  const n30 = compute30HandsFromChart(state.natalChart, birthSign);
+  const t30 = compute30HandsFromChart(state.transitChart, birthSign);
+  const nM = n30[lIdx].all.filter(x => x.isMitra).length, nS = n30[lIdx].all.length - nM;
+  const tM = t30[lIdx].all.filter(x => x.isMitra).length, tS = t30[lIdx].all.length - tM;
+  const bP = (h.type === 'punya' ? 1.0 : (h.type === 'mixed' ? 0.5 : 0));
+  const bQ = (h.type === 'papa'  ? 1.0 : (h.type === 'mixed' ? 0.5 : 0));
+  const pScore = nM + tM * 0.6 + bP, qScore = nS + tS * 0.6 + bQ;
+  const pPct = Math.round((pScore / Math.max(0.1, pScore + qScore)) * 100), qPct = 100 - pPct;
+
+  const yogaNote = karmaYogaMode === 'bhakti_yoga'
+    ? 'ప్రస్తుతం భక్తి యోగం ఆన్ లో ఉంది. దేవునికి ఇష్టుడైతే ఏ కర్మనైనా లేకుండా చేయగలడు.'
+    : `ఈ ${h.num}వ రాశిలో పుణ్య బలం ${pPct} శాతం, పాప బలం ${qPct} శాతంగా త్రాసులో తూగుతోంది.`;
+
+  speakTelugu(`${h.num}వ రాశి, ${LAGNAS[lIdx].name}, ${KARMA_3D_LABELS[selH-1].main}. ${yogaNote} `
+    + `భగవద్గీత నాలుగవ అధ్యాయం పదిహేడవ శ్లోకం కర్మ అకర్మ విచక్షణను, ముప్పై ఏడవ శ్లోకం జ్ఞానాగ్నిచే కర్మ దహనాన్ని చెబుతుంది. `
+    + `బైబిల్ గలతీయులకు ఆరవ అధ్యాయం ఏడవ వచనం మనిషి ఏది విత్తునో అదే కోయును అని, ప్రకటన ఇరవై పన్నెండు కర్మల గ్రంథాన్ని, లూకా పన్నెండు నలభై తొమ్మిది జ్ఞానాగ్నిని తెలుపుతుంది. `
+    + `ఖుర్ఆన్ తొంభై తొమ్మిది ఏడు ఎనిమిది అణువంత మేలు చేసినా కీడు చేసినా చూస్తాడని, యాభై నాలుగు యాభై రెండు కర్మపత్రాన్ని, ఇరవై ఒకటి నలభై ఏడు న్యాయపు త్రాసును స్పష్టంగా చెబుతున్నాయి.`);
+}
+
+function renderKarmaBalanceScale(h, lIdx, nM, nS, tM, tS) {
+  const card = document.getElementById('karmaBalanceScaleCard');
+  if (!card) return;
+  const lbl = KARMA_3D_LABELS[h.num - 1];
+
+  const natP = h.type === 'punya' ? 1.0 : (h.type === 'mixed' ? 0.5 : 0.0);
+  const natQ = h.type === 'papa'  ? 1.0 : (h.type === 'mixed' ? 0.5 : 0.0);
+  const punyaVal = +(nM * 1.0 + tM * 0.6 + natP).toFixed(1);
+  const papaVal  = +(nS * 1.0 + tS * 0.6 + natQ).toFixed(1);
+  const totalVal = Math.max(0.1, punyaVal + papaVal);
+  const punyaPct = Math.round((punyaVal / totalVal) * 100);
+  const papaPct  = 100 - punyaPct;
+
+  const isBhakti = (karmaYogaMode === 'bhakti_yoga');
+  const isBrahma = (karmaYogaMode === 'brahma_yoga');
+  const isKarmaY = (karmaYogaMode === 'karma_yoga');
+
+  const rawTilt = ((papaPct - punyaPct) / 50) * 16;
+  const tiltDeg = isBhakti ? 0 : Math.max(-17, Math.min(17, +rawTilt.toFixed(1)));
+
+  let statusHtml = '';
+  if (isBhakti) {
+    statusHtml = `<span class="pill-status ps-best" style="border-color:#fde047; color:#fef08a;">✨ భక్తి యోగం: దైవ కృపచే 0% కర్మ బంధం!</span>`;
+  } else if (punyaPct >= 58) {
+    statusHtml = `<span class="pill-status ps-best">✔ పుణ్య బలం అధికం (${punyaPct}% పుణ్యం)</span>`;
+  } else if (papaPct >= 58) {
+    statusHtml = `<span class="pill-status ps-danger">⚠ పాప బలం అధికం (${papaPct}% పాపం • జాగ్రత్త)</span>`;
+  } else {
+    statusHtml = `<span class="pill-status ps-warn">⚖ పుణ్యం (${punyaPct}%) × పాపం (${papaPct}%) సమతుల్యం</span>`;
+  }
+
+  const yogaBadgeLine = isBhakti
+    ? '<b style="color:#fef08a;">✨ భక్తి యోగ స్థితి:</b> దేవునికి ఇష్టుడైతే ప్రారబ్ధంతో సహా ఏ కర్మనైనా లేకుండా చేయగలడు — త్రాసులో భారం శూన్యం!'
+    : (isBrahma
+      ? '<b style="color:#fdba74;">🔥 బ్రహ్మ యోగ (జ్ఞానాగ్ని) స్థితి:</b> సంచిత కర్మ దహనమైంది; ప్రస్తుతం ఈ రాశి ప్రారబ్ధ తూకం మాత్రమే అనుభవానికి వస్తోంది.'
+      : (isKarmaY
+        ? '<b style="color:#6ee7b7;">🛡 కర్మ యోగ స్థితి:</b> కొత్త ఆగామి కర్మ రాకుండా ఆగిపోయింది; పాత ప్రారబ్ధ తూకం మాత్రమే ఖర్చవుతోంది.'
+        : `<b>${h.num}వ రాశి (${LAGNAS[lIdx].name}) పుణ్య–పాప తూకం:</b> జన్మ (<span style="color:#86efac;">${nM} మి</span> / <span style="color:#fca5a5;">${nS} శ</span>) + నేటి గోచారం (<span style="color:#86efac;">${tM} మి</span> / <span style="color:#fca5a5;">${tS} శ</span>) + రాశి స్వభావం (${h.pill}).`));
+
+  const meterInner = isBhakti
+    ? `<div class="pp-meter-grace">✨ భక్తి యోగ దైవ కృప — పాపం 0% • పుణ్య బంధం 0% • సర్వకర్మ నివారణ!</div>`
+    : `<div class="pp-meter-punya" style="width:${punyaPct}%;">${punyaPct >= 16 ? `✔ పుణ్యం ${punyaPct}%` : ''}</div>
+       <div class="pp-meter-papa" style="width:${papaPct}%;">${papaPct >= 16 ? `✖ పాపం ${papaPct}%` : ''}</div>`;
+
+  const scaleSvg = `
+    <svg viewBox="0 0 260 156" style="width:100%; max-width:255px; height:auto; display:block; margin:0 auto;">
+      <defs>
+        <linearGradient id="kGoldPole" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#b45309"/><stop offset="50%" stop-color="#fde047"/><stop offset="100%" stop-color="#b45309"/>
+        </linearGradient>
+      </defs>
+      <rect x="82" y="138" width="96" height="10" rx="5" fill="url(#kGoldPole)"/>
+      <rect x="102" y="130" width="56" height="9" rx="4" fill="#d97706"/>
+      <rect x="126" y="34" width="8" height="98" rx="4" fill="url(#kGoldPole)"/>
+      <circle cx="130" cy="24" r="9" fill="#fde047" stroke="#b45309" stroke-width="2.5"/>
+      <text x="130" y="27.5" text-anchor="middle" fill="#1e1b4b" font-size="10" font-weight="800">⚖</text>
+      <g class="scale-beam-group" style="transform: rotate(${tiltDeg}deg);">
+        <line x1="46" y1="44" x2="214" y2="44" stroke="#fde047" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="130" cy="44" r="6" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+        <line x1="54" y1="44" x2="36" y2="92" stroke="#86efac" stroke-width="1.8"/>
+        <line x1="54" y1="44" x2="72" y2="92" stroke="#86efac" stroke-width="1.8"/>
+        <path d="M 28 92 Q 54 114 80 92 Z" fill="${isBhakti ? '#fef08a' : '#22c55e'}" stroke="#dcfce7" stroke-width="2"/>
+        <text x="54" y="86" text-anchor="middle" fill="#a3e635" font-size="11" font-weight="800">${isBhakti ? '✨ 0%' : punyaPct + '%'}</text>
+        <text x="54" y="116" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="800">పుణ్యము</text>
+        <line x1="206" y1="44" x2="188" y2="92" stroke="#fca5a5" stroke-width="1.8"/>
+        <line x1="206" y1="44" x2="224" y2="92" stroke="#fca5a5" stroke-width="1.8"/>
+        <path d="M 180 92 Q 206 114 232 92 Z" fill="${isBhakti ? '#fef08a' : '#ef4444'}" stroke="#fee2e2" stroke-width="2"/>
+        <text x="206" y="86" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="800">${isBhakti ? '✨ 0%' : papaPct + '%'}</text>
+        <text x="206" y="116" text-anchor="middle" fill="#fca5a5" font-size="10.5" font-weight="800">పాపము</text>
+      </g>
+    </svg>`;
+
+  card.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px;">
+      <div style="font-size:13.5px; font-weight:800; color:#fde047;">
+        ⚖️ లైవ్ పుణ్య–పాప కర్మ త్రాసు (Balance Meter) — ${h.num}వ రాశి • ${lbl.main}
+      </div>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;" class="no-print">
+        ${statusHtml}
+        <button class="jf-mini-btn blue" style="padding:4px 9px; font-size:10.5px;" onclick="speakKarmaBalanceAndScriptures()">🔊 త్రాసు &amp; 3 గ్రంథాలు</button>
+      </div>
+    </div>
+
+    <div class="karma-scale-grid">
+      <div class="scale-svg-box">
+        ${scaleSvg}
+        <div style="font-size:10px; color:#cbd5e1; margin-top:2px;">
+          ${isBhakti ? '✨ దైవ కృప — త్రాసు సమానం (0% కర్మ బంధం)' : (tiltDeg < -2 ? '⬅ పుణ్య పళ్ళెం బరువుగా ఉంది' : (tiltDeg > 2 ? 'పాప పళ్ళెం బరువుగా ఉంది ➡' : '⚖ రెండు పళ్ళేలు సమానంగా ఉన్నాయి'))}
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px; color:#f1f5f9; line-height:1.5; margin-bottom:5px;">${yogaBadgeLine}</div>
+
+        <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:800;">
+          <span style="color:#86efac;">✔ పుణ్య కుప్ప: ${isBhakti ? '0' : punyaVal} (${isBhakti ? '0%' : punyaPct + '%'})</span>
+          <span style="color:#fde047;">మొత్తం (పుణ్యం + పాపం): ${isBhakti ? '0' : (punyaVal + papaVal).toFixed(1)}</span>
+          <span style="color:#fca5a5;">✖ పాప కుప్ప: ${isBhakti ? '0' : papaVal} (${isBhakti ? '0%' : papaPct + '%'})</span>
+        </div>
+        <div class="pp-meter-track">${meterInner}</div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
+          <div style="background:rgba(20,83,45,0.34); border:1px solid rgba(74,222,128,0.45); border-radius:8px; padding:6px 8px; font-size:10.5px;">
+            <b style="color:#86efac;">✔ పుణ్య ఖాతా (మిత్ర బలం):</b><br>
+            జన్మ <b>${nM}</b> + గోచారం <b>${tM}</b> • రాశి స్వభావం: <b>${h.type==='punya'?'శుద్ధ పుణ్యం':(h.type==='mixed'?'సగం పుణ్యం':'ఎదురు 1×7 వడపోత')}</b>
+          </div>
+          <div style="background:rgba(127,29,29,0.34); border:1px solid rgba(248,113,113,0.45); border-radius:8px; padding:6px 8px; font-size:10.5px;">
+            <b style="color:#fca5a5;">✖ పాప ఖాతా (శత్రు బలం):</b><br>
+            జన్మ <b>${nS}</b> + గోచారం <b>${tS}</b> • రాశి స్వభావం: <b>${h.type==='papa'?'పాప కోణం':(h.type==='mixed'?'సగం పాపం':'పుణ్యానికి ఆటంకం')}</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:11.5px; font-weight:800; color:#bae6fd; margin-bottom:6px;">
+      📜 ఈ పుణ్య–పాప కర్మ త్రాసుకు 3 దైవగ్రంథాల ప్రత్యక్ష సాక్ష్యం:
+    </div>
+    <div class="grid-3-eq">
+      <div class="karma-scripture-card" style="border-top-color:#fb923c;">
+        <div style="font-weight:800; color:#fdba74; margin-bottom:4px;">🕉 భగవద్గీత (తౌరాత్)</div>
+        • <b>గీత 4:17:</b> కర్మ–అకర్మ విచక్షణ (కర్మ గతి గహనమైనది; పుణ్య–పాపాల స్వభావాన్ని వివేకంతో గ్రహించాలి).<br>
+        • <b>గీత 4:37:</b> జ్ఞానాగ్నిచే కర్మ దహనం — <b>కర్మ యోగం</b> ఆగామిని ఆపుతుంది, <b>బ్రహ్మ యోగం</b> సంచితాన్ని కాలుస్తుంది, <b>భక్తి యోగం</b> దేవునికి ఇష్టుడైతే ఏ కర్మనైనా తొలగిస్తుంది!
+      </div>
+      <div class="karma-scripture-card" style="border-top-color:#38bdf8;">
+        <div style="font-weight:800; color:#7dd3fc; margin-bottom:4px;">📖 బైబిల్ (ఇంజీల్)</div>
+        • <b>గలతీయులకు 6:7:</b> <i>“మనిషి ఏది విత్తునో అదే కోయును”</i> (పుణ్యానికి సుఖం, పాపానికి దుఃఖం).<br>
+        • <b>ప్రకటన 20:12:</b> కర్మల గ్రంథం (కర్మపత్రం తెరువబడి ప్రతి ఒక్కరి కర్మల చొప్పున తీర్పు).<br>
+        • <b>లూకా 12:49:</b> <i>“భూమిమీద (జ్ఞాన) అగ్ని వేయ వచ్చితిని”</i> (జ్ఞానాగ్నిచే కర్మ దహనం).
+      </div>
+      <div class="karma-scripture-card" style="border-top-color:#4ade80;">
+        <div style="font-weight:800; color:#86efac; margin-bottom:4px;">🌙 దివ్య ఖుర్ఆన్</div>
+        • <b>ఖుర్ఆన్ 99:7–8:</b> <i>“అణువంత మేలు చేసినా చూస్తాడు, అణువంత కీడు చేసినా చూస్తాడు”</i>.<br>
+        • <b>ఖుర్ఆన్ 54:52–53:</b> చిన్న–పెద్ద ప్రతి కర్మా కర్మపత్రంలో వ్రాయబడి ఉంది.<br>
+        • <b>ఖుర్ఆన్ 21:47:</b> న్యాయపు త్రాసు — పుణ్య–పాపాల ఖచ్చిత తూకం!
+      </div>
+    </div>
+  `;
 }
 
 function renderKarmaPersonalAxes() {
@@ -8006,9 +9263,13 @@ function speakGunaChakramFull() {
 let kalaSubMode = 'wheel108'; // 'wheel108' | 'realsky' | 'cosmos3d'
 
 function setKalaSubMode(mode) {
+  if (!['wheel108','realsky','cosmos3d'].includes(mode)) mode = 'wheel108';
   kalaSubMode = mode;
   ['wheel108','realsky','cosmos3d'].forEach(m => {
     document.getElementById('kalaPane-' + m)?.classList.toggle('active', m === mode);
+    document.getElementById('kalaTopIntro-' + m)?.classList.toggle('active', m === mode);
+    document.getElementById('kalaCtrl-' + m)?.classList.toggle('active', m === mode);
+    document.getElementById('kalaInfo-' + m)?.classList.toggle('active', m === mode);
   });
   document.getElementById('kalaModeBtnWheel')?.classList.toggle('active', mode === 'wheel108');
   document.getElementById('kalaModeBtnSky')?.classList.toggle('active', mode === 'realsky');
@@ -9673,7 +10934,7 @@ function animateRealSky() {
 // ==================== NEW ENGINE C: ☸ 3D KARMACHAKRAM (NATURAL TEXTURED HEAPS + CRYSTAL-CLEAR OUTER KARMA BAND) ====================
 let karma3dScene, karma3dCamera, karma3dRenderer, karma3dReady = false;
 let karma3dWheelGrp, karma3dTopMat, karma3dHeapsGrp, karma3dBeamGrp, karma3dFireGrp;
-let karma3dSanchitaRim, karma3dAgamiRim;
+let karma3dPrarabdhaRim, karma3dSanchitaRim, karma3dAgamiRim;
 let karma3dDialCanvas = null, karma3dDialTex = null;
 let karma3dPickables = [];
 let karma3dClock = 0;
@@ -9681,6 +10942,7 @@ let karma3dPunyaTex = null, karma3dPapaTex = null, karma3dBumpTex = null;
 
 const karma3dCtrl = {
   selectedHouse: 10,
+  autoFollowSpotlight: true,
   personalHeights: true,
   showSpotlight: true,
   autoSpin: false,
@@ -10002,12 +11264,12 @@ function initKarma3D() {
 
   // 3-Tier Karma Disk Side Rim: Top = Prarabdha (Gold), Middle = Sanchita (Blue), Bottom = Agami (Crimson)
   const tierH = K3D_THICK / 3;
-  const prarabdhaRim = new THREE.Mesh(
+  karma3dPrarabdhaRim = new THREE.Mesh(
     new THREE.CylinderGeometry(K3D_R, K3D_R, tierH, 72, 1, true),
-    new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.62, roughness: 0.28, side: THREE.DoubleSide })
+    new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.62, roughness: 0.28, side: THREE.DoubleSide, emissive: 0x78350f, emissiveIntensity: 0.18 })
   );
-  prarabdhaRim.position.y = tierH;
-  karma3dWheelGrp.add(prarabdhaRim);
+  karma3dPrarabdhaRim.position.y = tierH;
+  karma3dWheelGrp.add(karma3dPrarabdhaRim);
 
   karma3dSanchitaRim = new THREE.Mesh(
     new THREE.CylinderGeometry(K3D_R * 1.01, K3D_R * 1.01, tierH, 72, 1, true),
@@ -10161,21 +11423,26 @@ function rebuildKarma3DVisuals() {
   const t30 = compute30HandsFromChart(state.transitChart, birthSign);
   const yTop = K3D_THICK / 2 + 0.01;
 
-  if (karma3dSanchitaRim && karma3dAgamiRim) {
-    if (karmaJnanaAgniOn) {
-      karma3dSanchitaRim.material.color.setHex(0xea580c);
-      karma3dSanchitaRim.material.emissive.setHex(0xf59e0b);
-      karma3dSanchitaRim.material.emissiveIntensity = 0.82;
-      karma3dAgamiRim.material.color.setHex(0x7c2d12);
-      karma3dAgamiRim.material.emissive.setHex(0xd97706);
-      karma3dAgamiRim.material.emissiveIntensity = 0.52;
+  if (karma3dPrarabdhaRim && karma3dSanchitaRim && karma3dAgamiRim) {
+    if (karmaYogaMode === 'karma_yoga') {
+      // 🛡 Karma Yoga: Agami (bottom) shielded bright emerald-cyan; Prarabdha & Sanchita normal
+      karma3dPrarabdhaRim.material.color.setHex(0xd97706); karma3dPrarabdhaRim.material.emissive.setHex(0x78350f); karma3dPrarabdhaRim.material.emissiveIntensity = 0.18;
+      karma3dSanchitaRim.material.color.setHex(0x1d4ed8);  karma3dSanchitaRim.material.emissive.setHex(0x1e3a8a);  karma3dSanchitaRim.material.emissiveIntensity = 0.28;
+      karma3dAgamiRim.material.color.setHex(0x10b981);     karma3dAgamiRim.material.emissive.setHex(0x06b6d4);     karma3dAgamiRim.material.emissiveIntensity = 0.88;
+    } else if (karmaYogaMode === 'brahma_yoga') {
+      // 🔥 Brahma Yoga (Jnana Agni): Sanchita blazes fiery orange-gold; Agami stopped
+      karma3dPrarabdhaRim.material.color.setHex(0xd97706); karma3dPrarabdhaRim.material.emissive.setHex(0x78350f); karma3dPrarabdhaRim.material.emissiveIntensity = 0.22;
+      karma3dSanchitaRim.material.color.setHex(0xea580c);  karma3dSanchitaRim.material.emissive.setHex(0xf59e0b);  karma3dSanchitaRim.material.emissiveIntensity = 0.90;
+      karma3dAgamiRim.material.color.setHex(0x7c2d12);     karma3dAgamiRim.material.emissive.setHex(0xd97706);     karma3dAgamiRim.material.emissiveIntensity = 0.55;
+    } else if (karmaYogaMode === 'bhakti_yoga') {
+      // ✨ Bhakti Yoga: ALL 3 layers (Prarabdha + Sanchita + Agami) radiant divine golden-white!
+      karma3dPrarabdhaRim.material.color.setHex(0xfef08a); karma3dPrarabdhaRim.material.emissive.setHex(0xf59e0b); karma3dPrarabdhaRim.material.emissiveIntensity = 0.88;
+      karma3dSanchitaRim.material.color.setHex(0xfde047);  karma3dSanchitaRim.material.emissive.setHex(0xfbbf24);  karma3dSanchitaRim.material.emissiveIntensity = 0.82;
+      karma3dAgamiRim.material.color.setHex(0xfef9c3);     karma3dAgamiRim.material.emissive.setHex(0xf59e0b);     karma3dAgamiRim.material.emissiveIntensity = 0.78;
     } else {
-      karma3dSanchitaRim.material.color.setHex(0x1d4ed8);
-      karma3dSanchitaRim.material.emissive.setHex(0x1e3a8a);
-      karma3dSanchitaRim.material.emissiveIntensity = 0.28;
-      karma3dAgamiRim.material.color.setHex(0x991b1b);
-      karma3dAgamiRim.material.emissive.setHex(0x7f1d1d);
-      karma3dAgamiRim.material.emissiveIntensity = 0.25;
+      karma3dPrarabdhaRim.material.color.setHex(0xd97706); karma3dPrarabdhaRim.material.emissive.setHex(0x78350f); karma3dPrarabdhaRim.material.emissiveIntensity = 0.18;
+      karma3dSanchitaRim.material.color.setHex(0x1d4ed8);  karma3dSanchitaRim.material.emissive.setHex(0x1e3a8a);  karma3dSanchitaRim.material.emissiveIntensity = 0.28;
+      karma3dAgamiRim.material.color.setHex(0x991b1b);     karma3dAgamiRim.material.emissive.setHex(0x7f1d1d);     karma3dAgamiRim.material.emissiveIntensity = 0.25;
     }
   }
 
@@ -10189,22 +11456,34 @@ function rebuildKarma3DVisuals() {
     const sScore = nCell.all.filter(x => !x.isMitra).length + 0.6 * tCell.all.filter(x => !x.isMitra).length;
     const isSel = (h.num === karma3dCtrl.selectedHouse);
 
-    // Realistic natural heap proportions (wide settled base, not tall skinny bullets!)
-    const punyaH = karma3dCtrl.personalHeights ? Math.min(1.12, 0.40 + mScore * 0.145) : 0.72;
-    const papaH  = karma3dCtrl.personalHeights ? Math.min(1.12, 0.40 + sScore * 0.145) : 0.72;
+    // Realistic natural heap proportions (in Bhakti Yoga, even Prarabdha heaps melt into luminous divine grace!)
+    const isBhakti3d = (karmaYogaMode === 'bhakti_yoga');
+    const hMul = isBhakti3d ? 0.26 : 1.0;
+    const punyaH = (karma3dCtrl.personalHeights ? Math.min(1.12, 0.40 + mScore * 0.145) : 0.72) * hMul;
+    const papaH  = (karma3dCtrl.personalHeights ? Math.min(1.12, 0.40 + sScore * 0.145) : 0.72) * hMul;
     const midR = K3D_R * 0.445;
     const centerXZ = polarToXZ(ang, midR);
 
-    const punyaMat = new THREE.MeshStandardMaterial({
-      map: karma3dPunyaTex, bumpMap: karma3dBumpTex, bumpScale: 0.11,
-      roughness: 0.88, metalness: 0.02,
-      emissive: isSel ? 0x4d7c0f : 0x14532d, emissiveIntensity: isSel ? 0.30 : 0.08
-    });
-    const papaMat = new THREE.MeshStandardMaterial({
-      map: karma3dPapaTex, bumpMap: karma3dBumpTex, bumpScale: 0.11,
-      roughness: 0.88, metalness: 0.02,
-      emissive: isSel ? 0xb91c1c : 0x450a0a, emissiveIntensity: isSel ? 0.30 : 0.08
-    });
+    const punyaMat = isBhakti3d
+      ? new THREE.MeshStandardMaterial({
+          color: 0xfef9c3, roughness: 0.35, metalness: 0.15,
+          emissive: 0xfde047, emissiveIntensity: 0.55, transparent: true, opacity: 0.38
+        })
+      : new THREE.MeshStandardMaterial({
+          map: karma3dPunyaTex, bumpMap: karma3dBumpTex, bumpScale: 0.11,
+          roughness: 0.88, metalness: 0.02,
+          emissive: isSel ? 0x4d7c0f : 0x14532d, emissiveIntensity: isSel ? 0.30 : 0.08
+        });
+    const papaMat = isBhakti3d
+      ? new THREE.MeshStandardMaterial({
+          color: 0xfef08a, roughness: 0.35, metalness: 0.15,
+          emissive: 0xf59e0b, emissiveIntensity: 0.50, transparent: true, opacity: 0.34
+        })
+      : new THREE.MeshStandardMaterial({
+          map: karma3dPapaTex, bumpMap: karma3dBumpTex, bumpScale: 0.11,
+          roughness: 0.88, metalness: 0.02,
+          emissive: isSel ? 0xb91c1c : 0x450a0a, emissiveIntensity: isSel ? 0.30 : 0.08
+        });
 
     if (h.type === 'punya') {
       const m = new THREE.Mesh(createMoundGeometry(0.33, punyaH, i * 3 + 1), punyaMat);
@@ -10281,19 +11560,101 @@ function rebuildKarma3DVisuals() {
     karma3dBeamGrp.add(beam);
   }
 
-  // 🔥 3D Jnana Agni Flame Ring on Sanchita & Agami layers when toggled ON
-  if (karmaJnanaAgniOn) {
-    for (let k = 0; k < 40; k++) {
-      const a = (k / 40) * Math.PI * 2;
+  // 🕉 3D TRI-YOGA VISUAL EFFECTS (Karma Yoga Shield / Brahma Yoga Jnana Agni / Bhakti Yoga Divine Grace)
+  if (karmaYogaMode === 'karma_yoga') {
+    // 🛡 Protective Emerald-Cyan Barrier Ring around the bottom Agami Layer (blocks new Agami karma!)
+    const shieldRing1 = new THREE.Mesh(
+      new THREE.TorusGeometry(K3D_R + 0.20, 0.055, 14, 84),
+      new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.88 })
+    );
+    shieldRing1.rotation.x = Math.PI / 2;
+    shieldRing1.position.y = -K3D_THICK / 3;
+    shieldRing1.userData = { fxType: 'shield_ring', baseY: -K3D_THICK / 3 };
+    karma3dFireGrp.add(shieldRing1);
+
+    const shieldBand = new THREE.Mesh(
+      new THREE.CylinderGeometry(K3D_R + 0.22, K3D_R + 0.22, 0.34, 64, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.24, side: THREE.DoubleSide })
+    );
+    shieldBand.position.y = -K3D_THICK / 3;
+    shieldBand.userData = { fxType: 'shield_band' };
+    karma3dFireGrp.add(shieldBand);
+
+    for (let k = 0; k < 24; k++) {
+      const a = (k / 24) * Math.PI * 2;
+      const node = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.085, 0),
+        new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0x6ee7b7 : 0x38bdf8, transparent: true, opacity: 0.92 })
+      );
+      const xz = polarToXZ(a, K3D_R + 0.24);
+      node.position.set(xz.x, -K3D_THICK / 3, xz.z);
+      node.userData = { fxType: 'shield_node', baseAng: a, rad: K3D_R + 0.24, baseY: -K3D_THICK / 3, phase: k * 0.5 };
+      karma3dFireGrp.add(node);
+    }
+
+    const shSpr = makeHeapLabelSprite('🛡 కర్మ యోగం: ఆగామి నిరోధం', 'rgba(6,78,59,0.94)', '#34d399', '#d1fae5');
+    shSpr.scale.set(2.35, 0.52, 1); shSpr.position.set(0, yTop + 1.45, 0);
+    karma3dFireGrp.add(shSpr);
+  } else if (karmaYogaMode === 'brahma_yoga') {
+    // 🔥 Brahma Yoga: 3D Jnana Agni Flame Ring burning Sanchita (middle) & Agami layers (Gita 4:37)
+    for (let k = 0; k < 44; k++) {
+      const a = (k / 44) * Math.PI * 2;
       const fl = new THREE.Mesh(
-        new THREE.ConeGeometry(0.10, 0.40, 8),
-        new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0xf97316 : 0xfacc15, transparent: true, opacity: 0.82 })
+        new THREE.ConeGeometry(0.105, 0.44, 8),
+        new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0xf97316 : 0xfacc15, transparent: true, opacity: 0.86 })
       );
       const xz = polarToXZ(a, K3D_R + 0.14);
-      fl.position.set(xz.x, -0.05, xz.z);
-      fl.userData = { phase: Math.random() * Math.PI * 2 };
+      fl.position.set(xz.x, -0.02, xz.z);
+      fl.userData = { fxType: 'flame', phase: Math.random() * Math.PI * 2 };
       karma3dFireGrp.add(fl);
     }
+    const brSpr = makeHeapLabelSprite('🔥 బ్రహ్మ యోగం: సంచిత దహనం', 'rgba(124,45,18,0.94)', '#facc15', '#fef9c3');
+    brSpr.scale.set(2.45, 0.52, 1); brSpr.position.set(0, yTop + 1.45, 0);
+    karma3dFireGrp.add(brSpr);
+  } else if (karmaYogaMode === 'bhakti_yoga') {
+    // ✨ Bhakti Yoga: Radiant Divine Grace Pillar & Halos dissolving ALL Karma (Agami + Sanchita + Prarabdha!)
+    const graceCol = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.65, K3D_R * 0.92, 3.6, 40, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.14, side: THREE.DoubleSide })
+    );
+    graceCol.position.set(0, yTop + 1.8, 0);
+    graceCol.userData = { fxType: 'grace_col' };
+    karma3dFireGrp.add(graceCol);
+
+    const innerRay = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.16, 0.55, 3.8, 28, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.24, side: THREE.DoubleSide })
+    );
+    innerRay.position.set(0, yTop + 1.9, 0);
+    karma3dFireGrp.add(innerRay);
+
+    [0.25, 0.95, 1.75].forEach((hy, idx) => {
+      const hRing = new THREE.Mesh(
+        new THREE.TorusGeometry(K3D_R * (0.98 - idx * 0.22), 0.036, 12, 72),
+        new THREE.MeshBasicMaterial({ color: idx === 1 ? 0xffffff : 0xfde047, transparent: true, opacity: 0.68 })
+      );
+      hRing.rotation.x = Math.PI / 2;
+      hRing.position.y = yTop + hy;
+      hRing.userData = { fxType: 'grace_ring', baseY: yTop + hy, phase: idx * 2.1 };
+      karma3dFireGrp.add(hRing);
+    });
+
+    for (let k = 0; k < 28; k++) {
+      const a = (k / 28) * Math.PI * 2;
+      const rad = K3D_R * (0.28 + (k % 4) * 0.18);
+      const star = new THREE.Mesh(
+        new THREE.SphereGeometry(0.055, 8, 8),
+        new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0xffffff : 0xfef08a, transparent: true, opacity: 0.88 })
+      );
+      const xz = polarToXZ(a, rad);
+      star.position.set(xz.x, yTop + 0.35 + (k % 5) * 0.32, xz.z);
+      star.userData = { fxType: 'grace_star', baseY: yTop + 0.35 + (k % 5) * 0.32, phase: k * 0.7 };
+      karma3dFireGrp.add(star);
+    }
+
+    const bkSpr = makeHeapLabelSprite('✨ భక్తి యోగం: దైవ కృపచే సర్వకర్మ శూన్యం', 'rgba(120,53,15,0.95)', '#fef08a', '#ffffff');
+    bkSpr.scale.set(2.95, 0.54, 1); bkSpr.position.set(0, yTop + 1.95, 0);
+    karma3dFireGrp.add(bkSpr);
   }
 }
 
@@ -10318,18 +11679,64 @@ function animateKarma3D() {
     karma3dWheelGrp.rotation.y -= 0.0020;
   }
 
-  karma3dFireGrp.children.forEach(fl => {
-    const p = fl.userData.phase;
-    const s = 0.8 + Math.sin(karma3dClock * 9 + p) * 0.35;
-    fl.scale.set(1, s, 1);
-    fl.position.y = -0.08 + Math.sin(karma3dClock * 7 + p) * 0.12;
+  karma3dFireGrp.children.forEach(ch => {
+    const u = ch.userData || {};
+    if (u.fxType === 'flame') {
+      const s = 0.8 + Math.sin(karma3dClock * 9 + u.phase) * 0.36;
+      ch.scale.set(1, s, 1);
+      ch.position.y = -0.05 + Math.sin(karma3dClock * 7 + u.phase) * 0.12;
+    } else if (u.fxType === 'shield_node') {
+      const ang = u.baseAng + karma3dClock * 0.55;
+      const xz = polarToXZ(ang, u.rad);
+      ch.position.set(xz.x, u.baseY + Math.sin(karma3dClock * 3 + u.phase) * 0.04, xz.z);
+      ch.rotation.y = karma3dClock * 2.2;
+    } else if (u.fxType === 'shield_ring') {
+      const sc = 1 + Math.sin(karma3dClock * 3.2) * 0.014;
+      ch.scale.set(sc, sc, 1);
+    } else if (u.fxType === 'grace_ring') {
+      ch.position.y = u.baseY + Math.sin(karma3dClock * 2.1 + u.phase) * 0.16;
+      const sc = 1 + Math.sin(karma3dClock * 2.5 + u.phase) * 0.03;
+      ch.scale.set(sc, sc, 1);
+    } else if (u.fxType === 'grace_star') {
+      ch.position.y = u.baseY + Math.sin(karma3dClock * 2.8 + u.phase) * 0.22;
+      const sc = 0.8 + Math.sin(karma3dClock * 4.5 + u.phase) * 0.35;
+      ch.scale.set(sc, sc, sc);
+    }
   });
 
   karma3dRenderer.render(karma3dScene, karma3dCamera);
 }
 
+function syncKarmaHouseToSpotlight(force = false) {
+  if (!state.natalChart || !state.transitChart || typeof karma3dCtrl === 'undefined') return;
+  const runH = getHouseNum(state.transitChart.lagnaSign);
+  if (force || karma3dCtrl.autoFollowSpotlight) {
+    karma3dCtrl.selectedHouse = runH;
+    const box2d = document.getElementById('karmaDetailBox');
+    if (box2d) {
+      const h = KARMA_HOUSES[runH - 1], opp = KARMA_HOUSES[h.opp - 1];
+      box2d.className = `step-box ${h.type}`;
+      box2d.innerHTML = `<span class="step-num">${h.num}వ స్థానం (${h.part}) — ${h.typeLabel}</span><b>వివరం:</b> ${h.full}<br><b>1×7 వ్యతిరేకం:</b> ${opp.num}వ (${opp.full})`;
+    }
+  }
+}
+
+function snapKarmaToLiveSpotlight() {
+  if (!state.natalChart || !state.transitChart) return;
+  karma3dCtrl.autoFollowSpotlight = true;
+  karma3dCtrl.showSpotlight = true;
+  document.getElementById('btnK3dBeam')?.classList.add('active');
+  const runH = getHouseNum(state.transitChart.lagnaSign);
+  karma3dCtrl.selectedHouse = runH;
+  showKarmaDetail(runH);
+  rebuildKarma3DVisuals();
+  showToast(`☀ లైవ్ కిరణం పడుతున్న ${runH}వ రాశి (${KARMA_HOUSES[runH-1].short}) ఆటో-సెలెక్ట్ చేయబడింది!`);
+}
+
 function selectKarma3dHouse(hNum) {
+  const runH = (state.natalChart && state.transitChart) ? getHouseNum(state.transitChart.lagnaSign) : -1;
   karma3dCtrl.selectedHouse = hNum;
+  karma3dCtrl.autoFollowSpotlight = (hNum === runH);
   showKarmaDetail(hNum);
   rebuildKarma3DVisuals();
 }
@@ -10348,7 +11755,14 @@ function updateKarma3DUIOnly() {
   const hudR = document.getElementById('karma3dHudRasi');
   if (hudR) hudR.textContent = `☸ ${h.num}వ రాశి • ${KARMA_3D_LABELS[selH-1].main} (${h.pill})`;
   const hudM = document.getElementById('karma3dHudMode');
-  if (hudM) hudM.textContent = karmaJnanaAgniOn ? '🔥 జ్ఞానాగ్ని ఆన్ (సంచితం దహనం!)' : (karma3dCtrl.personalHeights ? '👤 నా జాతక కుప్పల ఎత్తు' : '⚖️ సమాన శాస్త్ర కుప్పలు');
+  const tyMeta = TRI_YOGA_META[karmaYogaMode] || TRI_YOGA_META.none;
+  if (hudM) hudM.textContent = tyMeta.hud || (karma3dCtrl.personalHeights ? '👤 నా జాతక కుప్పల ఎత్తు' : '⚖️ సమాన శాస్త్ర కుప్పలు');
+
+  const tyBanner = document.getElementById('karmaTriYogaBanner');
+  if (tyBanner && !tyBanner.innerHTML.trim()) {
+    tyBanner.className = `step-box ${tyMeta.cls}`;
+    tyBanner.innerHTML = `<span class="step-num">${tyMeta.title}</span>${tyMeta.desc}`;
+  }
 
   const strip = document.getElementById('karma3dRasiStrip');
   if (strip) {
@@ -10371,6 +11785,82 @@ function updateKarma3DUIOnly() {
       + `• <b>మీ కుప్ప బలం:</b> జన్మ <span style="color:#86efac;"><b>${nM} మిత్ర</b></span> / <span style="color:#fca5a5;"><b>${nS} శత్రు</b></span> &nbsp;•&nbsp; నేటి గోచారం <span style="color:#86efac;"><b>${tM} మిత్ర</b></span> / <span style="color:#fca5a5;"><b>${tS} శత్రు</b></span><br>`
       + `• <b>1×7 వ్యతిరేక రాశి:</b> <b>${opp.num}వ రాశి (${opp.short} — ${opp.typeLabel})</b>`;
   }
+  renderKarmaNatalGraph(n30, birthSign, selH);
+  renderKarmaBalanceScale(h, lIdx, nM, nS, tM, tS);
+  if (typeof markMagnifierDirty === 'function') markMagnifierDirty();
+}
+
+const KARMA_GRAPH_MINI_LABELS = [
+  'శరీర', 'ధన', 'సోదర', 'స్థిర★', 'విద్య', 'రోగ',
+  'భార్య', 'ఆయు', 'భాగ్య', 'కీర్తి★', 'లాభ', 'వ్యయ'
+];
+
+function renderKarmaNatalGraph(n30, birthSign, selH) {
+  const wrap = document.getElementById('karmaNatalGraphCard');
+  if (!wrap || !state.natalChart) return;
+
+  let totalM = 0, totalS = 0, maxCount = 3;
+  const rows = KARMA_HOUSES.map((kh, idx) => {
+    const lIdx = (birthSign + idx) % 12;
+    const cell = n30[lIdx];
+    const m = cell.all.filter(x => x.isMitra).length;
+    const s = cell.all.length - m;
+    totalM += m; totalS += s;
+    if (m > maxCount) maxCount = m;
+    if (s > maxCount) maxCount = s;
+    return { kh, lIdx, m, s, cell };
+  });
+
+  const tot = Math.max(1, totalM + totalS);
+  const pPct = Math.round((totalM / tot) * 100);
+  const qPct = 100 - pPct;
+  const birthLagnaName = LAGNAS[birthSign].name;
+  const isBhakti = (karmaYogaMode === 'bhakti_yoga');
+
+  const runH = state.transitChart ? getHouseNum(state.transitChart.lagnaSign) : selH;
+  const runLName = state.transitChart ? LAGNAS[state.transitChart.lagnaSign].name : '';
+  const isSyncedLive = (selH === runH);
+
+  const colsHtml = rows.map((r, idx) => {
+    const pH = r.m > 0 ? Math.max(12, Math.round((r.m / maxCount) * 54)) : 2;
+    const qH = r.s > 0 ? Math.max(12, Math.round((r.s / maxCount) * 54)) : 2;
+    const isAct = (r.kh.num === selH);
+    const isBeam = (r.kh.num === runH);
+    const tip = `${r.kh.num}వ రాశి (${LAGNAS[r.lIdx].name} • ${r.kh.short}): జన్మ పుణ్యం ${r.m} • పాపం ${r.s}${isBeam ? ' • ☀ లైవ్ కిరణం' : ''}`;
+    return `<div class="nkg-col ${isAct ? 'active' : ''} ${isBeam ? 'live-beam' : ''}" onclick="selectKarma3dHouse(${r.kh.num})" title="${tip}">
+      ${isBeam ? '<span class="nkg-beam-dot">☀</span>' : ''}
+      <div class="nkg-bars-stage">
+        <div class="nkg-bar-wrap">
+          <div class="nkg-val punya">${r.m > 0 ? r.m : '·'}</div>
+          <div class="nkg-bar ${r.m > 0 ? 'punya' : 'zero'}" style="height:${pH}px;"></div>
+        </div>
+        <div class="nkg-bar-wrap">
+          <div class="nkg-val papa">${r.s > 0 ? r.s : '·'}</div>
+          <div class="nkg-bar ${r.s > 0 ? 'papa' : 'zero'}" style="height:${qH}px;"></div>
+        </div>
+      </div>
+      <div class="nkg-house-lbl">${r.kh.num}వ</div>
+      <div class="nkg-short-lbl">${KARMA_GRAPH_MINI_LABELS[idx]}</div>
+    </div>`;
+  }).join('');
+
+  wrap.innerHTML = `
+    <div class="nkg-header">
+      <div class="nkg-title">📊 జన్మ జాతక 12 రాశుల పుణ్య–పాప గ్రాఫ్ (${state.profile.name} • ${birthLagnaName})</div>
+      <div class="nkg-legend">
+        <button class="nkg-live-pill no-print" onclick="snapKarmaToLiveSpotlight()" title="ప్రస్తుత లైవ్ కిరణం పడుతున్న రాశికి ఆటో-సింక్ చేయండి">
+          ${isSyncedLive ? `☀ లైవ్ కిరణం: ${runH}వ (${runLName}) ✓` : `☀ లైవ్ కిరణం (${runH}వ) కు వెళ్ళు`}
+        </button>
+        <span style="color:#86efac;">🟩 పుణ్యం: ${totalM} (${pPct}%)</span>
+        <span style="color:#fca5a5;">🟥 పాపం: ${totalS} (${qPct}%)</span>
+      </div>
+    </div>
+    <div class="nkg-grid">${colsHtml}</div>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px; margin-top:5px; font-size:9.5px; color:#cbd5e1;">
+      <span>👆 ఏ రాశి గ్రాఫ్‌పై ట్యాప్ చేసినా ఆ రాశి 3D కుప్ప &amp; త్రాసు వివరాలు కనిపిస్తాయి (జన్మ 30 హస్తాల ఆధారం).</span>
+      ${isBhakti ? '<span style="color:#fef08a; font-weight:800;">✨ భక్తి యోగం: దైవ కృపచే ఏ కర్మనైనా లేకుండా చేయగలడు!</span>' : ''}
+    </div>
+  `;
 }
 
 function toggleKarma3dPersonalHeights() {
@@ -10385,6 +11875,10 @@ function toggleKarma3dPersonalHeights() {
 function toggleKarma3dSpotlight() {
   karma3dCtrl.showSpotlight = !karma3dCtrl.showSpotlight;
   document.getElementById('btnK3dBeam')?.classList.toggle('active', karma3dCtrl.showSpotlight);
+  if (karma3dCtrl.showSpotlight) {
+    karma3dCtrl.autoFollowSpotlight = true;
+    syncKarmaHouseToSpotlight(true);
+  }
   rebuildKarma3DVisuals();
 }
 function toggleKarma3dSpin() {
@@ -10728,11 +12222,225 @@ function setGuna3dCam(mode) {
   if (mode === 'jeeva') { guna3dCtrl.targetTheta = -0.25; guna3dCtrl.targetPhi = 0.96; guna3dCtrl.targetRadius = 6.8;  document.getElementById('btnG3dCamJeeva')?.classList.add('active'); }
 }
 
+// ==================== NEW: 🔍 SIDE-PANEL MAGNIFYING GLASS (భూతద్దం) & A+/A- TEXT ZOOM ====================
+const panelMag = {
+  active: false,
+  zoom: 1.85,
+  shape: 'wide', // 'wide' | 'round'
+  textLevel: 0,  // 0 = 100%, 1 = 118% (lg), 2 = 134% (xl)
+  currentPanel: null,
+  lastClientX: 0,
+  lastClientY: 0,
+  lastPointerType: 'mouse',
+  needsCloneRefresh: true,
+  inited: false
+};
+
+function getMagnifierLensSize() {
+  if (panelMag.shape === 'round') {
+    const d = Math.min(260, Math.floor(window.innerWidth * 0.72));
+    return { w: d, h: d };
+  }
+  const w = Math.min(410, Math.floor(window.innerWidth - 20));
+  const h = window.innerWidth <= 900 ? 185 : 220;
+  return { w, h };
+}
+
+function clonePanelIntoMagnifier(panel) {
+  const contentWrap = document.getElementById('magLensContent');
+  if (!contentWrap || !panel) return;
+
+  const clone = panel.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  clone.classList.remove('hidden-panel');
+  clone.classList.add('mag-cloned-panel');
+
+  const origInputs = panel.querySelectorAll('input, select');
+  const cloneInputs = clone.querySelectorAll('input, select');
+  origInputs.forEach((inp, i) => {
+    const ci = cloneInputs[i];
+    if (!ci) return;
+    if (inp.type === 'checkbox' || inp.type === 'radio') ci.checked = inp.checked;
+    else ci.value = inp.value;
+  });
+
+  clone.style.width = panel.clientWidth + 'px';
+  contentWrap.innerHTML = '';
+  contentWrap.appendChild(clone);
+  panelMag.currentPanel = panel;
+  panelMag.needsCloneRefresh = false;
+}
+
+function updateMagnifierLensPosition(panel, clientX, clientY, pointerType) {
+  const lens = document.getElementById('panelMagnifierLens');
+  const contentWrap = document.getElementById('magLensContent');
+  const badge = document.getElementById('magLensBadge');
+  if (!lens || !contentWrap || !panel) return;
+
+  if (panelMag.currentPanel !== panel || panelMag.needsCloneRefresh) {
+    clonePanelIntoMagnifier(panel);
+  }
+
+  const rect = panel.getBoundingClientRect();
+  if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
+    lens.style.display = 'none';
+    return;
+  }
+
+  const { w: LW, h: LH } = getMagnifierLensSize();
+  const Z = panelMag.zoom;
+
+  lens.style.width = LW + 'px';
+  lens.style.height = LH + 'px';
+  lens.classList.toggle('round-lens', panelMag.shape === 'round');
+  lens.style.display = 'block';
+  if (badge) badge.textContent = `🔍 ${Z}×`;
+
+  const contentX = (clientX - rect.left) + panel.scrollLeft;
+  const contentY = (clientY - rect.top) + panel.scrollTop;
+
+  const tx = (LW / 2) - contentX * Z;
+  const ty = (LH / 2) - contentY * Z;
+  contentWrap.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${Z})`;
+
+  let lx = clientX - LW / 2;
+  let ly = (pointerType === 'touch') ? (clientY - LH - 28) : (clientY - LH / 2);
+  lx = Math.max(8, Math.min(window.innerWidth - LW - 8, lx));
+  ly = Math.max(8, Math.min(window.innerHeight - LH - 8, ly));
+  lens.style.left = lx.toFixed(1) + 'px';
+  lens.style.top = ly.toFixed(1) + 'px';
+
+  panelMag.lastClientX = clientX;
+  panelMag.lastClientY = clientY;
+  panelMag.lastPointerType = pointerType || 'mouse';
+}
+
+function hideMagnifierLens() {
+  const lens = document.getElementById('panelMagnifierLens');
+  if (lens) lens.style.display = 'none';
+}
+
+function markMagnifierDirty() {
+  if (!panelMag.active) return;
+  panelMag.needsCloneRefresh = true;
+  if (panelMag.currentPanel) {
+    const lens = document.getElementById('panelMagnifierLens');
+    if (lens && lens.style.display === 'block') {
+      updateMagnifierLensPosition(panelMag.currentPanel, panelMag.lastClientX, panelMag.lastClientY, panelMag.lastPointerType);
+    }
+  }
+}
+
+function initPanelMagnifierEvents() {
+  if (panelMag.inited) return;
+  panelMag.inited = true;
+
+  document.addEventListener('pointermove', e => {
+    if (!panelMag.active) return;
+    const panel = e.target && e.target.closest ? e.target.closest('.side-panel') : null;
+    if (!panel || panel.classList.contains('hidden-panel')) {
+      hideMagnifierLens();
+      return;
+    }
+    updateMagnifierLensPosition(panel, e.clientX, e.clientY, e.pointerType);
+  }, { passive: true });
+
+  document.addEventListener('click', e => {
+    if (!panelMag.active) return;
+    if (e.target && e.target.closest && e.target.closest('.side-panel')) {
+      setTimeout(markMagnifierDirty, 60);
+    }
+  }, true);
+
+  document.addEventListener('scroll', e => {
+    if (!panelMag.active) return;
+    const t = e.target;
+    if (t && t.classList && t.classList.contains('side-panel')) {
+      updateMagnifierLensPosition(t, panelMag.lastClientX, panelMag.lastClientY, panelMag.lastPointerType);
+    }
+  }, true);
+
+  document.addEventListener('pointerup', e => {
+    if (!panelMag.active) return;
+    if (e.pointerType === 'touch') setTimeout(hideMagnifierLens, 220);
+  }, { passive: true });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && panelMag.active) togglePanelMagnifier(false);
+  });
+}
+
+function syncMagnifierUI() {
+  document.body.classList.toggle('panel-mag-active', panelMag.active);
+  document.getElementById('btnTopMagnifier')?.classList.toggle('active', panelMag.active);
+  ['btnMagQuick_kala','btnMagQuick_karma','btnMagQuick_guna'].forEach(id => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = panelMag.active ? '🔍 భూతద్దం ఆన్ ✓' : '🔍 భూతద్దం';
+    b.style.background = panelMag.active ? '#d97706' : '';
+  });
+  document.getElementById('magControlDock')?.classList.toggle('open', panelMag.active);
+  document.getElementById('magZoom15')?.classList.toggle('active', panelMag.zoom === 1.5);
+  document.getElementById('magZoom185')?.classList.toggle('active', panelMag.zoom === 1.85);
+  document.getElementById('magZoom225')?.classList.toggle('active', panelMag.zoom === 2.25);
+  document.getElementById('magShapeWide')?.classList.toggle('active', panelMag.shape === 'wide');
+  document.getElementById('magShapeRound')?.classList.toggle('active', panelMag.shape === 'round');
+  const lbl = document.getElementById('magPanelTextLbl');
+  if (lbl) lbl.textContent = ['100%', '118%', '134%'][panelMag.textLevel] || '100%';
+}
+
+function togglePanelMagnifier(forceState) {
+  initPanelMagnifierEvents();
+  panelMag.active = (typeof forceState === 'boolean') ? forceState : !panelMag.active;
+  panelMag.needsCloneRefresh = true;
+  if (!panelMag.active) hideMagnifierLens();
+  syncMagnifierUI();
+  showToast(panelMag.active
+    ? '🔍 భూతద్దం ఆన్! ఏ సైడ్ ప్యానెల్ అక్షరాలు / గ్రాఫ్‌పై మౌస్ లేదా వేలు కదిపినా పెద్దగా కనిపిస్తాయి (A+ తో శాశ్వతంగా పెద్దవి చేయొచ్చు)'
+    : '🔍 భూతద్దం ఆపబడింది');
+}
+
+function setMagnifierZoom(z) {
+  panelMag.zoom = z;
+  syncMagnifierUI();
+  if (panelMag.currentPanel) {
+    const lens = document.getElementById('panelMagnifierLens');
+    if (lens && lens.style.display === 'block') {
+      updateMagnifierLensPosition(panelMag.currentPanel, panelMag.lastClientX, panelMag.lastClientY, panelMag.lastPointerType);
+    }
+  }
+}
+
+function setMagnifierShape(sh) {
+  panelMag.shape = sh;
+  syncMagnifierUI();
+  if (panelMag.currentPanel) {
+    const lens = document.getElementById('panelMagnifierLens');
+    if (lens && lens.style.display === 'block') {
+      updateMagnifierLensPosition(panelMag.currentPanel, panelMag.lastClientX, panelMag.lastClientY, panelMag.lastPointerType);
+    }
+  }
+}
+
+function stepPanelTextSize(delta) {
+  panelMag.textLevel = Math.max(0, Math.min(2, panelMag.textLevel + delta));
+  document.body.classList.remove('panel-text-lg', 'panel-text-xl');
+  if (panelMag.textLevel === 1) document.body.classList.add('panel-text-lg');
+  if (panelMag.textLevel === 2) document.body.classList.add('panel-text-xl');
+  panelMag.needsCloneRefresh = true;
+  syncMagnifierUI();
+  setTimeout(() => { onResize3D(); resizeActiveFullScreenChakras(); }, 45);
+  showToast(`🔤 సైడ్ ప్యానెల్ అక్షరాల సైజు: ${['100% (సాధారణం)', '118% (పెద్దవి)', '134% (చాలా పెద్దవి)'][panelMag.textLevel]}`);
+}
+
 // ==================== 15. INITIALIZATION ====================
 if (window.innerWidth <= 900) {
-  document.getElementById('leftPanel').classList.add('hidden-panel');
-  document.getElementById('rightPanel').classList.add('hidden-panel');
+  ['leftPanel','rightPanel','kalaLeftPanel','kalaRightPanel','karmaLeftPanel','karmaRightPanel','gunaLeftPanel','gunaRightPanel']
+    .forEach(id => document.getElementById(id)?.classList.add('hidden-panel'));
 }
+sync3DEdgeButtons();
+['kala','karma','guna'].forEach(syncChakraEdgeButtons);
 initCityDropdown();
 initMatchControls();
 initPlannerControls();
@@ -10744,6 +12452,7 @@ renderSavedProfiles();
 setLiveTransitNow(false);
 recomputeNatal();
 recomputeTransit();
+syncKarmaHouseToSpotlight(true);
 renderKarma2D();
 setGunaJeevaState('tamasa');
 renderAllUI();
