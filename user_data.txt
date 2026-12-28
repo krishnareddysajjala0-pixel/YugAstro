@@ -1054,3 +1054,4 @@
 1094. [28-Dec-2026 04:24:26] Name: హేమలత, Mobile: N/A, DOB: 1999-10-03, TOB: 23:20, Place: Nandy%C4%81l, AP, IN
 1095. [28-Dec-2026 04:24:30] Name: హేమలత, Mobile: N/A, DOB: 1999-10-03, TOB: 23:20, Place: Nandy%C4%81l, AP, IN
 1096. [28-Dec-2026 04:24:33] Name: హేమలత, Mobile: N/A, DOB: 1999-10-03, TOB: 23:20, Place: Nandy%C4%81l, AP, IN
+1097. [28-Dec-2026 14:24:54] Name: భాస్కర్, Mobile: N/A, DOB: 1972-05-31, TOB: 07:15, Place: State Bank of India, Nandyal Road, Kurnool Urban, Ram Nagar, B Camp, Kallur, Kurnool, Andhra Pradesh, 518002, India
