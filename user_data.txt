@@ -1082,3 +1082,4 @@
 1122. [01-Jan-2027 06:02:14] Name: Thotada hemalatha, Mobile: N/A, DOB: 1999-10-03, TOB: 23:20, Place: Srikakulam AP, IN
 1123. [01-Jan-2027 06:07:41] Name: Thotada hemalatha, Mobile: N/A, DOB: 1999-10-03, TOB: 23:20, Place: Srikakulam AP, IN
 1124. [01-Jan-2027 13:10:09] Name: Mallikarjuna, Mobile: N/A, DOB: 1978-08-28, TOB: 04:30, Place: Anantapur, Andhra Pradesh, India
+1125. [02-Jan-2027 11:03:37] Name: Pulicherla moksha, Mobile: N/A, DOB: 2020-06-25, TOB: 19:20, Place: Anantapur, Andhra Pradesh, India
